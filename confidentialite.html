@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="css/portfolio.css?v=20261014-editorial">
   <script src="js/home.js" defer></script>
   <script src="js/tracking.js" defer></script>
-  <script src="js/contact.js?v=20261014-fix1" defer></script>
+  <script src="js/contact.js?v=20261208-fallback" defer></script>
   <script src="js/consent.js"></script>
 </head>
 <body class="project-page">
@@ -45,6 +45,7 @@
       <h2>Vos demandes de contact</h2>
       <p>Philippe Szelag utilise les coordonnées et le message que vous indiquez pour répondre à votre demande de contact. L’adresse e-mail est obligatoire ; le nom et le message sont facultatifs. Ce formulaire ne vous inscrit à aucune newsletter.</p>
       <p>Les demandes sont transmises par FormSubmit à <a href="mailto:philippeszelag@gmail.com" data-track-contact="email" data-placement="archive">philippeszelag@gmail.com</a>. Ce service traite les informations nécessaires à l’envoi. Vous pouvez consulter <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">la politique de confidentialité de FormSubmit</a>.</p>
+      <p>En cas de difficulté avec le formulaire, le bouton « Préparer un e-mail » ouvre votre messagerie avec un brouillon reprenant les informations saisies. Vous choisissez ensuite de l’envoyer. Le bouton de copie conserve le texte dans votre presse-papiers, sans envoi automatique ni stockage par le site.</p>
       <p>Vos coordonnées sont utilisées uniquement pour traiter votre demande. Pour demander leur suppression ou annuler votre demande de contact, écrivez à <a href="mailto:philippeszelag@gmail.com" data-track-contact="email" data-placement="archive">philippeszelag@gmail.com</a>.</p>
       <h2>La mesure d’audience</h2>
       <p>Avec votre accord, Google Analytics permet de comprendre quelles pages et quels contenus sont consultés, ainsi que les moyens de contact utilisés. La mesure prend en compte les pages, les interactions et les informations techniques de navigation. Les événements ajoutés sur ce site ne contiennent ni votre adresse e-mail ni votre nom ni votre message.</p>
@@ -76,7 +77,7 @@
   <button type="submit" class="callback-submit" data-track-contact="form" data-placement="contact">Demander à être recontacté</button>
   <p class="callback-privacy">Vos coordonnées servent uniquement à vous répondre. <a href="confidentialite.html">En savoir plus sur vos données</a>.</p>
   <div id="callback-status" class="callback-status" role="status" aria-live="polite" tabindex="-1"></div>
-  <button id="callback-verification" type="submit" class="callback-submit callback-verification" data-track-contact="form" data-placement="contact" hidden>Continuer avec la vérification</button>
+  <button id="callback-verification" type="button" class="callback-submit callback-verification" data-track-contact="email" data-placement="contact" hidden>Préparer un e-mail</button>
 </form>
 <div class="contact-links"><a href="mailto:philippeszelag@gmail.com" data-track-contact="email" data-placement="contact">M’écrire par e-mail <span aria-hidden="true">↗</span><small>philippeszelag@gmail.com</small></a><a href="https://www.linkedin.com/in/philippe-szelag-91a8701a2/" data-track-contact="linkedin" data-placement="contact">Me retrouver sur LinkedIn <span aria-hidden="true">↗</span></a></div></div></div></section>
 </main>
