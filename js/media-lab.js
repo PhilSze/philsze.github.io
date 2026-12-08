@@ -68,19 +68,89 @@ function kpi(v){
   if(v.hooks>v.imp)warning.push("vues courtes supérieures aux impressions");
   return {values,insight:warning.length?"Contrôlez les définitions et périmètres : "+warning.join(", ")+".":"Le VTR sur impressions et la complétion sur démarrages répondent à deux questions différentes. Un « — » signale un dénominateur nul."};
 }
-const engines={planning,reach,pacing,conversion,overlap,kpi};
+function confidenceParams(confidence){
+ const z=({"90":1.6448536269514722,"95":1.959963984540054,"99":2.5758293035489004})[confidence];
+ assert(Number.isFinite(z),"Choisissez un niveau de confiance valide.");
+ return {z,alpha:(100-Number(confidence))/100,confidence:Number(confidence)};
+}
+function wilson(x,n,z){
+ const p=x/n,z2=z*z,den=1+z2/n,center=(p+z2/(2*n))/den,half=z*Math.sqrt(p*(1-p)/n+z2/(4*n*n))/den;
+ return [Math.max(0,center-half),Math.min(1,center+half)];
+}
+function normalTail(absZ){
+ // Approximation de erfc, stable dans les queues de la distribution.
+ if(absZ===0)return .5;
+ const x=Math.abs(absZ)/Math.SQRT2,t=1/(1+.5*x);
+ const erfc=t*Math.exp(-x*x-1.26551223+t*(1.00002368+t*(.37409196+t*(.09678418+t*(-.18628806+t*(.27886807+t*(-1.13520398+t*(1.48851587+t*(-.82215223+t*.17087277)))))))));
+ return Math.max(Number.MIN_VALUE,Math.min(.5,erfc/2));
+}
+function compareProportions(v){
+ const {nC,xC,nT,xT}=v;
+ assert([nC,xC,nT,xT].every(Number.isSafeInteger)&&nC>0&&nT>0&&nC<=1000000000&&nT<=1000000000&&xC>=0&&xT>=0&&xC<=nC&&xT<=nT,"Les groupes doivent compter entre 1 et 1 milliard de participants. Les succès doivent être des entiers compris entre zéro et la taille de leur groupe.");
+ const params=confidenceParams(v.confidence),c=xC/nC,t=xT/nT,d=t-c,pooled=(xC+xT)/(nC+nT);
+ const [lc,uc]=wilson(xC,nC,params.z),[lt,ut]=wilson(xT,nT,params.z);
+ const low=Math.max(-1,d-Math.hypot(t-lt,uc-c)),high=Math.min(1,d+Math.hypot(ut-t,c-lc));
+ const enough=[xC,nC-xC,xT,nT-xT,nC*pooled,nC*(1-pooled),nT*pooled,nT*(1-pooled)].every(x=>x>=10-1e-10);
+ const se=Math.sqrt(pooled*(1-pooled)*(1/nC+1/nT)),z=enough&&se>0?d/se:null;
+ const p=z===null?null:Math.min(1,2*normalTail(Math.abs(z))),relative=c>0?(d/c)*100:null;
+ const significant=p!==null&&p<=params.alpha;
+ const excludesZero=low>0||high<0;
+ return {values:{rateC:c*100,rateT:t*100,lift:d*100,relative,lo:low*100,hi:high*100,p,z},details:{c,t,d,low,high,alpha:params.alpha,confidence:params.confidence,significant,excludesZero}};
+}
+function studyInsight(result){
+ const {values:v,details:d}=result;
+ let message;
+ if(v.p===null)message="Test z non calculé : au moins un effectif d’événements ou de non-événements est inférieur à 10. L’écart et son intervalle restent descriptifs ; privilégiez une méthode exacte ou adaptée aux données rares.";
+ else if(d.significant)message="Écart "+(v.lift>0?"positif":"négatif")+" statistiquement significatif au seuil de "+Math.round(d.alpha*100)+" % (test bilatéral). Cela ne prouve pas à lui seul un effet causal ni une pertinence métier.";
+ else message="Écart non statistiquement significatif au seuil de "+Math.round(d.alpha*100)+" %. Les données ne permettent pas de rejeter l’égalité des taux ; cela ne démontre pas l’absence d’effet.";
+ if(v.p!==null&&d.significant!==d.excludesZero)message+=" Le test z et l’intervalle de Newcombe ne donnent pas la même conclusion au voisinage du seuil : interprétez prudemment.";
+ if(v.relative===null)message+=" Le taux contrôle est nul : le lift relatif n’est pas défini.";
+ return message;
+}
+function brandLift(v){
+ const r=compareProportions(v);
+ return {...r,insight:studyInsight(r)+" Vérifiez la randomisation, la non-réponse et la comparabilité des questionnaires avant d’attribuer cet écart à la campagne."};
+}
+function conversionLift(v){
+ assert(Number.isFinite(v.spend)&&v.spend>=0&&(v.value===null||(Number.isFinite(v.value)&&v.value>=0)),"La dépense et le CA supposé par personne doivent être positifs ou nuls ; le CA peut rester vide.");
+ const r=compareProportions(v),expected=r.details.c*v.nT;
+ // Différence observée moins le contrefactuel ajusté à la taille du test.
+ const incremental=v.xT-expected,incRevenue=v.value===null?null:incremental*v.value,iroas=incRevenue===null||v.spend<=0?null:incRevenue/v.spend;
+ let extra;
+ if(incremental<=0)extra=" L’estimation ponctuelle n’indique pas de gain positif ; le coût par conversion incrémentale n’est donc pas calculable.";
+ else if(r.values.p===null||!r.details.significant||!r.details.excludesZero)extra=" Les conversions incrémentales et les indicateurs économiques sont des estimations ponctuelles incertaines : aucun gain positif n’est établi de façon robuste.";
+ else extra=" Les conversions additionnelles sont estimées en standardisant le taux contrôle à la taille du groupe test. Vérifiez le protocole expérimental.";
+ if(v.value!==null)extra+=" Le chiffre d’affaires et l’iROAS utilisent une valeur monétaire supposée constante, non un revenu incrémental mesuré.";
+ return {values:{...r.values,expected,incremental,incLo:r.details.low*v.nT,incHi:r.details.high*v.nT,cpic:incremental>0?v.spend/incremental:null,incRevenue,iroas},details:r.details,insight:studyInsight(r)+extra};
+}
+function significance(v){
+ if(v.mode==="observed"){const r=compareProportions(v);return {...r,insight:studyInsight(r)+" Le seuil doit être fixé avant l’analyse ; répéter les tests sans ajustement augmente le risque de faux positifs."};}
+ assert(v.mode==="plan","Choisissez un mode de calcul.");
+ const {z,alpha}=confidenceParams(v.confidence),zPower=({"80":.8416212335729143,"90":1.2815515655446004})[v.power];
+ const a=v.baseline/100,d=v.mde/100,b=a+d,m=(a+b)/2;
+ assert(Number.isFinite(zPower)&&a>0&&a<1&&d>0&&b<1,"Le taux de référence et la hausse minimale doivent être positifs ; leur somme doit être strictement inférieure à 100 %.");
+ const n=Math.ceil(Math.pow(z*Math.sqrt(2*m*(1-m))+zPower*Math.sqrt(a*(1-a)+b*(1-b)),2)/(d*d));
+ assert(Number.isSafeInteger(n)&&n>=1&&n<=Number.MAX_SAFE_INTEGER/2,"Cette combinaison exige un échantillon trop grand pour un calcul fiable.");
+ const enough=[n*a,n*(1-a),n*b,n*(1-b),n*m,n*(1-m)].every(x=>x>=10);
+ return {values:{sample:n,total:2*n,rateC:a*100,rateT:b*100,relative:d/a*100,eventsC:n*a,eventsT:n*b},details:{planned:true},insight:"Avec une allocation 50/50, ce volume est une approximation du nombre de participants nécessaire pour détecter la hausse minimale choisie, avec "+v.power+" % de puissance et un seuil bilatéral de "+Math.round(alpha*100)+" %. "+(enough?"Prévoyez une marge pour attrition, non-réponse et pertes de mesure.":"Les événements attendus sont rares : cette approximation normale est fragile ; utilisez une méthode exacte ou une simulation adaptée avant de fixer le volume.")};
+}
+const engines={planning,reach,pacing,conversion,overlap,kpi,"brand-lift":brandLift,"conversion-lift":conversionLift,significance};
+const scienceIds=new Set(["brand-lift","conversion-lift","significance"]);
 const $=(root,s)=>root.querySelector(s), $$=(root,s)=>Array.from(root.querySelectorAll(s));
 const number=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0});
 const decimal=new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const money=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2});
 const moneySmall=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:4});
-const moneyKeys={planning:['spend','cpm'],reach:['budget','cost1000'],pacing:['expected','delta','remaining','daily','forecast'],conversion:['cpa','revenue'],overlap:[],kpi:['cpm','cpc','cplpv','cpv','cpa']};
-const percentKeys={planning:[],reach:[],pacing:['pacing','timePct','spendPct'],conversion:[],overlap:['allPct'],kpi:['ctr','lpvr','hook','vtr','completion']};
+const moneyKeys={planning:['spend','cpm'],reach:['budget','cost1000'],pacing:['expected','delta','remaining','daily','forecast'],conversion:['cpa','revenue'],overlap:[],kpi:['cpm','cpc','cplpv','cpv','cpa'],'brand-lift':[],'conversion-lift':['cpic','incRevenue'],significance:[]};
+const percentKeys={planning:[],reach:[],pacing:['pacing','timePct','spendPct'],conversion:[],overlap:['allPct'],kpi:['ctr','lpvr','hook','vtr','completion'],'brand-lift':['rateC','rateT','relative'],'conversion-lift':['rateC','rateT','relative'],significance:['rateC','rateT','relative']};
 function format(id,key,val){
  if(val===null||val===undefined||!Number.isFinite(val))return '—';
  if(moneyKeys[id].includes(key))return (id==='kpi'&&['cpc','cplpv','cpv'].includes(key)?moneySmall:money).format(val);
  if(percentKeys[id].includes(key))return decimal.format(val)+' %';
- if(key==='roas')return decimal.format(val)+'×';
+ if(key==='roas'||key==='iroas')return decimal.format(val)+'×';
+ if(scienceIds.has(id)&&['lift','lo','hi'].includes(key))return (val>0?'+':'')+decimal.format(Math.abs(val)<1e-12?0:val)+' pts';
+ if(scienceIds.has(id)&&key==='p')return val<.0001?'< 0,0001':new Intl.NumberFormat('fr-FR',{minimumFractionDigits:4,maximumFractionDigits:4}).format(val);
+ if(scienceIds.has(id)&&['z','expected','incremental','incLo','incHi','eventsC','eventsT'].includes(key))return new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2}).format(val);
  if(key==='freq')return decimal.format(val);
  return number.format(val);
 }
@@ -112,7 +182,29 @@ function read(root,id){
  return Object.fromEntries($$(root,'[data-field]').filter(el=>!el.closest('[hidden]')).map(el=>[el.dataset.field,readField(el)]));
 }
 function table(container,headers,rows){container.replaceChildren();if(!rows.length)return;const t=make('table'),head=make('thead'),hr=make('tr');headers.forEach(v=>{const th=make('th',v);th.scope='col';hr.appendChild(th)});head.appendChild(hr);t.appendChild(head);const tbody=make('tbody');rows.forEach(row=>{const tr=make('tr');row.forEach((v,i)=>{const td=make(i===0?'th':'td',v);if(i===0)td.scope='row';tr.appendChild(td)});tbody.appendChild(tr)});t.appendChild(tbody);container.appendChild(t)}
+function showStudy(root,id,result){
+ const wrap=$(root,'[data-study-plot]');if(!wrap)return;wrap.replaceChildren();
+ if(!result||result.details.planned)return;
+ const v=result.values,d=result.details;
+ const rates=make('div',undefined,'lab-study-rates'),scale=Math.min(100,Math.max(1,v.rateC,v.rateT)*1.25);
+ rates.appendChild(make('p','Taux observés · échelle commune de 0 à '+new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2}).format(scale)+' %','lab-small'));
+ [['rateC',id==='significance'?'Groupe A':'Contrôle'],['rateT',id==='significance'?'Groupe B':'Test']].forEach(([key,label])=>{
+  const row=make('div',undefined,'lab-study-rate'),head=make('div',undefined,'lab-study-rate-label'),track=make('div',undefined,'lab-track'),bar=make('div');head.append(make('span',label),make('strong',format(id,key,v[key])));track.setAttribute('aria-hidden','true');bar.style.width=(v[key]/scale*100)+'%';track.appendChild(bar);row.append(head,track);rates.appendChild(row);
+ });
+ wrap.appendChild(rates);
+ const ci=make('div',undefined,'lab-ci'),label=make('p','Intervalle de confiance à '+d.confidence+' % · écart en points','lab-small');
+ ci.appendChild(label);
+ const lo=Math.min(0,v.lo,v.lift),hi=Math.max(0,v.hi,v.lift),margin=Math.max((hi-lo)*.12,.0001),min=lo-margin,max=hi+margin,pct=x=>100*(x-min)/(max-min);
+ const axis=make('div',undefined,'lab-ci-axis');axis.setAttribute('aria-hidden','true');
+ const zero=make('div',undefined,'lab-ci-zero');zero.style.left=pct(0)+'%';
+ const interval=make('div',undefined,'lab-ci-interval');interval.style.left=pct(v.lo)+'%';interval.style.width=(pct(v.hi)-pct(v.lo))+'%';
+ const point=make('div',undefined,'lab-ci-point');point.style.left=pct(v.lift)+'%';
+ axis.append(zero,interval,point);
+ const legend=make('div',undefined,'lab-ci-legend');legend.append(make('span','Référence : 0 point'),make('strong',format(id,'lo',v.lo)+' à '+format(id,'hi',v.hi)));
+ ci.append(axis,legend);wrap.appendChild(ci);
+}
 function showDetails(root,id,result){
+ if(scienceIds.has(id))showStudy(root,id,result);
  if(id==='planning')table($(root,'[data-plan-output]'),['Plateforme','Impressions','Reach estimé','Fréq. impliquée'],result?result.details.map(r=>[r.platform+(r.capped?' *':''),number.format(r.imp),number.format(r.reach),r.actualFrequency===null?'—':decimal.format(r.actualFrequency)]):[]);
  if(id==='overlap')table($(root,'[data-overlap-output]'),['Segment exclusif','Reach','Part du total'],result?result.details.map(([label,count])=>[label,number.format(count),result.values.union>0?decimal.format(count/result.values.union*100)+' %':'—']):[]);
  if(id==='pacing'){
@@ -129,7 +221,7 @@ function exportCsv(root,id,inputs,result){
  if(id==='planning'){rows.push(['Plateforme','Budget EUR','CPM EUR','Fréquence cible','Audience potentielle']);inputs.forEach(r=>rows.push([r.platform,r.budget,r.cpm,r.frequency,r.audience]));}
  else Object.entries(inputs).forEach(([key,value])=>{const el=$(root,'[data-field="'+key+'"]');rows.push([$(el.closest('label'),'span').textContent,value]);});
  rows.push([],['Résultats','Valeur']);
- $$(root,'[data-output]').forEach(el=>{const key=el.dataset.output,label=el.closest('.lab-metric')?$(el.closest('.lab-metric'),'dt').textContent:key==='timePct'?'Temps écoulé (%)':'Budget consommé (%)';rows.push([label,result.values[key]]);});
+ $(root,'[data-output]').filter(el=>!el.closest('[hidden]')).forEach(el=>{const key=el.dataset.output,label=el.closest('.lab-metric')?$(el.closest('.lab-metric'),'dt').textContent:key==='timePct'?'Temps écoulé (%)':'Budget consommé (%)';rows.push([label,result.values[key]]);});
  if(id==='planning'){rows.push([],['Plateforme','Impressions','Reach estimé','Fréquence impliquée','Reach plafonné']);result.details.forEach(r=>rows.push([r.platform,r.imp,r.reach,r.actualFrequency,r.capped?'Oui':'Non']));}
  if(id==='overlap'){rows.push([],['Segment exclusif','Reach']);result.details.forEach(r=>rows.push(r));}
  if(id==='pacing'){rows.push([],['Jours totaux','Jours écoulés','Jours restants'],[result.details.total,result.details.elapsed,result.details.left]);}
@@ -142,6 +234,7 @@ function mount(root){
  if(id==='planning')planReset(root);
  const refresh=()=>{
   if(id==='overlap')$(root,'[data-third]').hidden=$(root,'[data-field="mode"]').value!=='3';
+  if(id==='significance'){const mode=$(root,'[data-field="mode"]').value;$(root,'[data-study-mode]').forEach(el=>el.hidden=el.dataset.studyMode!==mode);}
   try{
     const inputs=read(root,id),result=engines[id](inputs);
     assert(Object.values(result.values).every(v=>v===null||Number.isFinite(v)),'Les hypothèses dépassent la plage de calcul.');
