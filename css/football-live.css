@@ -1,0 +1,16 @@
+/* Archives éditoriales Football Live */
+.football-index { padding-bottom: 4rem; }
+.football-year { display: grid; grid-template-columns: minmax(100px, .7fr) minmax(0, 3fr); gap: 2rem; padding-block: 1.8rem; border-top: 1px solid var(--line); }
+.football-year h2 { font-size: clamp(2rem,4vw,3rem); color: var(--green); }
+.football-year .football-archive-list { margin: 0; border-top: 0; }
+.football-year .football-archive-list li:first-child a { padding-top: 0; }
+.football-year .football-archive-list strong { display: block; font-size: 1.06rem; }
+.football-year .football-archive-list small { margin: 0 0 .35rem; font-family: var(--mono); }
+.football-index > .archive-disclaimer { font-size: .79rem; color: var(--muted); margin-top: 1rem; }
+.football-reading .project-heading h1 { max-width: 24ch; font-size: clamp(2.45rem,4.7vw,4.6rem); }
+.football-reading .project-content > p { text-align: left; }
+.football-reading .project-content > p:first-child { font-size: 1.11rem; color: var(--ink); }
+.football-reading .project-content h2 { font-size: clamp(1.5rem,2.4vw,2.15rem); }
+.football-reading .article-origin { font-size: .8rem; color: var(--muted); }
+.football-reading .article-media { color: var(--muted); font-size: .8rem; overflow-wrap: anywhere; }
+@media (max-width:720px) { .football-year { grid-template-columns: 1fr; gap: .75rem; } .football-year h2 { font-size: 1.9rem; } .football-index { padding-bottom: 2rem; } .football-reading .project-heading h1 { font-size: clamp(2.25rem,8vw,3.8rem); } }
