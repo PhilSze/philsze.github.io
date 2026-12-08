@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="css/consent.css">
   <script src="js/home.js?v=20261208-archives" defer></script>
   <script src="js/tracking.js" defer></script>
-  <script src="js/contact.js?v=20261208-fallback" defer></script>
+  <script src="js/contact.js?v=20261208-formspree" defer></script>
   <!-- Conteneur de mesure existant -->
   <script src="js/consent.js"></script>
 </head>
@@ -103,7 +103,7 @@
       <details class="more-archives" data-track-content="more_creations" data-content-name="Autres créations" data-content-type="collection" data-placement="archive"><summary>Explorer les autres créations <span aria-hidden="true">+</span></summary><ul><li><a href="portfolio-item_invention_mag_gaudi_color.html" data-track-content="project_invention_mag_gaudi_color" data-content-name="Mettre la culture en couleur : Antoni Gaudí" data-content-type="portfolio" data-placement="archive">Invention Magazine : mise en couleur autour de Gaudí</a></li><li><a href="portfolio-item_football_live_article_intro.html" data-track-content="project_football_live_article_intro" data-content-name="Illustration introductive pour Football Live" data-content-type="portfolio" data-placement="archive">Football Live : rédaction d’une introduction</a></li><li><a href="portfolio-item_invention_mag_esport.html" data-track-content="project_invention_mag_esport" data-content-name="Interroger un joueur d’esport : interview" data-content-type="portfolio" data-placement="archive">Invention Magazine : l’esport</a></li><li><a href="portfolio-item_invention_mag_microsoft.html" data-track-content="project_invention_mag_microsoft" data-content-name="Interroger un professionnel de la réalité mixte : rendre l’actualité numérique accessible" data-content-type="portfolio" data-placement="archive">Invention Magazine : Microsoft</a></li><li><a href="portfolio-item_invention_mag_vendee_globe_map.html" data-track-content="project_invention_mag_vendee_globe_map" data-content-name="Tracer le voyage du Vendée Globe : dessiner le monde" data-content-type="portfolio" data-placement="archive">Vendée Globe : cartographie</a></li><li><a href="portfolio-item_invention_mag_vendee_globe_schema.html" data-track-content="project_invention_mag_vendee_globe_schema" data-content-name="Schéma d’un foil de monocoque : Vendée Globe" data-content-type="portfolio" data-placement="archive">Vendée Globe : schéma explicatif</a></li><li><a href="portfolio-item_invention_mag_internet_schema.html" data-track-content="project_invention_mag_internet_schema" data-content-name="Schéma explicatif de la mémoire tampon pour Invention Magazine" data-content-type="portfolio" data-placement="archive">Internet : schéma explicatif</a></li></ul></details>
       <a class="text-link archive-index-link" href="portfolio-item.html" data-track-content="portfolio_catalog" data-content-name="Toutes les créations" data-content-type="collection" data-placement="archive">Voir toutes les créations <span aria-hidden="true">↗</span></a>
     </section>
-    <section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="wrap contact-layout"><div><p class="eyebrow">07 / Contact</p><h2 id="contact-title">Et si on<br><em>échangeait ?</em></h2><p>Stratégie média, Social Ads, mesure de la performance<br>ou simplement une conversation autour de nos métiers.</p></div><div class="contact-panel"><form id="callback-form" class="callback-form" action="https://formsubmit.co/philippeszelag@gmail.com" method="POST">
+    <section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="wrap contact-layout"><div><p class="eyebrow">07 / Contact</p><h2 id="contact-title">Et si on<br><em>échangeait ?</em></h2><p>Stratégie média, Social Ads, mesure de la performance<br>ou simplement une conversation autour de nos métiers.</p></div><div class="contact-panel"><form id="callback-form" class="callback-form" action="https://formspree.io/f/mzegzwye" method="POST">
   <h3>Être recontacté</h3>
   <p class="callback-required">* Champ obligatoire.</p>
   <div class="callback-field">
@@ -120,10 +120,10 @@
   </div>
   <div class="callback-honeypot" aria-hidden="true">
     <label for="callback-honey">Laisser ce champ vide</label>
-    <input id="callback-honey" name="_honey" type="text" autocomplete="off" tabindex="-1">
+    <input id="callback-honey" name="_gotcha" type="text" autocomplete="off" tabindex="-1">
   </div>
-  <input type="hidden" name="_subject" value="Demande de rappel depuis philippeszelag.fr">
-  <input type="hidden" name="_url" value="https://philippeszelag.fr/">
+  <input type="hidden" name="subject" value="Demande de rappel depuis philippeszelag.fr">
+  <input type="hidden" name="page" value="https://philippeszelag.fr/">
   <button type="submit" class="callback-submit" data-track-contact="form" data-placement="contact">Demander à être recontacté</button>
   <p class="callback-privacy">Vos coordonnées servent uniquement à vous répondre. <a href="confidentialite.html">En savoir plus sur vos données</a>.</p>
   <div id="callback-status" class="callback-status" role="status" aria-live="polite" tabindex="-1"></div>
