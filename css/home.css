@@ -261,3 +261,15 @@ details[open] > summary span { transform: rotate(45deg); }
 .football-archive-list strong { font-weight: 550; }
 .football-archive-list small { display: block; color: var(--muted); font-size: .74rem; margin-top: .2rem; }
 .football-archive .archive-disclaimer { font-size: .76rem; }
+
+
+/* Accès au Media Lab depuis l'accueil. */
+.home-header nav { gap:clamp(.65rem,1.55vw,1.7rem); }
+.home-header nav a[href="media-lab.html"] { color:#05776b; font-weight:650; white-space:nowrap; }
+.lab-teaser { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1.75rem; align-items:center; background:var(--paper); border:1px solid var(--line); padding:clamp(1rem,2.7vw,2rem); margin-top:2rem; }
+.lab-teaser .eyebrow { color:#05776b; margin-bottom:.65rem; }
+.lab-teaser h3 { font-family:Georgia,serif; font-size:clamp(1.45rem,2.6vw,2rem); margin-bottom:.6rem; }
+.lab-teaser p:not(.eyebrow) { max-width:42rem; color:var(--muted); font-size:.87rem; }
+.lab-teaser .button { white-space:nowrap; justify-self:end; }
+@media(min-width:721px) and (max-width:950px){.home-header nav,.lab-page .site-header nav{flex-wrap:wrap;justify-content:flex-end;row-gap:.5rem}.home-header .nav-contact,.lab-page .nav-contact{white-space:nowrap}}
+@media(max-width:720px){.home-header nav{gap:1rem}.lab-teaser{grid-template-columns:1fr;gap:1.1rem}.lab-teaser .button{justify-self:start;white-space:normal}}
