@@ -5,24 +5,22 @@
   const form = document.getElementById('callback-form');
   if (!form) return;
 
-  // Formspree sera activé uniquement après obtention d'un endpoint réel et vérifié.
-  // Aucun identifiant fictif ni envoi automatique vers un second prestataire.
-  const FORMSPREE_ENDPOINT = '';
-  const provider = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(FORMSPREE_ENDPOINT)
-    ? 'formspree' : 'formsubmit';
+  // Endpoint public fourni par le propriétaire du formulaire. Aucune clé secrète côté client.
+  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mzegzwye';
+  form.action = FORMSPREE_ENDPOINT;
   const pageUrl = () => window.location.origin + window.location.pathname;
   const recipient = 'philippeszelag@gmail.com';
   const subject = 'Demande de rappel depuis philippeszelag.fr';
-  const sourceInput = form.elements.namedItem('_url');
-  if (sourceInput) sourceInput.value = pageUrl();
-  if (provider === 'formspree') {
-    form.action = FORMSPREE_ENDPOINT;
-    const honey = form.querySelector('#callback-honey');
-    if (honey) honey.name = '_gotcha';
-    const subjectField = form.elements.namedItem('_subject');
-    if (subjectField) subjectField.name = 'subject';
-    if (sourceInput) sourceInput.name = 'page';
+  const sourceInput = form.elements.namedItem('page') || form.elements.namedItem('_url');
+  if (sourceInput) {
+    sourceInput.name = 'page';
+    sourceInput.value = pageUrl();
   }
+  // Assure également la compatibilité avec une ancienne page HTML mise en cache.
+  const honey = form.querySelector('#callback-honey');
+  if (honey) honey.name = '_gotcha';
+  const subjectField = form.elements.namedItem('subject') || form.elements.namedItem('_subject');
+  if (subjectField) subjectField.name = 'subject';
 
   const button = form.querySelector('button[type="submit"]');
   const status = document.getElementById('callback-status');
@@ -73,44 +71,18 @@
     return error;
   };
 
-  const classifyResponse = (response, result, activeProvider = provider) => {
-    if (activeProvider === 'formspree') {
-      if (response.status === 429) return 'rate_limit';
-      if (response.status >= 500) return 'unavailable';
-      if (response.status === 400 || response.status === 422) return 'validation';
-      if (!response.ok) return 'rejected';
-      if (!result || typeof result !== 'object' || Array.isArray(result)) return 'invalid_response';
-      // N'accepter qu'une confirmation explicite, jamais une page HTML ou un 200 ambigu.
-      return result.ok === true ? null : result.errors?.length ? 'rejected' : 'invalid_response';
-    }
-    // Seuls les motifs explicites servent à choisir notre texte. La réponse
-    // brute du fournisseur n’est jamais affichée, enregistrée ou transmise.
-    const message = result && typeof result.message === 'string'
-      ? result.message.toLowerCase().replace(/\s+/g, ' ').slice(0, 1000)
-      : '';
-    const activation = /\bactivate\s+(?:your|the|this)\s+form\b/.test(message)
-      || /\bform\b.{0,60}\b(?:not|must|needs?|pending|awaiting)\b.{0,40}\bactivat(?:e|ed|ion)\b/.test(message)
-      || /\bactivat(?:e|ion)\b.{0,70}\b(?:e-?mail|inbox)\b/.test(message)
-      || /\b(?:e-?mail|inbox)\b.{0,70}\bactivat(?:e|ion)\b/.test(message)
-      || /\bactivation\b.{0,25}\b(?:required|pending|needed)\b/.test(message)
-      || /\b(?:confirm|verify)\s+your\s+e-?mail(?:\s+address)?\b/.test(message)
-      || /\bcheck\s+your\s+(?:e-?mail|inbox)\b.{0,80}\b(?:confirm|activate)\b.{0,30}\b(?:form|e-?mail|address)\b/.test(message);
-    const captcha = /\b(?:recaptcha|captcha)\b.{0,60}\b(?:required|missing|invalid|failed|failure|challenge)\b/.test(message)
-      || /\b(?:complete|verify|solve)\b.{0,40}\b(?:recaptcha|captcha)\b/.test(message)
-      || /\b(?:recaptcha|captcha)\b.{0,40}\bnot\b.{0,20}\b(?:completed|verified)\b/.test(message);
-    if (activation) return 'activation';
-    if (captcha) return 'captcha';
+  const classifyResponse = (response, result) => {
     if (response.status === 429) return 'rate_limit';
     if (response.status >= 500) return 'unavailable';
-    if (response.status === 422) return 'validation';
+    if (response.status === 400 || response.status === 422) return 'validation';
     if (!response.ok) return 'rejected';
     if (!result || typeof result !== 'object' || Array.isArray(result)) return 'invalid_response';
-    if (result.success === true || result.success === 'true') return null;
-    if (result.success === false || result.success === 'false') return 'rejected';
-    return 'invalid_response';
+    // Un accusé explicite de Formspree est nécessaire pour compter un lead.
+    if (result.errors?.length || result.error) return 'rejected';
+    return result.ok === true ? null : 'invalid_response';
   };
 
-  // Le bouton historique de vérification ne redirige plus vers le prestataire en panne.
+  // Un secours indépendant de Formspree reste accessible.
   // Un bouton explicite reste disponible même avant le premier essai.
   let copyButton = null;
   if (verificationButton) {
@@ -202,30 +174,19 @@
     try {
       const controller = new window.AbortController();
       timeout = window.setTimeout(() => controller.abort(), 10000);
-      const values = {
-        email: form.elements.namedItem('email').value,
-        name: form.elements.namedItem('name').value,
-        message: form.elements.namedItem('message').value
-      };
-      const options = {
+      const data = new FormData(form);
+      data.set('subject', subject);
+      data.set('page', pageUrl());
+      data.set('_gotcha', '');
+      // Ne pas fixer Content-Type : le navigateur génère la frontière multipart.
+      const response = await window.fetch(FORMSPREE_ENDPOINT, {
         method: 'POST',
         headers: { Accept: 'application/json' },
         credentials: 'omit',
         referrerPolicy: 'strict-origin',
-        signal: controller.signal
-      };
-      let endpoint;
-      if (provider === 'formspree') {
-        endpoint = FORMSPREE_ENDPOINT;
-        const data = new FormData();
-        Object.entries({...values, subject, _gotcha: '', page: pageUrl()}).forEach(([key, val]) => data.append(key, val));
-        options.body = data;
-      } else {
-        endpoint = 'https://formsubmit.co/ajax/' + recipient;
-        options.headers['Content-Type'] = 'application/json';
-        options.body = JSON.stringify({...values, _subject: subject, _honey: '', _url: pageUrl()});
-      }
-      const response = await window.fetch(endpoint, options);
+        signal: controller.signal,
+        body: data
+      });
       const body = await response.text();
       let result = null;
       try { result = JSON.parse(body); } catch (_) { /* Réponse non JSON. */ }
@@ -234,7 +195,7 @@
 
       form.reset();
       if (sourceInput) sourceInput.value = pageUrl();
-      setStatus('Votre demande a bien été transmise. Merci !');
+      setStatus('Votre demande a bien été enregistrée par le service de contact. Merci !');
 
       // L’événement ne contient jamais les coordonnées ou le message du visiteur.
       try {
