@@ -244,3 +244,20 @@ details[open] > summary span { transform: rotate(45deg); }
   .method-line ol { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .mission-card h3 { min-height: 0; }
 }
+
+
+/* Navigation flottante et archives Football Live. */
+.back-to-top { position: fixed; z-index: 20; right: max(1.25rem, env(safe-area-inset-right)); bottom: max(1.25rem, env(safe-area-inset-bottom)); width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid #66857d; border-radius: 50%; background: var(--green); color: var(--paper); cursor: pointer; box-shadow: 0 4px 16px #173d3a26; transition: background .2s; }
+.back-to-top[hidden] { display: none; }
+.back-to-top:hover { background: #29605a; }
+@media (max-width:720px) { .back-to-top { right: max(.85rem, env(safe-area-inset-right)); bottom: max(.85rem, env(safe-area-inset-bottom)); } }
+.football-archive { border-top: 1px solid var(--line); padding-block: 2rem 3rem; }
+.football-archive h2 { font-size: clamp(1.85rem,3vw,2.7rem); margin: .7rem 0 1rem; }
+.football-archive > p:not(.eyebrow) { color: var(--muted); max-width: 46rem; font-size: .92rem; }
+.football-archive-list { list-style: none; margin: 1.5rem 0; padding: 0; border-top: 1px solid var(--line); }
+.football-archive-list li { border-bottom: 1px solid var(--line); }
+.football-archive-list a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; text-decoration: none; }
+.football-archive-list a:hover strong { text-decoration: underline; }
+.football-archive-list strong { font-weight: 550; }
+.football-archive-list small { display: block; color: var(--muted); font-size: .74rem; margin-top: .2rem; }
+.football-archive .archive-disclaimer { font-size: .76rem; }
