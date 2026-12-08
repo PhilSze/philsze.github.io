@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="css/portfolio.css?v=20261014-editorial">
   <script src="js/home.js" defer></script>
   <script src="js/tracking.js" defer></script>
-  <script src="js/contact.js?v=20261208-fallback" defer></script>
+  <script src="js/contact.js?v=20261208-formspree" defer></script>
   <script src="js/consent.js"></script>
 </head>
 <body class="project-page">
@@ -44,7 +44,7 @@
     <div class="project-body wrap"><article class="project-content">
       <h2>Vos demandes de contact</h2>
       <p>Philippe Szelag utilise les coordonnées et le message que vous indiquez pour répondre à votre demande de contact. L’adresse e-mail est obligatoire ; le nom et le message sont facultatifs. Ce formulaire ne vous inscrit à aucune newsletter.</p>
-      <p>Les demandes sont transmises par FormSubmit à <a href="mailto:philippeszelag@gmail.com" data-track-contact="email" data-placement="archive">philippeszelag@gmail.com</a>. Ce service traite les informations nécessaires à l’envoi. Vous pouvez consulter <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">la politique de confidentialité de FormSubmit</a>.</p>
+      <p>Les demandes sont traitées par Formspree, Inc., qui enregistre les soumissions dans son service de formulaires et permet leur transmission par e-mail à <a href="mailto:philippeszelag@gmail.com" data-track-contact="email" data-placement="archive">philippeszelag@gmail.com</a>. Les données saisies et les informations techniques nécessaires au fonctionnement du formulaire peuvent être traitées aux États-Unis. Formspree indique s’appuyer sur les clauses contractuelles types pour les transferts de données. Pour en savoir plus, consultez <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">sa politique de confidentialité</a> et <a href="https://formspree.io/security/" target="_blank" rel="noopener noreferrer">ses engagements de sécurité</a>.</p>
       <p>En cas de difficulté avec le formulaire, le bouton « Préparer un e-mail » ouvre votre messagerie avec un brouillon reprenant les informations saisies. Vous choisissez ensuite de l’envoyer. Le bouton de copie conserve le texte dans votre presse-papiers, sans envoi automatique ni stockage par le site.</p>
       <p>Vos coordonnées sont utilisées uniquement pour traiter votre demande. Pour demander leur suppression ou annuler votre demande de contact, écrivez à <a href="mailto:philippeszelag@gmail.com" data-track-contact="email" data-placement="archive">philippeszelag@gmail.com</a>.</p>
       <h2>La mesure d’audience</h2>
@@ -53,7 +53,7 @@
       <p>Votre choix de mesure est conservé dans votre navigateur pendant six mois au maximum. Vous pouvez le modifier à tout moment depuis le bouton « Mes préférences de mesure » en bas de chaque page. Les champs du formulaire ne sont pas conservés dans ce stockage.</p>
       <button class="consent-button" type="button" data-open-consent>Modifier mon choix de mesure</button>
     </article></div>
-<section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="wrap contact-layout"><div><p class="eyebrow">05 / Contact</p><h2 id="contact-title">Et si on<br><em>échangeait ?</em></h2><p>Stratégie média, Social Ads, mesure de la performance<br>ou simplement une conversation autour de nos métiers.</p></div><div class="contact-panel"><form id="callback-form" class="callback-form" action="https://formsubmit.co/philippeszelag@gmail.com" method="POST">
+<section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="wrap contact-layout"><div><p class="eyebrow">05 / Contact</p><h2 id="contact-title">Et si on<br><em>échangeait ?</em></h2><p>Stratégie média, Social Ads, mesure de la performance<br>ou simplement une conversation autour de nos métiers.</p></div><div class="contact-panel"><form id="callback-form" class="callback-form" action="https://formspree.io/f/mzegzwye" method="POST">
   <h3>Être recontacté</h3>
   <p class="callback-required">* Champ obligatoire.</p>
   <div class="callback-field">
@@ -70,10 +70,10 @@
   </div>
   <div class="callback-honeypot" aria-hidden="true">
     <label for="callback-honey">Laisser ce champ vide</label>
-    <input id="callback-honey" name="_honey" type="text" autocomplete="off" tabindex="-1">
+    <input id="callback-honey" name="_gotcha" type="text" autocomplete="off" tabindex="-1">
   </div>
-  <input type="hidden" name="_subject" value="Demande de rappel depuis philippeszelag.fr">
-  <input type="hidden" name="_url" value="https://philippeszelag.fr/">
+  <input type="hidden" name="subject" value="Demande de rappel depuis philippeszelag.fr">
+  <input type="hidden" name="page" value="https://philippeszelag.fr/confidentialite.html">
   <button type="submit" class="callback-submit" data-track-contact="form" data-placement="contact">Demander à être recontacté</button>
   <p class="callback-privacy">Vos coordonnées servent uniquement à vous répondre. <a href="confidentialite.html">En savoir plus sur vos données</a>.</p>
   <div id="callback-status" class="callback-status" role="status" aria-live="polite" tabindex="-1"></div>
