@@ -94,3 +94,34 @@
 @media(max-width:720px){.lab-hero{grid-template-columns:1fr;gap:1.8rem;padding-block:2.6rem 2rem;}.lab-hero-aside>strong{font-size:3rem;}.lab-tool-nav{grid-template-columns:repeat(2,minmax(0,1fr));}.lab-tool-nav a{padding:.9rem 1.7rem .9rem .75rem;}.lab-tool-nav strong{font-size:.87rem;}.lab-tool-nav small{font-size:.68rem;}.lab-arrow{right:.55rem;}.lab-notice{display:block;}.lab-notice a{display:inline-block;margin-top:.5rem;}.lab-workspace{grid-template-columns:1fr;}.lab-results{border-left:0;border-top:1px solid var(--lab-line);}.lab-tool-head{flex-wrap:wrap;}.lab-tool-head .lab-secondary{margin-top:0;}.lab-tool{padding:1.7rem 0;}.lab-metric dd{font-size:1.38rem;}.lab-metrics{gap:0 .7rem;}.lab-fields{gap:.7rem;}.lab-methodology{padding:2rem 0;}}
 @media(max-width:350px){.lab-fields{grid-template-columns:1fr;}.lab-inputs,.lab-results{padding:.85rem;}}
 @media(prefers-reduced-motion:reduce){.lab-tool-nav a{transition:none;}}
+
+/* Edition 02 – expérimentation et incrémentalité. */
+.lab-science-heading { margin-top:1.75rem; padding:2.5rem clamp(1.2rem,4vw,3rem); background:var(--green); color:var(--paper); }
+.lab-science-heading .eyebrow { color:#1df1fe; }
+.lab-science-heading h2 { font-size:clamp(2rem,3.8vw,3.4rem); margin:.7rem 0; max-width:32ch; }
+.lab-science-heading p:not(.eyebrow) { color:#d4dfd9; max-width:48rem; font-size:.9rem; }
+.lab-science-tool { border-top:0; border-bottom:1px solid var(--line); }
+.lab-study-groups { display:grid; gap:1.15rem; margin-bottom:1.15rem; }
+.lab-study-groups fieldset { border:1px solid var(--lab-line); min-width:0; margin:0; padding:.9rem .8rem 1rem; }
+.lab-study-groups legend { padding:0 .4rem; color:var(--green); font-size:.78rem; font-weight:650; }
+[data-study-mode="observed"] > .lab-study-groups,[data-study-mode="plan"] > .lab-fields { margin-top:1rem; }
+.lab-study-plot { border-top:1px solid var(--lab-line); margin-top:1.2rem; padding-top:.9rem; }
+.lab-study-plot:empty { display:none; }
+.lab-study-plot .lab-small { margin-top:0; margin-bottom:.7rem; }
+.lab-study-rates { display:grid; gap:.65rem; }
+.lab-study-rates > .lab-small { margin-bottom:0; }
+.lab-study-rate-label { display:flex; justify-content:space-between; gap:.5rem; font-size:.78rem; }
+.lab-study-rate-label strong { font-variant-numeric:tabular-nums; }
+.lab-study-rate:nth-of-type(1) .lab-track > div { background:#789087; }
+.lab-study-rate:nth-of-type(2) .lab-track > div { background:#05776b; }
+.lab-study-rate .lab-track { height:11px; }
+.lab-ci { margin-top:1.35rem; padding-top:1rem; border-top:1px solid #c6d1c6; }
+.lab-ci-axis { position:relative; height:36px; margin:.25rem .25rem .4rem; background:linear-gradient(to bottom,transparent 49%,#b5c5b7 49%,#b5c5b7 52%,transparent 52%); }
+.lab-ci-zero { position:absolute; height:100%; top:0; border-left:1px dashed #6d8077; }
+.lab-ci-interval { position:absolute; top:calc(50% - 2px); height:4px; background:#05776b; min-width:1px; }
+.lab-ci-interval::before,.lab-ci-interval::after { position:absolute; content:""; top:-4px; width:2px; height:12px; background:#05776b; }
+.lab-ci-interval::before { left:0; }.lab-ci-interval::after { right:0; }
+.lab-ci-point { position:absolute; top:50%; width:12px; height:12px; border:2px solid #ebeee6; background:var(--green); border-radius:50%; transform:translate(-50%,-50%); }
+.lab-ci-legend { display:flex; justify-content:space-between; gap:.75rem; font-size:.72rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+.lab-ci-legend strong { color:var(--green); text-align:right; font-weight:600; }
+@media(max-width:720px){.lab-science-heading{padding:1.6rem 1.15rem}.lab-study-groups fieldset{padding:.75rem .65rem}.lab-ci-legend{flex-wrap:wrap}}
