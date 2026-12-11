@@ -125,3 +125,8 @@
 .lab-ci-legend { display:flex; justify-content:space-between; gap:.75rem; font-size:.72rem; color:var(--muted); font-variant-numeric:tabular-nums; }
 .lab-ci-legend strong { color:var(--green); text-align:right; font-weight:600; }
 @media(max-width:720px){.lab-science-heading{padding:1.6rem 1.15rem}.lab-study-groups fieldset{padding:.75rem .65rem}.lab-ci-legend{flex-wrap:wrap}}
+
+/* Edition 03 – dashboard entry point */
+.mon-entry { margin-bottom:2rem; }
+.mon-entry .lab-teaser { margin-top:0; border-top:2px solid var(--green); }
+.mon-entry-title { font-size:clamp(1.7rem,3vw,2.4rem); margin:.6rem 0; }
