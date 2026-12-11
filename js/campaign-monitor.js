@@ -19,7 +19,7 @@
  const allLabel=t("Tous / toutes","All");
  const labels={platform:t("Plateforme","Platform"),objective:t("Objectif","Objective"),audience:"Audience",creative:t("Créative","Creative"),spend:t("Dépense","Spend"),impressions:"Impressions",cpm:"CPM",hook:"Hook rate 2s",vtr:"VTR 100%",planned:t("Plan","Plan"),actual:t("Réalisé","Actual"),views:t("Vues 100 %","100% views")};
  const displayDim=(k,v)=>source==="demo"&&!en&&({objective:{"Reach":"Couverture","Video Views":"Vues vidéo","Sales":"Ventes"},audience:{"Core audience":"Cœur de cible","Interest audience":"Centres d’intérêt"},creative:{"Brand 6s":"Marque 6s","Product 10s":"Produit 10s"}})[k]?.[v]||v;
- let rows=[],source="empty",bound=null,current=null,scopeKey="",loadToken=0;
+ let rows=[],source="empty",bound=null,current=null,scopeKey="",loadToken=0,reachSample=false;
  function setStatus(message,isError=false){const el=$("import-status");el.hidden=!message;el.textContent=message||"";el.classList.toggle("is-error",isError);}
  function download(filename,text){
   const blob=new Blob([text],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=node("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
@@ -53,7 +53,7 @@
  function metric(id,value,type,note="",tone=""){
   $("kpi-"+id).textContent=fmt(value,type);const el=$("note-"+id);el.textContent=note;el.className=tone;
  }
- function planNote(v){return v===null?t("Plan non disponible","Plan unavailable"):signed(v)+t(" vs plan à date"," vs plan to date");}
+ function planNote(v){return v===null?t("Comparaison non disponible","Comparison unavailable"):signed(v)+t(" vs plan à date"," vs plan to date");}
  function stats(container,pairs){
   const dl=node("dl",null,"mon-stats");for(const [label,val] of pairs){const box=node("div");box.append(node("dt",label),node("dd",val));dl.append(box);}container.replaceChildren(dl);
  }
@@ -173,9 +173,9 @@
   const r=C.calculate(data,f.asof),p=C.forecast(r,f),creativeKeys=["platform","objective","creative"],creatives=sortedGroups(data,creativeKeys,f).map(g=>({...g,signal:C.creativeSignal(g.rows,f)}));
   current={data,f,result:r,forecast:p,creatives};results.hidden=false;
   msg.textContent=num.format(r.rows)+t(" lignes dans le plan sélectionné · "," rows in the selected plan · ")+num.format(r.observed)+t(" lignes réalisées à date."," actual rows to date.");
-  const key=JSON.stringify([source,...Object.values(f)]);let sample=false;
-  if(scopeKey!==key){scopeKey=key;$("unique-reach").value="";$("audience-potential").value="";sample=autoReach(f,r);}
-  $("reach-scope").textContent=scopeDescription(f)+(sample?t(" · Exemple dédupliqué fictif prérempli"," · Prefilled synthetic deduplicated example"):"");
+  const key=JSON.stringify([source,...Object.values(f)]);
+  if(scopeKey!==key){scopeKey=key;$("unique-reach").value="";$("audience-potential").value="";reachSample=autoReach(f,r);}
+  $("reach-scope").textContent=scopeDescription(f)+(reachSample?t(" · Exemple dédupliqué fictif prérempli"," · Prefilled synthetic deduplicated example"):"");
   metric("spent",r.actual.spend,"money",r.plan.planned_spend===null?t("Budget total non renseigné","Total budget unavailable"):t("Budget total : ","Total budget: ")+fmt(r.plan.planned_spend,"money"));
   metric("impressions",r.actual.impressions,"num",planNote(r.variance.impressions),r.variance.impressions===null?"":r.variance.impressions>=0?"good":"warn");
   metric("cpm",r.ratios.cpm,"money",planNote(r.variance.cpm),r.variance.cpm===null?"":r.variance.cpm<=0?"good":"warn");
@@ -226,13 +226,19 @@
  $("reset-filters").addEventListener("click",resetFilters);
  for(const key of [...C.dims,"start","end","asof"])$("filter-"+key).addEventListener("change",render);
  $("trend-metric").addEventListener("change",showTrend);$("breakdown-dimension").addEventListener("change",showBreakdown);
- for(const id of ["unique-reach","audience-potential"])$(id).addEventListener("input",showReach);
+ for(const id of ["unique-reach","audience-potential"])$(id).addEventListener("input",()=>{reachSample=false;if(current)$("reach-scope").textContent=scopeDescription(current.f);showReach();});
  $("download-template").addEventListener("click",()=>download("ps-media-lab-template.csv",C.csv([C.columns],lang)));
  $("download-example").addEventListener("click",()=>download("ps-media-lab-demo.csv",dataCsv(C.demo())));
  $("export-summary").addEventListener("click",exportSummary);
  // Independent navigation: do not load the site's analytics or consent scripts.
  const menu=document.querySelector(".menu-toggle"),nav=$("navigation");
- if(menu&&nav){menu.hidden=false;menu.addEventListener("click",()=>{const open=menu.getAttribute("aria-expanded")!=="true";menu.setAttribute("aria-expanded",String(open));nav.classList.toggle("is-open",open);});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{menu.setAttribute("aria-expanded","false");nav.classList.remove("is-open");}));}
+ if(menu&&nav){
+  document.documentElement.classList.add("js");menu.hidden=false;
+  const setMenu=open=>{menu.setAttribute("aria-expanded",String(open));nav.classList.toggle("is-open",open);const span=menu.querySelector("span");if(span)span.textContent=open?"−":"+";};
+  menu.addEventListener("click",()=>setMenu(menu.getAttribute("aria-expanded")!=="true"));
+  nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
+  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&menu.getAttribute("aria-expanded")==="true"){setMenu(false);menu.focus();}});
+ }
  const top=$("mon-top"),updateTop=()=>{top.hidden=window.scrollY<450;};window.addEventListener("scroll",updateTop,{passive:true});updateTop();
  loadData(C.demo(),"demo");
 })();
