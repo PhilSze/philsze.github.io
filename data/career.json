@@ -1,0 +1,405 @@
+{
+  "updated": "2026-12-11",
+  "entries": [
+    {
+      "id": "lab-insights",
+      "sort": "2026-12",
+      "category": "projects",
+      "fr": [
+        "Décembre 2026",
+        "PS Media Lab & Insights",
+        "Développement d’outils et partage de connaissances",
+        "Un espace personnel pour expérimenter les méthodes de planning, de pilotage et de Marketing Science sur des exemples fictifs, et suivre les évolutions du Paid Social.",
+        "9 calculateurs · dashboard interactif · veille éditoriale",
+        [
+          {
+            "label": "Explorer le Media Lab",
+            "href": "media-lab.html"
+          },
+          {
+            "label": "Campaign Performance Monitor",
+            "href": "campaign-monitor.html"
+          },
+          {
+            "label": "PS Insights",
+            "href": "insights.html"
+          }
+        ]
+      ],
+      "en": [
+        "December 2026",
+        "PS Media Lab & Insights",
+        "Tool development and knowledge sharing",
+        "A personal workspace to explore planning, campaign management and Marketing Science methods using synthetic examples, and follow changes in paid social.",
+        "9 calculators · interactive dashboard · editorial briefing",
+        [
+          {
+            "label": "Explore the Media Lab",
+            "href": "media-lab-en.html"
+          },
+          {
+            "label": "Campaign Performance Monitor",
+            "href": "campaign-monitor-en.html"
+          },
+          {
+            "label": "PS Insights",
+            "href": "insights-en.html"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "wpp",
+      "sort": "2026-08",
+      "category": "experience",
+      "fr": [
+        "Août 2026 – aujourd’hui",
+        "WPP Media",
+        "Senior Paid Social Consultant",
+        "Conseil et accompagnement des campagnes de marque et de performance, de la recommandation au bilan. Coordination entre clients, équipes conseil, régies et partenaires de mesure.",
+        "Stratégie média · full funnel · Brand Lift · B2B · e-commerce",
+        [
+          {
+            "label": "Voir les études de cas",
+            "href": "index.html#travail"
+          },
+          {
+            "label": "Mon approche de la mesure",
+            "href": "index.html#mesure"
+          }
+        ]
+      ],
+      "en": [
+        "August 2026 – present",
+        "WPP Media",
+        "Senior Paid Social Consultant",
+        "Advise on brand and performance campaigns, from recommendations through to campaign reviews. Coordinate clients, account teams, platforms and measurement partners.",
+        "Media strategy · full funnel · Brand Lift · B2B · e-commerce",
+        [
+          {
+            "label": "View case studies",
+            "href": "en.html#travail"
+          },
+          {
+            "label": "My measurement approach",
+            "href": "en.html#mesure"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "messaging-pinterest",
+      "sort": "2026-04",
+      "category": "certification",
+      "fr": [
+        "Avril 2026",
+        "Business Messaging & Pinterest",
+        "Deux certifications professionnelles",
+        "Meta Certified Business Messaging Strategy (validité jusqu’en avril 2027) et Pinterest Certified Media Buyer (fr) (validité jusqu’en avril 2028).",
+        "WhatsApp · stratégie conversationnelle · achat média",
+        [
+          {
+            "label": "Voir les certifications",
+            "href": "index.html#certifications"
+          },
+          {
+            "label": "Études de cas",
+            "href": "index.html#travail"
+          }
+        ]
+      ],
+      "en": [
+        "April 2026",
+        "Business Messaging & Pinterest",
+        "Two professional certifications",
+        "Meta Certified Business Messaging Strategy (valid through April 2027) and Pinterest Certified Media Buyer (fr) (valid through April 2028).",
+        "WhatsApp · conversational strategy · media buying",
+        [
+          {
+            "label": "View certifications",
+            "href": "en.html#certifications"
+          },
+          {
+            "label": "Case studies",
+            "href": "en.html#travail"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "marketing-science",
+      "sort": "2026-03",
+      "category": "certification",
+      "fr": [
+        "Mars 2026",
+        "Meta Marketing Science",
+        "Meta Certified Marketing Science Professional",
+        "Certification consacrée à l’utilisation des données, des études et de la mesure pour formuler des recommandations marketing. Validité indiquée jusqu’en mars 2027.",
+        "Mesure publicitaire · expérimentation · interprétation",
+        [
+          {
+            "label": "Simuler un Brand Lift",
+            "href": "media-lab.html#brand-lift"
+          },
+          {
+            "label": "Voir les certifications",
+            "href": "index.html#certifications"
+          }
+        ]
+      ],
+      "en": [
+        "March 2026",
+        "Meta Marketing Science",
+        "Meta Certified Marketing Science Professional",
+        "Credential focused on using data, research and measurement to make marketing recommendations. Listed validity through March 2027.",
+        "Advertising measurement · experimentation · interpretation",
+        [
+          {
+            "label": "Simulate Brand Lift",
+            "href": "media-lab-en.html#brand-lift"
+          },
+          {
+            "label": "View certifications",
+            "href": "en.html#certifications"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "google-certifications",
+      "sort": "2025-06",
+      "category": "certification",
+      "fr": [
+        "Juin 2025",
+        "Google Skillshop",
+        "Certifications Video, Creative et AI-Powered Performance Ads",
+        "Approfondissement des outils publicitaires Google et des principes de création et d’optimisation. Certifications obtenues en juin 2025, expirées en juin 2026.",
+        "Création · vidéo · optimisation",
+        [
+          {
+            "label": "Historique des certifications",
+            "href": "index.html#certifications"
+          }
+        ]
+      ],
+      "en": [
+        "June 2025",
+        "Google Skillshop",
+        "Video, Creative and AI-Powered Performance Ads certifications",
+        "Further learning in Google advertising tools, creative principles and optimisation. Earned June 2025; expired June 2026.",
+        "Creative · video · optimisation",
+        [
+          {
+            "label": "Certification history",
+            "href": "en.html#certifications"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "tiktok",
+      "sort": "2024-11",
+      "category": "certification",
+      "fr": [
+        "Novembre 2024",
+        "TikTok for Business",
+        "TikTok Media Buying Certification Exam",
+        "Certification d’achat média sur TikTok, portant sur la préparation, l’activation et l’optimisation publicitaire. Validité indiquée jusqu’en novembre 2027.",
+        "Achat média · vidéo · optimisation",
+        [
+          {
+            "label": "Voir les certifications",
+            "href": "index.html#certifications"
+          }
+        ]
+      ],
+      "en": [
+        "November 2024",
+        "TikTok for Business",
+        "TikTok Media Buying Certification Exam",
+        "Media buying certification covering TikTok campaign preparation, activation and optimisation. Listed validity through November 2027.",
+        "Media buying · video · optimisation",
+        [
+          {
+            "label": "View certifications",
+            "href": "en.html#certifications"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "iprospect",
+      "sort": "2023-06",
+      "category": "experience",
+      "fr": [
+        "Juin 2023 – août 2026",
+        "dentsu / iProspect",
+        "Consultant puis Senior Paid Social",
+        "Pilotage de campagnes Paid Social, notamment dans le luxe et les services financiers. Coordination internationale, suivi des budgets, reporting et recommandations par marché.",
+        "Luxe · finance · multi-marchés · trading",
+        [
+          {
+            "label": "Études de cas anonymisées",
+            "href": "index.html#travail"
+          }
+        ]
+      ],
+      "en": [
+        "June 2023 – August 2026",
+        "dentsu / iProspect",
+        "Paid Social Consultant, then Senior Consultant",
+        "Manage paid social campaigns, including luxury and financial services. International coordination, budget monitoring, reporting and market-level recommendations.",
+        "Luxury · finance · multi-market · trading",
+        [
+          {
+            "label": "Anonymised case studies",
+            "href": "en.html#travail"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "oreegami",
+      "sort": "2023",
+      "category": "education",
+      "fr": [
+        "2023",
+        "Oreegami Academy",
+        "Formation en marketing digital et publicité en ligne",
+        "Transition vers les métiers de l’acquisition et du pilotage média, avec une spécialisation dans les leviers publicitaires numériques.",
+        "Marketing digital · média · acquisition",
+        [
+          {
+            "label": "Expertises actuelles",
+            "href": "index.html#services"
+          }
+        ]
+      ],
+      "en": [
+        "2023",
+        "Oreegami Academy",
+        "Digital marketing and online advertising training",
+        "Transition towards acquisition and media management, with a focus on digital advertising channels.",
+        "Digital marketing · media · acquisition",
+        [
+          {
+            "label": "Current expertise",
+            "href": "en.html#services"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "football-live",
+      "sort": "2020",
+      "category": "projects",
+      "fr": [
+        "2020 – 2024",
+        "Football Live",
+        "Rédaction et création éditoriale",
+        "Articles d’actualité sportive, profils de joueurs, analyse et illustrations pour le web et les réseaux sociaux. Une sélection de 21 textes publiés entre 2021 et 2023 a été restaurée sur ce site.",
+        "Rédaction · SEO éditorial · illustration",
+        [
+          {
+            "label": "Lire les 21 articles",
+            "href": "portfolio-item_football_live_articles.html"
+          },
+          {
+            "label": "Voir les créations",
+            "href": "portfolio-item_football_live_article_intro.html"
+          }
+        ]
+      ],
+      "en": [
+        "2020 – 2024",
+        "Football Live",
+        "Writing and editorial design",
+        "Sports news, player profiles, analysis and illustrations for the web and social media. A selection of 21 articles published between 2021 and 2023 has been restored on this site.",
+        "Writing · editorial SEO · illustration",
+        [
+          {
+            "label": "Read the 21 original articles (French)",
+            "href": "portfolio-item_football_live_articles.html"
+          },
+          {
+            "label": "View creative work",
+            "href": "portfolio-item_football_live_article_intro-en.html"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "concours-lepine",
+      "sort": "2018-07",
+      "category": "experience",
+      "fr": [
+        "Juillet 2018 – février 2022",
+        "A.I.F.F. / Concours Lépine",
+        "Chef de projet communication",
+        "Coordination de projets de communication et d’événementiel, conception de supports, rédaction et publication de contenus. Des expériences qui ont développé le souci de clarté et la capacité à rendre accessibles des sujets techniques.",
+        "Communication · événementiel · éditorial · coordination",
+        [
+          {
+            "label": "Voir les archives créatives",
+            "href": "portfolio-item.html"
+          }
+        ]
+      ],
+      "en": [
+        "July 2018 – February 2022",
+        "A.I.F.F. / Concours Lépine",
+        "Communications Project Manager",
+        "Coordinate communications and event projects, produce visual materials, write and publish content. These experiences developed a focus on clarity and making technical subjects accessible.",
+        "Communications · events · editorial · coordination",
+        [
+          {
+            "label": "Explore creative archives",
+            "href": "portfolio-en.html"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "master",
+      "sort": "2018",
+      "category": "education",
+      "fr": [
+        "2018 – 2020",
+        "Sorbonne Nouvelle – Paris 3",
+        "Master Information & Communication",
+        "Poursuite d’un parcours en sciences de l’information et de la communication, en parallèle de l’expérience professionnelle au Concours Lépine.",
+        "Information · communication · méthodologie",
+        []
+      ],
+      "en": [
+        "2018 – 2020",
+        "Sorbonne Nouvelle – Paris 3",
+        "Master’s in Information and Communication",
+        "Further studies in information and communication sciences alongside professional experience at Concours Lépine.",
+        "Information · communication · methodology",
+        []
+      ]
+    },
+    {
+      "id": "licence",
+      "sort": "2015",
+      "category": "education",
+      "fr": [
+        "2015 – 2018",
+        "Sorbonne Nouvelle – Paris 3",
+        "Licence Information & Communication",
+        "Formation initiale en information et communication, à l’origine du parcours éditorial et professionnel.",
+        "Communication · culture média",
+        []
+      ],
+      "en": [
+        "2015 – 2018",
+        "Sorbonne Nouvelle – Paris 3",
+        "Bachelor’s in Information and Communication",
+        "Initial studies in information and communication, forming the foundation for editorial and professional work.",
+        "Communication · media culture",
+        []
+      ]
+    }
+  ]
+}
