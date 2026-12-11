@@ -187,7 +187,7 @@
     const path = window.location.pathname;
     // Les pages du site sont statiques. Aucun paramètre, fragment ou e-mail n'est envoyé.
     return typeof path === 'string' &&
-      /^\/(?:index\.html|portfolio-item(?:_[a-z0-9_-]+)?\.html|media-lab\.html|confidentialite\.html|merci\.html)?$/i.test(path) &&
+      /^\/(?:index\.html|portfolio-item(?:_[a-z0-9_-]+)?\.html|media-lab\.html|insights\.html|confidentialite\.html|merci\.html)?$/i.test(path) &&
       path.length <= 200
       ? path : '/';
   }
