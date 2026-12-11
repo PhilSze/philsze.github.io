@@ -1,0 +1,225 @@
+{
+  "edition": "2026-12-11",
+  "sources": [
+    {
+      "name": "Jon Loomer",
+      "kind": "expert",
+      "url": "https://www.jonloomer.com/blog/",
+      "fr": "Évolutions de Meta Ads et lecture des performances.",
+      "en": "Meta Ads changes and performance interpretation.",
+      "extra": {
+        "name": "The Pubcast",
+        "url": "https://pubcast.jonloomer.com/"
+      }
+    },
+    {
+      "name": "Adam Erhart",
+      "kind": "expert",
+      "url": "https://www.adamerhart.com/",
+      "fr": "Stratégie marketing, proposition de valeur et acquisition.",
+      "en": "Marketing strategy, value proposition and acquisition.",
+      "extra": {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/channel/UCKU0u3VbuYn0wD3CUr-Yn6A"
+      }
+    },
+    {
+      "name": "Matt Bell / MBell Media",
+      "kind": "expert",
+      "url": "https://www.mbellmedia.com/insights",
+      "fr": "Paid acquisition et tests créatifs. Les articles de l’agence ne sont pas nécessairement signés personnellement par Matt Bell.",
+      "en": "Paid acquisition and creative testing. Agency articles are not necessarily authored personally by Matt Bell.",
+      "extra": {
+        "name": "TikTok @OfficialMattBell",
+        "url": "https://www.tiktok.com/@OfficialMattBell"
+      }
+    },
+    {
+      "name": "Meta for Business",
+      "kind": "platform",
+      "url": "https://business.facebook.com/business/news/facebook",
+      "fr": "Annonces produits, études et recommandations de la régie.",
+      "en": "Product announcements, studies and platform guidance."
+    },
+    {
+      "name": "TikTok for Business",
+      "kind": "platform",
+      "url": "https://ads.tiktok.com/business/en/blog",
+      "fr": "Formats, objectifs et outils publicitaires.",
+      "en": "Formats, objectives and advertising tools."
+    },
+    {
+      "name": "Snapchat for Business",
+      "kind": "platform",
+      "url": "https://forbusiness.snapchat.com/blog?lang=en-US",
+      "fr": "Actualités publicitaires et études de la plateforme.",
+      "en": "Advertising news and platform research."
+    },
+    {
+      "name": "LinkedIn Marketing Solutions",
+      "kind": "platform",
+      "url": "https://www.linkedin.com/business/marketing/blog",
+      "fr": "Marketing B2B, audiences professionnelles et mesure.",
+      "en": "B2B marketing, professional audiences and measurement."
+    },
+    {
+      "name": "Pinterest Business",
+      "kind": "platform",
+      "url": "https://business.pinterest.com/",
+      "fr": "Ressources publicitaires et tendances.",
+      "en": "Advertising resources and trends."
+    }
+  ],
+  "entries": [
+    {
+      "id": "meta-customer-lifecycle",
+      "date": "2026-12-07",
+      "category": "platforms",
+      "kind": "expert",
+      "platform": "Meta",
+      "source": "Jon Loomer",
+      "url": "https://www.jonloomer.com/qvt/customer-lifecycle-strategy-updates/",
+      "fr": {
+        "title": "Acquisition : revoir les exclusions de clients",
+        "summary": "Jon Loomer observe que l'exclusion automatique fondée sur les achats semble devenir modifiable et que les audiences étiquetées Customer prennent une place plus importante. Le déploiement n'est pas nécessairement uniforme.",
+        "takeaway": "Vérifier les listes effectivement exclues, leur fraîcheur et leur correspondance avec le CRM avant tout lancement. Une exclusion suggérée n'est pas une définition validée du nouveau client."
+      },
+      "en": {
+        "title": "Acquisition: review customer exclusions",
+        "summary": "Jon Loomer reports that purchase-based automatic exclusions appear editable and Customer-labelled audiences have a greater role. Rollout may not be uniform.",
+        "takeaway": "Audit the actual excluded lists, their freshness and CRM alignment before launch. A suggested exclusion is not a validated definition of a new customer."
+      }
+    },
+    {
+      "id": "tiktok-traffic-quality",
+      "date": "2026-12-03",
+      "category": "strategy",
+      "kind": "platform",
+      "platform": "TikTok",
+      "source": "TikTok for Business",
+      "url": "https://ads.tiktok.com/business/en-GB/blog/tiktok-traffic-ads",
+      "fr": {
+        "title": "TikTok Traffic : choisir la qualité de visite",
+        "summary": "TikTok présente trois optimisations de trafic : clics, Landing Page Views et Engaged Sessions. La régie met en avant la complémentarité de l'In-Feed et du Search.",
+        "takeaway": "Tester à destination et créatives comparables. Mettre en regard coût par visite, engagement GA4 et événements aval. Vérifier la disponibilité d'Engaged Sessions sur le compte et le marché."
+      },
+      "en": {
+        "title": "TikTok Traffic: choose the quality of the visit",
+        "summary": "TikTok describes three traffic optimisations: clicks, Landing Page Views and Engaged Sessions, positioning In-Feed and Search as complementary.",
+        "takeaway": "Test with comparable destinations and creatives. Compare cost per visit, GA4 engagement and downstream events. Confirm Engaged Sessions availability for the account and market."
+      }
+    },
+    {
+      "id": "snap-smart-assistant",
+      "date": "2026-12-02",
+      "category": "platforms",
+      "kind": "platform",
+      "platform": "Snapchat",
+      "source": "Snapchat for Business",
+      "url": "https://forbusiness.snapchat.com/blog/snap-smart-assistant-now-available-globally?lang=en-US&useContentAccordionItems=px5w6",
+      "fr": {
+        "title": "Snap Smart Assistant : un appui au setup",
+        "summary": "Snapchat annonce la disponibilité mondiale de son assistant dans Ads Manager, avec une aide à la configuration de campagne et à la vérification des événements Snap Pixel.",
+        "takeaway": "Accélérer une checklist de lancement ou un diagnostic de tracking, puis valider manuellement les paramètres, les événements reçus et les contraintes de consentement."
+      },
+      "en": {
+        "title": "Snap Smart Assistant: support for campaign setup",
+        "summary": "Snapchat announces global availability of its Ads Manager assistant, including help with campaign configuration and Snap Pixel event checks.",
+        "takeaway": "Use it to speed up launch checklists or tracking diagnostics, then validate settings, incoming events and consent requirements manually."
+      }
+    },
+    {
+      "id": "meta-intent-signals",
+      "date": "2026-12-01",
+      "category": "measurement",
+      "kind": "expert",
+      "platform": "Meta",
+      "source": "Jon Loomer",
+      "url": "https://www.jonloomer.com/assume-intent-meta-ads/",
+      "fr": {
+        "title": "Un signal d'optimisation n'est pas une intention",
+        "summary": "Jon Loomer distingue l'action que l'algorithme apprend à obtenir de la véritable intention de l'utilisateur. Un clic ou une vue complète ne suffit pas à démontrer l'intérêt commercial.",
+        "takeaway": "Séparer les KPI achetés des KPI de qualité. Pour le trafic, regarder les visites utiles et les événements aval ; pour la vidéo, contextualiser la rétention par inventaire."
+      },
+      "en": {
+        "title": "An optimisation signal is not intent",
+        "summary": "Jon Loomer distinguishes the action an algorithm learns to acquire from the user's underlying intent. A click or completed view does not by itself establish commercial interest.",
+        "takeaway": "Separate purchased KPIs from quality KPIs. For traffic, examine useful visits and downstream events; for video, contextualise retention by inventory."
+      },
+      "tool": {
+        "fr": "media-lab.html#kpi",
+        "en": "media-lab-en.html#kpi"
+      }
+    },
+    {
+      "id": "meta-click-attribution",
+      "date": "2026-11-30",
+      "category": "measurement",
+      "kind": "expert",
+      "platform": "Meta",
+      "source": "Jon Loomer",
+      "url": "https://www.jonloomer.com/qvt/click-attribution-reporting-update/",
+      "fr": {
+        "title": "Attribution Meta : documenter la rupture du 5 novembre",
+        "summary": "Jon Loomer revient sur un message Ads Manager indiquant un changement de reporting au 5 novembre : les conversions après clic sont désormais rattachées aux clics sur un lien ; d'autres interactions relèvent de l'attribution engagement. L'effet dépend notamment de la fenêtre utilisée.",
+        "takeaway": "Annoter les tableaux de bord à cette date, comparer les fenêtres d'attribution et contrôler les événements CRM ou GA4 avant d'interpréter une baisse du ROAS attribué comme une dégradation réelle."
+      },
+      "en": {
+        "title": "Meta attribution: document the 5 November break",
+        "summary": "Jon Loomer revisits an Ads Manager notice describing a reporting change effective 5 November: click-attributed conversions now refer to link clicks; other interactions move to engagement attribution. The impact depends in part on the window used.",
+        "takeaway": "Annotate dashboards at that date, compare attribution windows and check CRM or GA4 events before interpreting a fall in attributed ROAS as a real decline in performance."
+      },
+      "tool": {
+        "fr": "media-lab.html#conversion-lift",
+        "en": "media-lab-en.html#conversion-lift"
+      },
+      "eventDate": "2026-11-05"
+    },
+    {
+      "id": "incrementality-allocation",
+      "date": "2026-11-12",
+      "category": "measurement",
+      "kind": "platform",
+      "platform": "Meta",
+      "source": "Meta for Business",
+      "url": "https://fy-nl.facebook.com/business/news/from-measurement-to-capital-allocation",
+      "fr": {
+        "title": "Incrémentalité : passer de la mesure à l'arbitrage",
+        "summary": "Meta présente le rôle des tests d'incrémentalité dans les décisions d'investissement, en reliant la mesure publicitaire à la croissance qui n'aurait pas eu lieu sans exposition.",
+        "takeaway": "Définir l'effet minimal utile et la métrique business avant le lancement. Prévoir un groupe témoin, un volume adapté et une lecture de l'incertitude. Ne pas substituer un ROAS attribué à un iROAS mesuré."
+      },
+      "en": {
+        "title": "Incrementality: from measurement to allocation",
+        "summary": "Meta discusses the role of incrementality testing in investment decisions, connecting advertising measurement to growth that would not have occurred without exposure.",
+        "takeaway": "Define the minimum useful effect and business metric before launch. Plan a holdout, sufficient sample size and uncertainty analysis. Do not substitute attributed ROAS for measured iROAS."
+      },
+      "tool": {
+        "fr": "media-lab.html#significance",
+        "en": "media-lab-en.html#significance"
+      }
+    },
+    {
+      "id": "mbell-creative-framework",
+      "date": "2026-01-31",
+      "category": "creative",
+      "kind": "reference",
+      "platform": "Meta",
+      "source": "MBell Media",
+      "url": "https://www.mbellmedia.com/insights/meta-ads-creative-testing",
+      "fr": {
+        "title": "Testing créatif : distinguer concept et exécution",
+        "summary": "Dans ce guide de fond, MBell Media propose de sélectionner d'abord les concepts créatifs, puis de décliner les éléments des concepts retenus avant d'élargir leur diffusion.",
+        "takeaway": "Tenir un journal des hypothèses et des variantes : concept, hook, format, offre, audience. Comparer les résultats dans des conditions compatibles. Adapter les seuils de décision au volume plutôt que d'appliquer une durée universelle."
+      },
+      "en": {
+        "title": "Creative testing: separate concept from execution",
+        "summary": "In this evergreen guide, MBell Media advocates selecting creative concepts first, then iterating on selected concepts before expanding delivery.",
+        "takeaway": "Keep a log of hypotheses and variants: concept, hook, format, offer, audience. Compare results under compatible conditions and size decision thresholds to volume rather than applying a universal duration."
+      },
+      "tool": {
+        "fr": "campaign-monitor.html",
+        "en": "campaign-monitor-en.html"
+      }
+    }
+  ]
+}
