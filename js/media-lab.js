@@ -221,7 +221,7 @@ function exportCsv(root,id,inputs,result){
  if(id==='planning'){rows.push(['Plateforme','Budget EUR','CPM EUR','Fréquence cible','Audience potentielle']);inputs.forEach(r=>rows.push([r.platform,r.budget,r.cpm,r.frequency,r.audience]));}
  else Object.entries(inputs).forEach(([key,value])=>{const el=$(root,'[data-field="'+key+'"]');rows.push([$(el.closest('label'),'span').textContent,value]);});
  rows.push([],['Résultats','Valeur']);
- $(root,'[data-output]').filter(el=>!el.closest('[hidden]')).forEach(el=>{const key=el.dataset.output,label=el.closest('.lab-metric')?$(el.closest('.lab-metric'),'dt').textContent:key==='timePct'?'Temps écoulé (%)':'Budget consommé (%)';rows.push([label,result.values[key]]);});
+ $$(root,'[data-output]').filter(el=>!el.closest('[hidden]')).forEach(el=>{const key=el.dataset.output,label=el.closest('.lab-metric')?$(el.closest('.lab-metric'),'dt').textContent:key==='timePct'?'Temps écoulé (%)':'Budget consommé (%)';rows.push([label,result.values[key]]);});
  if(id==='planning'){rows.push([],['Plateforme','Impressions','Reach estimé','Fréquence impliquée','Reach plafonné']);result.details.forEach(r=>rows.push([r.platform,r.imp,r.reach,r.actualFrequency,r.capped?'Oui':'Non']));}
  if(id==='overlap'){rows.push([],['Segment exclusif','Reach']);result.details.forEach(r=>rows.push(r));}
  if(id==='pacing'){rows.push([],['Jours totaux','Jours écoulés','Jours restants'],[result.details.total,result.details.elapsed,result.details.left]);}
@@ -234,7 +234,7 @@ function mount(root){
  if(id==='planning')planReset(root);
  const refresh=()=>{
   if(id==='overlap')$(root,'[data-third]').hidden=$(root,'[data-field="mode"]').value!=='3';
-  if(id==='significance'){const mode=$(root,'[data-field="mode"]').value;$(root,'[data-study-mode]').forEach(el=>el.hidden=el.dataset.studyMode!==mode);}
+  if(id==='significance'){const mode=$(root,'[data-field="mode"]').value;$$(root,'[data-study-mode]').forEach(el=>el.hidden=el.dataset.studyMode!==mode);}
   try{
     const inputs=read(root,id),result=engines[id](inputs);
     assert(Object.values(result.values).every(v=>v===null||Number.isFinite(v)),'Les hypothèses dépassent la plage de calcul.');
