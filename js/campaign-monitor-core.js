@@ -52,7 +52,7 @@ window.PSMonitorCore = (function createCore(){
    const get=k=>index.has(k)?row[index.get(k)].trim():"";
    const date=get("date");if(!Number.isFinite(dateMs(date)))error("date",line,"date");
    const obj={date};
-   for(const key of dims){const val=get(key);if(!val||val.length>150||/[\u0000-\u001f\u007f]/.test(val)||/^(total|grand total|total général|all|tous|toutes)$/i.test(val))error("label",line,key);obj[key]=val;}
+   for(const key of dims){const val=get(key);if(!val||val.length>150||/[\u0000-\u001f\u007f]/.test(val)||/^(total|grand total|total général)$/i.test(val))error("label",line,key);obj[key]=val;}
    for(const key of [...planKeys,...actualKeys]){
     const raw=get(key).replace(/[\u00A0\u202F ]/g,"");
     if(raw===""){obj[key]=null;continue;}
