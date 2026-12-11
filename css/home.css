@@ -273,3 +273,10 @@ details[open] > summary span { transform: rotate(45deg); }
 .lab-teaser .button { white-space:nowrap; justify-self:end; }
 @media(min-width:721px) and (max-width:950px){.home-header nav,.lab-page .site-header nav{flex-wrap:wrap;justify-content:flex-end;row-gap:.5rem}.home-header .nav-contact,.lab-page .nav-contact{white-space:nowrap}}
 @media(max-width:720px){.home-header nav{gap:1rem}.lab-teaser{grid-template-columns:1fr;gap:1.1rem}.lab-teaser .button{justify-self:start;white-space:normal}}
+
+/* Bilingual navigation. */
+.language-switch { display:inline-flex; align-items:center; justify-content:center; min-height:32px; border:1px solid var(--line); padding:.25rem .55rem; font-family:var(--mono); font-size:.72rem!important; font-weight:650; color:var(--green); white-space:nowrap; }
+.language-switch:hover { background:#e5e9df; text-decoration:none!important; }
+.home-header nav a[href="media-lab-en.html"] { color:#05776b; font-weight:650; white-space:nowrap; }
+@media (min-width:721px) and (max-width:1120px) { .site-header nav { flex-wrap:wrap; justify-content:flex-end; gap:.6rem 1rem; } .site-header .nav-contact { white-space:nowrap; } }
+@media (max-width:720px) { .language-switch { min-width:42px; min-height:40px; } }
