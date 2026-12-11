@@ -1,0 +1,142 @@
+{
+  "name": "Philippe Szelag",
+  "email": "philippeszelag@gmail.com",
+  "location": "Paris, France",
+  "site": "philippeszelag.fr",
+  "linkedin": "linkedin.com/in/philippe-szelag-91a8701a2/",
+  "updated": "2026-12-11",
+  "fr": {
+    "title": "Senior Paid Social Consultant",
+    "profile": "Consultant média senior spécialisé en Paid Social, avec une expérience internationale dans le luxe, les services financiers, les biens de consommation et le B2B. Une approche associant conseil, pilotage opérationnel et Marketing Science.",
+    "experiences": [
+      {
+        "company": "WPP Media",
+        "role": "Senior Paid Social Consultant",
+        "date": "Août 2026 – aujourd’hui",
+        "bullets": [
+          "Conseil et pilotage de campagnes de marque et de performance : recommandations, plans média, budgets, activation et bilans.",
+          "Coordination des clients, équipes conseil, régies et partenaires de mesure ; analyse des performances, études Brand Lift et GA4."
+        ]
+      },
+      {
+        "company": "dentsu / iProspect",
+        "role": "Consultant puis Senior Paid Social",
+        "date": "Juin 2023 – août 2026",
+        "bullets": [
+          "Activation et suivi de campagnes Paid Social multi-marchés dans le luxe et les services financiers.",
+          "Coordination internationale avec les équipes France et Royaume-Uni ; suivi des mises en ligne, budgets, comptes et reporting par marché."
+        ]
+      },
+      {
+        "company": "A.I.F.F. / Concours Lépine",
+        "role": "Chef de projet communication",
+        "date": "Juil. 2018 – fév. 2022",
+        "bullets": [
+          "Coordination de projets de communication et d’événementiel ; rédaction, création de supports et publication de contenus."
+        ]
+      },
+      {
+        "company": "Football Live",
+        "role": "Rédacteur",
+        "date": "2020 – 2024",
+        "bullets": [
+          "Rédaction d’articles sportifs et création de contenus éditoriaux pour le web."
+        ]
+      }
+    ],
+    "skills": [
+      "Stratégie média · Planning · Trading · Reporting · Coordination multi-marchés",
+      "Meta Ads · TikTok Ads · Snapchat Ads · LinkedIn Ads · Pinterest Ads · Excel",
+      "Brand Lift · Analyse de performance · GA4 · Marketing Science"
+    ],
+    "education": [
+      "Oreegami Academy — Formation en marketing digital et publicité en ligne · 2023",
+      "Sorbonne Nouvelle – Paris 3 — Master Information & Communication · 2018–2020",
+      "Sorbonne Nouvelle – Paris 3 — Licence Information & Communication · 2015–2018"
+    ],
+    "certifications": [
+      "Meta Certified Marketing Science Professional · mars 2026 – mars 2027",
+      "Meta Certified Business Messaging Strategy · avril 2026 – avril 2027",
+      "Pinterest Certified Media Buyer (fr) · avril 2026 – avril 2028",
+      "TikTok Media Buying Certification Exam · nov. 2024 – nov. 2027"
+    ],
+    "languages": "Français : langue maternelle · Anglais : professionnel · Allemand : notions",
+    "project": "PS Media Lab & Insights : 9 calculateurs média, dashboard interactif et veille éditoriale. Données fictives.",
+    "labels": {
+      "profile": "Profil",
+      "experiences": "Expériences professionnelles",
+      "skills": "Compétences",
+      "education": "Formation",
+      "certifications": "Certifications professionnelles",
+      "languages": "Langues",
+      "project": "Projet personnel"
+    }
+  },
+  "en": {
+    "title": "Senior Paid Social Consultant",
+    "profile": "Senior media consultant specialising in Paid Social, with international experience across luxury, financial services, consumer goods and B2B. Combining strategic advice, campaign delivery and Marketing Science.",
+    "experiences": [
+      {
+        "company": "WPP Media",
+        "role": "Senior Paid Social Consultant",
+        "date": "Aug 2026 – present",
+        "bullets": [
+          "Advise on and manage brand and performance campaigns: recommendations, media plans, budgets, activation and campaign reviews.",
+          "Coordinate clients, account teams, platforms and measurement partners; performance analysis, Brand Lift studies and GA4."
+        ]
+      },
+      {
+        "company": "dentsu / iProspect",
+        "role": "Paid Social Consultant, then Senior Consultant",
+        "date": "Jun 2023 – Aug 2026",
+        "bullets": [
+          "Activate and manage multi-market Paid Social campaigns across luxury and financial services.",
+          "Coordinate with French and UK teams; oversee launches, budgets, advertising accounts and reporting by market."
+        ]
+      },
+      {
+        "company": "A.I.F.F. / Concours Lépine",
+        "role": "Communications Project Manager",
+        "date": "Jul 2018 – Feb 2022",
+        "bullets": [
+          "Coordinate communications and events projects; write, design and publish content."
+        ]
+      },
+      {
+        "company": "Football Live",
+        "role": "Writer",
+        "date": "2020 – 2024",
+        "bullets": [
+          "Write sports articles and create editorial content for the web."
+        ]
+      }
+    ],
+    "skills": [
+      "Media strategy · Planning · Trading · Reporting · Multi-market coordination",
+      "Meta Ads · TikTok Ads · Snapchat Ads · LinkedIn Ads · Pinterest Ads · Excel",
+      "Brand Lift · Performance analysis · GA4 · Marketing Science"
+    ],
+    "education": [
+      "Oreegami Academy — Digital marketing and online advertising training · 2023",
+      "Sorbonne Nouvelle – Paris 3 — Master’s in Information and Communication · 2018–2020",
+      "Sorbonne Nouvelle – Paris 3 — Bachelor’s in Information and Communication · 2015–2018"
+    ],
+    "certifications": [
+      "Meta Certified Marketing Science Professional · Mar 2026 – Mar 2027",
+      "Meta Certified Business Messaging Strategy · Apr 2026 – Apr 2027",
+      "Pinterest Certified Media Buyer (fr) · Apr 2026 – Apr 2028",
+      "TikTok Media Buying Certification Exam · Nov 2024 – Nov 2027"
+    ],
+    "languages": "French: native · English: professional · German: basic",
+    "project": "PS Media Lab & Insights: 9 media calculators, interactive dashboard and editorial briefing. Synthetic data.",
+    "labels": {
+      "profile": "Profile",
+      "experiences": "Professional experience",
+      "skills": "Skills",
+      "education": "Education",
+      "certifications": "Professional certifications",
+      "languages": "Languages",
+      "project": "Personal project"
+    }
+  }
+}
