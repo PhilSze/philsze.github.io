@@ -35,6 +35,63 @@
       }
     },
     {
+      "name": "Ben Heath / Heath Media",
+      "kind": "expert",
+      "url": "https://www.heathmedia.co.uk/socials",
+      "fr": "Tutoriels Meta Ads, structures de campagne, optimisation et évolutions de la plateforme. Recommandations à confronter à son propre contexte.",
+      "en": "Meta Ads tutorials, campaign structure, optimisation and platform changes. Assess recommendations against your own context.",
+      "extra": {
+        "name": "YouTube · Ben Heath",
+        "url": "https://www.youtube.com/channel/UC5Dv8i_vH5M9rB3HOZDCkng"
+      }
+    },
+    {
+      "name": "Andrew Foxwell / Foxwell Digital",
+      "kind": "expert",
+      "url": "https://www.foxwelldigital.com/blog",
+      "fr": "Trading Paid Social, retours d’expérience d’agences, testing et arbitrages en e-commerce.",
+      "en": "Paid social trading, agency perspectives, testing and e-commerce decisions."
+    },
+    {
+      "name": "Dara Denney",
+      "kind": "expert",
+      "url": "https://www.daradenney.com/",
+      "fr": "Stratégie créative, recherche utilisateur, concepts publicitaires et méthodologies de test.",
+      "en": "Creative strategy, customer research, advertising concepts and testing approaches.",
+      "extra": {
+        "name": "YouTube · Dara Denney",
+        "url": "https://www.youtube.com/channel/UCFF55suuW0LjzXEnzDTNCnA"
+      }
+    },
+    {
+      "name": "AJ Wilcox / B2Linked",
+      "kind": "expert",
+      "url": "https://b2linked.com/podcast/",
+      "fr": "LinkedIn Ads, ciblage B2B, enchères, génération de leads et retours de terrain.",
+      "en": "LinkedIn Ads, B2B targeting, bidding, lead generation and practitioner perspectives."
+    },
+    {
+      "name": "MeasureSchool",
+      "kind": "technical",
+      "url": "https://measureschool.com/blog/",
+      "fr": "GA4, GTM, tracking server-side, UTMs et diagnostic de la mesure. Tutoriels techniques.",
+      "en": "GA4, GTM, server-side tracking, UTMs and measurement diagnostics. Technical tutorials."
+    },
+    {
+      "name": "Haus",
+      "kind": "research",
+      "url": "https://www.haus.io/blog",
+      "fr": "Études d’incrémentalité, geo-tests, MMM et mesure causale. Source commerciale spécialisée : lire les méthodologies et limites.",
+      "en": "Incrementality studies, geo-tests, MMM and causal measurement. Specialist commercial source: assess methods and limitations."
+    },
+    {
+      "name": "Search Engine Land",
+      "kind": "press",
+      "url": "https://searchengineland.com/library/ppc/paid-social",
+      "fr": "Actualités Paid Social et analyses de spécialistes, pour compléter les annonces des régies.",
+      "en": "Paid social news and specialist analysis to complement platform announcements."
+    },
+    {
       "name": "Meta for Business",
       "kind": "platform",
       "url": "https://business.facebook.com/business/news/facebook",
