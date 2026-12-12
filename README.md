@@ -5,8 +5,9 @@ Site statique servi par GitHub Pages sur `https://philippeszelag.fr/`.
 ## Structure du site
 
 - `index.html` / `en.html` : accueil et études de cas anonymisées.
-- `media-lab.html` / `media-lab-en.html` : neuf calculateurs média et Marketing Science.
+- `media-lab.html` / `media-lab-en.html` : neuf calculateurs média et Marketing Science, le tableau de bord et le jeu Campaign Simulator.
 - `campaign-monitor.html` / `campaign-monitor-en.html` : dashboard, import CSV local et données fictives. Aucune balise analytics sur ces pages.
+- [Campaign Simulator](campaign-simulator.html) et [version anglaise](campaign-simulator-en.html) proposent trois campagnes fictives et un bilan exportable en CSV.
 - `insights.html` / `insights-en.html` : veille éditoriale et sources.
 - `parcours.html` / `career.html` : frise interactive.
 - `cv.html` / `resume.html` : CV public et téléchargements PDF/TXT dans `downloads/`.
@@ -24,13 +25,23 @@ Depuis la racine du dépôt, après avoir modifié les fichiers de données corr
 node scripts/build-insights.cjs
 node scripts/build-career.cjs
 node scripts/build-resume.cjs
+node scripts/build-simulator.cjs
+node scripts/test-simulator.cjs
 node scripts/seo.cjs
 node scripts/seo.cjs --check
 ```
 
-Les trois générateurs de contenu incorporent directement les métadonnées SEO.
+Les quatre générateurs de contenu incorporent directement les métadonnées SEO.
 Le générateur du CV recrée les pages et fichiers texte, mais les PDF doivent
 être régénérés et vérifiés séparément lors d'une modification du CV.
+
+## Campaign Simulator
+
+- Le moteur `js/simulator-core.js` applique les hypothèses de coût, saturation, audience, fatigue et conversion. Chaque partie utilise un tirage reproductible. Les coefficients sont fictifs.
+- L’interface bilingue `js/simulator.js` rejoue les choix enregistrés pour calculer les résultats. Les liens `#luma`, `#vesper` et `#alta` ouvrent directement un brief.
+- Les sauvegardes des deux langues partagent la clé locale `ps.simulator.v1`. Une évolution incompatible des règles demande une migration ou un changement de version.
+- Le jeu ne charge ni GTM ni GA4. Les exports CSV sont générés dans le navigateur. Les deux colonnes de cumuls de campagne sont répétées pour chaque plateforme de la semaine et ne doivent pas être additionnées.
+- `node scripts/test-simulator.cjs` vérifie les budgets, la validité des choix, le reciblage, les résultats et la reproductibilité sur 256 tirages par stratégie et par marque.
 
 ## SEO et indexation
 
