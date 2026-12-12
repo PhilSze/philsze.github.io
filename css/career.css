@@ -7,3 +7,9 @@
 @media(max-width:900px){.career-hero,.career-heading{gap:1.5rem}.career-page .site-header nav{flex-wrap:wrap}.career-event{gap:1.2rem}.career-card{padding-left:1.1rem}}
 @media(max-width:720px){.career-hero{grid-template-columns:1fr;padding:2.5rem 0 1.8rem;gap:1.7rem}.career-hero h1{font-size:clamp(2.4rem,9vw,3.6rem)}.career-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.career-overview a,.career-overview a:first-child{padding:.9rem .65rem}.career-overview a:nth-child(2){border-right:0}.career-overview a:nth-child(-n+2){border-bottom:1px solid var(--line)}.career-heading{grid-template-columns:1fr;gap:.6rem}.career-section{padding:1.8rem 0}.career-event{grid-template-columns:minmax(0,1fr);gap:.2rem;padding-left:.9rem;padding-bottom:1rem;border-left:1px solid var(--timeline)}.career-date{text-align:left;padding:.45rem 0 .45rem}.career-date small{display:inline-block;margin:.15rem 0 0}.career-card{border:0;padding:0}.career-card::before{top:-1.6rem;left:calc(-.9rem - 5px)}.career-card summary{padding:1rem 1.9rem 1rem .85rem}.career-detail{padding:0 .85rem 1rem}.career-more-grid{grid-template-columns:1fr}.career-more{padding:1.8rem 0}.career-anchor{right:.55rem;top:.75rem}}
 @media(prefers-reduced-motion:reduce){.career-overview a{transition:none}}
+
+@media (max-width: 365px) {
+  .career-overview { grid-template-columns: 1fr; }
+  .career-overview a { border-right: 0; }
+  .career-overview a:not(:last-child) { border-bottom: 1px solid var(--line); }
+}

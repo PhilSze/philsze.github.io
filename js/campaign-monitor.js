@@ -81,18 +81,37 @@
   const values=[];for(const p of points)for(const s of series)if(Number.isFinite(p[s.key]))values.push(p[s.key]);
   if(!values.length){container.append(node("p",t("Données insuffisantes pour tracer le graphique.","Not enough data to draw this chart."),"mon-muted"));return;}
   const legend=node("div",null,"mon-legend");for(const s of series)legend.append(node("span",s.label,s.key==="plan"?"planned":""));container.append(legend);
-  const svg=svgEl("svg",{viewBox:"0 0 560 220",role:"img","aria-label":description});
-  svg.append(svgEl("title",{},description));
-  const left=64,right=548,top=12,bottom=188,w=right-left,h=bottom-top,max=Math.max(...values,0)*1.06||1;
-  const x=i=>points.length===1?(left+right)/2:left+w*i/(points.length-1),y=v=>bottom-h*v/max;
-  function tick(v){return type==="money"?short.format(v)+"€":type==="pct"?new Intl.NumberFormat(locale,{maximumFractionDigits:1}).format(v)+"%":short.format(v);}
-  for(let i=0;i<=4;i++){const v=max*i/4,yy=y(v);svg.append(svgEl("line",{x1:left,x2:right,y1:yy,y2:yy,class:"gridline"}),svgEl("text",{x:left-8,y:yy+4,"text-anchor":"end"},tick(v)));}
-  for(const s of series){
-   let segment=[];const flush=()=>{if(segment.length>1)svg.append(svgEl("polyline",{points:segment.map(p=>p.join(",")).join(" "),class:s.key==="plan"?"plan":"actual"}));if(segment.length===1&&s.key==="plan")svg.append(svgEl("circle",{cx:segment[0][0],cy:segment[0][1],r:3,class:"plan"}));if(s.key!=="plan"&&segment.length<=9)segment.forEach(p=>svg.append(svgEl("circle",{cx:p[0],cy:p[1],r:3})));segment=[];};
-   for(let i=0;i<points.length;i++){const v=points[i][s.key];if(Number.isFinite(v))segment.push([x(i),y(v)]);else flush();}flush();
+  // Resize the plot without rebuilding the values table or changing its open state.
+  const svg=svgEl("svg",{role:"img","aria-label":description});
+  let previousWidth=0;
+  function draw(){
+   const width=Math.max(260,Math.min(600,container.clientWidth));
+   if(width===previousWidth)return;
+   previousWidth=width;
+   svg.setAttribute("viewBox","0 0 "+width+" 220");
+   svg.replaceChildren();
+   svg.append(svgEl("title",{},description));
+   const left=68,right=width-12,top=12,bottom=188,w=right-left,h=bottom-top,max=Math.max(...values,0)*1.06||1;
+   const x=i=>points.length===1?(left+right)/2:left+w*i/(points.length-1),y=v=>bottom-h*v/max;
+   function tick(v){return type==="money"?short.format(v)+"€":type==="pct"?new Intl.NumberFormat(locale,{maximumFractionDigits:1}).format(v)+"%":short.format(v);}
+   for(let i=0;i<=4;i++){const v=max*i/4,yy=y(v);svg.append(svgEl("line",{x1:left,x2:right,y1:yy,y2:yy,class:"gridline"}),svgEl("text",{x:left-8,y:yy+4,"text-anchor":"end"},tick(v)));}
+   for(const s of series){
+    let segment=[];const flush=()=>{if(segment.length>1)svg.append(svgEl("polyline",{points:segment.map(p=>p.join(",")).join(" "),class:s.key==="plan"?"plan":"actual"}));if(segment.length===1&&s.key==="plan")svg.append(svgEl("circle",{cx:segment[0][0],cy:segment[0][1],r:3,class:"plan"}));if(s.key!=="plan"&&segment.length<=9)segment.forEach(p=>svg.append(svgEl("circle",{cx:p[0],cy:p[1],r:3})));segment=[];};
+    for(let i=0;i<points.length;i++){const v=points[i][s.key];if(Number.isFinite(v))segment.push([x(i),y(v)]);else flush();}flush();
+   }
+   const intervals=Math.min(points.length-1,Math.max(1,Math.floor(w/90)));
+   const labelIndices=new Set([0,points.length-1]);
+   for(let i=1;i<intervals;i++)labelIndices.add(Math.round(i*(points.length-1)/intervals));
+   [...labelIndices].sort((a,b)=>a-b).forEach(i=>{svg.append(svgEl("text",{x:x(i),y:209,"text-anchor":i===0?"start":i===points.length-1?"end":"middle"},points[i].label));});
   }
-  const labelIndices=new Set([0,points.length-1]);for(let i=1;i<Math.min(5,points.length-1);i++)labelIndices.add(Math.round(i*(points.length-1)/5));
-  [...labelIndices].sort((a,b)=>a-b).forEach(i=>{svg.append(svgEl("text",{x:x(i),y:209,"text-anchor":i===0?"start":i===points.length-1?"end":"middle"},points[i].label));});
+  draw();
+  if(window.ResizeObserver){
+   const observer=new ResizeObserver(()=>{
+    if(!svg.isConnected){observer.disconnect();return;}
+    draw();
+   });
+   observer.observe(svg);
+  }
   container.append(svg);
   const details=node("details",null,"mon-method"),summary=node("summary",t("Voir les valeurs du graphique","View chart values")),wrap=node("div",null,"mon-table-wrap");details.append(summary,wrap);container.append(details);
   makeTable(wrap,[t("Période","Period"),...series.map(s=>s.label)],detailPoints.map(p=>[p.fullLabel||p.label,...series.map(s=>fmt(p[s.key],type))]),3660);

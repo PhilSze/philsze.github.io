@@ -8,3 +8,9 @@
 @media(max-width:720px){.mon-hero{grid-template-columns:1fr;padding-block:2rem 1.5rem}.mon-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.mon-section{padding:1.75rem 0}.mon-section-head,.mon-filter-head{align-items:flex-start;flex-wrap:wrap}.mon-kpi{padding:.85rem}.mon-kpi strong{font-size:1.45rem}.mon-learnings{grid-template-columns:1fr}.mon-page .wrap{width:calc(100% - 32px)}.mon-top{right:.8rem;bottom:.8rem}.mon-panel-head{align-items:flex-start}.mon-table{font-size:.73rem}}
 @media(max-width:360px){.mon-filters,.mon-reach-fields{grid-template-columns:1fr}.mon-hero h1{font-size:2.2rem}}
 @media(prefers-reduced-motion:reduce){.mon-page{scroll-behavior:auto}html:has(.mon-page){scroll-behavior:auto}}
+
+@media (max-width: 720px) {
+  .mon-page .mon-field :is(input,select) { font-size: 1rem; min-height: 44px; }
+  .mon-page button:not(.menu-toggle), .mon-button { min-height: 44px; }
+  .mon-chart text { font-size: 12px; }
+}

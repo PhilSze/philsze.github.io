@@ -157,7 +157,18 @@ function format(id,key,val){
 const platforms=['Meta','TikTok','Snapchat','LinkedIn','Pinterest','YouTube','Autre'];
 const defaults=[{platform:'Meta',budget:12000,cpm:5,frequency:4,audience:null},{platform:'TikTok',budget:8000,cpm:4,frequency:4,audience:null},{platform:'Snapchat',budget:5000,cpm:3.5,frequency:3,audience:null}];
 function make(tag,content,cls){const node=document.createElement(tag);if(content!==undefined)node.textContent=content;if(cls)node.className=cls;return node;}
-function cell(tr,node){const td=make('td');td.appendChild(node);tr.appendChild(td)}
+// Reuse the column headings as visible captions on narrow screens.
+function cell(tr,node){
+ const td=make('td');
+ if(node.tagName!=='BUTTON'){
+   const heading=document.querySelectorAll('.lab-plan-table thead th')[tr.cells.length];
+   const caption=make('span',heading.textContent,'lab-plan-caption');
+   caption.setAttribute('aria-hidden','true');
+   td.appendChild(caption);
+ }
+ td.appendChild(node);
+ tr.appendChild(td);
+}
 function makePlanRow(root,row){
  const tr=make('tr'),sel=make('select');sel.dataset.plan='platform';sel.setAttribute('aria-label','Plateforme');
  platforms.forEach(p=>{const o=make('option',p);o.value=p;sel.appendChild(o)});sel.value=row.platform;cell(tr,sel);
@@ -239,10 +250,18 @@ function mount(root){
     const inputs=read(root,id),result=engines[id](inputs);
     assert(Object.values(result.values).every(v=>v===null||Number.isFinite(v)),'Les hypothèses dépassent la plage de calcul.');
     current={inputs,result};error.hidden=true;error.textContent='';exportButton.disabled=false;
-    $$(root,'[data-output]').forEach(el=>el.textContent=format(id,el.dataset.output,result.values[el.dataset.output]));
+    $$(root,'[data-output]').forEach(el=>{
+      const next=format(id,el.dataset.output,result.values[el.dataset.output]);
+      if(el.textContent===next)return;
+      if(el.textContent!=='—' && el.closest('.lab-metric'))el.classList.add('lab-updated');
+      el.textContent=next;
+    });
     insight.textContent=result.insight;showDetails(root,id,result);
   }catch(e){current=null;exportButton.disabled=true;error.hidden=false;error.textContent=e.message||'Vérifiez vos hypothèses.';insight.textContent='';$$(root,'[data-output]').forEach(el=>el.textContent='—');showDetails(root,id,null);}
  };
+ root.addEventListener('animationend',event=>{
+   if(event.animationName==='lab-update')event.target.classList.remove('lab-updated');
+ });
  root.addEventListener('input',refresh);
  root.addEventListener('change',refresh);
  reset.addEventListener('click',()=>{if(id==='planning')planReset(root);else initial.forEach(([el,value])=>el.value=value);refresh();});
