@@ -1,6 +1,7 @@
 /* Generate FR/EN HTML and TXT from public resume data. Re-export and verify PDF files separately whenever content changes. */
 'use strict';
 const fs=require('node:fs');
+const {applySeo}=require('./seo.cjs');
 function plain(data,lang){
  const d=data[lang],l=d.labels;
  const lines=[data.name,d.title,data.location,data.email,data.site,data.linkedin,"",l.profile.toUpperCase(),d.profile,"",l.experiences.toUpperCase()];
@@ -47,4 +48,4 @@ ${section("project",`<p>${esc(d.project)}</p><div class="cv-project-links"><a hr
 }
 const data=JSON.parse(fs.readFileSync('data/resume.json','utf8'));
 fs.mkdirSync('downloads',{recursive:true});
-for(const lang of ['fr','en']){fs.writeFileSync(lang==='fr'?'cv.html':'resume.html',page(data,lang));fs.writeFileSync('downloads/Philippe_Szelag_CV_'+lang.toUpperCase()+'.txt',plain(data,lang));}
+for(const lang of ['fr','en']){const path=lang==='fr'?'cv.html':'resume.html';fs.writeFileSync(path,applySeo(page(data,lang),path));fs.writeFileSync('downloads/Philippe_Szelag_CV_'+lang.toUpperCase()+'.txt',plain(data,lang));}

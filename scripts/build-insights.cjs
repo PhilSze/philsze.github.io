@@ -1,6 +1,7 @@
 /* Run from repository root: node scripts/build-insights.cjs */
 'use strict';
 const fs=require('node:fs');
+const {applySeo}=require('./seo.cjs');
 function build(data,en){
  const t=(fr,eng)=>en?eng:fr,lang=t("fr","en"),home=t("index.html","en.html"),lab=t("media-lab.html","media-lab-en.html"),self=t("insights.html","insights-en.html"),other=t("insights-en.html","insights.html");
  const esc=s=>String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
@@ -35,5 +36,5 @@ function build(data,en){
 <footer class="site-footer wrap"><span>© 2026 Philippe Szelag</span><a href="${home}">${t("Retour au portfolio","Back to portfolio")}</a><a href="#haut">${t("Retour en haut","Back to top")} ↑</a><a href="${t("confidentialite.html","privacy-en.html")}">${t("Confidentialité","Privacy")}</a><button type="button" class="footer-consent" data-open-consent>${t("Mes préférences de mesure","Analytics preferences")}</button></footer></body></html>`;
 }
 const data=JSON.parse(fs.readFileSync('data/insights.json','utf8'));
-fs.writeFileSync('insights.html',build(data,false));
-fs.writeFileSync('insights-en.html',build(data,true));
+fs.writeFileSync('insights.html',applySeo(build(data,false),'insights.html'));
+fs.writeFileSync('insights-en.html',applySeo(build(data,true),'insights-en.html'));

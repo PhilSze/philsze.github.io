@@ -1,6 +1,7 @@
 /* Run from repository root: node scripts/build-career.cjs */
 'use strict';
 const fs=require('node:fs');
+const {applySeo}=require('./seo.cjs');
 function build(data,en){
  const t=(fr,eng)=>en?eng:fr,lang=t("fr","en"),home=t("index.html","en.html"),lab=t("media-lab.html","media-lab-en.html"),insights=t("insights.html","insights-en.html"),self=t("parcours.html","career.html"),other=t("career.html","parcours.html");
  const esc=s=>String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
@@ -28,5 +29,5 @@ function build(data,en){
 </main><footer class="site-footer wrap"><span>© 2026 Philippe Szelag</span><a href="${home}">${t("Retour au portfolio","Back to portfolio")}</a><a href="#haut">${t("Retour en haut","Back to top")} ↑</a><a href="${t("confidentialite.html","privacy-en.html")}">${t("Confidentialité","Privacy")}</a><button type="button" class="footer-consent" data-open-consent>${t("Mes préférences de mesure","Analytics preferences")}</button></footer></body></html>`;
 }
 const data=JSON.parse(fs.readFileSync('data/career.json','utf8'));
-fs.writeFileSync('parcours.html',build(data,false));
-fs.writeFileSync('career.html',build(data,true));
+fs.writeFileSync('parcours.html',applySeo(build(data,false),'parcours.html'));
+fs.writeFileSync('career.html',applySeo(build(data,true),'career.html'));
