@@ -44,7 +44,7 @@
 .callback-submit:hover { background: var(--light-hover); }
 .callback-submit:disabled { opacity: .7; cursor: wait; }
 .callback-verification { background: transparent; color: var(--on-brand); }
-.callback-verification:hover { background: var(--light-hover); color: var(--green); }
+.callback-verification:hover { background: var(--light-hover); color: var(--brand-surface); }
 .callback-verification[hidden] { display: none; }
 .contact-layout p.callback-privacy, .contact-layout p.callback-required {
   font-size: .75rem;
