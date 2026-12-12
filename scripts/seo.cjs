@@ -3,6 +3,7 @@
  * Validation only: node scripts/seo.cjs --check
  */
 "use strict";
+const { applyThemeAssets } = require("./theme-assets.cjs");
 
 const SITE = "https://philippeszelag.fr/";
 const AUTHOR = SITE + "#philippe-szelag";
@@ -170,6 +171,7 @@ function graphFor(html,path,info,records) {
   return {"@context":"https://schema.org","@graph":entities};
 }
 function applySeo(html,path,records=[]) {
+  html=applyThemeAssets(html);
   const original=getHead(html),lang=langOf(html,path),en=lang==="en",url=canonical(path),title=titleOf(original),description=descriptionOf(original);
   const oldImage=meta(original,"og:image");
   const image=oldImage.startsWith(SITE+"img/")?oldImage:PORTRAIT;

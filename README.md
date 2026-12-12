@@ -45,6 +45,13 @@ Après publication, vérifier les URL dans Google Search Console, soumettre
 `https://philippeszelag.fr/sitemap.xml` et suivre l'indexation. La présence
 d'une page dans le sitemap ne garantit ni son indexation ni son classement.
 
+## Apparence et accessibilité
+
+- Le thème clair, sombre ou système est disponible sur toutes les pages. Le choix explicite est enregistré localement sous `ps.appearance.v1` ; le choix système efface cette préférence.
+- `js/theme.js` est chargé avant les styles et ne transmet aucune donnée. `scripts/theme-assets.cjs` maintient son intégration et les versions CSS lors des régénérations SEO.
+- Les couleurs sont centralisées dans `css/home.css`. Le thème sombre ne s'applique qu'à l'écran ; l'impression du CV reste claire. Les animations respectent `prefers-reduced-motion`.
+- Vérifier les vues mobile et desktop, les formulaires, les graphiques et l'impression après chaque modification de palette.
+
 ## Mesure et contact
 
 Le conteneur Google Tag Manager existant (`GTM-MRVVN2H`) est chargé
