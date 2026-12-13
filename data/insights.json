@@ -1,5 +1,5 @@
 {
-  "edition": "2026-12-11",
+  "edition": "2026-12-13",
   "sources": [
     {
       "name": "Jon Loomer",
@@ -128,6 +128,132 @@
     }
   ],
   "entries": [
+    {
+      "id": "linkedin-company-size",
+      "date": "2026-12-11",
+      "category": "platforms",
+      "kind": "expert",
+      "platform": "LinkedIn",
+      "source": "Kirill Vdov / AdChanges",
+      "url": "https://adchanges.com/changes/2026-12-company-size-ranges/",
+      "fr": {
+        "title": "Un ciblage plus fin pour les entreprises de 1 001 à 5 000 salariés",
+        "summary": "Sur une capture de Campaign Manager relayée par AdChanges, Kris Wojcik montre que la tranche de 1 001 à 5 000 salariés se divise désormais en quatre tranches de 1 000. Le déploiement semble progressif.",
+        "takeaway": "Pour un brief qui cible les entreprises de plus de 3 000 salariés, vérifier si les tranches de 3 001 à 4 000 et de 4 001 à 5 000 sont disponibles. Les ajouter aux tranches supérieures, puis réestimer la couverture à budget constant."
+      },
+      "en": {
+        "title": "More precise targeting for companies with 1,001 to 5,000 employees",
+        "summary": "AdChanges highlights a screenshot from Kris Wojcik showing four bands of 1,000 employees each in Campaign Manager. Previously, a single band covered companies with 1,001 to 5,000 employees. Availability appears to vary by account.",
+        "takeaway": "For a brief targeting companies with over 3,000 employees, check whether you can select the 3,001–4,000 and 4,001–5,000 bands. Include both alongside the larger company sizes and forecast reach again at the same budget."
+      },
+      "tool": {
+        "fr": "media-lab.html#reach",
+        "en": "media-lab-en.html#reach"
+      }
+    },
+    {
+      "id": "linkedin-retargeting-abm",
+      "date": "2026-12-10",
+      "category": "strategy",
+      "kind": "platform",
+      "platform": "LinkedIn",
+      "source": "LinkedIn Marketing Solutions",
+      "url": "https://www.linkedin.com/business/marketing/blog/linkedin-ads/new-adfeatures-turn-signals-to-results",
+      "fr": {
+        "title": "Faut-il recibler le contact ou son entreprise sur LinkedIn ?",
+        "summary": "LinkedIn présente deux options dans Campaign Manager. Nurture Audience regroupe les membres qui ont interagi avec les campagnes. Les segments Company Engagement ABM permettent de recibler les entreprises où LinkedIn a relevé des interactions.",
+        "takeaway": "Après un webinaire, proposer le replay aux personnes qui ont interagi avec la campagne. Les exclure ensuite de la cible ABM pour tester un cas client auprès des autres décideurs. Dans le CRM, compter les entreprises distinctes qui ont pris rendez-vous."
+      },
+      "en": {
+        "title": "Should you retarget the individual or the company?",
+        "summary": "LinkedIn highlights two options in Campaign Manager. Nurture Audience groups members who engaged with campaigns. Company Engagement ABM Segments let advertisers retarget companies where LinkedIn has recorded engagement.",
+        "takeaway": "After a webinar, offer the recording to people who engaged with the campaign. Exclude them from the ABM audience and test a case study with other decision-makers at those companies. Use the CRM to count distinct companies that book a meeting."
+      }
+    },
+    {
+      "id": "tiktok-shop-france",
+      "date": "2026-12-10",
+      "category": "measurement",
+      "kind": "platform",
+      "platform": "TikTok",
+      "source": "TikTok France / PF Global",
+      "url": "https://newsroom.tiktok.com/tiktok-un-moteur-de-croissance-pour-leconomie-franaise-41-milliards-deuros-de-valeur-ajoute-et-40-000-emplois-soutenus-en-2025?lang=fr",
+      "fr": {
+        "title": "TikTok Shop génère-t-il des ventes supplémentaires en France ?",
+        "summary": "Dans une étude commandée par TikTok à PF Global, 52 % des PME françaises interrogées qui vendent sur TikTok Shop déclarent y réaliser plus de 20 % de leur chiffre d’affaires. L’enquête ne mesure pas combien de ces commandes auraient eu lieu sur leur propre site.",
+        "takeaway": "Pour évaluer l’effet d’une campagne payante, comparer la proportion d’acheteurs entre un groupe test et un groupe témoin. Compter une seule fois les clients qui commandent à la fois sur le site et sur TikTok Shop, puis examiner le détail par canal."
+      },
+      "en": {
+        "title": "Does TikTok Shop generate additional sales in France?",
+        "summary": "In a study commissioned by TikTok and conducted by PF Global, 52% of surveyed French SMEs selling on TikTok Shop said it accounted for over 20% of their revenue. The survey cannot tell us how many orders would otherwise have gone through their own websites.",
+        "takeaway": "To measure the lift in buyers from a paid campaign, compare the share of people who purchased in a test group and a control group. Count customers who bought on both the website and TikTok Shop only once, then look at each channel separately."
+      },
+      "tool": {
+        "fr": "media-lab.html#conversion-lift",
+        "en": "media-lab-en.html#conversion-lift"
+      }
+    },
+    {
+      "id": "linkedin-audience-network",
+      "date": "2026-12-09",
+      "category": "platforms",
+      "kind": "platform",
+      "platform": "LinkedIn",
+      "source": "LinkedIn Marketing Solutions",
+      "url": "https://www.linkedin.com/business/marketing/blog/linkedin-ads/linkedin-audience-network-quality-value",
+      "fr": {
+        "title": "Quel taux de conversion compense une hausse du CPC sur LinkedIn Audience Network ?",
+        "summary": "LinkedIn indique privilégier les emplacements de son Audience Network les plus susceptibles de générer de l’engagement et des conversions. La régie prévient que le volume de clics et le CPM peuvent évoluer, avec un coût par clic potentiellement plus élevé.",
+        "takeaway": "Distinguer le Feed de l’Audience Network dans le bilan. Si le CPC augmente de 20 %, le taux de conversion du clic en lead qualifié doit progresser de 20 % pour maintenir le même coût par lead qualifié. Cela revient, par exemple, à passer de 5 % à 6 %."
+      },
+      "en": {
+        "title": "How much must conversion rates rise if LinkedIn Audience Network clicks cost more?",
+        "summary": "LinkedIn says it is prioritising placements on its Audience Network where people are more likely to engage and convert. It expects click volumes and CPMs to shift and warns that cost per click could rise.",
+        "takeaway": "Report Feed and Audience Network separately. If CPC rises by 20%, the click-to-qualified-lead conversion rate must also rise by 20% to keep the cost per qualified lead flat. For example, a 5% conversion rate would need to reach 6%."
+      },
+      "tool": {
+        "fr": "media-lab.html#kpi",
+        "en": "media-lab-en.html#kpi"
+      }
+    },
+    {
+      "id": "meta-textes-dupliques",
+      "date": "2026-12-08",
+      "category": "creative",
+      "kind": "expert",
+      "platform": "Meta",
+      "source": "Jon Loomer",
+      "url": "https://www.jonloomer.com/meta-ai-generated-text-turned-off/",
+      "fr": {
+        "title": "Vérifier les textes réellement diffusés après une duplication sur Meta",
+        "summary": "Sur neuf annonces, Jon Loomer a retrouvé des textes qu’il n’avait pas validés alors que les suggestions IA étaient désactivées. Les variantes ont disparu après recréation des annonces. Le rôle de la duplication reste une hypothèse.",
+        "takeaway": "Dès les premières impressions, ouvrir la ventilation par texte dans Ads Manager et comparer chaque variante aux textes validés. En cas d’écart, conserver une capture et l’identifiant de l’annonce, puis tester une nouvelle annonce créée sans duplication."
+      },
+      "en": {
+        "title": "Which copy actually runs after you duplicate a Meta ad?",
+        "summary": "Jon Loomer found unapproved copy on nine ads despite switching off AI text suggestions. The extra variants disappeared when he rebuilt the ads from scratch. Duplication is a possible explanation that remains unconfirmed.",
+        "takeaway": "Once delivery starts, open the text breakdown in Ads Manager and compare each variant with the approved copy. If anything differs, save a screenshot and the ad ID, then test a fresh build without duplicating the original."
+      }
+    },
+    {
+      "id": "pinterest-predicts-2027",
+      "date": "2026-12-08",
+      "category": "creative",
+      "kind": "platform",
+      "platform": "Pinterest",
+      "source": "Pinterest Business",
+      "url": "https://business.pinterest.com/fr/blog/pinterest-predicts-2027-trends-people-live-not-just-like/",
+      "fr": {
+        "title": "De Pinterest Predicts 2027 au test créatif",
+        "summary": "Pinterest identifie 21 tendances pour 2027 à partir des recherches, des enregistrements et des comportements d’achat sur la plateforme. L’une d’elles, « BEANS », met les haricots à l’honneur en cuisine.",
+        "takeaway": "Pour une même recette, tester deux accroches, l’une centrée sur l’ingrédient, l’autre sur le temps de préparation. Garder le même visuel et la même audience. Pour une campagne de trafic, comparer le coût par visite de la recette et suivre les enregistrements en complément."
+      },
+      "en": {
+        "title": "How do you turn a Pinterest Predicts 2027 trend into a creative test?",
+        "summary": "Pinterest draws on searches, saves and shopping behaviour to identify 21 trends for 2027. One of them, “BEANS”, puts beans at the centre of home cooking.",
+        "takeaway": "For a food brand, test two headlines for the same recipe. Lead with the ingredient in one and prep time in the other. Keep the image and audience constant. For a traffic campaign, pick the winner on cost per recipe page view and track saves as a secondary metric."
+      }
+    },
     {
       "id": "meta-customer-lifecycle",
       "date": "2026-12-07",
