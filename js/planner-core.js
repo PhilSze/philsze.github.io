@@ -7,7 +7,7 @@
   'use strict';
   const platforms=['Meta','TikTok','Snapchat','Pinterest','LinkedIn','YouTube','Reddit','X'];
   const colors=['#4877e6','#17a695','#edb636','#eb705c','#8363d4','#cc477c','#e47724','#718994'];
-  const tags=['Adserving','IAS','XPLN'];
+  const tags=[0,1,2];
   const day=86400000;
   const iso=n=>new Date(n*day).toISOString().slice(0,10);
   const numberOfDay=s=>Date.parse(s+'T00:00:00Z')/day;
@@ -41,23 +41,23 @@
       Array.isArray(p.rows)&&p.rows.length>=1&&p.rows.length<=maxRows&&p.rows.every(validRow);
   }
   function line(start,end,potential,net=10000,platform=0,objective=0){
-    return {start,end,potential,net,platform,objective,cpm:5,frequency:4,vtr:15,ctr:.8,cvr:1.5,tags:[true,true,false]};
+    return {start,end,potential,net,platform,objective,cpm:5,frequency:4,vtr:15,ctr:.8,cvr:1.5,tags:[true,true,true]};
   }
   function demo(en=false){
     const start='2027-01-04';
-    const make=(platform,objective,net,a,b,potential,cpm,frequency,vtr,ctr,cvr,tags)=>
-      ({...line(shift(start,a),shift(start,b),potential,net,platform,objective),cpm,frequency,vtr,ctr,cvr,tags});
+    const make=(platform,objective,net,a,b,potential,cpm,frequency,vtr,ctr,cvr)=>
+      ({...line(shift(start,a),shift(start,b),potential,net,platform,objective),cpm,frequency,vtr,ctr,cvr});
     return {
       name:en?'Luma · National launch':'Luma · Lancement national',
       target:en?'France · Ages 18–34':'France · 18–34 ans',
       goal:en?'Reach 70% of the audience in six weeks and drive 4 million six-second views.':
         'Toucher 70 % de la cible en six semaines et générer 4 millions de vues à 6 secondes.',
-      audience:10000000,overlap:0,low:80,high:120,active:1,fixed:0,fees:[.04,.06,.12],
+      audience:10000000,overlap:0,low:80,high:120,active:1,fixed:0,fees:[0,0,0],
       rows:[
-        make(0,0,60000,0,41,7400000,3.8,4,9,.55,1.1,[true,true,true]),
-        make(1,1,45000,7,34,6100000,5.1,3.5,26,.85,1.4,[true,true,true]),
-        make(2,0,27000,0,20,3900000,3.1,4,11,.6,.9,[true,true,false]),
-        make(3,2,18000,21,41,3200000,4.6,3,13,1.3,1.8,[true,false,false])
+        make(0,0,60000,0,41,7400000,3.8,4,9,.55,1.1),
+        make(1,1,45000,7,34,6100000,5.1,3.5,26,.85,1.4),
+        make(2,0,27000,0,20,3900000,3.1,4,11,.6,.9),
+        make(3,2,18000,21,41,3200000,4.6,3,13,1.3,1.8)
       ]
     };
   }
@@ -113,7 +113,7 @@
     const period=(a,b)=>date(a,a.slice(0,4)!==b.slice(0,4))+' – '+date(b);
     const scenarios=t(['Réduit','Référence','Renforcé'],['Lean','Base','Expanded']);
     const objectives=t(['Couverture','Vues vidéo','Trafic','Conversions'],['Reach','Video views','Traffic','Conversions']);
-    const labels={imp:'Impressions',views:t('Vues à 6 s','6s views'),clicks:t('Clics','Clicks'),conversions:'Conversions',
+    const labels={charges:tags.map(i=>t('Frais ','Fee ')+'ABC'[i]),imp:'Impressions',views:t('Vues à 6 s','6s views'),clicks:t('Clics','Clicks'),conversions:'Conversions',
       spend:t('Net média','Net media'),gross:t('Total HT','Total excl. tax'),fees:t('Frais techniques','Technical fees'),
       reach:t('Couverture dédupliquée','Unique reach'),coverage:t('Taux de couverture','Reach rate'),frequency:t('Fréquence','Frequency'),
       cpa:t('Coût par conversion','Cost per conversion'),cpm:'CPM',potential:t('Potentiel','Potential'),platform:t('Plateforme','Platform'),

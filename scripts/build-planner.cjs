@@ -18,7 +18,7 @@ for(const en of [false,true]){
   <link rel="icon" href="img/favicon.svg?v=ps-2026" type="image/svg+xml">
   <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="css/planner.css?v=1">
-  ${['planner-core','planner-xlsx','planner-pdf','planner'].map(name=>'<'+'script defer src="js/'+name+'.js?v=1"></script>').join('\n  ')}
+  ${['planner-core','planner-xlsx','planner-pdf','planner'].map(name=>'<'+'script defer src="js/'+name+'.js?v=2"></script>').join('\n  ')}
 </head>
 <body class="mp">
   <a class="skip-link" href="#content">${t('Aller au plan','Skip to plan')}</a>

@@ -98,7 +98,7 @@
     brief.banner(3,note(p.goal),7,42);
     brief.row(5,headers([t('Hypothèses','Assumptions'),L.audience,'','Overlap',L.scenario,t('Indice','Index'),'']),30);
     brief.row(6,[t('Cible commune','Audience'),inputs(p.audience,5),t('Recouvrement','Overlap'),inputs(p.overlap/100,7),scenarios[p.active],fx('Scenarios!B'+s,selected.scale,7)]);
-    brief.row(8,headers([L.fees,'Adserving',t('Unité','Unit'),'IAS',t('Unité','Unit'),'XPLN',L.fixed]),28);
+    brief.row(8,headers([L.fees,L.charges[0],t('Unité','Unit'),L.charges[1],t('Unité','Unit'),L.charges[2],L.fixed]),28);
     brief.row(9,['CPM (€)',inputs(p.fees[0],10),'€ / 1 000',inputs(p.fees[1],10),'€ / 1 000',inputs(p.fees[2],10),inputs(p.fixed,6)]);
     brief.row(11,headers([t('Projection','Projection'),L.spend,L.fees,L.gross,L.reach,L.coverage,L.frequency]),33);
     const ref=(k,v,style)=>fx('Scenarios!'+k+s,v,style+16);
@@ -111,7 +111,7 @@
     const sheetPlan=sheet([18,19,17,17,19,14,14,17,13,13,13,14,10,10,19,18,17,16,16,16,16,16,16,16,19],2,4);
     sheetPlan.banner(1,title(t('01   /   Plan média','01   /   Media plan')+'   ·   '+scenarios[p.active]),10);
     sheetPlan.banner(2,note(t('Colonnes A à N modifiables. Les montants à partir de O suivent le scénario retenu. Les frais fixes figurent uniquement dans le total.','Edit columns A through N. Outputs from O follow the selected scenario. Fixed fees are included only in the total.')),12);
-    sheetPlan.row(4,headers([L.platform,L.objective,L.start,L.end,t('Net de base','Base net'),'CPM (€)',t('Fréq. cible','Target freq.'),L.potential,'VTR 6s','CTR','CVR',...C.tags,L.spend,L.imp,t('Reach ligne','Line reach'),L.frequency,L.views,L.clicks,L.conversions,...C.tags.map(v=>v+' (€)'),L.gross]),32);
+    sheetPlan.row(4,headers([L.platform,L.objective,L.start,L.end,t('Net de base','Base net'),'CPM (€)',t('Fréq. cible','Target freq.'),L.potential,'VTR 6s','CTR','CVR',...L.charges,L.spend,L.imp,t('Reach ligne','Line reach'),L.frequency,L.views,L.clicks,L.conversions,...L.charges.map(v=>v+' (€)'),L.gross]),32);
     const compare=sheet([19,14,19,18,19,18,18,19,16,17,16,16,16,16,16],1,4);
     compare.banner(1,title(t('02   /   Comparaison des budgets','02   /   Budget scenarios')),10);
     compare.banner(2,note(t('Les trois scénarios sont recalculés séparément. La couverture dédupliquée est une estimation fondée sur le recouvrement du brief.','Each budget is calculated independently. Unique reach is modelled using the brief’s overlap assumption.')),10);
@@ -146,7 +146,7 @@
     for(const {rows,scale,index:i} of cases){
       const a=start(i);
       compare.banner(a-2,title(scenarios[i]),7);
-      compare.row(a-1,headers([L.platform,t('Indice','Index'),L.spend,L.fees,L.gross,L.imp,t('Reach ligne','Line reach'),t('Union indépendante','Independent union'),L.frequency,L.views,L.clicks,L.conversions,...C.tags]),31);
+      compare.row(a-1,headers([L.platform,t('Indice','Index'),L.spend,L.fees,L.gross,L.imp,t('Reach ligne','Line reach'),t('Union indépendante','Independent union'),L.frequency,L.views,L.clicks,L.conversions,...L.charges]),31);
       let union=0;
       rows.forEach((r,j)=>{
         const n=a+j,k=j+5;

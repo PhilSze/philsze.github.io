@@ -26,10 +26,13 @@
   function load(){
     try{
       const data=JSON.parse(sessionStorage.getItem(key));
-      if(C.valid(data))p=data;
+      if(C.valid(data)){
+        p=data;
+        if(p.version!==2){p.fees=[0,0,0];save();}
+      }
     }catch(e){if(!(e instanceof SyntaxError))warn();}
   }
-  function save(){if(local)try{sessionStorage.setItem(key,JSON.stringify(p));}catch{warn();}}
+  function save(){if(local)try{sessionStorage.setItem(key,JSON.stringify({...p,version:2}));}catch{warn();}}
   function message(s){
     const n=$('#notice');n.textContent=s;
     clearTimeout(timeout);timeout=setTimeout(()=>n.textContent='',3600);
@@ -148,10 +151,10 @@
       <p class="sub">${t('Le cadre indique la semaine sélectionnée. Cliquez sur une barre pour éditer ses dates. Répartition uniforme par jour, dates incluses.','The outline marks the selected week. Select a bar to change its dates. Spend is spread evenly over all days, including both endpoints.')}</p>`;
   }
   function fees(){
-    return head(L.fees)+`<p class="sub">${t('Les CPM techniques s’appliquent aux impressions des lignes cochées. Les frais fixes s’ajoutent une seule fois au plan.','Technical CPMs apply to impressions on checked lines. Fixed fees are added once to the plan.')}</p>
-      <div class="rates">${[...C.tags,L.fixed].map((s,i)=>`<label>${s}${i===3?' (€)':' · CPM (€)'}${input(i===3?'fixed':'fee',i===3?p.fixed:p.fees[i],s,'data-fee="'+i+'"')}<span data-cost="${i}"></span></label>`).join('')}</div>
-      <div class="toggles"><div><b>${L.platform}</b>${C.tags.map(tag=>'<b>'+tag+'</b>').join('')}</div>
-        ${p.rows.map((r,i)=>`<div><span>${flag(r)}<small>${objectives[r.objective]}</small></span>${C.tags.map((tag,j)=>`<label><input type="checkbox" data-channel="${i}" data-tag="${j}" aria-label="${tag+' · '+rowName(r,i)}" ${r.tags[j]?'checked':''}></label>`).join('')}</div>`).join('')}</div>
+    return head(L.fees)+`<p class="sub">${t('Tous les frais sont à zéro par défaut. Saisissez vos propres CPM pour les lignes cochées. Les frais fixes s’ajoutent une seule fois au plan.','All fees default to zero. Enter your own CPMs for the checked lines. Fixed fees are added once to the plan.')}</p>
+      <div class="rates">${[...L.charges,L.fixed].map((s,i)=>`<label>${s}${i===3?' (€)':' · CPM (€)'}${input(i===3?'fixed':'fee',i===3?p.fixed:p.fees[i],s,'data-fee="'+i+'"')}<span data-cost="${i}"></span></label>`).join('')}</div>
+      <div class="toggles"><div><b>${L.platform}</b>${L.charges.map(tag=>'<b>'+tag+'</b>').join('')}</div>
+        ${p.rows.map((r,i)=>`<div><span>${flag(r)}<small>${objectives[r.objective]}</small></span>${L.charges.map((tag,j)=>`<label><input type="checkbox" data-channel="${i}" data-tag="${j}" aria-label="${tag+' · '+rowName(r,i)}" ${r.tags[j]?'checked':''}></label>`).join('')}</div>`).join('')}</div>
         <div class="base-foot"><b>${t('Total des frais','Total fees')}</b><strong id="fee-total"></strong></div>`;
   }
   function choices(){
@@ -263,11 +266,11 @@
        ${sel('platform',C.platforms,r.platform)}${sel('objective',objectives,r.objective)}
        ${dates('start',r.start)}${dates('end',r.end)}
        ${['net','cpm','potential','frequency','vtr','ctr','cvr'].map(k=>editNum(k,r[k])).join('')}
-       <fieldset class="wide"><legend>${L.fees}</legend>${C.tags.map((s,j)=>`<label><input type="checkbox" name="tag${j}" ${r.tags[j]?'checked':''}>${s}</label>`).join('')}</fieldset>
+       <fieldset class="wide"><legend>${L.fees}</legend>${L.charges.map((s,j)=>`<label><input type="checkbox" name="tag${j}" ${r.tags[j]?'checked':''}>${s}</label>`).join('')}</fieldset>
        </div><p class="sub">${t('L’objectif décrit la ligne. Renseignez les CPM et les taux correspondant à votre stratégie. Le CTR et le taux de vues s’appliquent aux impressions.','The objective labels the line. Set CPM and rates to match your strategy. CTR and view rate apply to impressions.')}</p>`,
       d=>{
         if(d.end<d.start)return dateError;
-        const tags=C.tags.map((_,j)=>d['tag'+j]);
+        const tags=L.charges.map((_,j)=>d['tag'+j]);
         tags.forEach((_,j)=>delete d['tag'+j]);
         const rows=p.rows.slice();
         rows[add?rows.length:i]={...d,platform:+d.platform,objective:+d.objective,tags};

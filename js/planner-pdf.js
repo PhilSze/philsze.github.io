@@ -154,7 +154,7 @@
         text(k==='spend'?cash(z[k]):k==='coverage'?pct(z[k]):num(z[k]),a+264,y,14,1,fg,122,true);
       });
     });
-    text(t('Frais du plan retenu','Selected plan fees')+'    /    '+[...C.tags,L.fixed].map((s,i)=>s+' '+cash([...x.costs,p.fixed][i])).join('    ·    '),44,443,14,1,green,870);
+    text(t('Frais du plan retenu','Selected plan fees')+'    /    '+[...L.charges,L.fixed].map((s,i)=>s+' '+cash([...x.costs,p.fixed][i])).join('    ·    '),44,443,14,1,green,870);
     text(t('Recouvrement supplémentaire','Extra overlap')+' '+pct(p.overlap)+'    ·    '+t('De 0 % (indépendance) à 100 % (inclusion complète). Les frais fixes figurent uniquement dans les totaux.','0% assumes independence and 100% full nesting. Fixed fees appear only in totals.'),44,470,13,0,slate,870);
     finish();
     objects[1]=`<< /Type /Pages /Count ${pages.length} /Kids [${pages.join(' ')}] >>`;
