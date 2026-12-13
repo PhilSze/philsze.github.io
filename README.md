@@ -5,7 +5,8 @@ Site statique servi par GitHub Pages sur `https://philippeszelag.fr/`.
 ## Structure du site
 
 - `index.html` / `en.html` : accueil et études de cas anonymisées.
-- `media-lab.html` / `media-lab-en.html` : neuf calculateurs média et Marketing Science, le tableau de bord et le jeu Campaign Simulator.
+- `media-lab.html` / `media-lab-en.html` : neuf calculateurs média et Marketing Science, le planificateur, le tableau de bord et le jeu Campaign Simulator.
+- [PS Media Planner](media-planner.html) et [version anglaise](media-planner-en.html) permettent de préparer un plan média et de l’exporter en Excel et en PDF.
 - `campaign-monitor.html` / `campaign-monitor-en.html` : dashboard, import CSV local et données fictives. Aucune balise analytics sur ces pages.
 - [Campaign Simulator](campaign-simulator.html) et [version anglaise](campaign-simulator-en.html) proposent trois campagnes fictives et un bilan exportable en CSV.
 - `insights.html` / `insights-en.html` : veille éditoriale et sources.
@@ -27,13 +28,23 @@ node scripts/build-career.cjs
 node scripts/build-resume.cjs
 node scripts/build-simulator.cjs
 node scripts/test-simulator.cjs
+node scripts/build-planner.cjs
+node scripts/test-planner.cjs
 node scripts/seo.cjs
 node scripts/seo.cjs --check
 ```
 
-Les quatre générateurs de contenu incorporent directement les métadonnées SEO.
+Les cinq générateurs de contenu incorporent directement les métadonnées SEO.
 Le générateur du CV recrée les pages et fichiers texte, mais les PDF doivent
 être régénérés et vérifiés séparément lors d'une modification du CV.
+
+## PS Media Planner
+
+- `js/planner-core.js` calcule le net média, les frais par ligne, le forfait, les projections et le calendrier. Les dates sont inclusives. Les effets des trois scénarios portent sur les budgets nets. Les CPM, fréquences cibles et taux restent constants.
+- La couverture est une estimation sur une cible commune. L’hypothèse de recouvrement interpole entre une union indépendante et la portée de la plus grande ligne.
+- `js/planner.js` conserve le plan courant dans `sessionStorage` sous la clé `ps.planner.v1`. Le plan reste dans l’onglet et les deux langues partagent ce brouillon. Le Planner ne charge ni GTM ni GA4.
+- `js/planner-xlsx.js` génère un classeur avec formules et valeurs initiales. `js/planner-pdf.js` produit les pages de présentation. Les deux exports fonctionnent dans le navigateur sans dépendances externes.
+- `node scripts/test-planner.cjs` vérifie les projections, les dates, les plafonds de couverture, les frais, les budgets nuls et les exports. Vérifier également l’ouverture des fichiers, le recalcul des formules et la pagination lors de toute modification des exports.
 
 ## Campaign Simulator
 

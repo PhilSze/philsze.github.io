@@ -18,6 +18,7 @@ const PROJECTS = [
 ];
 const PAIRS = [
   ["index.html", "en.html"], ["media-lab.html", "media-lab-en.html"],
+  ["media-planner.html","media-planner-en.html"],
   ["campaign-simulator.html", "campaign-simulator-en.html"],
   ["campaign-monitor.html", "campaign-monitor-en.html"], ["insights.html", "insights-en.html"],
   ["parcours.html", "career.html"], ["cv.html", "resume.html"],
@@ -31,6 +32,7 @@ const LAB_TOOLS = [
 const PROFILE = new Set(["index.html","en.html","parcours.html","career.html","cv.html","resume.html"]);
 const LAB = new Set(["media-lab.html","media-lab-en.html"]);
 const SIM = new Set(["campaign-simulator.html","campaign-simulator-en.html"]);
+const PLANNER = new Set(["media-planner.html","media-planner-en.html"]);
 const MONITOR = new Set(["campaign-monitor.html","campaign-monitor-en.html"]);
 const COLLECTIONS = new Set(["portfolio-item.html","portfolio-en.html","portfolio-item_football_live_articles.html","insights.html","insights-en.html",...LAB]);
 const BEGIN = "<!-- PS SEO: BEGIN -->";
@@ -136,6 +138,8 @@ function toolList(html,path,lang) {
     if(!heading)throw Error("Missing Media Lab tool heading: "+path+"#"+id);
     return {"@type":"ListItem",position:i+1,item:{"@type":"WebApplication","@id":url+"#"+id,name:heading,url:url+"#"+id,inLanguage:lang,isAccessibleForFree:true,applicationCategory:"BusinessApplication",creator:{"@id":AUTHOR}}};
   });
+  const planner=canonical(lang==="en"?"media-planner-en.html":"media-planner.html");
+  items.push({"@type":"ListItem",position:items.length+1,item:{"@id":planner+"#application","@type":"WebApplication",name:"PS Media Planner",url:planner,inLanguage:lang,isAccessibleForFree:true,applicationCategory:"BusinessApplication",creator:{"@id":AUTHOR}}});
   const monitor=lang==="en"?"campaign-monitor-en.html":"campaign-monitor.html";
   items.push({"@type":"ListItem",position:items.length+1,item:{"@id":canonical(monitor)+"#application","@type":"WebApplication",name:"Campaign Performance Monitor",url:canonical(monitor),inLanguage:lang,isAccessibleForFree:true,applicationCategory:"BusinessApplication",creator:{"@id":AUTHOR}}});
   const game=canonical(lang==="en"?"campaign-simulator-en.html":"campaign-simulator.html");
@@ -157,8 +161,8 @@ function graphFor(html,path,info,records) {
     const app={"@type":"WebApplication","@id":url+"#application",name:"Campaign Simulator",url,description,image,inLanguage:lang,isAccessibleForFree:true,applicationCategory:"GameApplication",browserRequirements:"Requires JavaScript",creator:{"@id":AUTHOR}};
     entities.push(app);page.mainEntity={"@id":app["@id"]};
   }
-  if(MONITOR.has(path)){
-    const app={"@type":"WebApplication","@id":url+"#application",name:"Campaign Performance Monitor",url,description,inLanguage:lang,isAccessibleForFree:true,applicationCategory:"BusinessApplication",browserRequirements:"Requires JavaScript",creator:{"@id":AUTHOR}};
+  if(MONITOR.has(path)||PLANNER.has(path)){
+    const app={"@type":"WebApplication","@id":url+"#application",name:PLANNER.has(path)?"PS Media Planner":"Campaign Performance Monitor",url,description,inLanguage:lang,isAccessibleForFree:true,applicationCategory:"BusinessApplication",browserRequirements:"Requires JavaScript",creator:{"@id":AUTHOR}};
     entities.push(app);page.mainEntity={"@id":app["@id"]};
   }
   if(LAB.has(path)){
@@ -233,8 +237,9 @@ function audit(pages,records,sitemap) {
       check(graph.some(n=>n["@id"]===AUTHOR&&n["@type"]==="Person"&&n.name==="Philippe Szelag"),"Missing identity: "+path);
       if(isArticle(path)){const record=articleRecord(html,path,records),article=graph.find(n=>n["@type"]==="Article");check(article?.headline===record.title&&article.datePublished===record.date&&article.isBasedOn===record.source,"Incorrect archive metadata: "+path);}
       if(SIM.has(path))check(graph.some(n=>n.applicationCategory==="GameApplication"&&n.url===url),"Missing simulator: "+path);
+      if(PLANNER.has(path))check(graph.some(n=>n.name==="PS Media Planner"&&n["@type"]==="WebApplication"&&n.url===url),"Missing planner: "+path);
       if(MONITOR.has(path))check(graph.some(n=>n["@type"]==="WebApplication"&&n.isAccessibleForFree),"Missing WebApplication: "+path);
-      if(LAB.has(path))check(graph.find(n=>n["@type"]==="ItemList")?.itemListElement.length===LAB_TOOLS.length+2,"Missing Media Lab tools: "+path);
+      if(LAB.has(path))check(graph.find(n=>n["@type"]==="ItemList")?.itemListElement.length===LAB_TOOLS.length+3,"Missing Media Lab tools: "+path);
       const crumbs=graph.find(n=>n["@type"]==="BreadcrumbList");
       if(crumbs)check(crumbs.itemListElement.every((x,i)=>x.position===i+1&&x.item.startsWith(SITE)),"Breadcrumb: "+path);
     }
