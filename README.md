@@ -33,13 +33,15 @@ node scripts/build-planner.cjs
 node scripts/test-planner.cjs
 node scripts/build-academy.cjs
 node scripts/test-academy.cjs
+node scripts/build-funnel.cjs
+node scripts/test-funnel.cjs
 node scripts/build-studio.cjs
 node scripts/test-studio.cjs
 node scripts/seo.cjs
 node scripts/seo.cjs --check
 ```
 
-Les sept générateurs de contenu incorporent directement les métadonnées SEO.
+Les huit générateurs de contenu incorporent directement les métadonnées SEO.
 Le générateur du CV recrée les pages et fichiers texte, mais les PDF doivent
 être régénérés et vérifiés séparément lors d'une modification du CV.
 
@@ -54,6 +56,13 @@ Le générateur du CV recrée les pages et fichiers texte, mais les PDF doivent
 - Les pages d’accueil restent centrées sur le conseil. Le sélecteur ouvre [la galerie](portfolio-item.html) ou [sa version anglaise](portfolio-en.html).
 - Les textes, les visuels et les liens des dix projets se trouvent dans `data/studio.json`. La galerie conserve les liens vers les fiches sans JavaScript. Le mode plein écran est pilotable par les flèches du clavier, les miniatures et un balayage horizontal.
 - `js/feuillets.js` dessine les trois variantes de Feuillets en projetant les feuilles en 3D. La rotation s’arrête hors écran et ne démarre pas si la réduction des animations est activée.
+
+## Funnel Explorer
+
+- [Funnel Explorer](funnel.html) et [sa version anglaise](funnel-en.html) comparent les chiffres saisis, collés depuis Excel ou importés en CSV ou TSV. Une ligne correspond à un groupe agrégé. Les colonnes `spend` et `purchases` sont obligatoires pour les imports. Les autres en-têtes du modèle sont facultatifs.
+- `js/funnel-core.js` calcule le CPA, le ROAS et les taux entre les étapes communes. Une cellule vide indique une mesure absente. La décomposition logarithmique du CPA demande des volumes positifs, décroissants ou égaux, et une dépense positive. Les contributions s’additionnent à l’écart avant arrondi et ne permettent pas d’en identifier les causes.
+- Les données restent en mémoire et sont effacées en quittant la page. Les libellés choisis figurent dans la synthèse et l’export CSV déclenchés par le visiteur. Aucun exemple de campagne n’est préchargé.
+- Lancer `node scripts/test-funnel.cjs` pour contrôler les imports, les valeurs manquantes, les incohérences, l’additivité des contributions et l’inversion des deux groupes.
 
 ## PS Media Academy et PS Benchmarks
 

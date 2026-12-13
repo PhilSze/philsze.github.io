@@ -1,0 +1,146 @@
+/* Funnel Explorer uses the Media Lab header, forms and theme tokens. */
+.funnel {--series-b:#9b531c;--series-a:var(--teal);--gap:clamp(1.5rem,3.8vw,3.8rem)}
+[data-theme=dark] .funnel {--series-b:#f8bf82}
+.funnel .learn-intro {padding-block:2rem 1.65rem;gap:2.5rem}
+.funnel .learn-intro>div>p:last-child {max-width:45rem}
+.funnel .eyebrow a {text-decoration:none}
+.funnel .eyebrow a:hover {text-decoration:underline}
+.f-local {width:min(27%,18rem);flex:none;font-size:.86rem}
+.f-local b,.funnel main button,.funnel dialog button {display:inline-flex;align-items:center;justify-content:center;gap:.45rem}
+.f-local b {color:var(--teal);font-weight:600;margin-bottom:.3rem}
+.funnel .f-local p {font-size:.86rem;color:var(--muted)}
+.f-layout {display:grid;grid-template-columns:minmax(0,39%) minmax(0,1fr);gap:var(--gap);align-items:start;padding-top:1.75rem}
+.f-layout>* {min-width:0}
+.f-heading,.f-actions,.f-related {display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
+.funnel .f-heading h2 {font-size:clamp(1.56rem,2.4vw,2.08rem)}
+.f-help,.funnel dialog .f-help {font-size:.87rem;line-height:1.5;color:var(--muted);margin-top:.64rem}
+.f-grid {display:grid;grid-template-columns:minmax(0,1.12fr) repeat(2,minmax(0,1fr));align-items:center;gap:.46rem .6rem;margin-top:.7rem}
+.f-name {font-size:.9rem;line-height:1.32}
+.f-name small {font-size:.72rem;color:var(--muted)}
+.funnel #editor .f-grid input {margin:0;padding:.52rem .6rem;text-align:right;min-height:43px;letter-spacing:-.02em}
+.funnel #editor .f-grid input[id$="-label"] {font-size:.94rem;text-align:left;background:var(--surface)}
+.funnel #editor .f-grid input:focus {border-color:var(--teal)}
+.funnel #editor .f-grid input[aria-invalid=true] {border-color:var(--error-border);background:var(--error-bg)}
+.f-grid :is(.f-a,.f-b) {text-align:center;font:600 .92rem var(--mono)}
+.f-a {color:var(--series-a)}
+.f-b {color:var(--series-b)}
+:is(.f-legend,.f-grid) :is(.f-a,.f-b)::before {content:'';display:inline-block;width:.58rem;height:.58rem;background:currentColor;border-radius:50%;margin-right:.45rem}
+:is(.f-legend,.f-grid) .f-b::before {border-radius:.08rem}
+.f-grid input::placeholder {color:var(--muted);opacity:1}
+.f-grid #swap {justify-self:start}
+#sources {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:1rem}
+#sources label {font-size:.8rem;color:var(--muted)}
+.f-actions {margin-top:.65rem}
+.f-actions a {font-size:.84rem;color:var(--teal)}
+#jump-results {display:none}
+.funnel button:disabled {opacity:.55}
+#validation:not(:empty),#warnings:not(:empty) {padding:.69rem .9rem;margin-top:.65rem;background:var(--error-bg);color:var(--error-text);font-size:.85rem;border-radius:.54rem}
+#warnings:not(:empty) {background:var(--surface);color:var(--body-copy);border-left:3px solid var(--series-b)}
+#warnings p+p {margin-top:.3rem}
+
+.f-intro,.f-totals {background:var(--studio);color:#f7faf1;border-radius:1rem;padding:clamp(1.4rem,2.6vw,2.35rem)}
+.f-intro {display:flex;flex-direction:column;justify-content:space-between;min-height:33rem}
+.funnel .f-intro .eyebrow {color:var(--mint)}
+.funnel .f-intro h2 {font-size:clamp(1.8rem,3vw,2.7rem);margin:.55rem 0 0}
+.f-intro>svg {width:100%;max-width:30.5rem;margin:.9rem auto;display:block}
+.f-intro p:last-child {padding-top:1.15rem;border-top:1px solid #477169;color:#d0e4da;font-size:.93rem}
+.f-totals {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:1.4rem clamp(1rem,2vw,1.7rem);gap:1rem;font-size:.84rem}
+.f-totals>div {display:flex;align-items:start;flex-wrap:wrap;column-gap:.7rem;min-width:0;overflow-wrap:anywhere}
+.f-totals span {color:#dae7de}
+.f-totals strong {font:400 clamp(1.48rem,2.35vw,2.2rem)/1.14 Georgia,serif;letter-spacing:-.025em;margin:.48rem 0;width:100%}
+.f-totals small {color:var(--mint);font-size:.85rem}
+.f-totals strong i {font:550 .77rem var(--mono);letter-spacing:0;color:#d1dfd8;vertical-align:middle}
+.f-bar {margin-top:1.45rem}
+.f-modes {padding:3px;display:flex;gap:2px;background:var(--surface);border-radius:.65rem}
+.f-modes button {font-size:.86rem;padding:0 .82rem;min-height:38px;border-radius:.5rem}
+.f-modes button:hover {background:var(--hover)}
+.f-modes button[aria-pressed=true] {background:var(--card);color:var(--teal);font-weight:600;box-shadow:0 1px 5px var(--shadow)}
+.f-row,.f-part {display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr)) minmax(0,.84fr);gap:1rem;padding:.68rem 0;align-items:center;border-bottom:1px solid var(--line);font-size:.91rem;line-height:1.35;overflow-wrap:anywhere}
+.f-legend {font-size:.8rem;font-weight:600;color:var(--muted);margin-top:.55rem}
+.f-row>:not(:first-child) {text-align:right}
+.f-measure {font-weight:550}
+.f-change {color:var(--body-copy)}
+.f-rail {height:.38rem;background:var(--surface-divider);border-radius:.4rem;margin-top:.35rem}
+.f-rail i {height:100%;display:block;background:currentColor;border-radius:inherit}
+.f-driver {font-size:.875rem;line-height:1.55;margin-top:.7rem;font-weight:550;color:var(--green)}
+.f-gap {background:var(--surface);padding:1.4rem;margin:1.5rem 0 1rem;border-radius:.9rem}
+.funnel .f-gap h2 {font-size:clamp(1.4rem,2.15vw,1.85rem)}
+#delta {font-size:1.15rem;letter-spacing:-.025em;font-weight:600;overflow-wrap:anywhere}
+#bridge .f-help,#pairs .f-help {font-size:.79rem}
+.f-part {grid-template-columns:minmax(0,1.24fr) minmax(0,2fr) minmax(0,.9fr);border-bottom:0;font-size:.87rem;padding:.5rem 0}
+.f-part:first-of-type {margin-top:.65rem}
+.f-part b {text-align:right;font-weight:550}
+.f-axis {position:relative;height:.75rem}
+.f-axis::before {content:'';position:absolute;inset:-.5rem 50% -.5rem auto;border-left:1px solid var(--border-link)}
+.f-axis i {position:absolute;height:100%}
+.f-down {background:var(--series-a);right:50%;border-radius:.18rem 0 0 .18rem}
+.f-up {background:var(--series-b);left:50%;border-radius:0 .18rem .18rem 0}
+#feedback {font-size:.85rem;color:var(--teal);margin-top:.4rem}
+.f-related {margin:1.35rem 0 2.4rem;font-size:.91rem;color:var(--teal)}
+.funnel #importer {width:min(40rem,94vw)}
+.funnel #importer code {display:block;background:var(--surface);font-size:.85rem;overflow-wrap:anywhere;padding:.6rem;margin-top:.8rem;user-select:all}
+#close {font-size:1.7rem;width:42px}
+.funnel #file {padding:.4rem;font-size:.88rem}
+#file::file-selector-button {color:var(--ink);background:var(--surface);border:none;cursor:pointer;padding:.55rem;border-radius:.3rem}
+@media(min-width:901px) and (max-width:1090px){
+  .f-layout {grid-template-columns:40% minmax(0,1fr);gap:1.5rem}
+  .f-grid {gap:.4rem}
+  .f-name {font-size:.84rem}
+  .f-row,.f-part {gap:.55rem;font-size:.85rem}
+  .f-modes button {padding:0 .55rem}
+}
+@media(max-width:900px){
+  .f-layout {display:block;max-width:43rem;margin-inline:auto;padding-top:1.4rem}
+  #jump-results:not([hidden]) {display:inline-flex;min-height:44px;align-items:center}
+  #results {margin-top:1.1rem}
+  .funnel .learn-intro {gap:1.2rem;padding-block:1.65rem 1.35rem}
+  .f-local {width:32%}
+  .f-intro {min-height:unset}
+  .f-grid {row-gap:.36rem;margin-top:.45rem}
+}
+@media(max-width:620px){
+  .funnel .learn-intro {gap:.8rem;padding:1.25rem 0}
+  .funnel .learn-intro>div p:last-child {font-size:.92rem}
+  .f-local {width:100%;font-size:.78rem}
+  .f-local b {margin:0 .48rem 0 0;vertical-align:middle}
+  .funnel .f-local p {font-size:.77rem;display:inline}
+  .f-grid {column-gap:.38rem;grid-template-columns:minmax(0,1.13fr) repeat(2,minmax(0,1fr))}
+  .f-name {font-size:.82rem}
+  .f-name small {display:block}
+  .funnel #editor .f-grid input {padding-inline:.4rem}
+  .funnel #editor .f-grid input[id$="-label"] {font-size:1rem}
+  .funnel .f-heading h2 {font-size:1.65rem}
+  .funnel .f-heading .main-link {gap:.3rem;padding-inline:.63rem}
+  .f-help {font-size:.82rem}
+  .f-totals {grid-template-columns:100%;padding:.85rem 1rem;gap:0}
+  .f-totals>div {display:grid;grid-template-columns:1.15fr 1fr;gap:.1rem .5rem;align-items:center;padding:.5rem 0}
+  .f-totals>div+div {border-top:1px solid #477169}
+  .f-totals strong {font-size:1.4rem;margin:0;text-align:right}
+  .f-totals small {text-align:right}
+  .f-row {grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem .65rem;font-size:.86rem}
+  .f-row>:first-child {grid-column:1/-1;font-size:.78rem;color:var(--muted)}
+  .f-legend>:first-child {display:none}
+  .f-row>:nth-child(2) {text-align:left}
+  .f-row>:nth-child(3) {text-align:left}
+  .f-legend {margin-top:.3rem}
+  .f-gap,.f-intro {padding:1.05rem}
+  .f-part {grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.85fr);gap:.5rem;font-size:.78rem}
+  .f-gap .f-heading {gap:.35rem}
+  .funnel .f-gap h2 {font-size:1.38rem}
+  .f-modes button {flex:1}
+  .f-modes {width:100%}
+  .f-intro p:last-child,.f-related {font-size:.83rem}
+  .funnel .f-method {font-size:.88rem}
+}
+@media(max-width:374px){
+  .funnel .f-heading h2 {font-size:1.35rem}
+  .f-name {font-size:.77rem}
+  .funnel .f-heading .main-link {font-size:.8rem}
+  .funnel .f-heading .main-link svg {display:none}
+}
+@media print{
+  .funnel .site-header,.funnel button,.f-actions,.f-related,.f-local,.learn-foot,.f-modes,.funnel .learn-intro p:last-child {display:none!important}
+  .funnel .f-layout {display:block}
+  .funnel .f-totals,.funnel .f-totals :is(strong,i,span,small) {background:white;color:black}
+  .funnel .f-totals,.f-gap,.f-row {break-inside:avoid}
+}
