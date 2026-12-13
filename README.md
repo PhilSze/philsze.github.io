@@ -6,6 +6,7 @@ Site statique servi par GitHub Pages sur `https://philippeszelag.fr/`.
 
 - `index.html` / `en.html` : accueil et études de cas anonymisées.
 - `media-lab.html` / `media-lab-en.html` : neuf calculateurs média et Marketing Science, le planificateur, le tableau de bord et le jeu Campaign Simulator.
+- [PS Media Academy](media-academy.html) et [PS Benchmarks](benchmarks.html) proposent des exercices interactifs et un outil de comparaison en français et en anglais.
 - [PS Media Planner](media-planner.html) et [version anglaise](media-planner-en.html) permettent de préparer un plan média et de l’exporter en Excel et en PDF.
 - `campaign-monitor.html` / `campaign-monitor-en.html` : dashboard, import CSV local et données fictives. Aucune balise analytics sur ces pages.
 - [Campaign Simulator](campaign-simulator.html) et [version anglaise](campaign-simulator-en.html) proposent trois campagnes fictives et un bilan exportable en CSV.
@@ -30,13 +31,22 @@ node scripts/build-simulator.cjs
 node scripts/test-simulator.cjs
 node scripts/build-planner.cjs
 node scripts/test-planner.cjs
+node scripts/build-academy.cjs
+node scripts/test-academy.cjs
 node scripts/seo.cjs
 node scripts/seo.cjs --check
 ```
 
-Les cinq générateurs de contenu incorporent directement les métadonnées SEO.
+Les six générateurs de contenu incorporent directement les métadonnées SEO.
 Le générateur du CV recrée les pages et fichiers texte, mais les PDF doivent
 être régénérés et vérifiés séparément lors d'une modification du CV.
+
+## PS Media Academy et PS Benchmarks
+
+- `data/academy.cjs` contient sept leçons bilingues. Les identifiants des exercices validés sont partagés entre les langues dans `localStorage` sous la clé `ps.academy.v1`.
+- `js/academy-core.js` regroupe les simulations, les huit définitions de KPI, les quartiles par interpolation linéaire et le jeu fictif en indices base 100. Les exemples ne constituent pas des références de marché.
+- La comparaison accepte une colonne de 4 à 50 000 nombres ou un CSV au format du Campaign Monitor. Les calculs donnent un poids égal à chaque ligne exploitable. Les données restent en mémoire sur la page, sans stockage persistant ni télémétrie.
+- Reconstruire les quatre pages et le sitemap après modification des leçons. Les tests vérifient les simulations, les seuils, les imports et les liens vers les calculateurs.
 
 ## PS Media Planner
 

@@ -18,6 +18,7 @@ const PROJECTS = [
 ];
 const PAIRS = [
   ["index.html", "en.html"], ["media-lab.html", "media-lab-en.html"],
+  ["media-academy.html","media-academy-en.html"], ["benchmarks.html","benchmarks-en.html"],
   ["media-planner.html","media-planner-en.html"],
   ["campaign-simulator.html", "campaign-simulator-en.html"],
   ["campaign-monitor.html", "campaign-monitor-en.html"], ["insights.html", "insights-en.html"],
@@ -32,6 +33,8 @@ const LAB_TOOLS = [
 const PROFILE = new Set(["index.html","en.html","parcours.html","career.html","cv.html","resume.html"]);
 const LAB = new Set(["media-lab.html","media-lab-en.html"]);
 const SIM = new Set(["campaign-simulator.html","campaign-simulator-en.html"]);
+const ACADEMY = new Set(["media-academy.html","media-academy-en.html"]);
+const BENCH = new Set(["benchmarks.html","benchmarks-en.html"]);
 const PLANNER = new Set(["media-planner.html","media-planner-en.html"]);
 const MONITOR = new Set(["campaign-monitor.html","campaign-monitor-en.html"]);
 const COLLECTIONS = new Set(["portfolio-item.html","portfolio-en.html","portfolio-item_football_live_articles.html","insights.html","insights-en.html",...LAB]);
@@ -138,6 +141,10 @@ function toolList(html,path,lang) {
     if(!heading)throw Error("Missing Media Lab tool heading: "+path+"#"+id);
     return {"@type":"ListItem",position:i+1,item:{"@type":"WebApplication","@id":url+"#"+id,name:heading,url:url+"#"+id,inLanguage:lang,isAccessibleForFree:true,applicationCategory:"BusinessApplication",creator:{"@id":AUTHOR}}};
   });
+  const course=canonical(lang==="en"?"media-academy-en.html":"media-academy.html");
+  const bench=canonical(lang==="en"?"benchmarks-en.html":"benchmarks.html");
+  items.push({"@type":"ListItem",position:items.length+1,item:{"@id":course+"#course","@type":"LearningResource",name:"PS Media Academy",url:course,inLanguage:lang,isAccessibleForFree:true,creator:{"@id":AUTHOR}}});
+  items.push({"@type":"ListItem",position:items.length+1,item:{"@id":bench+"#application","@type":"WebApplication",name:"PS Benchmarks",url:bench,inLanguage:lang,isAccessibleForFree:true,applicationCategory:"BusinessApplication",creator:{"@id":AUTHOR}}});
   const planner=canonical(lang==="en"?"media-planner-en.html":"media-planner.html");
   items.push({"@type":"ListItem",position:items.length+1,item:{"@id":planner+"#application","@type":"WebApplication",name:"PS Media Planner",url:planner,inLanguage:lang,isAccessibleForFree:true,applicationCategory:"BusinessApplication",creator:{"@id":AUTHOR}}});
   const monitor=lang==="en"?"campaign-monitor-en.html":"campaign-monitor.html";
@@ -161,8 +168,14 @@ function graphFor(html,path,info,records) {
     const app={"@type":"WebApplication","@id":url+"#application",name:"Campaign Simulator",url,description,image,inLanguage:lang,isAccessibleForFree:true,applicationCategory:"GameApplication",browserRequirements:"Requires JavaScript",creator:{"@id":AUTHOR}};
     entities.push(app);page.mainEntity={"@id":app["@id"]};
   }
-  if(MONITOR.has(path)||PLANNER.has(path)){
-    const app={"@type":"WebApplication","@id":url+"#application",name:PLANNER.has(path)?"PS Media Planner":"Campaign Performance Monitor",url,description,inLanguage:lang,isAccessibleForFree:true,applicationCategory:"BusinessApplication",browserRequirements:"Requires JavaScript",creator:{"@id":AUTHOR}};
+  if(ACADEMY.has(path)){
+    const lessons=require("../data/academy.cjs")(lang==="en");
+    const hasPart=lessons.map(({id,title})=>({"@type":"LearningResource",url:url+"#"+id,name:title,inLanguage:lang,learningResourceType:lang==="en"?"Interactive lesson":"Leçon interactive"}));
+    const course={"@type":"LearningResource","@id":url+"#course",name:"PS Media Academy",url,description,inLanguage:lang,isAccessibleForFree:true,hasPart,creator:{"@id":AUTHOR}};
+    entities.push(course);page.mainEntity={"@id":course["@id"]};
+  }
+  if(MONITOR.has(path)||PLANNER.has(path)||BENCH.has(path)){
+    const app={"@type":"WebApplication","@id":url+"#application",name:BENCH.has(path)?"PS Benchmarks":PLANNER.has(path)?"PS Media Planner":"Campaign Performance Monitor",url,description,inLanguage:lang,isAccessibleForFree:true,applicationCategory:"BusinessApplication",browserRequirements:"Requires JavaScript",creator:{"@id":AUTHOR}};
     entities.push(app);page.mainEntity={"@id":app["@id"]};
   }
   if(LAB.has(path)){
@@ -237,9 +250,11 @@ function audit(pages,records,sitemap) {
       check(graph.some(n=>n["@id"]===AUTHOR&&n["@type"]==="Person"&&n.name==="Philippe Szelag"),"Missing identity: "+path);
       if(isArticle(path)){const record=articleRecord(html,path,records),article=graph.find(n=>n["@type"]==="Article");check(article?.headline===record.title&&article.datePublished===record.date&&article.isBasedOn===record.source,"Incorrect archive metadata: "+path);}
       if(SIM.has(path))check(graph.some(n=>n.applicationCategory==="GameApplication"&&n.url===url),"Missing simulator: "+path);
+      if(ACADEMY.has(path))check(graph.some(n=>n.name==="PS Media Academy"&&n.hasPart?.length===7&&n.hasPart.every(x=>html.includes('id="'+x.url.split("#")[1]+'"'))),"Missing lessons: "+path);
+      if(BENCH.has(path))check(graph.some(n=>n.name==="PS Benchmarks"&&n["@type"]==="WebApplication"&&n.url===url),"Missing benchmarks: "+path);
       if(PLANNER.has(path))check(graph.some(n=>n.name==="PS Media Planner"&&n["@type"]==="WebApplication"&&n.url===url),"Missing planner: "+path);
       if(MONITOR.has(path))check(graph.some(n=>n["@type"]==="WebApplication"&&n.isAccessibleForFree),"Missing WebApplication: "+path);
-      if(LAB.has(path))check(graph.find(n=>n["@type"]==="ItemList")?.itemListElement.length===LAB_TOOLS.length+3,"Missing Media Lab tools: "+path);
+      if(LAB.has(path))check(graph.find(n=>n["@type"]==="ItemList")?.itemListElement.length===LAB_TOOLS.length+5,"Missing Media Lab tools: "+path);
       const crumbs=graph.find(n=>n["@type"]==="BreadcrumbList");
       if(crumbs)check(crumbs.itemListElement.every((x,i)=>x.position===i+1&&x.item.startsWith(SITE)),"Breadcrumb: "+path);
     }
