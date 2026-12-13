@@ -43,6 +43,12 @@ Les sept générateurs de contenu incorporent directement les métadonnées SEO.
 Le générateur du CV recrée les pages et fichiers texte, mais les PDF doivent
 être régénérés et vérifiés séparément lors d'une modification du CV.
 
+## Études de cas
+
+- Modifier les articles de la section `#travail` dans les deux pages d’accueil. Conserver les mêmes identifiants dans les deux langues pour préserver les liens partagés.
+- Les fiches et [la vue d’ensemble](https://philippeszelag.fr/#missions-index) reprennent les mêmes textes avec `js/missions.js`. Sans JavaScript, les articles et leurs détails restent accessibles.
+- Présenter uniquement des missions documentées et anonymisées. Les scénarios de simulation restent dans le Media Lab. Aucune donnée client, grille tarifaire ou performance chiffrée confidentielle ne doit figurer dans le dépôt.
+
 ## Portfolio créatif
 
 - Les pages d’accueil restent centrées sur le conseil. Le sélecteur ouvre [la galerie](portfolio-item.html) ou [sa version anglaise](portfolio-en.html).
