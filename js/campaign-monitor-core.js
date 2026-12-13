@@ -31,7 +31,7 @@ window.PSMonitorCore = (function createCore(){
   if(cell!==""||row.length||state===2)pushRow();
   return rows;
  }
- function parseCsv(input){
+ function parseCsv(input,bench=false){
   if(typeof input!=="string"||input.length>5*1024*1024)error("limit");
   input=input.replace(/^\uFEFF/,"");
   let table=null,header=null,parseFailure=null;
@@ -39,20 +39,24 @@ window.PSMonitorCore = (function createCore(){
    try{
     const rows=splitCsv(input,delim);if(!rows.length)continue;
     const h=rows[0].map(x=>x.trim().toLowerCase());
-    if(columns.slice(0,9).every(x=>h.includes(x))){table=rows;header=h;break;}
+    if(bench)for(let i=0;i<h.length;i++)h[i]=({optimisation:'optimization',campaign_id:'campaign',campagne:'campaign',plateforme:'platform',objectif:'objective'})[h[i]]||h[i];
+    if(columns.slice(0,9).every(x=>h.includes(x))||(bench&&["platform","objective","spend","impressions"].every(x=>h.includes(x)))){table=rows;header=h;break;}
    }catch(e){parseFailure=e;}
   }
   if(!table){if(parseFailure&&parseFailure.code==="limit")throw parseFailure;error("header");}
   if(new Set(header).size!==header.length)error("header");
   if(table.length<2)error("empty");
   const index=new Map(header.map((h,i)=>[h,i]));
+  const labels=bench?[...dims,"campaign","optimization","format","placement"].filter(k=>index.has(k)&&table.slice(1).some(row=>row[index.get(k)]?.trim())):dims;
+  if(bench&&(!labels.includes("platform")||!labels.includes("objective")))error("label");
+  const dated=!bench||(index.has("date")&&table.slice(1).some(row=>row[index.get("date")]?.trim()));
   const seen=new Set(),out=[];
   for(let i=1;i<table.length;i++){
    const row=table[i],line=i+1;if(row.length!==header.length)error("columns",line);
    const get=k=>index.has(k)?row[index.get(k)].trim():"";
-   const date=get("date");if(!Number.isFinite(dateMs(date)))error("date",line,"date");
+   const date=get("date");if(dated&&!Number.isFinite(dateMs(date)))error("date",line,"date");
    const obj={date};
-   for(const key of dims){const val=get(key);if(!val||val.length>150||/[\u0000-\u001f\u007f]/.test(val)||/^(total|grand total|total général)$/i.test(val))error("label",line,key);obj[key]=val;}
+   for(const key of labels){const val=get(key);if(!val||val.length>150||/[\u0000-\u001f\u007f]/.test(val)||/^(total|grand total|total général)$/i.test(val))error("label",line,key);obj[key]=val;}
    for(const key of [...planKeys,...actualKeys]){
     const raw=get(key).replace(/[\u00A0\u202F ]/g,"");
     if(raw===""){obj[key]=null;continue;}
@@ -64,9 +68,12 @@ window.PSMonitorCore = (function createCore(){
    const actual=actualKeys.some(k=>obj[k]!==null);
    if(actual&&(obj.spend===null||obj.impressions===null))error("actual",line);
    if(!actual&&planKeys.every(k=>obj[k]===null))error("emptyrow",line);
-   const key=JSON.stringify([date,...dims.map(k=>obj[k])]);if(seen.has(key))error("duplicate",line);seen.add(key);
+   if(bench&&!actual)continue;
+   const key=JSON.stringify([date,...labels.map(k=>obj[k])]);if(dated&&(!bench||labels.includes('campaign')||dims.every(k=>labels.includes(k)))&&seen.has(key))error("duplicate",line);seen.add(key);
    out.push(obj);
   }
+  if(bench&&!out.length)error("empty");
+  if(!dated)return out;
   const dates=out.map(r=>r.date).sort();if(days(dates[0],dates[dates.length-1])>3660)error("range");
   return out.sort((a,b)=>a.date.localeCompare(b.date));
  }

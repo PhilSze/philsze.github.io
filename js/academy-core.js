@@ -56,16 +56,36 @@
       return x;
     });
   }
-  // 3 objectives × 3 placements × 12 examples, in an arbitrary index.
+  // A cohort is always derived from labels in the file, never from ad names.
+  const dimensions=['platform','objective','optimization','format','placement'];
+  function cohorts(rows,key){
+    const byGroup=new Map(),[a,b,m]=metrics[key];
+    for(const row of rows){
+      const labels=dimensions.map(k=>row[k]||'');
+      const id=JSON.stringify(labels);
+      if(!byGroup.has(id))byGroup.set(id,{id,labels,units:new Map()});
+      const g=byGroup.get(id),unit=row.campaign||row;
+      if(!g.units.has(unit))g.units.set(unit,{x:0,y:0,valid:true});
+      const u=g.units.get(unit);
+      if(!Number.isFinite(row[a])||!Number.isFinite(row[b]))u.valid=false;
+      else{u.x+=row[a];u.y+=row[b];}
+    }
+    return [...byGroup.values()].map(({id,labels,units})=>{
+      const values=[...units.values()].map(u=>u.valid&&u.y>0?u.x*m/u.y:null);
+      const summary=stats(values);
+      return {id,labels,total:units.size,n:summary?.n||0,summary:summary?.n>=4?summary:null};
+    }).sort((a,b)=>b.n-a.n||a.id.localeCompare(b.id));
+  }
+
+  // Anonymous teaching indices with no implied taxonomy.
   // An index of 100 is the hypothetical target for a given observation.
   function demo(){
     let seed=217;
     function draw(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
-    return Array.from({length:108},(_,i)=>{
-      const objective=Math.floor(i/36),platform=Math.floor(i/12)%3;
+    return Array.from({length:108},()=>{
       const scores=Object.fromEntries(Object.keys(metrics).map(k=>[k,Math.round(100+36*(draw()+draw()+draw()-1.5))]));
-      return {objective,platform,scores};
+      return {scores};
     });
   }
-  return {simulate,stats,metrics,metricValue,parseNumber,parseColumn,demo};
+  return {simulate,stats,metrics,dimensions,cohorts,metricValue,parseNumber,parseColumn,demo};
 });

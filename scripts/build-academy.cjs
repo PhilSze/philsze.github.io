@@ -25,8 +25,8 @@ for(const en of [false,true]){
   <meta name="description" content="${esc(description)}">
   <link rel="icon" href="img/favicon.svg?v=ps-2026" type="image/svg+xml">
   <link rel="stylesheet" href="css/home.css">
-  <link rel="stylesheet" href="css/academy.css?v=1">
-  ${['academy-core',...scripts].map(s=>'<script defer src="js/'+s+'.js?v=1"></script>').join('\n  ')}
+  <link rel="stylesheet" href="css/academy.css?v=2">
+  ${['academy-core',...scripts].map(s=>'<script defer src="js/'+s+'.js?v=2"></script>').join('\n  ')}
 </head>
 <body class="learn ${isCourse?'course':'bench'}">
   <a class="skip-link" href="#content">${t('Aller au contenu','Skip to content')}</a>
@@ -116,9 +116,9 @@ for(const en of [false,true]){
     t('Explorez huit indicateurs média, comparez une valeur à la médiane et aux quartiles de vos données, ou entraînez-vous sur des indices fictifs.',
       'Explore eight media metrics and compare results with the median and quartiles of your own data or practise with fictional indices.'),
     `<div class="learn-intro"><div>
-      <p class="eyebrow"><i></i> PS Media Lab &nbsp; / &nbsp; ${t('Bibliothèque','Library')}</p>
+      <p class="eyebrow"><i></i> PS Media Lab &nbsp; / &nbsp; ${t('Références internes','Internal benchmarks')}</p>
       <h1>Bench<em>marks.</em></h1>
-      <p>${t('Situez une performance par rapport à des campagnes comparables.','See how one result compares with a set of similar campaigns.')}</p></div>
+      <p>${t('Comparez vos campagnes par plateforme, objectif, optimisation, format et placement.','Compare your campaigns by platform, objective, optimisation, format and placement.')}</p></div>
       <div class="actions"><button class="main-link" id="import">${t('Utiliser mes données','Use my data')} ↗</button></div>
     </div>`,
     `<section class="data-note"><div><strong id="source-name">${t('Exemple fictif · Base 100','Fictional example · Base 100')}</strong><p id="provenance"></p></div>
@@ -130,10 +130,10 @@ for(const en of [false,true]){
       </aside>
       <div class="reading">
         <h2 id="metric-name"></h2><p class="lead" id="definition"></p>
-        <div id="filters"></div><div class="benchmark-body"></div>
+        <div id="filters"></div><div id="cohorts"></div><div class="benchmark-body" tabindex="-1"></div>
         <details id="method"><summary>${t('Comment lire les chiffres ?','How to read the chart')}</summary>
-          <p>${t('La médiane partage la série triée en deux. Les premier et troisième quartiles (Q1 et Q3) délimitent la moitié centrale. On interpole entre les observations voisines à la position (n − 1) × p, en partant de zéro. Chaque ligne a le même poids.',
-            'The median splits the ordered series in half. The first and third quartiles (Q1 and Q3) bound the middle half. Values are interpolated between observations at zero-based position (n − 1) × p. Each row has equal weight.')}</p>
+          <p>${t('La médiane partage la série triée en deux. Les premier et troisième quartiles (Q1 et Q3) délimitent la moitié centrale. On interpole entre les observations voisines à la position (n − 1) × p, en partant de zéro. Chaque observation a le même poids. Pour un CSV avec identifiants de campagne, une observation correspond à une campagne dans son groupe. Une campagne dont le KPI est incomplet ou dont le dénominateur total est nul est exclue pour cet indicateur.',
+            'The median splits the ordered series in half. The first and third quartiles (Q1 and Q3) bound the middle half. Values are interpolated between observations at zero-based position (n − 1) × p. Each observation carries equal weight. For a CSV with campaign IDs, an observation is one campaign in its group. An incomplete metric or zero total denominator excludes the campaign from that metric.')}</p>
           <p>${t('Comparez des périodes, audiences, objectifs et définitions identiques. Une médiane de taux par ligne peut différer du taux global pondéré par le volume. Les calculs gardent les décimales jusqu’à l’affichage.',
             'Compare matching periods, audiences, goals and definitions. The median of row-level rates may differ from a volume-weighted overall rate. Values are rounded only for display.')}</p>
           <p>${t('Après import, les données restent en mémoire sur cette page. Changer de page ou la recharger efface les données. Le site ne les envoie à aucun serveur.',
@@ -145,15 +145,17 @@ for(const en of [false,true]){
     <dialog aria-labelledby="import-title">
       <h2 id="import-title">${t('Mes références','My own benchmarks')}</h2>
       <p>${t('Les valeurs restent dans la mémoire de cette page. La navigation et le rechargement effacent les données importées.','Values stay in memory on this page. Navigating away or reloading clears imported data.')}</p>
-      <div class="mode"><button data-mode="paste">${t('Coller une colonne','Paste a column')}</button><button data-mode="csv">CSV · Campaign Monitor</button></div>
+      <div class="mode"><button data-mode="csv">${t('Importer un CSV','Import CSV')}</button><button data-mode="paste">${t('Coller une colonne','Paste a column')}</button></div>
       <div id="column"><label>${t('Indicateur','Metric')}<select id="column-metric"></select></label>
         <label id="column-label" for="values"></label><textarea autocomplete="off" id="values" rows="5" spellcheck="false"></textarea>
         <p>${t('De 4 à 50 000 valeurs, une par ligne, sans en-tête. Les tabulations et points-virgules sont aussi acceptés.','Enter 4 to 50,000 values, one per line without a header. Tabs and semicolons are also accepted.')}</p>
       </div>
       <div id="file-panel" hidden>
-        <label>${t('CSV du Campaign Monitor · 5 Mo max.','Campaign Monitor CSV · up to 5 MB')}<input type="file" id="file" accept=".csv,text/csv"></label>
-        <p>${t('Chaque ligne datée vaut une observation. Seules les lignes avec données réalisées, numérateur renseigné et dénominateur positif entrent dans le calcul.','Each dated row counts as one observation. Only rows with actuals, a known numerator and a positive denominator are included.')}</p>
-        <a href="${path('campaign-monitor')}" target="_blank" rel="noopener">${t('Consulter le format du CSV','View CSV format')} ↗</a>
+        <label>${t('Fichier CSV · 5 Mo max.','CSV file · up to 5 MB')}<input type="file" id="file" accept=".csv,text/csv"></label>
+        <a download href="downloads/benchmarks.csv">${t('Télécharger le modèle CSV vierge','Download the blank CSV template')} ↓</a>
+        <p>${t('Renseignez platform, objective, spend et impressions, puis les volumes utiles au KPI. Les noms de colonnes figurent dans le modèle.','Fill in platform, objective, spend and impressions plus the counts needed for your metric. Use the template headers.')}</p>
+        <p>${t('Utilisez un identifiant anonyme stable dans campaign. Indiquez vos propres libellés dans optimization, format et placement. Laissez les colonnes inconnues entièrement vides.','Use a stable anonymous ID in campaign. Add your own labels in optimization, format and placement. Leave unknown columns entirely blank.')}</p>
+        <p>${t('Prévoyez au moins 4 campagnes comparables par groupe. Sans identifiant, chaque ligne compte une fois. Le CSV du Campaign Monitor reste accepté.','Use at least 4 comparable campaigns per group. Without IDs, each row counts once. Campaign Monitor CSVs are also supported.')}</p>
       </div>
       <p id="error" role="alert"></p>
       <div class="actions"><button id="cancel" class="outline">${t('Annuler','Cancel')}</button><button class="main-link" id="apply">${t('Comparer','Compare')}</button></div>

@@ -33,19 +33,28 @@ node scripts/build-planner.cjs
 node scripts/test-planner.cjs
 node scripts/build-academy.cjs
 node scripts/test-academy.cjs
+node scripts/build-studio.cjs
+node scripts/test-studio.cjs
 node scripts/seo.cjs
 node scripts/seo.cjs --check
 ```
 
-Les six générateurs de contenu incorporent directement les métadonnées SEO.
+Les sept générateurs de contenu incorporent directement les métadonnées SEO.
 Le générateur du CV recrée les pages et fichiers texte, mais les PDF doivent
 être régénérés et vérifiés séparément lors d'une modification du CV.
+
+## Portfolio créatif
+
+- Les pages d’accueil restent centrées sur le conseil. Le sélecteur ouvre [la galerie](portfolio-item.html) ou [sa version anglaise](portfolio-en.html).
+- Les textes, les visuels et les liens des dix projets se trouvent dans `data/studio.json`. La galerie conserve les liens vers les fiches sans JavaScript. Le mode plein écran est pilotable par les flèches du clavier, les miniatures et un balayage horizontal.
+- `js/feuillets.js` dessine les trois variantes de Feuillets en projetant les feuilles en 3D. La rotation s’arrête hors écran et ne démarre pas si la réduction des animations est activée.
 
 ## PS Media Academy et PS Benchmarks
 
 - `data/academy.cjs` contient sept leçons bilingues. Les identifiants des exercices validés sont partagés entre les langues dans `localStorage` sous la clé `ps.academy.v1`.
 - `js/academy-core.js` regroupe les simulations, les huit définitions de KPI, les quartiles par interpolation linéaire et le jeu fictif en indices base 100. Les exemples ne constituent pas des références de marché.
-- La comparaison accepte une colonne de 4 à 50 000 nombres ou un CSV au format du Campaign Monitor. Les calculs donnent un poids égal à chaque ligne exploitable. Les données restent en mémoire sur la page, sans stockage persistant ni télémétrie.
+- La comparaison accepte une colonne de 4 à 50 000 nombres, le CSV du Campaign Monitor ou le [modèle vierge](downloads/benchmarks.csv). Compléter `platform`, `objective`, `spend`, `impressions` et les volumes utiles au KPI. Utiliser une même devise, une même période d’analyse et des définitions de conversion comparables.
+- Chaque combinaison renseignée de plateforme, objectif, optimisation (`optimization`), format et placement forme un groupe. Les colonnes facultatives entièrement vides sont ignorées. Avec un identifiant `campaign`, les volumes sont additionnés par campagne dans le groupe avant le calcul des ratios. Sans cet identifiant, une ligne représente une observation. Quatre observations exploitables sont nécessaires pour afficher les quartiles. Les données restent en mémoire sur la page, sans stockage persistant ni télémétrie.
 - Reconstruire les quatre pages et le sitemap après modification des leçons. Les tests vérifient les simulations, les seuils, les imports et les liens vers les calculateurs.
 
 ## PS Media Planner

@@ -80,3 +80,25 @@ assert.deepEqual(Object.keys(C.metrics).map(k=>C.metricValue(actual,k)),[2,30,10
 for(const metric of Object.keys(C.metrics))assert.equal(C.metricValue(planned,metric),null);
 assert.throws(()=>parseCsv('a,b,c\n1,2,3'));
 console.log('Academy & Benchmarks OK · 2 languages · 7 models · 8 metrics · quartiles and import validation');
+
+// Several rows from one campaign form one observation within each combination.
+const benchHead='campaign;platform;objective;optimization;format;placement;spend;impressions;clicks';
+const lines=['A;P;O;X;F;L;4;100;10','A;P;O;X;F;L;9;900;0','B;P;O;X;F;L;8;100;2','C;P;O;X;F;L;2;100;3','D;P;O;X;F;L;6;100;4'];
+const varied=['P','O','X','F','L'].map(label=>lines[0].replace(';'+label+';',';other;'));
+const testCsv=[benchHead,...lines,...varied].join('\n');
+const parsed=parseCsv(testCsv,true);
+const groups=C.cohorts(parsed,'ctr');
+assert.equal(groups.length,6);
+assert.equal(groups[0].total,4);
+assert.deepEqual(groups[0].summary.values,[1,2,3,4]);
+assert.equal(groups[0].summary.median,2.5);
+assert.ok(groups.slice(1).every(g=>g.n===1&&!g.summary));
+assert.equal(C.cohorts(parsed,'roas')[0].summary,null);
+assert.equal(C.cohorts(parseCsv(csv,true),'ctr')[0].total,1);
+assert.throws(()=>parseCsv(testCsv));
+assert.throws(()=>parseCsv(testCsv.replace(';X;',';;'),true),/label/);
+assert.equal(parseCsv(testCsv.replace('optimization','optimisation').replaceAll(';',','),true)[0].optimization,'X');
+const blank=fs.readFileSync('downloads/benchmarks.csv','utf8');
+assert.throws(()=>parseCsv(blank,true),/empty/);
+assert.equal(parseCsv(blank+'A;P;O;;;;12;100;;;;;;;;;\n',true)[0].campaign,'A');
+console.log('Campaign aggregation, missing values, 5 grouping dimensions and CSV compatibility OK');

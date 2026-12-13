@@ -207,3 +207,22 @@
 }
 @media(prefers-reduced-motion:no-preference){.rail i,.partition i,.band{transition:width .14s ease-out,left .14s ease-out}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Benchmarks are compared only inside like-for-like CSV groups. */
+#cohorts:not(:empty){margin-bottom:1.15rem}
+#cohorts p{font-size:.87rem;color:var(--muted)}
+.cohort-grid{border-block:1px solid var(--line);margin:.7rem 0;max-height:21rem;overflow:auto}
+.learn .cohort-grid>:not(.under){display:grid;width:100%;grid-template-columns:2.6fr .65fr repeat(3,1fr);align-items:center;text-align:right;font-size:.86rem;gap:.55rem;padding:.68rem .55rem;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+.learn .cohort-grid>:first-child{position:sticky;top:0;background:var(--paper);font-size:.8rem;color:var(--muted)}
+.cohort-grid>button:hover,.cohort-grid>button[aria-pressed=true]{background:var(--tint)}
+.cohort-grid>button[aria-pressed=true]{color:var(--teal);font-weight:600;box-shadow:inset 3px 0 var(--teal)}
+.cohort-grid>button:focus-visible{outline-offset:-3px}
+.cohort-grid span:first-child{text-align:left}
+.cohort-grid span:nth-child(4){font-weight:650}
+.cohort-name{margin:0 0 .72rem;overflow-wrap:anywhere;font-weight:600}
+.benchmark-body{scroll-margin:1rem}
+@media(max-width:680px){
+ .learn .cohort-grid>:not(.under){grid-template-columns:repeat(4,1fr);gap:.4rem;font-size:.8rem}
+ .cohort-grid span:first-child{grid-column:1/-1}
+ .cohort-grid span:nth-child(2){text-align:left}
+}

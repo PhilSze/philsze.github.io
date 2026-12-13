@@ -168,6 +168,14 @@ function graphFor(html,path,info,records) {
     const app={"@type":"WebApplication","@id":url+"#application",name:"Campaign Simulator",url,description,image,inLanguage:lang,isAccessibleForFree:true,applicationCategory:"GameApplication",browserRequirements:"Requires JavaScript",creator:{"@id":AUTHOR}};
     entities.push(app);page.mainEntity={"@id":app["@id"]};
   }
+  if(path==="portfolio-item.html"||path==="portfolio-en.html"){
+    const items=require("../data/studio.json").map((project,i)=>{
+      const work=project[lang];
+      return {"@type":"ListItem",position:i+1,name:work.title,url:canonical(work.href)};
+    });
+    const list={"@type":"ItemList","@id":url+"#galerie",numberOfItems:items.length,itemListElement:items};
+    entities.push(list);page.mainEntity={"@id":list["@id"]};
+  }
   if(ACADEMY.has(path)){
     const lessons=require("../data/academy.cjs")(lang==="en");
     const hasPart=lessons.map(({id,title})=>({"@type":"LearningResource",url:url+"#"+id,name:title,inLanguage:lang,learningResourceType:lang==="en"?"Interactive lesson":"Leçon interactive"}));

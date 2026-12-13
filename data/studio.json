@@ -1,0 +1,202 @@
+[
+  {
+    "id": "invention_mag",
+    "image": "img/portfolio-01.jpg",
+    "group": "design",
+    "tracking": "Évolution graphique d’Invention Magazine",
+    "fr": {
+      "href": "portfolio-item_invention_mag.html",
+      "alt": "Couverture et proposition de maquette pour Invention Magazine",
+      "tag": "Édition / Direction graphique",
+      "title": "Moderniser une maquette",
+      "note": "Pour Invention Magazine, j’ai détouré les flèches de la Sagrada Familia afin qu’elles viennent s’inscrire dans le titre de la revue."
+    },
+    "en": {
+      "href": "portfolio-item_invention_mag-en.html",
+      "alt": "Cover and proposed layout for Invention Magazine",
+      "tag": "Publishing / Art direction",
+      "title": "Modernising a magazine layout",
+      "note": "For Invention Magazine, I cut around the spires of the Sagrada Família so they could overlap the magazine’s masthead."
+    }
+  },
+  {
+    "id": "invention_mag_gaudi_color",
+    "image": "img/portfolio-02.jpg",
+    "group": "illustration",
+    "tracking": "Mettre la culture en couleur : Antoni Gaudí",
+    "fr": {
+      "href": "portfolio-item_invention_mag_gaudi_color.html",
+      "alt": "Portrait colorisé d’Antoni Gaudí",
+      "tag": "Illustration / Colorisation",
+      "title": "Mettre Gaudí en couleur",
+      "note": "Pour accompagner un reportage sur la Sagrada Familia, j’ai redonné des couleurs à l’un des rares portraits de son architecte."
+    },
+    "en": {
+      "href": "portfolio-item_invention_mag_gaudi_color-en.html",
+      "alt": "Colourised portrait of Antoni Gaudí",
+      "tag": "Illustration / Colourisation",
+      "title": "Bringing Gaudí into colour",
+      "note": "To accompany a feature on the Sagrada Família, I colourised one of the few surviving portraits of its architect."
+    }
+  },
+  {
+    "id": "football_live_rs",
+    "image": "img/portfolio-03.jpg",
+    "group": "design",
+    "tracking": "Publication sur les réseaux sociaux de Football Live",
+    "fr": {
+      "href": "portfolio-item_football_live_rs.html",
+      "alt": "Création pour les réseaux sociaux de Football Live",
+      "tag": "Contenu / Réseaux sociaux",
+      "title": "Donner vie à l’actualité",
+      "note": "Un joueur en mouvement, les couleurs de son club et la signature Football Live. J’ai décliné ce principe en modèles pour les réseaux sociaux."
+    },
+    "en": {
+      "href": "portfolio-item_football_live_rs-en.html",
+      "alt": "Football Live social media creative",
+      "tag": "Content / Social media",
+      "title": "Bringing news to life",
+      "note": "A player in motion, the club colours and the Football Live logo. I turned this approach into a series of social templates."
+    }
+  },
+  {
+    "id": "football_live_article_intro",
+    "image": "img/portfolio-04.jpg",
+    "group": "design",
+    "tracking": "Illustration introductive pour Football Live",
+    "fr": {
+      "href": "portfolio-item_football_live_article_intro.html",
+      "alt": "Illustration introductive pour un article de Football Live",
+      "tag": "Contenu / Illustration",
+      "title": "Poser l’atmosphère d’un article",
+      "note": "Pour Football Live, j’ai associé le geste du joueur aux couleurs de son club dès l’image d’ouverture de l’article."
+    },
+    "en": {
+      "href": "portfolio-item_football_live_article_intro-en.html",
+      "alt": "Introductory illustration for a Football Live article",
+      "tag": "Content / Illustration",
+      "title": "Setting the scene for an article",
+      "note": "For Football Live, I paired a player’s gesture with his club colours in the opening image of each story."
+    }
+  },
+  {
+    "id": "vendee_globe",
+    "image": "img/portfolio-05.jpg",
+    "group": "writing",
+    "tracking": "Interview de Charlie Dalin, skipper du Vendée Globe",
+    "fr": {
+      "href": "portfolio-item_vendee_globe.html",
+      "alt": "Visuel de l’interview de Charlie Dalin, skipper du Vendée Globe",
+      "tag": "Rédaction / Interview",
+      "title": "Rencontrer Charlie Dalin",
+      "note": "Premier à franchir la ligne d’arrivée du Vendée Globe pour sa première participation, Charlie Dalin m’a parlé de la course et de son métier d’ingénieur naval."
+    },
+    "en": {
+      "href": "portfolio-item_vendee_globe-en.html",
+      "alt": "Visual for the interview with Vendée Globe skipper Charlie Dalin",
+      "tag": "Writing / Interview",
+      "title": "Meeting Charlie Dalin",
+      "note": "Charlie Dalin was first across the line on his Vendée Globe debut. I spoke to him about the race and his work as a naval engineer."
+    }
+  },
+  {
+    "id": "invention_mag_esport",
+    "image": "img/portfolio-06.jpg",
+    "group": "writing",
+    "tracking": "Interroger un joueur d’esport : interview",
+    "fr": {
+      "href": "portfolio-item_invention_mag_esport.html",
+      "alt": "Visuel de l’entretien avec Thomas Guedj, alias TheFishou",
+      "tag": "Rédaction / Interview",
+      "title": "Découvrir les métiers de l’esport",
+      "note": "J’ai interrogé Thomas Guedj, alias TheFishou, sur son quotidien entre compétitions de Hearthstone et sessions de streaming."
+    },
+    "en": {
+      "href": "portfolio-item_invention_mag_esport-en.html",
+      "alt": "Visual for the interview with Thomas Guedj, known as TheFishou",
+      "tag": "Writing / Interview",
+      "title": "Exploring careers in esports",
+      "note": "I interviewed Thomas Guedj, also known as TheFishou, about his days as a competitive Hearthstone player and streamer."
+    }
+  },
+  {
+    "id": "invention_mag_microsoft",
+    "image": "img/portfolio-07.jpg",
+    "group": "writing",
+    "tracking": "Interroger un professionnel de la réalité mixte : rendre l’actualité numérique accessible",
+    "fr": {
+      "href": "portfolio-item_invention_mag_microsoft.html",
+      "alt": "Visuel du reportage consacré à la réalité mixte",
+      "tag": "Rédaction / Vulgarisation",
+      "title": "Explorer la réalité mixte",
+      "note": "Avec Othman Chiheb, j’ai exploré les usages du HoloLens 2 pour expliquer ce que recouvre la réalité mixte."
+    },
+    "en": {
+      "href": "portfolio-item_invention_mag_microsoft-en.html",
+      "alt": "Visual for the report on mixed reality",
+      "tag": "Writing / Science and technology communication",
+      "title": "Exploring mixed reality",
+      "note": "I spoke with Othman Chiheb about how people use HoloLens 2 to explain what mixed reality means in practice."
+    }
+  },
+  {
+    "id": "invention_mag_vendee_globe_map",
+    "image": "img/portfolio-08.jpg",
+    "group": "illustration",
+    "tracking": "Tracer le voyage du Vendée Globe : dessiner le monde",
+    "fr": {
+      "href": "portfolio-item_invention_mag_vendee_globe_map.html",
+      "alt": "Carte du parcours du Vendée Globe",
+      "tag": "Illustration / Cartographie",
+      "title": "Tracer le voyage du Vendée Globe",
+      "note": "J’ai redessiné le parcours du Vendée Globe sur une double page pour que le lecteur retrouve les caps et les grandes étapes de la course."
+    },
+    "en": {
+      "href": "portfolio-item_invention_mag_vendee_globe_map-en.html",
+      "alt": "Map of the Vendée Globe route",
+      "tag": "Illustration / Cartography",
+      "title": "Mapping the Vendée Globe journey",
+      "note": "I redrew the Vendée Globe route across a double spread so the reader could trace the major capes and stages of the race."
+    }
+  },
+  {
+    "id": "invention_mag_vendee_globe_schema",
+    "image": "img/portfolio-09.jpg",
+    "group": "illustration",
+    "tracking": "Schéma d’un foil de monocoque : Vendée Globe",
+    "fr": {
+      "href": "portfolio-item_invention_mag_vendee_globe_schema.html",
+      "alt": "Schéma explicatif d’un foil de monocoque",
+      "tag": "Illustration / Infographie",
+      "title": "Expliquer le fonctionnement d’un foil",
+      "note": "Quelques flèches et une coupe du bateau pour montrer ce qui se passe sous la coque quand le foil entre en action."
+    },
+    "en": {
+      "href": "portfolio-item_invention_mag_vendee_globe_schema-en.html",
+      "alt": "Explanatory diagram of a monohull foil",
+      "tag": "Illustration / Infographics",
+      "title": "Explaining how a foil works",
+      "note": "A handful of arrows and a cross-section of the boat show what happens below the hull when the foil comes into play."
+    }
+  },
+  {
+    "id": "invention_mag_internet_schema",
+    "image": "img/portfolio-10.jpg",
+    "group": "illustration",
+    "tracking": "Schéma explicatif de la mémoire tampon pour Invention Magazine",
+    "fr": {
+      "href": "portfolio-item_invention_mag_internet_schema.html",
+      "alt": "Schéma explicatif de la mémoire tampon",
+      "tag": "Illustration / Vulgarisation",
+      "title": "Rendre la mémoire tampon visible",
+      "note": "J’ai repris les codes d’un lecteur vidéo pour montrer ce qui se charge en arrière-plan pendant la lecture."
+    },
+    "en": {
+      "href": "portfolio-item_invention_mag_internet_schema-en.html",
+      "alt": "Explanatory buffering diagram",
+      "tag": "Illustration / Explanatory design",
+      "title": "Making buffering visible",
+      "note": "I borrowed the visual language of a video player to show what loads in the background during playback."
+    }
+  }
+]

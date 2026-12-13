@@ -16,8 +16,7 @@
  const keys=Object.keys(entries),format=new Intl.NumberFormat(t('fr-FR','en-IE'),{maximumFractionDigits:4});
  const num=v=>format.format(v);
  const demo=C.demo(),initial=location.hash.slice(1);
- const goals=t(['Couverture','Vues vidéo','Trafic'],['Reach','Video views','Traffic']);
- const placements=t(['Fil','Stories','Vidéo verticale'],['Feed','Stories','Vertical video']);
+ let activeId='';
  let key=keys.includes(initial)?initial:'ctr',data=demo,mode='demo',inputMode='paste',indexData,stats,filters={},columnKey='',serial=0;
  const opt=(value,text)=>new Option(text,value);
  const unit=()=>indexData?t('indice','index'):entries[key][3];
@@ -54,43 +53,96 @@
    indexData=mode==='demo'||(mode==='paste'&&columnKey!==key);
    if(mode==='paste'&&!indexData)filters={};
    $('#clear').hidden=mode==='demo';
-   $('#source-name').textContent=indexData?t('Exemple fictif · Base 100','Fictional example · Base 100'):mode==='csv'?t('Mon CSV · Campaign Monitor','My CSV · Campaign Monitor'):t('Ma série','My series')+' · '+entries[key][0];
+   $('#source-name').textContent=indexData?t('Exemple fictif · Base 100','Fictional example · Base 100'):mode==='csv'?t('Mes références · CSV','My benchmarks · CSV'):t('Ma série','My series')+' · '+entries[key][0];
+   const campaigns=mode==='csv'&&!!data[0].campaign;
    $('#provenance').textContent=indexData?
       (mode==='paste'?t('Votre série reste disponible pour ','Your series is still available for ')+entries[columnKey][0]+'. ':'')+
-      t('100 représente la cible fictive de chaque observation. 120 signifie 20 % au-dessus de cette cible. Ces simulations ne décrivent aucun marché.','100 is each observation’s fictional target. 120 means 20% above that target. The simulated values do not describe a market.'):
-      mode==='csv'?t('Chaque ligne du fichier a le même poids. Choisissez des lignes comparables.','Every file row has equal weight. Choose comparable rows.'):
+      t('Exemple de lecture uniquement. 100 représente une cible fictive. Importez un CSV pour créer vos références par optimisation et par format.','For practice only. 100 is a fictional target. Import a CSV to build benchmarks by optimisation and format.'):
+      mode==='csv'?(campaigns?t('Une campagne compte une fois dans chaque groupe. Ses volumes sont additionnés avant le calcul du KPI.','A campaign counts once per group. Its totals are added up before calculating the metric.'):
+        t('Chaque ligne compte une fois. Ajoutez la colonne campaign pour regrouper les jours d’une même campagne.','Each row counts once. Add a campaign column to combine daily rows from the same campaign.')):
       t('Une valeur par observation. Aucun envoi ni enregistrement de vos données.','One value per observation. Your data is neither sent nor saved.');
-   $('#filters').replaceChildren();
-   if(indexData||mode==='csv'){
-      const source=indexData?demo:data;
-      for(const field of ['objective','platform']){
+   $('#filters').replaceChildren();$('#cohorts').replaceChildren();
+   if(mode==='csv'){
+      const names=t(['Plateforme','Objectif','Optimisation','Format','Placement'],['Platform','Objective','Optimisation','Format','Placement']);
+      const absent=[];
+      C.dimensions.forEach((field,i)=>{
+        if(!data[0][field]){absent.push(names[i]);return;}
         const label=document.createElement('label'),select=document.createElement('select');
-        const options=Array.from(new Set(source.map(r=>r[field])));
-        label.textContent=field==='objective'?t('Objectif','Objective'):indexData?t('Format','Format'):t('Plateforme','Platform');
+        const options=Array.from(new Set(data.map(r=>r[field]))).sort((a,b)=>a.localeCompare(b));
+        label.textContent=names[i];
         select.add(opt('',t('Tous','All')));
-        for(const v of options){
-          const name=indexData?(field==='objective'?goals:placements)[v]:v;
-          select.add(opt(String(v),name));
-        }
+        for(const v of options)select.add(opt(v,v));
         select.value=filters[field]??'';
         select.onchange=()=>{filters[field]=select.value;render($('#mine')?.value);};
         label.append(select);$('#filters').append(label);
-      }
+      });
+      if(absent.length)$('#provenance').textContent+=t(' Colonnes absentes · ',' Missing columns · ')+absent.join(', ')+'.';
    }
    render();
+ }
+ function showGroups(rows,previous){
+   const area=$('#cohorts'),groups=C.cohorts(rows,key);
+   area.replaceChildren();
+   if(!groups.length)return null;
+   const group=groups.find(g=>g.id===activeId)||groups[0];
+   activeId=group.id;
+   const campaigns=!!rows[0].campaign;
+   const title=document.createElement('p');
+   title.textContent=groups.length+(groups.length===1?t(' groupe · ',' group · '):t(' groupes · ',' groups · '))+
+      (campaigns?t('Campagnes exploitables','Usable campaigns'):t('Lignes exploitables','Usable rows'))+
+      t(' / total. Minimum de 4 par groupe.',' / total. Minimum of 4 per group.');
+   area.append(title);
+   const name=g=>g.labels.filter(Boolean).join(' · ');
+   if(groups.length>1){
+     const grid=document.createElement('div');grid.className='cohort-grid';
+     const row=(el,values)=>{for(const text of values){const cell=document.createElement('span');cell.textContent=text;el.append(cell);}grid.append(el);};
+     row(document.createElement('div'),[t('Choisir un groupe','Select a group'),'N','Q1',t('Médiane','Median'),'Q3']);
+     const add=(start)=>{
+       for(const g of groups.slice(start,start+50)){
+         const button=document.createElement('button');
+         button.setAttribute('aria-pressed',String(g===group));
+         row(button,[name(g),g.n+'/'+g.total,...(g.summary?[g.summary.q1,g.summary.median,g.summary.q3].map(fmt):['—','—','—'])]);
+         button.onclick=()=>{
+           activeId=g.id;showDetail(g);
+           grid.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
+           button.setAttribute('aria-pressed','true');
+           $('.benchmark-body').focus({preventScroll:true});
+           $('.benchmark-body').scrollIntoView({block:'nearest'});
+         };
+       }
+       if(groups.length>start+50){
+         const more=document.createElement('button');more.className='under';more.textContent=t('Voir la suite','Show more');
+         more.onclick=()=>{more.remove();add(start+50);};grid.append(more);
+       }
+     };
+     add(0);area.append(grid);
+   }
+   function showDetail(g,value){
+     detail(g.summary,g.total,g.n,value);
+     const heading=document.createElement('p');heading.className='cohort-name';heading.textContent=name(g);
+     $('.benchmark-body').prepend(heading);
+   }
+   showDetail(group,previous);
+   return group;
  }
  function render(previous){
    const source=indexData?demo:data;
    const rows=source.filter(r=>Object.entries(filters).every(([k,s])=>!s||String(r[k])===s));
-   const values=rows.map(r=>indexData?r.scores[key]:mode==='paste'?r:C.metricValue(r,key));
-   stats=C.stats(values);
+   if(mode==='csv'&&showGroups(rows,previous))return;
+   const values=rows.map(r=>indexData?r.scores[key]:r);
+   const summary=C.stats(values);
+   detail(summary,rows.length,summary?.n||0,previous);
+ }
+ function detail(summary,total,n,previous){
+   stats=summary;
    const area=$('.benchmark-body');
    if(!stats||stats.n<4){
      area.innerHTML=`<div class="empty"><h3>${t('Échantillon insuffisant','Not enough data')}</h3>
-       <p>${stats?.n||0} / ${rows.length} ${t('lignes exploitables. Il en faut au moins quatre. Élargissez vos filtres ou vérifiez les colonnes.','usable rows. At least four are required. Widen your filters or check the columns.')}</p>
+       <p>${n} / ${total} ${t('observations exploitables. Il en faut au moins quatre dans un même groupe. Vérifiez vos colonnes et vos filtres.','usable observations. At least four are required in one group. Check your columns and filters.')}</p>
        <button class="outline" id="remove-filters">${t('Retirer les filtres','Clear filters')}</button></div>`;
-     $('#remove-filters').onclick=()=>{filters={};change(key);};return;
+     $('#remove-filters').onclick=()=>{activeId='';filters={};change(key);};return;
    }
+
    const s=stats;
    area.innerHTML=`<section class="experiment distribution">
        <div class="experiment-top"><span class="eyebrow">${indexData?t('Indice fictif','Fictional index'):entries[key][0]} · ${num(s.n)} ${t('observations','observations')}</span>
@@ -102,7 +154,7 @@
        </div>
        <p class="interpretation" id="feedback" aria-live="polite"></p>
      </section>
-     <p class="smallprint">${rows.length-s.n?t('Lignes exclues','Excluded rows')+' · '+num(rows.length-s.n)+'. ':''}${s.n<10?t('Série courte. Les quartiles peuvent varier fortement. ','Small sample. Quartiles can vary considerably. '):''}${t('La bande verte couvre la moitié centrale. Le trait blanc indique la médiane et le point jaune votre position.','The green band covers the middle half. The white mark shows the median and the yellow dot shows your position.')}</p>`;
+     <p class="smallprint">${total-s.n?t('Observations exclues','Excluded observations')+' · '+num(total-s.n)+'. ':''}${s.n<10?t('Série courte. Les quartiles peuvent varier fortement. ','Small sample. Quartiles can vary considerably. '):''}${t('La bande verte couvre la moitié centrale. Le trait blanc indique la médiane et le point jaune votre position.','The green band covers the middle half. The white mark shows the median and the yellow dot shows your position.')}</p>`;
    if(previous!==undefined)$('#mine').value=previous;
    $('#mine').oninput=compare;
    compare();
@@ -146,9 +198,9 @@
    all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(m===b.dataset.mode)));
  }
  function discard(){serial++;$('#values').value='';$('#file').value='';$('#error').textContent='';$('#apply').disabled=false;}
- function clear(){discard();data=demo;mode='demo';filters={};columnKey='';change(key);}
+ function clear(){discard();activeId='';data=demo;mode='demo';filters={};columnKey='';change(key);}
  function open(){
-   discard();$('#column-metric').value=key;columnLabel();selectMode('paste');modal.showModal();$('#values').focus();
+   discard();$('#column-metric').value=key;columnLabel();selectMode('csv');modal.showModal();
  }
  async function apply(){
    const token=++serial;
@@ -163,12 +215,12 @@
        $('#apply').disabled=true;
        const text=await file.text();
        if(token!==serial||!modal.open)return;
-       rows=M.parseCsv(text);
-       const available=k=>rows.filter(r=>C.metricValue(r,k)!==null).length>=4;
+       rows=M.parseCsv(text,true);
+       const available=k=>C.cohorts(rows,k).some(g=>g.summary);
        newKey=available(key)?key:keys.find(available);
-       if(!newKey)throw Error('usable');
+       if(!newKey)newKey=keys.find(k=>rows.some(r=>C.metricValue(r,k)!==null))||key;
      }
-     mode=kind;data=rows;columnKey=mode==='paste'?newKey:'';filters={};
+     activeId='';mode=kind;data=rows;columnKey=mode==='paste'?newKey:'';filters={};
      modal.close();discard();change(newKey,true);
    }catch(e){
      if(token!==serial)return;
@@ -177,9 +229,12 @@
        value:t('Vérifiez la valeur n° ','Check value number ')+(e.row||'')+'.',
        missing:t('Choisissez un CSV.','Choose a CSV.'),
        size:t('Le fichier dépasse 5 Mo.','File exceeds 5 MB.'),
-       usable:t('Il faut quatre lignes exploitables pour un même indicateur.','At least four valid rows for one metric are required.')
+       empty:t('Le fichier ne contient aucune donnée réalisée.','The file contains no actuals.'),
+       label:t('Une colonne de libellés est incomplète. Complétez-la ou retirez-la.','A label column is incomplete. Fill it in or remove it.'),
+       duplicate:t('Ligne en double pour la même date et les mêmes libellés.','Duplicate row for the same date and labels.'),
+       actual:t('Vérifiez les dépenses et les impressions.','Check spend and impressions.')
      };
-     $('#error').textContent=messages[e.message]||t('CSV incompatible avec le format du Campaign Monitor.','Invalid Campaign Monitor CSV format.')+(e.code&&e.row?' '+t('Ligne ','Row ')+e.row+'.':'');
+     $('#error').textContent=(messages[e.message]||t('CSV incompatible. Vérifiez le modèle et les valeurs.','Invalid CSV. Check the template and values.'))+(e.code&&e.row?' '+t('Ligne ','Row ')+e.row+'.':'');
    }finally{if(token===serial)$('#apply').disabled=false;}
  }
  metricMenu();change(key);

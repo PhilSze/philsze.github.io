@@ -11,10 +11,10 @@
   <link rel="icon" href="img/favicon.svg?v=ps-2026" type="image/svg+xml">
   <script src="js/theme.js?v=20261212-theme"></script>
   <link rel="stylesheet" href="css/home.css?v=20261212-theme">
-  <link rel="stylesheet" href="css/academy.css?v=1">
-  <script defer src="js/academy-core.js?v=1"></script>
-  <script defer src="js/campaign-monitor-core.js?v=1"></script>
-  <script defer src="js/benchmarks.js?v=1"></script>
+  <link rel="stylesheet" href="css/academy.css?v=2">
+  <script defer src="js/academy-core.js?v=2"></script>
+  <script defer src="js/campaign-monitor-core.js?v=2"></script>
+  <script defer src="js/benchmarks.js?v=2"></script>
 <!-- PS SEO: BEGIN -->
 <link rel="canonical" href="https://philippeszelag.fr/benchmarks-en.html">
 <link rel="alternate" hreflang="fr" href="https://philippeszelag.fr/benchmarks.html">
@@ -104,9 +104,9 @@
   </header>
   <main class="wrap" id="content" tabindex="-1">
     <div class="learn-intro"><div>
-      <p class="eyebrow"><i></i> PS Media Lab &nbsp; / &nbsp; Library</p>
+      <p class="eyebrow"><i></i> PS Media Lab &nbsp; / &nbsp; Internal benchmarks</p>
       <h1>Bench<em>marks.</em></h1>
-      <p>See how one result compares with a set of similar campaigns.</p></div>
+      <p>Compare your campaigns by platform, objective, optimisation, format and placement.</p></div>
       <div class="actions"><button class="main-link" id="import">Use my data ↗</button></div>
     </div>
     <noscript>Enable JavaScript to interact with charts and check answers.</noscript>
@@ -119,9 +119,9 @@
       </aside>
       <div class="reading">
         <h2 id="metric-name"></h2><p class="lead" id="definition"></p>
-        <div id="filters"></div><div class="benchmark-body"></div>
+        <div id="filters"></div><div id="cohorts"></div><div class="benchmark-body" tabindex="-1"></div>
         <details id="method"><summary>How to read the chart</summary>
-          <p>The median splits the ordered series in half. The first and third quartiles (Q1 and Q3) bound the middle half. Values are interpolated between observations at zero-based position (n − 1) × p. Each row has equal weight.</p>
+          <p>The median splits the ordered series in half. The first and third quartiles (Q1 and Q3) bound the middle half. Values are interpolated between observations at zero-based position (n − 1) × p. Each observation carries equal weight. For a CSV with campaign IDs, an observation is one campaign in its group. An incomplete metric or zero total denominator excludes the campaign from that metric.</p>
           <p>Compare matching periods, audiences, goals and definitions. The median of row-level rates may differ from a volume-weighted overall rate. Values are rounded only for display.</p>
           <p>Imported values stay in memory on this page. Leaving or reloading the page clears them. No values are sent to a server.</p>
         </details>
@@ -131,15 +131,17 @@
     <dialog aria-labelledby="import-title">
       <h2 id="import-title">My own benchmarks</h2>
       <p>Values stay in memory on this page. Navigating away or reloading clears imported data.</p>
-      <div class="mode"><button data-mode="paste">Paste a column</button><button data-mode="csv">CSV · Campaign Monitor</button></div>
+      <div class="mode"><button data-mode="csv">Import CSV</button><button data-mode="paste">Paste a column</button></div>
       <div id="column"><label>Metric<select id="column-metric"></select></label>
         <label id="column-label" for="values"></label><textarea autocomplete="off" id="values" rows="5" spellcheck="false"></textarea>
         <p>Enter 4 to 50,000 values, one per line without a header. Tabs and semicolons are also accepted.</p>
       </div>
       <div id="file-panel" hidden>
-        <label>Campaign Monitor CSV · up to 5 MB<input type="file" id="file" accept=".csv,text/csv"></label>
-        <p>Each dated row counts as one observation. Only rows with actuals, a known numerator and a positive denominator are included.</p>
-        <a href="campaign-monitor-en.html" target="_blank" rel="noopener">View CSV format ↗</a>
+        <label>CSV file · up to 5 MB<input type="file" id="file" accept=".csv,text/csv"></label>
+        <a download href="downloads/benchmarks.csv">Download the blank CSV template ↓</a>
+        <p>Fill in platform, objective, spend and impressions plus the counts needed for your metric. Use the template headers.</p>
+        <p>Use a stable anonymous ID in campaign. Add your own labels in optimization, format and placement. Leave unknown columns entirely blank.</p>
+        <p>Use at least 4 comparable campaigns per group. Without IDs, each row counts once. Campaign Monitor CSVs are also supported.</p>
       </div>
       <p id="error" role="alert"></p>
       <div class="actions"><button id="cancel" class="outline">Cancel</button><button class="main-link" id="apply">Compare</button></div>
