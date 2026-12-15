@@ -1,5 +1,5 @@
 {
-  "edition": "2026-12-13",
+  "edition": "2026-12-15",
   "sources": [
     {
       "name": "Jon Loomer",
@@ -128,6 +128,29 @@
     }
   ],
   "entries": [
+    {
+      "id": "meta-value-rules-placements",
+      "date": "2026-12-14",
+      "category": "platforms",
+      "kind": "expert",
+      "platform": "Meta",
+      "source": "Jon Loomer",
+      "url": "https://www.jonloomer.com/qvt/value-rules-placements-lowering-bids/",
+      "fr": {
+        "title": "Jusqu’où peut-on baisser l’enchère par placement sur Meta ?",
+        "summary": "Jon Loomer rapporte que, sur certains comptes, Ads Manager ramène automatiquement à 50 % une baisse d’enchère de 90 % saisie dans les règles de valeur par placement (Value Rules). Ce plafond reste à vérifier sur les comptes français.",
+        "takeaway": "Sur une campagne ThruPlay, vérifier la règle enregistrée pour Audience Network. Réduire l’enchère de moitié ne divise pas forcément la dépense par deux. Dans le bilan, isoler la part du budget allouée aux vidéos récompensées et recalculer le coût par vue complète avec et sans ce placement."
+      },
+      "en": {
+        "title": "How far can you lower a placement bid on Meta?",
+        "summary": "Jon Loomer reports that on some accounts, Ads Manager automatically changes a 90% bid reduction to 50% when advertisers enter a placement value rule. Check which limit applies to accounts in France.",
+        "takeaway": "For a ThruPlay campaign, check the saved bid reduction for Audience Network. A 50% bid cut does not guarantee a 50% drop in spend. Track the share of spend going to rewarded video, then calculate cost per completed view both with and without that placement in the report."
+      },
+      "tool": {
+        "fr": "media-lab.html#kpi",
+        "en": "media-lab-en.html#kpi"
+      }
+    },
     {
       "id": "linkedin-company-size",
       "date": "2026-12-11",
