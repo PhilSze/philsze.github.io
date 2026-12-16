@@ -1,6 +1,6 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V3.2 — Paris • Jeu de gestion d’agence</title>
 <meta property="og:title" content="Pitch Shift — Jeu de gestion d’agence média">
-<meta property="og:description" content="Seize semaines pour placer votre agence média dans le top 10.">
+<meta property="og:description" content="Visez le Top 10 des agences indépendantes de Paris, puis le podium français et la première place mondiale.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://philippeszelag.fr/pitch-shift.html">
 <meta property="og:image" content="https://philippeszelag.fr/img/pitch-shift-cover.jpg">
@@ -107,6 +107,11 @@ dialog.skyline{width:min(96vw,540px);padding:16px;background:linear-gradient(160
 .logo.brand.badge32{display:inline-grid;place-items:center;vertical-align:middle;font:bold italic 22px Georgia;color:#16152e;letter-spacing:-1px;box-shadow:inset 0 0 0 3px #ffffff42}
 .logo.brand.badge32.mini{font-size:13px}
 .record32{color:#ffd379;margin-top:5px}
+</style><style>
+.leagueName{text-align:center;color:#fff4d7;font-weight:800;font-size:clamp(15px,3.8vw,20px);line-height:1.2;margin:10px 0 4px}
+#locationTag{max-width:96%;font-size:clamp(10px,2.4vw,13px);letter-spacing:.25px;line-height:1.3}
+.goal32 b{font-size:13px}
+@media(max-width:380px){.rankOpen small{font-size:9px;white-space:nowrap}#locationTag{font-size:9px}}
 </style><main><header><h1>PITCH <em>SHIFT</em></h1><small class="desktop">/ Agence média</small><button class="right" id="music" aria-pressed="false" onclick="toggleMusic()" title="Dernier métro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5v12a4 3.3 0 1 0 2 3V9l9-2v7a4 3.3 0 1 0 2 3V2Z"/></svg>Musique</button><button onclick="sound()" id="audio" aria-pressed="false" title="Bruitages">Effets</button><button class="openRules" onclick="help()" aria-label="Règles">?<span class="helpWord"> Règles</span></button></header>
 <div class="scene"><div style="position:relative"><canvas id="city" width="544" height="106"></canvas><div class="caption mono" id="locationTag"></div><div id="musicStrip" hidden><span role="status" id="trackTitle"></span><input aria-label="Volume de la musique" id="musicVolume" type="range" min="1" max="100" step="1" value="38" oninput="volumeChange()"></div></div><div class="stats" id="stats"></div></div>
 <button id="agenda" onclick="agenda()"></button><div id="progress32"></div><div class="layout"><section><nav id="tabs"></nav><div id="board"></div></section><aside id="side"></aside></div>
@@ -366,7 +371,7 @@ function agendaBar(){
 function agenda(selected=Math.min(16,s.week+1)){
  const now=s.week+1
  const r=retail(selected),deal=offers31[promo(selected)]
- let body='<div class="row"><small>Saison '+s.season+' · 16 semaines</small>'+btn('Fermer','closeM()','right')+'</div><h2>Calendrier commercial</h2><div class="dates31">'
+ let body='<div class="row"><small>Saison '+s.season+' · '+areaName()+' · 16 semaines</small>'+btn('Fermer','closeM()','right')+'</div><h2>Calendrier commercial</h2><div class="dates31">'
  for(let w=1;w<=16;w++){
   let ev=retail(w),key=promo(w)
   body+='<button class="'+(w===selected?'pick31 ':'')+(w<now?'past31':'')+'" onclick="agenda('+w+')" aria-pressed="'+(w===selected)+'"><b>S'+w+(w%4===0?' ◆':'')+'</b><span>'+(ev?ev[0]+(key?' + promo':''):key?offers31[key][0]:w%4===0?'Bilan':'Libre')+'</span></button>'
@@ -500,9 +505,12 @@ function welcome(i){show('<div class="signed">'+face(i,'big')+'<h2>'+names[i]+' 
 const levels=[
  [76,100,'Collectifs'],[51,75,'Studios'],[21,50,'Indépendantes'],[11,20,'Challengers'],[4,10,'Nationales'],[2,3,'Podium'],[1,1,'Leader']
 ]
-const stages=['Paris · Indépendantes','France · National','Monde · International','Monde · Défense du titre']
+const stages=['Paris · Agences indépendantes','France · Classement national','Monde · Classement mondial','Monde · Défense du titre mondial']
+const stageLabel=()=>stages[s.chapter]
+const rankArea=()=>['à Paris','en France','dans le monde'][scope()]
+const boardLabel=()=>['Top 100 des agences indépendantes de Paris','Top 100 national · France','Top 100 mondial'][scope()]
 const objective=()=>[10,3,1,1][s.chapter], portfolio=()=>legacyMarket()?Math.min(5,3+s.chapter):scope()?2:3
-function mission(){return (objective()===1?'Nº 1':'Top '+objective())+' • '+signed()+'/'+portfolio()+(scope()&&!legacyMarket()?(scope()===1?' comptes nationaux':' comptes mondiaux'):' comptes')}
+function mission(){return (objective()===1?'Nº 1':'Top '+objective())+' '+rankArea()+' • '+signed()+'/'+portfolio()+(scope()&&!legacyMarket()?(scope()===1?' comptes nationaux':' comptes mondiaux'):' comptes')}
 function qualified(){return rank()<=objective()&&signed()>=portfolio()&&s.cash>0}
 const rounds31=[
  ['Les clés du 11ᵉ','Paris','Lou, Sami, Inès… Depuis le lycée, je sais ce que vous valez. J’entre au capital. Tout ce que je vous demande, c’est de finir la saison avec une trésorerie positive.','Le fret a fait de moi un milliardaire et trois holdings de pub viennent de me vendre la même idée. Ça vous dit de les faire enrager ? Voilà les clés. Je parie que vous pouvez entrer dans le Top 10 des agences indépendantes de Paris.',12500],
@@ -540,7 +548,7 @@ function investorScene(){
 }
 function investor(replay=false){
  const n=Math.min(2,s.chapter),[heading,area,a,b,money]=rounds31[n]
- show('<div class="backer31"><small>'+area+'　/　'+(replay?'Archives':'Chapitre 0'+(n+1))+'</small><h2>'+heading+'</h2><canvas id="founders31" width="270" height="83" aria-label="Marius remet les clés à Lou, Sami et Inès dans leur bureau parisien"></canvas><h3>Marius Valmont</h3><small>Ami du lycée · Actionnaire de l’agence</small><p>« '+a+'</p><p>'+b+' »</p><div class="note"><small>'+(n?'Apport en capital':'Capital de départ')+' · '+area+'</small><b class="green">'+euro(money)+'</b>　•　'+['Top 10','Top 3','Nº 1'][n]+' · '+(['3 contrats','2 comptes nationaux','2 comptes mondiaux'][n])+'<small>16 semaines · Trésorerie positive</small></div>'+btn(replay?'Retour au bureau':n?'Lancer le chapitre →':'Prendre les clés →','dismissInvestor()','wide cta')+'</div>',true)
+ show('<div class="backer31"><small>'+(replay?'Archives':'Étape 0'+(n+1))+' · '+stages[n]+'</small><h2>'+heading+'</h2><canvas id="founders31" width="270" height="83" aria-label="Marius remet les clés à Lou, Sami et Inès dans leur bureau parisien"></canvas><h3>Marius Valmont</h3><small>Ami du lycée · Actionnaire de l’agence</small><p>« '+a+'</p><p>'+b+' »</p><div class="note"><small>'+(n?'Apport en capital':'Capital de départ')+' · '+area+'</small><b class="green">'+euro(money)+'</b>　•　'+['Top 10 à Paris','Top 3 en France','Nº 1 mondial'][n]+' · '+(['3 contrats','2 comptes nationaux','2 comptes mondiaux'][n])+'<small>16 semaines · Trésorerie positive</small></div>'+btn(replay?'Retour au bureau':n?'Lancer le chapitre →':'Prendre les clés →','dismissInvestor()','wide cta')+'</div>',true)
  investorScene()
 }
 function dismissInvestor(){s.investorPending=false;if(s.newBoard)return enterMarket();closeM()}
@@ -558,7 +566,7 @@ function nextSeason(){
   }
  }
  s.accounts.forEach(a=>{a.sum=0;a.n=0});s.season++;s.week=0;s.phase='desk';s.wins=0;s.history=[];s.tried=[];s.meet=null
- s.log=stages[s.chapter]+' • '+mission()+'. '+(s.chapter?'Le compte au brief le moins couvert passera au bilan.':'Tu conserves ton équipe et tes contrats.')
+ s.log=stageLabel()+' • '+mission()+'. '+(s.chapter?'Le compte au brief le moins couvert passera au bilan.':'Tu conserves ton équipe et tes contrats.')
  tab=0;if(s.newBoard&&!s.investorPending)return enterMarket();resume()
 }
 function placeLevel(n){return levels.findIndex(([lo,hi])=>lo<=n&&hi>=n)}
@@ -571,10 +579,10 @@ function leavePyramid(){if(s.lastRank?.entry)tab=2;s.rankPending=false;resume()}
 function pyramid(auto=false,replay=false,demo=false){
  let event=demo?{from:24,reason:'Démo · Bilan'}:s.lastRank,now=demo?5:rank(),before=event?.from??now,delta=before-now,direction=Math.sign(delta)
  let top=placeLevel(now),old=placeLevel(before),promoted=top>old,was=event?.reason??'Départ'
- let main=demo?'Exemple • Lou entre dans le Top 10 !':auto?s.log:stages[s.chapter]+' • '+mission()
- let caption=event?.entry?'Objectif · '+mission():demo?'Cette démonstration ne modifie pas ta partie.':auto&&s.meet&&was.startsWith('Bilan')?'Confiance '+s.meet.base+' → '+s.meet.score+' · Objectif 70':'Meilleur rang #'+s.bestRank+' · Saison '+s.season
+ let main=demo?'Exemple • Lou entre dans le Top 10 '+rankArea()+' !':auto?s.log:'Objectif · '+mission()
+ let caption=event?.entry?'Objectif · '+mission():demo?'Cette démonstration ne modifie pas ta partie.':auto&&s.meet&&was.startsWith('Bilan')?'Confiance '+s.meet.base+' → '+s.meet.score+' · Objectif 70':'Record '+rankArea()+' · #'+s.bestRank+' · Saison '+s.season
  let label=demo?'Mon classement':auto&&event?.entry?'Voir les pitchs →':auto?(s.phase==='end'?'Bilan de saison →':'Au bureau →'):'Retour'
- show('<div class="rankTop"><small>Top 100 · '+areaName()+'</small><span>'+was+'</span></div><div class="rankCounter"><b>'+(event?.entry?'Départ':'#'+before+' →')+'</b><strong id="ticker"></strong><span id="swing"></span></div><canvas id="skyscraper" width="960" height="678" role="img" aria-label="Pyramide des agences, du rang '+before+' au rang '+now+' sur 100"></canvas><div class="rankNext" id="destination"></div><div class="rankResult"><b>'+main+'</b><p>'+caption+'</p>'+trackRecord()+'</div><div class="rankActions"><button id="again">Revoir</button>'+btn(label,demo?'pyramid()':auto?'leavePyramid()':'resume()','cta')+'</div>',auto)
+ show('<div class="rankTop"><small>Étape 0'+(scope()+1)+' / 03</small><span>'+was+'</span></div><div class="leagueName">'+stageLabel()+'</div><div class="rankCounter"><b>'+(event?.entry?'Départ':'#'+before+' →')+'</b><strong id="ticker"></strong><span id="swing"></span></div><canvas id="skyscraper" width="960" height="678" role="img" aria-label="'+boardLabel()+', du rang '+before+' au rang '+now+' sur 100"></canvas><div class="rankNext" id="destination"></div><div class="rankResult"><b>'+main+'</b><p>'+caption+'</p>'+trackRecord()+'</div><div class="rankActions"><button id="again">Revoir</button>'+btn(label,demo?'pyramid()':auto?'leavePyramid()':'resume()','cta')+'</div>',auto)
  modal.className='skyline'
  const cv=$('skyscraper'),c=cv.getContext('2d'),tickEl=$('ticker'),swing=$('swing'),dest=$('destination'),again=$('again'),nextButton=modal.querySelector('.rankActions .cta')
  c.scale(3,3);c.imageSmoothingEnabled=false
@@ -709,8 +717,8 @@ function pyramid(auto=false,replay=false,demo=false){
 }
 
 function draw(){
-planSeason();agendaBar();save();paint();$('locationTag').textContent='PARIS 11ᵉ  /  S'+s.season+'  /  MOIS 0'+Math.min(4,1+Math.floor(s.week/4));
-$('stats').innerHTML='<div><small>Trésorerie</small><b>'+euro(s.cash)+'</b></div><div><small>Résultat prévu</small><b class="'+(net()<0?'warn':'green')+'">'+plus(net())+'</b></div><div><button class="rankOpen" onclick="pyramid()" title="Voir la pyramide des agences"><small>'+areaName()+'</small><b>#'+rank()+' ▴</b></button></div><div><small>Semaine '+(s.week%4+1)+' / 4</small><div class="steps">'+[0,1,2,3].map(i=>'<span class="'+(i<=s.week%4?'lit':'')+'"></span>').join('')+'</div></div>'+btn('Lancer la semaine  ▶','runWeek()','cta');
+planSeason();agendaBar();save();paint();$('locationTag').textContent='0'+(scope()+1)+' / 03　'+stageLabel();
+$('stats').innerHTML='<div><small>Trésorerie</small><b>'+euro(s.cash)+'</b></div><div><small>Résultat prévu</small><b class="'+(net()<0?'warn':'green')+'">'+plus(net())+'</b></div><div><button class="rankOpen" onclick="pyramid()" title="Voir le classement '+rankArea()+'"><small>Rang · '+areaName()+'</small><b>#'+rank()+' ▴</b></button></div><div><small>S'+s.season+' · Mois '+Math.min(4,1+Math.floor(s.week/4))+' · Sem. '+(s.week%4+1)+' / 4</small><div class="steps">'+[0,1,2,3].map(i=>'<span class="'+(i<=s.week%4?'lit':'')+'"></span>').join('')+'</div></div>'+btn('Lancer la semaine  ▶','runWeek()','cta');
 $('progress32').innerHTML=legacyMarket()?legacyNotice():scope()?'<div class="goal32"><b>'+mission()+'</b><button onclick="tab=2;draw()">Pitchs ›</button></div>':''
 $('tabs').innerHTML=['Comptes','Équipe','Pitchs','Recruter'].map((l,i)=>btn(l,'tab='+i+';draw()',tab==i?'on':'')).join('');
 $('board').innerHTML=tab==0?s.accounts.map(card).join('')+btn('＋   Voir les appels d’offres','tab=2;draw()','wide'):tab==1?'<small>4 vagues = +1 niveau • fatigue sous 66 %</small><br>'+s.team.map(i=>person(i)).join(''):tab==2?pitchOrder().filter(id=>!own(id)).map(id=>'<article>'+header(id)+shortTerms(id)+'<small>Besoins média / créa / data • '+brands[id][2].join(' / ')+'</small>'+btn(s.offers.includes(id)?'Signer • '+euro(cost(id)):s.tried.includes(id)?'Prochaine tentative la semaine prochaine':'Affronter '+rivals[id]+'  →',s.offers.includes(id)?'sign('+id+')':'pitch('+id+')','wide',s.offers.includes(id)?s.cash<cost(id):s.tried.includes(id))+'</article>').join('')||'<p>Tous les comptes sont signés.</p>':market();
@@ -993,7 +1001,7 @@ function oldVerdict(){
 }
 function end(){
 let ok=qualified(),bankrupt=s.cash<0,months=Array.from({length:Math.ceil(s.week/4)},(_,j)=>s.history.slice(j*4,j*4+4).reduce((a,b)=>a+b,0)),top=Math.max(1,...months.map(Math.abs))
-show('<div class="season"><small>Saison '+s.season+' • '+stages[s.chapter]+'</small><h2>'+(bankrupt?'Dépôt de bilan':ok?[rank()===1?'Nº 1 à Paris !':'Agence du top 10 !','Sur le podium !','Nº 1 des agences !','Titre conservé !'][s.chapter]:'Objectif manqué')+'</h2><div class="parade">'+s.team.map((i,j)=>'<div style="animation-delay:'+j*.08+'s">'+face(i)+'</div>').join('')+'</div><div class="row"><strong>#'+rank()+'</strong><div class="right endcap"><small>Trésorerie</small><h2 id="wallet"></h2></div></div><div class="note">'+s.accounts.length+' contrat'+(s.accounts.length>1?'s':'')+' • '+s.wins+' bilans gagnés • '+s.pulls+' tirages</div><small>Exploitation par mois</small>'+months.map((v,j)=>'<div class="row month"><b>M'+(j+1)+'</b><i><u style="width:'+Math.abs(v)/top*100+'%;background:'+(v<0?'salmon':'var(--lime)')+';animation-delay:'+(.15+j*.15)+'s"></u></i><b>'+plus(v)+'</b></div>').join('')+'<p>'+(bankrupt?'La trésorerie est passée sous zéro.':legacyMarket()?'Prochaine saison · entrée au rang 100 du classement '+areaName()+'. Tes comptes et ton équipe restent en place.':ok?['Marius investira 20 000 € pour le national. Entrée au rang 100 en France. Top 3 et 2 comptes nationaux. Le compte le moins bien servi passe en comité.','Marius investira 35 000 € pour l’international. Départ au rang 100 mondial. Vise la première place avec 2 comptes mondiaux.','Tu es nº 1. Garde tes comptes mondiaux et défends ta place.','Un nouveau cycle commence. Reste nº 1 avec 2 comptes mondiaux.'][s.chapter]:'Retente ce palier avec la même équipe et tes contrats. Objectif '+mission()+' et une trésorerie positive.')+'</p>'+(bankrupt?'':btn('Continuer l’aventure →','nextSeason()','wide cta'))+btn('Repartir de zéro','confirmRestart()','wide')+'</div>',true)
+show('<div class="season"><small>Saison '+s.season+' • '+stageLabel()+'</small><h2>'+(bankrupt?'Dépôt de bilan':ok?[rank()===1?'Nº 1 à Paris !':'Top 10 à Paris !',rank()===1?'Nº 1 en France !':'Podium national !','Nº 1 mondial !','Titre mondial conservé !'][s.chapter]:'Objectif manqué')+'</h2><div class="parade">'+s.team.map((i,j)=>'<div style="animation-delay:'+j*.08+'s">'+face(i)+'</div>').join('')+'</div><div class="row"><strong>#'+rank()+'</strong><div class="right endcap"><small>Trésorerie</small><h2 id="wallet"></h2></div></div><div class="note">'+s.accounts.length+' contrat'+(s.accounts.length>1?'s':'')+' • '+s.wins+' bilans gagnés • '+s.pulls+' tirages</div><small>Exploitation par mois</small>'+months.map((v,j)=>'<div class="row month"><b>M'+(j+1)+'</b><i><u style="width:'+Math.abs(v)/top*100+'%;background:'+(v<0?'salmon':'var(--lime)')+';animation-delay:'+(.15+j*.15)+'s"></u></i><b>'+plus(v)+'</b></div>').join('')+'<p>'+(bankrupt?'La trésorerie est passée sous zéro.':legacyMarket()?'Prochaine saison · entrée au rang 100 du classement '+areaName()+'. Tes comptes et ton équipe restent en place.':ok?['Marius investira 20 000 € pour le national. Entrée au rang 100 en France. Top 3 et 2 comptes nationaux. Le compte le moins bien servi passe en comité.','Marius investira 35 000 € pour l’international. Départ au rang 100 mondial. Vise la première place avec 2 comptes mondiaux.','Tu es nº 1. Garde tes comptes mondiaux et défends ta place.','Un nouveau cycle commence. Reste nº 1 avec 2 comptes mondiaux.'][s.chapter]:'Retente ce palier avec la même équipe et tes contrats. Objectif '+mission()+' et une trésorerie positive.')+'</p>'+(bankrupt?'':btn('Continuer l’aventure →','nextSeason()','wide cta'))+btn('Repartir de zéro','confirmRestart()','wide')+'</div>',true)
 let start=performance.now(),w=$('wallet'),n=s.cash
 function count(t){if(!w.isConnected)return;let p=reduce?1:Math.min(1,Math.max(0,(t-start)/1600));w.textContent=euro(Math.round(n*(1-(1-p)**3)));if(p<1)requestAnimationFrame(count)}
 count(start);riff(ok?[262,330,392,523,659,784,1047]:[349,330,294,262],140)
@@ -1002,9 +1010,9 @@ function confirmRestart(){show('<h2>Repartir de zéro ?</h2><p>Tu perdras ton é
 function resume(keep=false){modal.close();draw();if(s.rankPending)return pyramid(true);if(s.investorPending&&s.phase==='desk')return investor();if(keep!==true&&legacyLoss())return oldVerdict();({bid:bidQuestion,brief:briefing,review,reaction,retry:retryOffer,end}[s.phase]||(()=>{}))()}
 function resetGame(){s=initial();tab=0;resume()}
 function resetAsk(){show('<h2>Effacer la partie ?</h2><p>Tu repartiras avec 12 500 € et trois consultants.</p>'+btn('Annuler','closeM()')+btn('Recommencer','resetGame()','wide warn'))}
-function help(){show('<h2>La course au sommet</h2><p>Saison '+s.season+' • '+stages[s.chapter]+'. Vise '+mission()+' avec une trésorerie positive en 16 semaines. Les marques et les tarifs sont fictifs.</p>'+[
+function help(){show('<h2>La course au sommet</h2><p>Saison '+s.season+' • '+stageLabel()+'. Vise '+mission()+' avec une trésorerie positive en 16 semaines. Les marques et les tarifs sont fictifs.</p>'+[
 ['Marius Valmont','Votre ami et actionnaire investit au capital. Il souhaite une trésorerie positive en fin de saison. Aucun remboursement à prévoir. Le classement et les contrats déterminent le passage au marché suivant.'],['Calendrier commercial','Ouvre le calendrier pour anticiper les 16 semaines. Les remises sont automatiques. Le budget média supplémentaire augmente uniquement la commission des campagnes actives. Les bonus expirent en fin de semaine.'],
-['Pyramide et carrière','Après chaque bilan, Lou te montre ton rang. Touche Classement pour revoir ton dernier mouvement. Première étape, Top 10 et 3 contrats. Tu entres ensuite au rang 100 en France, puis au rang 100 mondial. Vise le podium en France puis la première place mondiale. À chaque nouveau marché, signe au moins deux de ses trois comptes. Si tu rates un objectif, tu gardes ton rang. Tu conserves tes acquis entre les saisons, sauf en cas de faillite.'],
+['Pyramide et carrière','Après chaque bilan, Lou te montre ton rang. Touche Classement pour revoir ton dernier mouvement. À Paris, entre dans le Top 10 des agences indépendantes avec 3 contrats. Tu entres ensuite au rang 100 en France, puis au rang 100 mondial. Vise le podium en France puis la première place mondiale. À chaque nouveau marché, signe au moins deux de ses trois comptes. Si tu rates un objectif, tu gardes ton rang. Tu conserves tes acquis entre les saisons, sauf en cas de faillite.'],
 ['Badges des portraits','Mégaphone bleu pour Média, crayon corail pour Créa, graphique violet pour Data. Deux badges indiquent une égalité. En bilan, le contour signale une spécialité qui correspond à la demande. Le chiffre indique les dégâts réels, bonus client inclus.'],
 ['Équipe et compétences','Affecte un lead et un renfort. Leurs compétences se cumulent. Après 4 vagues, +1 niveau. Sous 66 % puis 31 % d’énergie, −1 par palier. Une vague coûte 16, une semaine sans campagne rend 30. Le repos rend jusqu’à 40 points pour 450 € maximum. Seuls les points récupérés sont facturés.'],
 ['Recrutement','Les tirages utilisent la trésorerie du jeu. Sans doublons, les candidats restent disponibles. Chaque embauche coûte deux semaines de salaire avant remise.'],
