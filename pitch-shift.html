@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V3.1 — Paris • Jeu de gestion d’agence</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V3.2 — Paris • Jeu de gestion d’agence</title>
 <meta property="og:title" content="Pitch Shift — Jeu de gestion d’agence média">
 <meta property="og:description" content="Seize semaines pour placer votre agence média dans le top 10.">
 <meta property="og:type" content="website">
@@ -100,9 +100,16 @@ dialog.skyline{width:min(96vw,540px);padding:16px;background:linear-gradient(160
 #driver .carQuote:after{content:'';position:absolute;bottom:-10px;left:20%;border:6px solid transparent;border-top:10px solid #191728;border-bottom:0}
 @media(prefers-reduced-motion:no-preference){#driver .carQuote{animation:appear .18s ease-out}}
 #receipt .carQuote{font-size:14px}
+</style><style>
+.goal32,.terms32{background:#24203f;padding:9px 12px;color:#99eaf7;font-size:14px;border-radius:8px;margin:9px 0;line-height:1.45}
+.goal32{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.goal32 button{padding:5px 8px;white-space:nowrap}
+.logo.brand.badge32{display:inline-grid;place-items:center;vertical-align:middle;font:bold italic 22px Georgia;color:#16152e;letter-spacing:-1px;box-shadow:inset 0 0 0 3px #ffffff42}
+.logo.brand.badge32.mini{font-size:13px}
+.record32{color:#ffd379;margin-top:5px}
 </style><main><header><h1>PITCH <em>SHIFT</em></h1><small class="desktop">/ Agence média</small><button class="right" id="music" aria-pressed="false" onclick="toggleMusic()" title="Dernier métro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5v12a4 3.3 0 1 0 2 3V9l9-2v7a4 3.3 0 1 0 2 3V2Z"/></svg>Musique</button><button onclick="sound()" id="audio" aria-pressed="false" title="Bruitages">Effets</button><button class="openRules" onclick="help()" aria-label="Règles">?<span class="helpWord"> Règles</span></button></header>
 <div class="scene"><div style="position:relative"><canvas id="city" width="544" height="106"></canvas><div class="caption mono" id="locationTag"></div><div id="musicStrip" hidden><span role="status" id="trackTitle"></span><input aria-label="Volume de la musique" id="musicVolume" type="range" min="1" max="100" step="1" value="38" oninput="volumeChange()"></div></div><div class="stats" id="stats"></div></div>
-<button id="agenda" onclick="agenda()"></button><div class="layout"><section><nav id="tabs"></nav><div id="board"></div></section><aside id="side"></aside></div>
+<button id="agenda" onclick="agenda()"></button><div id="progress32"></div><div class="layout"><section><nav id="tabs"></nav><div id="board"></div></section><aside id="side"></aside></div>
 <footer><small id="save"></small><button class="right" onclick="resetAsk()">Recommencer</button></footer></main>
 <dialog id="modal"></dialog>
 <script>
@@ -114,7 +121,7 @@ const $=id=>document.getElementById(id), modal=$('modal'), colors=['#76dcfa','#f
 ['Véloce','Mobilité • Acquisition',[7,4,7],6500,8500,'#d1fa76','V'],
 ['Minuit','Mode • Collection capsule',[6,8,6],7800,11000,'#b7a2ff','✦']];
 let s,tab=0,ctx,beepOn=false,locked=false,clock,deadline;
-const initial=()=>({investorPending:true,cash:12500,week:0,chapter:0,season:1,bestRank:91,rep:10,team:[0,1,2],energy:names.map(()=>100),level:names.map(()=>0),accounts:[{id:0,slots:[0,-1],live:true,sum:0,n:0}],log:'Ajoute Sami en renfort chez Moka Club pour couvrir la création.',wins:0,phase:'desk',seenCases:[],relaxed:false,pool:[],pulls:0,history:[],dry:0,xp:names.map(()=>0),offers:[],tried:[]});
+const initial=()=>({investorPending:true,marketVersion:1,cash:12500,week:0,chapter:0,season:1,bestRank:91,rep:10,team:[0,1,2],energy:names.map(()=>100),level:names.map(()=>0),accounts:[{id:0,slots:[0,-1],live:true,sum:0,n:0}],log:'Ajoute Sami en renfort chez Moka Club pour couvrir la création.',wins:0,phase:'desk',seenCases:[],relaxed:false,pool:[],pulls:0,history:[],dry:0,xp:names.map(()=>0),offers:[],tried:[]});
 try{s=JSON.parse(localStorage.pitchShift_v2)}catch{}s=s||initial();s.chapter??=0;s.season??=1;s.bestRank??=Math.max(1,101-s.rep);s.rep=Math.min(100,s.rep);
 // Keep the original question IDs for saved bids and meetings.
 if(!s.seenCases){
@@ -203,7 +210,7 @@ document.addEventListener('visibilitychange',()=>{
  else if(!trackNode)playTrack()
 })
 function tone(f){if(!beepOn)return;try{ctx??=new AudioContext();let a=ctx.createOscillator(),v=ctx.createGain();a.type='triangle';a.frequency.value=f;a.connect(v).connect(ctx.destination);v.gain.setValueAtTime(.09,ctx.currentTime);v.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.2);a.start();a.stop(ctx.currentTime+.22)}catch{}}
-function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V3.1'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
+function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V3.2'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
 const euro=n=>n.toLocaleString('fr-FR')+' €',plus=n=>(n>0?'+':'')+euro(n),job=i=>s.accounts.find(a=>a.slots.includes(i)),fatigue=i=>Math.floor((100-s.energy[i])/35),power=i=>i<0?[0,0,0]:talents[i].map(v=>Math.max(1,v+s.level[i]-fatigue(i))),face=(i,b='')=>tile(i===17?8:i>=8?i+1:i,b,i),tile=(i,b,id)=>'<div class="face '+(i>=9?"extra ":"")+b+'" style="background-position:'+i%3*50+'% '+Math.floor(i%9/3)*50+'%">'+portraitMarks(id)+'</div>';
 function specialties(i){
  if(i>=14)return i<17?[i-14]:[]
@@ -246,6 +253,64 @@ s.team.forEach((i,j)=>{let x=[236,154,365,76,473,278,194,327,116,52,450,200,395,
 }
 setInterval(paint,130)
 const tier=['R','R','SR','R','SR','SR','SSR','SSR'],roles=['Trading Meta','Hooks TikTok','Attribution GA4','Planning social','Stratégie de marque','Direction créative','Mesure & lift','Direction conseil'],lines=['Je desserre le cap ou je réduis la cible ?','On a trois secondes. En fait, deux.','Le pixel et GA4 ne racontent jamais la même histoire.','Le PM est prêt. Personne ne touche aux macros.','Le client veut du reach. Pourquoi on optimise à la vue ?','Le logo à la fin ? Ils seront déjà partis.','On a le volume pour un test de lift ?','Je prends la parole. Passe à la slide 12.'],fees=[1000,1200,800,1700,800],rates=[5,6,4,6,5],bursts=['1111','1101','1010','1110','0111'],rivals=['Pulp','Studio Nord','Parade','Foudre','Altitude'],need=[50,62,75,82,91];
+// Fixed IDs preserve the first five contracts in existing saves.
+const expansion=[
+ // name, brief, skills, gross, signing, color, mark, fee, %, waves, rival, threshold
+ ['Railigo','Rail • Billets vacances',[10,7,9],10300,13500,'#74e3d6','R›',3000,5,'1111','Traverse',77],
+ ['Croq Minute','Restauration • Drive',[9,11,7],14500,16500,'#ffb96e','CM',1750,6,'1010','Bureau 404',81],
+ ['Banquise','Banque • Ouvertures de compte',[11,8,12],13200,23500,'#92b9ff','B⁺',4200,4,'1101','Monolithe',87],
+ ['Orbitel','Télécoms • Roaming',[15,11,15],19700,85000,'#ceb0ff','O°',5300,4,'1111','Signal Global',81],
+ ['Voltair','Sport • Lancement mondial',[14,17,11],29000,110000,'#d7fa66','V↗',3100,6,'0110','Summit',84],
+ ['Palazzo','Hôtellerie • Réservations',[16,14,17],24600,135000,'#ff9997','P◆',6700,5,'1011','Maison Atlas',88]
+]
+for(const row of expansion){
+ brands.push(row.slice(0,7));fees.push(row[7]);rates.push(row[8]);bursts.push(row[9]);rivals.push(row[10]);need.push(row[11])
+}
+const scopeNames=['Paris','France','Monde'],brandMarket=id=>id<5?0:id<8?1:2
+const scope=()=>Math.min(2,s.chapter),areaName=()=>scopeNames[scope()]
+const localDeals=()=>s.accounts.filter(a=>brandMarket(a.id)===scope()).length
+const signed=()=>scope()&&!legacyMarket()?localDeals():s.accounts.length
+const canPitch=id=>brandMarket(id)<=(legacyMarket()?0:scope())
+const pitchOrder=()=>brands.map((_,id)=>id).filter(canPitch).sort((a,b)=>brandMarket(b)-brandMarket(a))
+const signGain=id=>!s.chapter?5:brandMarket(id)===scope()?8:2
+function committeeGain(){
+ if(!s.chapter)return 14+Math.min(5,s.accounts.length*2)
+ const active=s.accounts.filter(a=>a.n)
+ const q=active.length?active.reduce((n,a)=>n+a.sum/a.n,0)/active.length:0
+ return (scope()===1?11:10)+Math.floor(Math.min(100,q)/10)
+}
+function freshRanking(){
+ s.rep=1;s.bestRank=100;s.lastRank=null;s.rankPending=false;s.newBoard=true
+ s.marketVersion=1
+}
+function enterMarket(){
+ s.newBoard=false
+ s.log=areaName()+' • Signe deux comptes '+(scope()===1?'nationaux':'mondiaux')+' et défends tes comptes.'
+ s.lastRank={from:100,to:100,season:s.season,week:0,reason:'Entrée · '+areaName(),entry:true}
+ s.rankPending=true;tab=2;draw();pyramid(true)
+}
+function trackRecord(){
+ const records=(s.records||[]).filter(Boolean)
+ return records.length?'<small class="record32">'+records.join('　·　')+'</small>':''
+}
+function rememberMarket(){
+ s.records??=[]
+ s.records[scope()]=areaName()+' #'+rank()
+}
+// Pre-update careers above Paris can keep playing to the next season boundary.
+function legacyMarket(){return s.chapter>0&&!s.marketVersion}
+function newTable(){
+ if(!legacyMarket()||s.phase!=='desk')return
+ show('<h2>Entrer dans le Top 100 '+(scope()===1?'France':'Monde')+' ?</h2><p>Une nouvelle saison de 16 semaines démarre au rang 100. Tu gardes tes contrats, ton équipe et ta trésorerie. La saison en cours se termine ici, sans nouvel apport de Marius.</p>'+btn('Commencer la nouvelle saison','switchTable()','wide cta')+btn('Finir ma saison actuelle','closeM()','wide'),true)
+}
+function switchTable(){
+ if(!legacyMarket()||s.phase!=='desk')return
+ s.phase='end';nextSeason()
+}
+function legacyNotice(){
+ return legacyMarket()?'<div class="note">Ton classement historique reste valable jusqu’à la fin de cette saison.'+btn('Entrer dans le Top 100 '+areaName()+' →','newTable()','wide cta')+'</div>':''
+}
+
 const avail=id=>bursts[id][s.week%4]=='1',own=id=>s.accounts.some(a=>a.id===id),cost=id=>brands[id][4]||1600,budget=id=>Math.round((brands[id][3]-fees[id])*100/rates[id]),rank=()=>Math.max(1,101-s.rep);
 // Weeks in the planner run from 1 to 16. s.week counts completed weeks.
 function planSeason(){
@@ -274,13 +339,13 @@ function promo(w=s.week+1){
  return ({4:'rest',5:'rare',8:'press',11:'rest',13:'bridge'})[w]
 }
 function retail(w=s.week+1){
- if(w===1)return ['Rentrée',25,[0,3]]
+ if(w===1)return ['Rentrée',25,[0,3,5,8].filter(canPitch)]
  if(w===7)return ['Fashion Week',40,[2,4]]
  if(w===9&&s.week>8&&s.plan.viral==null)return null
  if(w===9)return ['Campagne virale',35,s.plan.viral==null?[]:[s.plan.viral]]
- if(w===10)return ['Soldes',30,[1,4]]
- if(w===14)return ['Black Friday',50,[1,4]]
- if(w===15||w===16)return ['Noël',30,[0,1,2,3,4]]
+ if(w===10)return ['Soldes',30,[1,4,9].filter(canPitch)]
+ if(w===14)return ['Black Friday',50,[1,4,7,9].filter(canPitch)]
+ if(w===15||w===16)return ['Noël',30,brands.map((_,i)=>i).filter(canPitch)]
 }
 function boost(id,w=s.week+1){
  const event=retail(w)
@@ -328,9 +393,10 @@ function show(html,hold=false){modal.className='';locked=hold;modal.innerHTML=ht
 modal.oncancel=e=>{if(locked)e.preventDefault()};
 function closeM(){modal.close();locked=false;draw()}
 function brandBadge(id,mini=false){
+ if(id>=5)return '<span class="logo brand badge32 '+(mini?'mini':'')+'" aria-hidden="true" style="background:'+brands[id][5]+'">'+brands[id][6]+'</span>'
  return '<span class="logo brand '+(mini?'mini':'')+'" aria-hidden="true" style="background-position:'+id%3*50+'% '+Math.floor(id/3)*100+'%"></span>'
 }
-function header(id){let b=brands[id];return '<div class="row">'+brandBadge(id)+'<div><h3>'+b[0]+'</h3><small>'+b[1]+'</small></div></div>'}
+function header(id){let b=brands[id];return '<div class="row">'+brandBadge(id)+'<div><h3>'+b[0]+'</h3><small>'+(id>=5?scopeNames[brandMarket(id)]+' · ':'')+b[1]+'</small></div></div>'}
 function energyColor(i){return s.energy[i]<31?'#ff8b89':s.energy[i]<66?'#ffca74':'var(--lime)'}
 function energyPanel(i){
  const n=s.energy[i],loss=fatigue(i),color=energyColor(i)
@@ -360,6 +426,15 @@ const clientLines=[
  ['Du trafic, mais les paniers restent vides…','La collection passe inaperçue dans le fil.']
  ]
 ]
+clientLines.push(
+ [['Tous les trains de vendredi sont complets !','Le retour aussi se vend, merci le retargeting !'],['Ça cherche des billets pour Bordeaux.'],['Des recherches, trop peu de réservations.']],
+ [['Le drive déborde. On rouvre la deuxième file !','Les menus du midi partent comme des frites !'],['Les coupons commencent à circuler.'],['Les codes promo restent dans les téléphones.']],
+ [['Le coût par compte ouvert a fondu !','Les dossiers validés explosent !'],['Les formulaires arrivent. À nous de convertir.'],['On perd trop de monde au justificatif.']],
+ [['Les forfaits voyage décollent !','Le roaming fait un carton dans trois pays !'],['Les voyageurs comparent nos offres.'],['On paie cher chaque activation.']],
+ [['Les baskets sont épuisées sur trois continents !','La nouvelle paire affole le site !'],['Ça ajoute au panier, surtout au Japon.'],['Du buzz, mais les pointures restent en stock.']],
+ [['Les suites sont complètes pour le week-end !','Un record de réservations en direct !'],['Les séjours longs commencent à se vendre.'],['Trop de visiteurs repartent chez les comparateurs.']]
+)
+
 function clientComment(a,m){
  if(!avail(a.id))return 'Hors vague cette semaine. Voilà le forfait !'
  if(!a.live)return 'Campagne en pause. On règle le forfait.'
@@ -425,14 +500,14 @@ function welcome(i){show('<div class="signed">'+face(i,'big')+'<h2>'+names[i]+' 
 const levels=[
  [76,100,'Collectifs'],[51,75,'Studios'],[21,50,'Indépendantes'],[11,20,'Challengers'],[4,10,'Nationales'],[2,3,'Podium'],[1,1,'Leader']
 ]
-const stages=['Indépendante','Nationale','Internationale','Défense du titre']
-const objective=()=>[10,3,1,1][s.chapter], portfolio=()=>Math.min(5,3+s.chapter)
-function mission(){return (objective()===1?'Nº 1':'Top '+objective())+' • '+s.accounts.length+' / '+portfolio()+' comptes'}
-function qualified(){return rank()<=objective()&&s.accounts.length>=portfolio()&&s.cash>0}
+const stages=['Paris · Indépendantes','France · National','Monde · International','Monde · Défense du titre']
+const objective=()=>[10,3,1,1][s.chapter], portfolio=()=>legacyMarket()?Math.min(5,3+s.chapter):scope()?2:3
+function mission(){return (objective()===1?'Nº 1':'Top '+objective())+' • '+signed()+'/'+portfolio()+(scope()&&!legacyMarket()?(scope()===1?' comptes nationaux':' comptes mondiaux'):' comptes')}
+function qualified(){return rank()<=objective()&&signed()>=portfolio()&&s.cash>0}
 const rounds31=[
  ['Les clés du 11ᵉ','Paris','Lou, Sami, Inès… Depuis le lycée, je sais ce que vous valez. J’entre au capital. Tout ce que je vous demande, c’est de finir la saison avec une trésorerie positive.','Le fret a fait de moi un milliardaire et trois holdings de pub viennent de me vendre la même idée. Ça vous dit de les faire enrager ? Voilà les clés. Je parie que vous pouvez entrer dans le Top 10 des agences indépendantes de Paris.',12500],
- ['Paris vous connaît','France','Ce matin, une holding m’a demandé si je connaissais « la petite agence du 11ᵉ ». J’ai dit que je vous avais déjà vus à la cantine.','Vous avez fait vos preuves à Paris. Je remets au pot pour que vous alliez chercher des budgets partout en France. On parie sur le podium national ?',20000],
- ['On passe les frontières','Monde','J’ai reçu une offre de rachat pour votre agence. Je leur ai répondu avec le tarif d’un conteneur pour Singapour.','Vous êtes sur le podium français. Maintenant, faites connaître l’agence à l’étranger. Je finance le départ. À vous de décrocher la première place mondiale.',35000]
+ ['Paris vous connaît','France','Ce matin, une holding m’a demandé si je connaissais « la petite agence du 11ᵉ ». J’ai dit que je vous avais déjà vus à la cantine.','Vous avez fait vos preuves à Paris. Je remets au pot pour que vous alliez chercher des budgets partout en France. Vous entrez 100ᵉ en France. Deux nouveaux clients nationaux et une place sur le podium, ça vous tente ?',20000],
+ ['On passe les frontières','Monde','J’ai reçu une offre de rachat pour votre agence. Je leur ai répondu avec le tarif d’un conteneur pour Singapour.','Vous êtes sur le podium français. Maintenant, faites connaître l’agence à l’étranger. Je finance le départ. Vous entrez 100ᵉ au classement mondial. Signez deux comptes internationaux et décrochez la première place.',35000]
 ]
 function investorScene(){
  const canvas=$('founders31'),c=canvas.getContext('2d'),start=performance.now()
@@ -465,23 +540,26 @@ function investorScene(){
 }
 function investor(replay=false){
  const n=Math.min(2,s.chapter),[heading,area,a,b,money]=rounds31[n]
- show('<div class="backer31"><small>'+area+'　/　'+(replay?'Archives':'Chapitre 0'+(n+1))+'</small><h2>'+heading+'</h2><canvas id="founders31" width="270" height="83" aria-label="Marius remet les clés à Lou, Sami et Inès dans leur bureau parisien"></canvas><h3>Marius Valmont</h3><small>Ami du lycée · Actionnaire de l’agence</small><p>« '+a+'</p><p>'+b+' »</p><div class="note"><small>'+(n?'Apport en capital':'Capital de départ')+' · '+area+'</small><b class="green">'+euro(money)+'</b>　•　'+['Top 10','Top 3','Nº 1'][n]+' · '+(n+3)+' contrats<small>16 semaines · Trésorerie positive</small></div>'+btn(replay?'Retour au bureau':n?'Lancer le chapitre →':'Prendre les clés →','dismissInvestor()','wide cta')+'</div>',true)
+ show('<div class="backer31"><small>'+area+'　/　'+(replay?'Archives':'Chapitre 0'+(n+1))+'</small><h2>'+heading+'</h2><canvas id="founders31" width="270" height="83" aria-label="Marius remet les clés à Lou, Sami et Inès dans leur bureau parisien"></canvas><h3>Marius Valmont</h3><small>Ami du lycée · Actionnaire de l’agence</small><p>« '+a+'</p><p>'+b+' »</p><div class="note"><small>'+(n?'Apport en capital':'Capital de départ')+' · '+area+'</small><b class="green">'+euro(money)+'</b>　•　'+['Top 10','Top 3','Nº 1'][n]+' · '+(['3 contrats','2 comptes nationaux','2 comptes mondiaux'][n])+'<small>16 semaines · Trésorerie positive</small></div>'+btn(replay?'Retour au bureau':n?'Lancer le chapitre →':'Prendre les clés →','dismissInvestor()','wide cta')+'</div>',true)
  investorScene()
 }
-function dismissInvestor(){s.investorPending=false;closeM()}
+function dismissInvestor(){s.investorPending=false;if(s.newBoard)return enterMarket();closeM()}
 
 function nextSeason(){
  if(s.cash<0||s.phase!=='end')return
- if(qualified()){
+ if(legacyMarket()){
+  s.chapter=scope();freshRanking()
+ }else if(qualified()){
+  rememberMarket()
   s.chapter=Math.min(3,s.chapter+1)
   if(s.chapter===1||s.chapter===2){
-   s.cash+=rounds31[s.chapter][4]
+   freshRanking();s.cash+=rounds31[s.chapter][4]
    s.investorPending=true
   }
  }
- s.season++;s.week=0;s.phase='desk';s.wins=0;s.history=[];s.tried=[];s.meet=null
+ s.accounts.forEach(a=>{a.sum=0;a.n=0});s.season++;s.week=0;s.phase='desk';s.wins=0;s.history=[];s.tried=[];s.meet=null
  s.log=stages[s.chapter]+' • '+mission()+'. '+(s.chapter?'Le compte au brief le moins couvert passera au bilan.':'Tu conserves ton équipe et tes contrats.')
- tab=0;resume()
+ tab=0;if(s.newBoard&&!s.investorPending)return enterMarket();resume()
 }
 function placeLevel(n){return levels.findIndex(([lo,hi])=>lo<=n&&hi>=n)}
 function recordRank(from,reason){
@@ -489,24 +567,24 @@ function recordRank(from,reason){
  s.lastRank={from,to:rank(),reason,season:s.season,week:s.week}
  s.bestRank=Math.min(s.bestRank,from,rank())
 }
-function leavePyramid(){s.rankPending=false;resume()}
+function leavePyramid(){if(s.lastRank?.entry)tab=2;s.rankPending=false;resume()}
 function pyramid(auto=false,replay=false,demo=false){
  let event=demo?{from:24,reason:'Démo · Bilan'}:s.lastRank,now=demo?5:rank(),before=event?.from??now,delta=before-now,direction=Math.sign(delta)
  let top=placeLevel(now),old=placeLevel(before),promoted=top>old,was=event?.reason??'Départ'
  let main=demo?'Exemple • Lou entre dans le Top 10 !':auto?s.log:stages[s.chapter]+' • '+mission()
- let caption=demo?'Cette démonstration ne modifie pas ta partie.':auto&&s.meet&&was.startsWith('Bilan')?'Confiance '+s.meet.base+' → '+s.meet.score+' · Objectif 70':'Meilleur rang #'+s.bestRank+' · Saison '+s.season
- let label=demo?'Mon classement':auto?(s.phase==='end'?'Bilan de saison →':'Au bureau →'):'Retour'
- show('<div class="rankTop"><small>Classement des agences</small><span>'+was+'</span></div><div class="rankCounter"><b>#'+before+' →</b><strong id="ticker"></strong><span id="swing"></span></div><canvas id="skyscraper" width="960" height="678" role="img" aria-label="Pyramide des agences, du rang '+before+' au rang '+now+' sur 100"></canvas><div class="rankNext" id="destination"></div><div class="rankResult"><b>'+main+'</b><p>'+caption+'</p></div><div class="rankActions"><button id="again">Revoir</button>'+btn(label,demo?'pyramid()':auto?'leavePyramid()':'resume()','cta')+'</div>',auto)
+ let caption=event?.entry?'Objectif · '+mission():demo?'Cette démonstration ne modifie pas ta partie.':auto&&s.meet&&was.startsWith('Bilan')?'Confiance '+s.meet.base+' → '+s.meet.score+' · Objectif 70':'Meilleur rang #'+s.bestRank+' · Saison '+s.season
+ let label=demo?'Mon classement':auto&&event?.entry?'Voir les pitchs →':auto?(s.phase==='end'?'Bilan de saison →':'Au bureau →'):'Retour'
+ show('<div class="rankTop"><small>Top 100 · '+areaName()+'</small><span>'+was+'</span></div><div class="rankCounter"><b>'+(event?.entry?'Départ':'#'+before+' →')+'</b><strong id="ticker"></strong><span id="swing"></span></div><canvas id="skyscraper" width="960" height="678" role="img" aria-label="Pyramide des agences, du rang '+before+' au rang '+now+' sur 100"></canvas><div class="rankNext" id="destination"></div><div class="rankResult"><b>'+main+'</b><p>'+caption+'</p>'+trackRecord()+'</div><div class="rankActions"><button id="again">Revoir</button>'+btn(label,demo?'pyramid()':auto?'leavePyramid()':'resume()','cta')+'</div>',auto)
  modal.className='skyline'
  const cv=$('skyscraper'),c=cv.getContext('2d'),tickEl=$('ticker'),swing=$('swing'),dest=$('destination'),again=$('again'),nextButton=modal.querySelector('.rankActions .cta')
  c.scale(3,3);c.imageSmoothingEnabled=false
  const box=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h)}
  const textAt=(label,x,y,size,color,weight=800)=>{c.font=weight+' '+size+'px Arial';c.fillStyle=color;c.textAlign='center';c.fillText(label,x,y)}
- const lime='#d5fc73',gold='#ffd379',pink='#ff997f',ink='#14142e'
+ const lime=['#d5fc73','#74e7f2','#e1b4ff'][scope()],gold='#ffd379',pink='#ff997f',ink='#14142e'
  const W=j=>288-36*j,Y=j=>193-26*j
  function sky(){
  let grad=c.createLinearGradient(0,0,0,210)
- ;['#1d194c','#605196','#e17788','#ffc181'].forEach((col,i)=>grad.addColorStop(i/3,col))
+ ;(scope()===2?['#09092c','#30265e','#8742a7','#ee87b5']:scope()?['#08223d','#12698c','#55b8c2','#f9d79c']:['#1d194c','#605196','#e17788','#ffc181']).forEach((col,i)=>grad.addColorStop(i/3,col))
  box(0,0,320,226,grad)
  for(let i=0;i<60;i++)box(i*71%320,i*37%100,1,1,'#faf4df99')
  for(let y=-20;y<=20;y++){let d=Math.round(Math.sqrt(400-y*y));box(259-d,56+y,d*2,1,'#ffe7a2')}
@@ -515,12 +593,24 @@ function pyramid(auto=false,replay=false,demo=false){
  box(x,y,12,120,k);box(x+2,y-4,9,5,k);box(x+7,y-9,1,7,k)
  for(let z=0;z<9;z++)for(let w=0;w<2;w++)box(x+2+w*5,y+4+z*7,2,4,(x+z+w)%4?'#271e4855':'#ffd893')
  }
+ if(scope()===2){
+ for(let y=-23;y<=23;y++){
+  let w=Math.floor(Math.sqrt(529-y*y))
+  box(46-w,49+y,2*w,1,'#6556b8')
+  if(y%8===0)box(46-w,49+y,2*w,1,'#b3edff')
+  for(let f of [-1,-.6,0,.6,1])box(46+w*f,49+y,1,1,'#b3edff')
+ }
+ }else if(scope()===1){
+ box(15,54,51,48,'#352f57');box(27,65,27,37,'#74bcca');box(12,50,57,6,'#ffd392')
+ for(let j=0;j<3;j++)box(39+j*4,32,4,10,['#183584','#fff','#ed475e'][j])
+ box(38,32,1,19,ink)
+ }else{
  for(let y=0;y<70;y++){
  let dx=Math.floor(y*y/268),w=1+Math.floor(y/15)
  for(let sign of [-1,1])box(38+sign*dx,51+y,w,1,'#30284b')
  if(y%6===0&&y<55)box(38-dx,51+y,2*dx+2,1,'#30284b')
  }
- box(31,83,18,3,ink);box(25,101,31,4,ink);box(38,44,1,8,ink)
+ box(31,83,18,3,ink);box(25,101,31,4,ink);box(38,44,1,8,ink)}
  box(0,215,320,12,ink)
  }
  sky()
@@ -538,7 +628,7 @@ function pyramid(auto=false,replay=false,demo=false){
  c.drawImage(backdrop,0,0,320,226)
  const active=placeLevel(r),a=point(r),b=point(Math.max(1,Math.min(100,r-direction))),dy=b.y-a.y
  let x=a.x+(b.x-a.x)*fraction,y=a.y+dy*fraction-(dy?Math.sin(fraction*Math.PI)*9:0)
- if(!delta&&moving){
+ if(!delta&&moving&&!event?.entry){
  const pulse=Math.abs(Math.sin(p*Math.PI*2))
  y-=pulse*(now===1?7:10)
  for(let sign of [-1,1])for(let n=0;n<3;n++){
@@ -547,7 +637,9 @@ function pyramid(auto=false,replay=false,demo=false){
  }
  }
  for(let j=0;j<7;j++){
+ if(event?.entry&&moving&&p<(6-j)*.09)continue
  let [lo,hi,name]=levels[j],w=W(j),u=160-w/2,v=Y(j),lit=j===active
+ name=[['Collectifs','Studios','Indépendantes','Challengers','Paris','Podium','Leader'],['Entrants','Régionales','Réseaux','Challengers','France','Podium','Leader'],['Export','Multi-pays','Groupes','Holdings','Monde','Podium','Leader']][scope()][j]
  let hue=lit?(j===6?gold:direction<0?pink:lime):j>active?'#a298c9':'#83dfdb'
  box(u-1,v,w+2,27,ink);box(u,v,w,24,lit?hue:'#2b244a')
  box(u,v,w,2,lit?'#fffbd5':hue);box(u,v+22,w,2,'#0e102952')
@@ -560,6 +652,7 @@ function pyramid(auto=false,replay=false,demo=false){
  textAt(j===6?'★  Nº 1  ★':left+'   '+name,160,v+15.8,11,lit?ink:'#eee8ff')
  }
  // Lou runs along the ledges and jumps across floors.
+ if(event?.entry&&moving)x-=Math.round(Math.max(0,1-p*1.35)*54)
  let flip=b.x<a.x&&moving,step=moving?Math.sin(time/48):0
  c.save();c.translate(Math.round(x),Math.round(y));if(flip)c.scale(-1,1)
  box(-9,-1,18,2,'#09041c77')
@@ -594,16 +687,16 @@ function pyramid(auto=false,replay=false,demo=false){
  if(p===1)r=now
  tickEl.textContent='#'+r;tickEl.style.color=direction<0?pink:direction===0||now!==1?lime:gold
  swing.style.color=direction<0?pink:lime
- swing.textContent=!event?'Départ':delta?(delta>0?'▲ +':'▼ −')+Math.abs(before-r)+' place'+(Math.abs(before-r)>1?'s':''):'Maintien'
+ swing.textContent=event?.entry?'/ 100':!event?'Départ':delta?(delta>0?'▲ +':'▼ −')+Math.abs(before-r)+' place'+(Math.abs(before-r)>1?'s':''):'Maintien'
  if(r!==last&&p!==1){tone(310+Math.min(i,26)*25);last=r}
  drawFrame(r,p===1?0:part,t,p!==1,p)
  if(p===1){
  finished=true;nextButton.disabled=false;again.textContent=event?'↻ Revoir':'Démo'
  let goal=top===6?'Défends ta place de nº 1':'Prochain palier · Top '+levels[top+1][1]
  if(top===5)goal='Prochain palier · Nº 1'
- dest.innerHTML=promoted?'<span class="rankBadge">'+(now===1?'Nº 1 !':levels[top][2]+' !')+'</span>　'+goal:goal
+ dest.innerHTML=promoted?'<span class="rankBadge">'+(now===1?'Nº 1 !':'Top '+levels[top][1]+' !')+'</span>　'+goal:goal
  if(animate)riff(direction<0?[294,220,165]:promoted?[392,494,587,784,988,1175]:[523,659,784])
- }else{again.textContent='Passer ››';dest.textContent=direction>0?'Lou gravit les échelons…':direction<0?'Recul au classement…':now===1?'Lou défend la première place !':'Rang maintenu !'}
+ }else{again.textContent='Passer ››';dest.textContent=event?.entry?'Nouveau classement · '+areaName():direction>0?'Lou gravit les échelons…':direction<0?'Recul au classement…':now===1?'Lou défend la première place !':'Rang maintenu !'}
  }
  let start=performance.now()
  function frame(time){
@@ -617,13 +710,14 @@ function pyramid(auto=false,replay=false,demo=false){
 
 function draw(){
 planSeason();agendaBar();save();paint();$('locationTag').textContent='PARIS 11ᵉ  /  S'+s.season+'  /  MOIS 0'+Math.min(4,1+Math.floor(s.week/4));
-$('stats').innerHTML='<div><small>Trésorerie</small><b>'+euro(s.cash)+'</b></div><div><small>Résultat prévu</small><b class="'+(net()<0?'warn':'green')+'">'+plus(net())+'</b></div><div><button class="rankOpen" onclick="pyramid()" title="Voir la pyramide des agences"><small>Classement</small><b>#'+rank()+' ▴</b></button></div><div><small>Semaine '+(s.week%4+1)+' / 4</small><div class="steps">'+[0,1,2,3].map(i=>'<span class="'+(i<=s.week%4?'lit':'')+'"></span>').join('')+'</div></div>'+btn('Lancer la semaine  ▶','runWeek()','cta');
+$('stats').innerHTML='<div><small>Trésorerie</small><b>'+euro(s.cash)+'</b></div><div><small>Résultat prévu</small><b class="'+(net()<0?'warn':'green')+'">'+plus(net())+'</b></div><div><button class="rankOpen" onclick="pyramid()" title="Voir la pyramide des agences"><small>'+areaName()+'</small><b>#'+rank()+' ▴</b></button></div><div><small>Semaine '+(s.week%4+1)+' / 4</small><div class="steps">'+[0,1,2,3].map(i=>'<span class="'+(i<=s.week%4?'lit':'')+'"></span>').join('')+'</div></div>'+btn('Lancer la semaine  ▶','runWeek()','cta');
+$('progress32').innerHTML=legacyMarket()?legacyNotice():scope()?'<div class="goal32"><b>'+mission()+'</b><button onclick="tab=2;draw()">Pitchs ›</button></div>':''
 $('tabs').innerHTML=['Comptes','Équipe','Pitchs','Recruter'].map((l,i)=>btn(l,'tab='+i+';draw()',tab==i?'on':'')).join('');
-$('board').innerHTML=tab==0?s.accounts.map(card).join('')+btn('＋   Voir les appels d’offres','tab=2;draw()','wide'):tab==1?'<small>4 vagues = +1 niveau • fatigue sous 66 %</small><br>'+s.team.map(i=>person(i)).join(''):tab==2?brands.map((b,id)=>own(id)?'':'<article>'+header(id)+shortTerms(id)+'<small>Besoins média / créa / data • '+b[2].join(' / ')+'</small>'+btn(s.offers.includes(id)?'Signer • '+euro(cost(id)):s.tried.includes(id)?'Prochaine tentative la semaine prochaine':'Affronter '+rivals[id]+'  →',s.offers.includes(id)?'sign('+id+')':'pitch('+id+')','wide',s.offers.includes(id)?s.cash<cost(id):s.tried.includes(id))+'</article>').join('')||'<p>Tous les comptes sont signés.</p>':market();
+$('board').innerHTML=tab==0?s.accounts.map(card).join('')+btn('＋   Voir les appels d’offres','tab=2;draw()','wide'):tab==1?'<small>4 vagues = +1 niveau • fatigue sous 66 %</small><br>'+s.team.map(i=>person(i)).join(''):tab==2?pitchOrder().filter(id=>!own(id)).map(id=>'<article>'+header(id)+shortTerms(id)+'<small>Besoins média / créa / data • '+brands[id][2].join(' / ')+'</small>'+btn(s.offers.includes(id)?'Signer • '+euro(cost(id)):s.tried.includes(id)?'Prochaine tentative la semaine prochaine':'Affronter '+rivals[id]+'  →',s.offers.includes(id)?'sign('+id+')':'pitch('+id+')','wide',s.offers.includes(id)?s.cash<cost(id):s.tried.includes(id))+'</article>').join('')||'<p>Tous les comptes sont signés.</p>':market();
 $('side').innerHTML='<div class="row"><span class="tag">Worklist</span><small class="right">'+mission()+'</small></div><button id="backerLink" onclick="investor(true)">Le pari de Marius ↗</button><div class="note">'+s.log+'</div><div class="row"><b>Bilan dans '+(4-s.week%4)+' sem.</b>'+btn(s.relaxed?'Sans chrono':'Chrono ✓','s.relaxed=!s.relaxed;draw()','right')+'</div><div class="roster">'+s.team.map(i=>btn(face(i)+'<small>'+names[i]+'</small>'+bar(s.energy[i],energyColor(i)),'tab=1;draw();profile('+i+')')).join('')+'</div><details><summary>Résultat prévu　'+plus(net())+'</summary>'+[['Forfaits',sum(m=>m.base)],['Commissions',sum(m=>m.commission)],['Salaires',-pay()],['Bureaux',-450]].map(([l,n])=>'<div class="row">'+l+'<b class="right">'+plus(n)+'</b></div>').join('')+'</details>'
 }
 function profile(i){modal.close();document.querySelectorAll('#board article')[s.team.indexOf(i)]?.scrollIntoView({block:'center'})}
-function shortTerms(id){return '<p>'+euro(fees[id])+' fixe + jusqu’à '+euro(Math.round((brands[id][3]-fees[id])*(1+boost(id)/100)))+' / sem. active</p><details><summary>Calendrier et commission</summary>'+terms(id)+'</details>'}
+function shortTerms(id){return (scope()&&!legacyMarket()?'<div class="terms32">Signature '+euro(cost(id))+' · +'+signGain(id)+' places<br>'+[...bursts[id]].filter(x=>x==='1').length+' vagues / mois · '+(brandMarket(id)===scope()?'Compte pour l’objectif':'Ancien marché')+'<br>Frais de pitch '+euro(Math.round(cost(id)/4))+' · Rival '+need[id]+' pts</div>':'')+'<p>'+euro(fees[id])+' fixe + jusqu’à '+euro(Math.round((brands[id][3]-fees[id])*(1+boost(id)/100)))+' / sem. active</p><details><summary>Calendrier et commission</summary>'+terms(id)+'</details>'}
 const cases=[
 [0,'Le CPM est excellent. Pourquoi touche-t-on toujours les mêmes personnes ?','Comparer la fréquence par audience et élargir la cible saturée.','Renforcer le retargeting des visiteurs les plus engagés.','Basculer sur une optimisation aux vues complètes.'],
 [1,'Notre vidéo perd la moitié des gens avant que le produit apparaisse. On fait quoi ?','Tester le bénéfice produit dès la première seconde à ciblage constant.','Réduire le CPM en ouvrant davantage de placements.','Ajouter un écran de marque à la fin.'],
@@ -686,8 +780,30 @@ const cases=[
 [2, "Le bilan de lundi couvre 28 jours et celui de vendredi 32. Comment isoler les quatre derniers jours ?", "Extraire directement les quatre jours sur le même périmètre.", "Soustraire les deux taux de clic cumulés.", "Prendre quatre fois la moyenne des 32 jours.", null],
 [2, "Un tableau annonce 900 000 personnes touchées et 2,7 millions d’impressions. Quelle fréquence moyenne ?", "3.", "0,33.", "1,8.", null]
 ];
+cases.push(
+ [0,'Railigo vend déjà tous les billets du vendredi soir. Comment remplir les trains creux ?','Exclure les départs complets et pousser les créneaux disponibles.','Renforcer la pression sur le vendredi soir.','Uniformiser le budget entre tous les trains.',5],
+ [1,'Le prix du billet Railigo varie selon le départ. Comment éviter une promesse trompeuse ?','Afficher le prix d’appel et les conditions du trajet éligible.','Annoncer le tarif minimum pour tous les départs.','Masquer la date et la destination.',5],
+ [2,'Deux passagers achètent ensemble sur Railigo. Le KPI est le nombre de commandes. Que compter ?','Un identifiant de commande distinct.','Deux billets émis.','Le nombre de pages de confirmation vues.',5],
+ [0,'Croq Minute propose un menu uniquement dans les drives de Lille. Où diffuser ?','Dans les zones de chalandise des drives participants.','Dans toute la France au CPM le plus bas.','Autour des restaurants sans drive.',6],
+ [1,'Le menu Croq Minute est disponible de 11 h à 14 h. Que doit montrer la première image ?','Le menu, le prix et le créneau du midi.','Le logo seul pendant cinq secondes.','La carte du soir.',6],
+ [2,'Comment mesurer les achats en drive attribuables à un coupon Croq Minute ?','Suivre les codes uniques utilisés en caisse.','Compter les vues de la publicité.','Compter tous les coupons téléchargés comme des ventes.',6],
+ [0,'Banquise veut des comptes validés. Ce signal remonte en volume suffisant. Sur quoi optimiser ?','La validation du compte.','La visite de la page tarifs.','Le premier champ rempli.',7],
+ [1,'La prime de bienvenue Banquise est réservée aux nouveaux clients. Que faut-il préciser ?','Le montant et les conditions d’éligibilité dès la publicité.','La prime seule, sans condition.','Une promesse de versement pour tous.',7],
+ [2,'Le CRM Banquise rejette les dossiers incomplets. Comment calculer le coût par compte ouvert ?','Dépenses divisées par les ouvertures confirmées.','Dépenses divisées par les clics.','Dépenses divisées par les dossiers commencés.',7],
+ [0,'Orbitel vend une option voyage aux abonnés qui ne l’ont pas encore. Quelle audience retenir ?','Les abonnés éligibles sans option active.','Les voyageurs déjà équipés de cette option.','Tous les visiteurs, abonnés ou non.',8],
+ [1,'Les pays inclus dans le pass Orbitel varient selon le marché. Quelle création lancer ?','Une version locale avec les destinations incluses.','Une promesse mondiale identique.','La liste du marché le plus généreux partout.',8],
+ [2,'Orbitel veut le coût par activation. Le client peut acheter le pass sans le démarrer. Quel événement suivre ?','La première activation effective du pass.','L’achat seul.','La consultation des destinations.',8],
+ [0,'Voltair est en rupture au Japon mais dispose de stock en Corée. Comment répartir le budget de vente ?','Suspendre le Japon et renforcer la Corée selon le stock.','Accélérer au Japon.','Conserver la répartition à parts égales.',9],
+ [1,'Voltair présente des tailles américaines à Paris. Les retours explosent. Que tester ?','Une équivalence de pointures locale près du produit.','Une vidéo plus longue sans tailles.','Un autre fond pour la photo.',9],
+ [2,'Quel chiffre d’affaires retenir pour le ROAS net de retours de Voltair ?','Les ventes attribuées après déduction des remboursements.','Les commandes avant retours.','La valeur des paniers abandonnés.',9],
+ [0,'Palazzo affiche complet à Rome mais dispose de chambres à Milan. Quel inventaire pousser ?','Les dates ouvertes à Milan.','Les chambres indisponibles de Rome.','Les deux villes sans tenir compte du stock.',10],
+ [1,'Le petit déjeuner est inclus uniquement à Lisbonne. Comment le promouvoir ?','Réserver la mention aux annonces de Lisbonne.','Ajouter la mention à toute la chaîne.','Montrer la même offre pour toutes les villes.',10],
+ [2,'Palazzo veut mesurer les nuitées réellement consommées. Quelle donnée utiliser ?','Les séjours réalisés après exclusion des annulations.','Les réservations initiales.','Les recherches de chambres.',10]
+)
+
 function pitch(id,lead=0,support=1){
-let a={id,slots:[s.team[lead],s.team[support]]},m=metrics(a),base=Math.round(m.q*.62+s.rep*.12),fee=Math.round(cost(id)/4);
+if(!canPitch(id)||own(id))return
+let a={id,slots:[s.team[lead],s.team[support]]},m=metrics(a),base=Math.round(m.q*.62+(s.chapter&&!legacyMarket()?Math.max(55,s.rep):s.rep)*.12),fee=Math.round(cost(id)/4);
 show('<span class="tag">Compétition • '+rivals[id]+'</span><h2>'+brandBadge(id,true)+brands[id][0]+'</h2><p>Choisis ton duo pour la soutenance. Il garde ses comptes mais perd 12 points d’énergie. Le rival marque '+need[id]+' points. Une bonne recommandation ajoute 22 points.</p>'+[lead,support].map((n,k)=>'<div class="person">'+face(s.team[n])+'<div><small>'+(k?'Expert':'Responsable')+'</small><h3>'+names[s.team[n]]+'</h3></div>'+btn('Changer ↻','pitch('+id+','+(k?lead:next(n,support))+','+(k?next(n,lead):support)+')','right')+'</div>').join('')+graph(m.v,brands[id][2])+'<div class="note">Dossier et réputation <b>'+base+' pts</b> • maximum '+(base+22)+'<br>Frais de pitch non remboursables '+euro(fee)+'<br>Signature en cas de victoire '+euro(cost(id))+'</div>'+btn('Retour','closeM()')+btn('Défendre le projet','fight('+id+','+lead+','+support+','+base+','+fee+')','wide cta',s.cash<fee||base+22<need[id]));
 function next(n,other){let x=(n+1)%s.team.length;return x===other?(x+1)%s.team.length:x}}
 function fight(id,l,h,b,f){s.cash-=f;s.tried.push(id);for(let n of [l,h])s.energy[s.team[n]]=Math.max(0,s.energy[s.team[n]]-12);s.phase='bid';s.bid={id,b,q:newCase(id,null,true)};save();bidQuestion()}
@@ -721,7 +837,7 @@ function options(q,fn){
 function client(id){return '<div class="row">'+face(17,'big')+'<div><small>'+brandBadge(id,true)+brands[id][0]+' • Direction marketing</small><h2>Véra Martin</h2></div></div>'}
 function bidQuestion(){let {id,b,q}=s.bid;show(client(id)+'<div class="question">« '+cases[q][1]+' »</div>'+options(q,'verdict'),true)}
 function verdict(ok){let {id,b,q}=s.bid,n=b+(ok?22:0),won=n>=need[id];if(won)s.offers.push(id);s.phase='desk';s.log=brands[id][0]+' • '+(won?'Pitch gagné ! Signature disponible dans Pitchs.':'Pitch perdu. Retente la semaine prochaine.');save();tone(won?850:170);show('<small>'+rivals[id]+' / '+need[id]+' pts</small><h2>'+s.log+'</h2><p>'+n+' points. '+(ok?'Ta recommandation a convaincu le jury.':'Le jury attendait cette approche. '+cases[q][2])+'</p>'+btn('Retour','closeM()')+(won?btn('Signer • '+euro(cost(id)),'sign('+id+')','wide cta',s.cash<cost(id)):'') )}
-function sign(id){s.cash-=cost(id);s.offers=s.offers.filter(x=>x!=id);s.accounts.push({id,slots:[-1,-1],live:true,sum:0,n:0});s.log=brands[id][0]+' signé ! Affecte un lead pour facturer le forfait.';let from=rank();s.rep+=s.chapter?1:5;recordRank(from,'Signature · '+brands[id][0]);tab=0;closeM();tone(800);pyramid(true)}
+function sign(id){if(!canPitch(id)||own(id)||!s.offers.includes(id)||s.cash<cost(id))return;s.cash-=cost(id);s.offers=s.offers.filter(x=>x!=id);s.accounts.push({id,slots:[-1,-1],live:true,sum:0,n:0});s.log=brands[id][0]+' signé ! Affecte un lead pour facturer le forfait.';let from=rank();s.rep+=legacyMarket()?1:signGain(id);recordRank(from,'Signature · '+brands[id][0]);tab=0;closeM();tone(800);pyramid(true)}
 function runWeek(){let profit=net(),report='',ride=s.accounts.map(a=>{let m=metrics(a);return [a.id,m.rev,a.slots[0],clientComment(a,m)]});s.history.push(profit);
 for(let a of s.accounts){let m=metrics(a);if(avail(a.id)){a.n++;a.sum+=m.active?m.q:0}
 report+='<div class="person"><div><b>'+brands[a.id][0]+'</b><small>'+(!avail(a.id)?'Hors vague':m.active?m.q+' % du brief':'Vague manquée')+'</small></div><b class="right">'+plus(m.margin)+'</b></div>';
@@ -771,7 +887,7 @@ function focusAccount(){if(s.chapter){let active=s.accounts.filter(a=>a.n);if(ac
 const panel=['Achats','Marque','Études'], moves=['Plan B','Nouveau hook','Audit GA4','Plan 360°','Vision de marque','Coupe express','Test de lift','Grand oral','Relance','UGC natif','Tunnel de vente','Négo média','Modèle causal','Buzz éclair']
 function briefing(){
 let a=focusAccount(),q=Math.round(a.sum/(a.n||1)),base=Math.round(10+q*.34)
-show('<span class="tag">Comité client • '+s.week/4+' / 4</span><h2>'+brandBadge(a.id,true)+brands[a.id][0]+' examine les résultats</h2><p>Brief couvert à '+q+' % · Confiance '+base+' / 70</p><div class="jury">'+panel.map((n,k)=>'<div>'+face(14+k)+'<b style="color:'+colors[k]+'">'+n+'</b></div>').join('')+'</div><div class="note">Choisis le client le plus impatient. Les consultants qui ont le même badge sont encadrés. Compare leurs dégâts et le coût en points de parole ⚡.</div><p>Vise 70 de confiance. Tu peux rejouer une fois. Le café calme toute la salle une fois.</p>'+btn(s.relaxed?'Mode détente • sans chrono':'Mode chrono • 60 s','s.relaxed=!s.relaxed;save();briefing()','wide')+btn('Entrer en réunion','startReview('+a.id+','+base+')','wide cta'),true)}
+show('<span class="tag">Comité client • '+s.week/4+' / 4</span><h2>'+brandBadge(a.id,true)+brands[a.id][0]+' examine les résultats</h2><p>Brief couvert à '+q+' % · Confiance '+base+' / 70</p>'+(scope()&&!legacyMarket()?'<b class="green">Victoire · +'+Math.min(rank()-1,Math.ceil(committeeGain()*(promo(s.week)==='press'?1.5:1)))+' places</b>':'')+'<div class="jury">'+panel.map((n,k)=>'<div>'+face(14+k)+'<b style="color:'+colors[k]+'">'+n+'</b></div>').join('')+'</div><div class="note">Choisis le client le plus impatient. Les consultants qui ont le même badge sont encadrés. Compare leurs dégâts et le coût en points de parole ⚡.</div><p>Vise 70 de confiance. Tu peux rejouer une fois. Le café calme toute la salle une fois.</p>'+btn(s.relaxed?'Mode détente • sans chrono':'Mode chrono • 60 s','s.relaxed=!s.relaxed;save();briefing()','wide')+btn('Entrer en réunion','startReview('+a.id+','+base+')','wide cta'),true)}
 let lastTick,feedbackTimer
 function startReview(id,score,retry=null){
 let qset=retry?retry.crowd.map(o=>o.q):meetingCases(id)
@@ -843,7 +959,7 @@ function finishBattle(){
 }
 function settleReview(){
  if(s.rankPending)return pyramid(true)
- let m=s.meet,won=m.score>=70,delta=won?(s.chapter?1+(s.accounts.length>=portfolio()?1:0):14+Math.min(5,s.accounts.length*2)):-3
+ let m=s.meet,won=m.score>=70,delta=won?(legacyMarket()?1+(s.accounts.length>=portfolio()?1:0):committeeGain()):-3
  let from=rank()
  const press=won&&promo(s.week)==='press'
  const gain=press?(s.chapter?Math.ceil(delta*1.5):delta+3):delta
@@ -877,7 +993,7 @@ function oldVerdict(){
 }
 function end(){
 let ok=qualified(),bankrupt=s.cash<0,months=Array.from({length:Math.ceil(s.week/4)},(_,j)=>s.history.slice(j*4,j*4+4).reduce((a,b)=>a+b,0)),top=Math.max(1,...months.map(Math.abs))
-show('<div class="season"><small>Saison '+s.season+' • '+stages[s.chapter]+'</small><h2>'+(bankrupt?'Dépôt de bilan':ok?['Agence du top 10 !','Sur le podium !','Nº 1 des agences !','Titre conservé !'][s.chapter]:'Objectif manqué')+'</h2><div class="parade">'+s.team.map((i,j)=>'<div style="animation-delay:'+j*.08+'s">'+face(i)+'</div>').join('')+'</div><div class="row"><strong>#'+rank()+'</strong><div class="right endcap"><small>Trésorerie</small><h2 id="wallet"></h2></div></div><div class="note">'+s.accounts.length+' contrat'+(s.accounts.length>1?'s':'')+' • '+s.wins+' bilans gagnés • '+s.pulls+' tirages</div><small>Exploitation par mois</small>'+months.map((v,j)=>'<div class="row month"><b>M'+(j+1)+'</b><i><u style="width:'+Math.abs(v)/top*100+'%;background:'+(v<0?'salmon':'var(--lime)')+';animation-delay:'+(.15+j*.15)+'s"></u></i><b>'+plus(v)+'</b></div>').join('')+'<p>'+(bankrupt?'La trésorerie est passée sous zéro.':ok?['Marius investira 20 000 € pour le national. Top 3 et 4 contrats. Le compte le moins bien servi passe en comité.','Marius investira 35 000 € pour l’international. Vise la première place avec les 5 marques.','Tu es nº 1. Garde tes 5 contrats et défends ta place.','Un nouveau cycle commence. Reste nº 1 avec 5 contrats.'][s.chapter]:'Retente ce palier avec la même équipe et tes contrats. Objectif '+mission()+' et une trésorerie positive.')+'</p>'+(bankrupt?'':btn('Continuer l’aventure →','nextSeason()','wide cta'))+btn('Repartir de zéro','confirmRestart()','wide')+'</div>',true)
+show('<div class="season"><small>Saison '+s.season+' • '+stages[s.chapter]+'</small><h2>'+(bankrupt?'Dépôt de bilan':ok?[rank()===1?'Nº 1 à Paris !':'Agence du top 10 !','Sur le podium !','Nº 1 des agences !','Titre conservé !'][s.chapter]:'Objectif manqué')+'</h2><div class="parade">'+s.team.map((i,j)=>'<div style="animation-delay:'+j*.08+'s">'+face(i)+'</div>').join('')+'</div><div class="row"><strong>#'+rank()+'</strong><div class="right endcap"><small>Trésorerie</small><h2 id="wallet"></h2></div></div><div class="note">'+s.accounts.length+' contrat'+(s.accounts.length>1?'s':'')+' • '+s.wins+' bilans gagnés • '+s.pulls+' tirages</div><small>Exploitation par mois</small>'+months.map((v,j)=>'<div class="row month"><b>M'+(j+1)+'</b><i><u style="width:'+Math.abs(v)/top*100+'%;background:'+(v<0?'salmon':'var(--lime)')+';animation-delay:'+(.15+j*.15)+'s"></u></i><b>'+plus(v)+'</b></div>').join('')+'<p>'+(bankrupt?'La trésorerie est passée sous zéro.':legacyMarket()?'Prochaine saison · entrée au rang 100 du classement '+areaName()+'. Tes comptes et ton équipe restent en place.':ok?['Marius investira 20 000 € pour le national. Entrée au rang 100 en France. Top 3 et 2 comptes nationaux. Le compte le moins bien servi passe en comité.','Marius investira 35 000 € pour l’international. Départ au rang 100 mondial. Vise la première place avec 2 comptes mondiaux.','Tu es nº 1. Garde tes comptes mondiaux et défends ta place.','Un nouveau cycle commence. Reste nº 1 avec 2 comptes mondiaux.'][s.chapter]:'Retente ce palier avec la même équipe et tes contrats. Objectif '+mission()+' et une trésorerie positive.')+'</p>'+(bankrupt?'':btn('Continuer l’aventure →','nextSeason()','wide cta'))+btn('Repartir de zéro','confirmRestart()','wide')+'</div>',true)
 let start=performance.now(),w=$('wallet'),n=s.cash
 function count(t){if(!w.isConnected)return;let p=reduce?1:Math.min(1,Math.max(0,(t-start)/1600));w.textContent=euro(Math.round(n*(1-(1-p)**3)));if(p<1)requestAnimationFrame(count)}
 count(start);riff(ok?[262,330,392,523,659,784,1047]:[349,330,294,262],140)
@@ -888,13 +1004,13 @@ function resetGame(){s=initial();tab=0;resume()}
 function resetAsk(){show('<h2>Effacer la partie ?</h2><p>Tu repartiras avec 12 500 € et trois consultants.</p>'+btn('Annuler','closeM()')+btn('Recommencer','resetGame()','wide warn'))}
 function help(){show('<h2>La course au sommet</h2><p>Saison '+s.season+' • '+stages[s.chapter]+'. Vise '+mission()+' avec une trésorerie positive en 16 semaines. Les marques et les tarifs sont fictifs.</p>'+[
 ['Marius Valmont','Votre ami et actionnaire investit au capital. Il souhaite une trésorerie positive en fin de saison. Aucun remboursement à prévoir. Le classement et les contrats déterminent le passage au marché suivant.'],['Calendrier commercial','Ouvre le calendrier pour anticiper les 16 semaines. Les remises sont automatiques. Le budget média supplémentaire augmente uniquement la commission des campagnes actives. Les bonus expirent en fin de semaine.'],
-['Pyramide et carrière','Après chaque bilan, Lou te montre ton rang. Touche Classement pour revoir ton dernier mouvement. Première étape, Top 10 et 3 contrats. Ensuite, vise le Top 3 avec 4 contrats, puis la première place avec 5 contrats. Tu conserves tes acquis entre les saisons, sauf en cas de faillite.'],
+['Pyramide et carrière','Après chaque bilan, Lou te montre ton rang. Touche Classement pour revoir ton dernier mouvement. Première étape, Top 10 et 3 contrats. Tu entres ensuite au rang 100 en France, puis au rang 100 mondial. Vise le podium en France puis la première place mondiale. À chaque nouveau marché, signe au moins deux de ses trois comptes. Si tu rates un objectif, tu gardes ton rang. Tu conserves tes acquis entre les saisons, sauf en cas de faillite.'],
 ['Badges des portraits','Mégaphone bleu pour Média, crayon corail pour Créa, graphique violet pour Data. Deux badges indiquent une égalité. En bilan, le contour signale une spécialité qui correspond à la demande. Le chiffre indique les dégâts réels, bonus client inclus.'],
 ['Équipe et compétences','Affecte un lead et un renfort. Leurs compétences se cumulent. Après 4 vagues, +1 niveau. Sous 66 % puis 31 % d’énergie, −1 par palier. Une vague coûte 16, une semaine sans campagne rend 30. Le repos rend jusqu’à 40 points pour 450 € maximum. Seuls les points récupérés sont facturés.'],
 ['Recrutement','Les tirages utilisent la trésorerie du jeu. Sans doublons, les candidats restent disponibles. Chaque embauche coûte deux semaines de salaire avant remise.'],
 ['Forfaits et commissions','Un lead facture le forfait. Une campagne active ajoute une commission proportionnelle au carré du taux de couverture du brief. À 80 %, tu touches 64 %. Une vague manquée pèse sur le bilan. Tous les salaires sont dus.'],
-['Pitchs','Choisis un duo et affronte une agence. Les frais sont engagés même en cas de défaite. Une signature rapporte 5 places en début de carrière, puis 1 dès le chapitre national.'],
-['Comités clients','Toutes les 4 semaines, le plus gros compte actif passe en comité. Dès le chapitre national, c’est celui qui couvre le moins bien son brief. Vise 70 de confiance. Calme les jauges rouges en alternant les consultants. Chaque bonne réponse rapporte 18 points. Une erreur coûte 4. En cas d’échec, tu peux rejouer le bilan une fois gratuitement. Le café recharge la parole et réduit la tension. Gagner rapporte jusqu’à 19 places en début de carrière, puis 1 ou 2 selon le nombre de contrats. Une défaite coûte 3 places. Tu gardes tes contrats et ta trésorerie.']
+['Pitchs','Choisis un duo et affronte une agence. Les frais sont engagés même en cas de défaite. Une signature rapporte 5 places en début de carrière, puis 8 pour un contrat du marché actuel ou 2 pour un ancien marché.'],
+['Comités clients','Toutes les 4 semaines, le plus gros compte actif passe en comité. Dès le chapitre national, c’est celui qui couvre le moins bien son brief. Vise 70 de confiance. Calme les jauges rouges en alternant les consultants. Chaque bonne réponse rapporte 18 points. Une erreur coûte 4. En cas d’échec, tu peux rejouer le bilan une fois gratuitement. Le café recharge la parole et réduit la tension. Gagner rapporte jusqu’à 19 places en début de carrière, puis 11 en France ou 10 dans le monde, avec une place de plus par tranche de 10 % de couverture moyenne des briefs du mois. Chaque compte en vague compte autant. Une défaite coûte 3 places. Tu gardes tes contrats et ta trésorerie.']
 ].map(([l,v])=>'<details><summary>'+l+'</summary>'+v+'</details>').join('')+btn('Au bureau','closeM()','wide cta'))}
 resume()
 </script></html>
