@@ -266,15 +266,16 @@ function recordRank(from,reason){
  s.lastRank={from,to:rank(),reason,season:s.season,week:s.week}
  s.bestRank=Math.min(s.bestRank,from,rank())
 }
+function leavePyramid(){s.rankPending=false;resume()}
 function pyramid(auto=false,replay=false,demo=false){
  let event=demo?{from:24,reason:'Démo · Bilan'}:s.lastRank,now=demo?5:rank(),before=event?.from??now,delta=before-now,direction=Math.sign(delta)
  let top=placeLevel(now),old=placeLevel(before),promoted=top>old,was=event?.reason??'Départ'
  let main=demo?'Exemple • Lou entre dans le Top 10 !':auto?s.log:stages[s.chapter]+' • '+mission()
- let caption=demo?'Cette démonstration ne modifie pas ta partie.':auto&&s.meet&&was.startsWith('Bilan')?'Confiance '+s.meet.base+' → '+s.meet.score+' / 70 de confiance':'Meilleur rang #'+s.bestRank+' · Saison '+s.season
- let label=demo?'Mon classement':auto?(s.phase==='end'?'Voir le bilan →':'Au bureau →'):'Retour'
- show('<div class="rankTop"><small>Classement des agences</small><span>'+was+'</span></div><div class="rankCounter"><b>#'+before+' →</b><strong id="ticker"></strong><span id="swing"></span></div><canvas id="skyscraper" width="960" height="678" role="img" aria-label="Pyramide des agences, du rang '+before+' au rang '+now+' sur 100"></canvas><div class="rankNext" id="destination"></div><div class="rankResult"><b>'+main+'</b><p>'+caption+'</p></div><div class="rankActions"><button id="again">Revoir</button>'+btn(label,demo?'pyramid()':'resume()','cta')+'</div>',auto)
+ let caption=demo?'Cette démonstration ne modifie pas ta partie.':auto&&s.meet&&was.startsWith('Bilan')?'Confiance '+s.meet.base+' → '+s.meet.score+' · Objectif 70':'Meilleur rang #'+s.bestRank+' · Saison '+s.season
+ let label=demo?'Mon classement':auto?(s.phase==='end'?'Bilan de saison →':'Au bureau →'):'Retour'
+ show('<div class="rankTop"><small>Classement des agences</small><span>'+was+'</span></div><div class="rankCounter"><b>#'+before+' →</b><strong id="ticker"></strong><span id="swing"></span></div><canvas id="skyscraper" width="960" height="678" role="img" aria-label="Pyramide des agences, du rang '+before+' au rang '+now+' sur 100"></canvas><div class="rankNext" id="destination"></div><div class="rankResult"><b>'+main+'</b><p>'+caption+'</p></div><div class="rankActions"><button id="again">Revoir</button>'+btn(label,demo?'pyramid()':auto?'leavePyramid()':'resume()','cta')+'</div>',auto)
  modal.className='skyline'
- const cv=$('skyscraper'),c=cv.getContext('2d'),tickEl=$('ticker'),swing=$('swing'),dest=$('destination'),again=$('again')
+ const cv=$('skyscraper'),c=cv.getContext('2d'),tickEl=$('ticker'),swing=$('swing'),dest=$('destination'),again=$('again'),nextButton=modal.querySelector('.rankActions .cta')
  c.scale(3,3);c.imageSmoothingEnabled=false
  const box=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h)}
  const textAt=(label,x,y,size,color,weight=800)=>{c.font=weight+' '+size+'px Arial';c.fillStyle=color;c.textAlign='center';c.fillText(label,x,y)}
@@ -310,10 +311,18 @@ function pyramid(auto=false,replay=false,demo=false){
  const side=pos<.5?-1:1
  return {x:160+(l%2?-1:1)*side*(clearance+(span-clearance)*Math.abs(track)/span),y:Y(l),l}
  }
- function drawFrame(r,fraction,time,moving){
+ function drawFrame(r,fraction,time,moving,p){
  c.drawImage(backdrop,0,0,320,226)
  const active=placeLevel(r),a=point(r),b=point(Math.max(1,Math.min(100,r-direction))),dy=b.y-a.y
  let x=a.x+(b.x-a.x)*fraction,y=a.y+dy*fraction-(dy?Math.sin(fraction*Math.PI)*9:0)
+ if(!delta&&moving){
+ const pulse=Math.abs(Math.sin(p*Math.PI*2))
+ y-=pulse*(now===1?7:10)
+ for(let sign of [-1,1])for(let n=0;n<3;n++){
+ let sx=x+sign*(17+n*6+5*pulse),sy=y-8-n*5
+ box(sx-2,sy,5,1,gold);box(sx,sy-2,1,5,gold)
+ }
+ }
  for(let j=0;j<7;j++){
  let [lo,hi,name]=levels[j],w=W(j),u=160-w/2,v=Y(j),lit=j===active
  let hue=lit?(j===6?gold:direction<0?pink:lime):j>active?'#a298c9':'#83dfdb'
@@ -339,20 +348,21 @@ function pyramid(auto=false,replay=false,demo=false){
  box(7,-12,3,5,'#ffb17a');box(-10,-11,3,4,'#ffb17a');box(-13,-8,9,6,'#ac5934');box(-12,-7,7,1,gold)
  c.restore()
  if(!moving&&now===1)textAt('★',160,10,12,gold)
- if(!moving&&promoted)for(let k=0;k<32;k++){
+ if(!moving&&(promoted||now===1))for(let k=0;k<32;k++){
  let xx=(k*53+7)%320,yy=(k*31+4)%95
  if(Math.abs(xx-160)>50)box(xx,yy,2,3,[lime,pink,gold,'white'][k%4])
  }
  }
  let id,finished=false,last=before
- const animate=(auto||replay)&&!reduce&&delta!==0
+ const animate=(auto||replay)&&(!reduce||replay)
+ nextButton.disabled=animate&&auto
  const points=Array.from({length:Math.abs(delta)+1},(_,i)=>point(before-i*direction))
  const timeline=[0]
  for(let i=1;i<points.length;i++){
   const prev=points[i-1],next=points[i]
   timeline.push(timeline[i-1]+60+Math.abs(next.x-prev.x)*1.35+(next.l!==prev.l?190:0))
  }
- const full=timeline.at(-1),duration=Math.min(3400,Math.max(930,full+460))
+ const full=timeline.at(-1),duration=Math.min(3400,Math.max(1500,full+460))
  function render(p,t){
  let elapsed=full*p,i=0
  while(i<points.length-1&&timeline[i+1]<=elapsed)i++
@@ -363,14 +373,14 @@ function pyramid(auto=false,replay=false,demo=false){
  swing.style.color=direction<0?pink:lime
  swing.textContent=!event?'Départ':delta?(delta>0?'▲ +':'▼ −')+Math.abs(before-r)+' place'+(Math.abs(before-r)>1?'s':''):'Maintien'
  if(r!==last&&p!==1){tone(310+Math.min(i,26)*25);last=r}
- drawFrame(r,p===1?0:part,t,p!==1)
+ drawFrame(r,p===1?0:part,t,p!==1,p)
  if(p===1){
- finished=true;again.hidden=(!delta&&auto)||(!!delta&&reduce);again.textContent=delta?'↻ Revoir':'Démo'
+ finished=true;nextButton.disabled=false;again.textContent=event?'↻ Revoir':'Démo'
  let goal=top===6?'Défends ta place de nº 1':'Prochain palier · Top '+levels[top+1][1]
  if(top===5)goal='Prochain palier · Nº 1'
  dest.innerHTML=promoted?'<span class="rankBadge">'+(now===1?'Nº 1 !':levels[top][2]+' !')+'</span>　'+goal:goal
  if(animate)riff(direction<0?[294,220,165]:promoted?[392,494,587,784,988,1175]:[523,659,784])
- }else{again.textContent='Passer ››';dest.textContent=direction>0?'Lou gravit les échelons…':'Recul au classement…'}
+ }else{again.textContent='Passer ››';dest.textContent=direction>0?'Lou gravit les échelons…':direction<0?'Recul au classement…':now===1?'Lou défend la première place !':'Rang maintenu !'}
  }
  let start=performance.now()
  function frame(time){
@@ -378,7 +388,7 @@ function pyramid(auto=false,replay=false,demo=false){
  const p=Math.min(1,Math.max(0,(time-start-220)/duration))
  render(p,time);if(p<1)id=requestAnimationFrame(frame)
  }
- again.onclick=()=>{cancelAnimationFrame(id);if(finished){if(!delta){if(auto)resume();else pyramid(false,true,true)}else pyramid(auto,true,demo)}else render(1,0)}
+ again.onclick=()=>{cancelAnimationFrame(id);if(finished){if(!event)pyramid(false,true,true);else pyramid(auto,true,demo)}else render(1,0)}
  if(animate)frame(start);else render(1,0)
 }
 
@@ -609,6 +619,7 @@ function finishBattle(){
  settleReview()
 }
 function settleReview(){
+ if(s.rankPending)return pyramid(true)
  let m=s.meet,won=m.score>=70,delta=won?(s.chapter?1+(s.accounts.length>=portfolio()?1:0):14+Math.min(5,s.accounts.length*2)):-3
  let from=rank()
  s.rep=Math.max(1,s.rep+delta);recordRank(from,'Bilan · '+brands[m.id][0])
@@ -619,7 +630,7 @@ function settleReview(){
  s.recoveredReview=false
  s.wins+=+won;s.phase=s.week>=16||s.cash<0?'end':'desk'
  s.log=brands[m.id][0]+(won?' renouvelle son contrat ! +2 400 €':' demande des ajustements. Contrat conservé, aucune pénalité financière.')
- draw();tone(won?590:190);pyramid(true)
+ s.rankPending=true;draw();tone(won?590:190);pyramid(true)
 }
 // Offer a one-time remediation only at the legacy verdict, before another week or contract.
 function legacyLoss(){
@@ -645,11 +656,11 @@ function count(t){if(!w.isConnected)return;let p=reduce?1:Math.min(1,Math.max(0,
 count(start);riff(ok?[262,330,392,523,659,784,1047]:[349,330,294,262],140)
 }
 function confirmRestart(){show('<h2>Repartir de zéro ?</h2><p>Tu perdras ton équipe, tes contrats et ton classement.</p>'+btn('Revenir au bilan','end()')+btn('Recommencer','resetGame()','wide warn'),true)}
-function resume(keep=false){modal.close();draw();if(keep!==true&&legacyLoss())return oldVerdict();({bid:bidQuestion,brief:briefing,review,reaction,retry:retryOffer,end}[s.phase]||(()=>{}))()}
+function resume(keep=false){modal.close();draw();if(s.rankPending)return pyramid(true);if(keep!==true&&legacyLoss())return oldVerdict();({bid:bidQuestion,brief:briefing,review,reaction,retry:retryOffer,end}[s.phase]||(()=>{}))()}
 function resetGame(){s=initial();tab=0;closeM()}
 function resetAsk(){show('<h2>Effacer la partie ?</h2><p>Tu repartiras avec 12 500 € et trois consultants.</p>'+btn('Annuler','closeM()')+btn('Recommencer','resetGame()','wide warn'))}
 function help(){show('<h2>La course au sommet</h2><p>Saison '+s.season+' • '+stages[s.chapter]+'. Vise '+mission()+' avec une trésorerie positive en 16 semaines. Les marques et les tarifs sont fictifs.</p>'+[
-['Pyramide et carrière','Touche Classement pour revoir ton dernier mouvement. Première étape, Top 10 et 3 contrats. Ensuite, vise le Top 3 avec 4 contrats, puis la première place avec 5 contrats. Tu conserves tes acquis entre les saisons, sauf en cas de faillite.'],
+['Pyramide et carrière','Après chaque bilan, Lou te montre ton rang. Touche Classement pour revoir ton dernier mouvement. Première étape, Top 10 et 3 contrats. Ensuite, vise le Top 3 avec 4 contrats, puis la première place avec 5 contrats. Tu conserves tes acquis entre les saisons, sauf en cas de faillite.'],
 ['Équipe et compétences','Affecte un lead et un renfort. Leurs compétences se cumulent. Après 4 vagues, +1 niveau. Sous 66 % puis 31 % d’énergie, −1 par palier. Une vague coûte 16, une semaine sans campagne rend 30.'],
 ['Recrutement','Les tirages utilisent la trésorerie du jeu. Sans doublons, les candidats restent disponibles. Chaque embauche coûte deux semaines de salaire.'],
 ['Forfaits et commissions','Un lead facture le forfait. Une campagne active ajoute une commission proportionnelle au carré du taux de couverture du brief. À 80 %, tu touches 64 %. Une vague manquée pèse sur le bilan. Tous les salaires sont dus.'],
