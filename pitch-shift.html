@@ -53,6 +53,18 @@ dialog.skyline{width:min(96vw,540px);padding:16px;background:linear-gradient(160
 .rankActions button{font-size:14px}
 .rankBadge{color:#16122b;background:var(--lime);transform:rotate(-3deg);display:inline-block;padding:3px 8px;border-radius:3px;font-weight:900;animation:stamp .35s}
 @media(max-width:420px){dialog.skyline{padding:12px}.rankCounter{gap:9px}.rankCounter strong{font-size:36px}.rankCounter b{font-size:18px}.rankCounter span,.rankTop span{font-size:12px}.rankTop small{letter-spacing:0}.rankOpen small{font-size:9px}}
+</style><style>
+.face{position:relative}
+.skillMarks{position:absolute;bottom:0;left:0;display:flex;z-index:2;pointer-events:none}
+.skillMark{display:inline-block;width:17px;height:17px;vertical-align:-3px;margin-right:4px;padding:1px;border-radius:4px;box-sizing:border-box}
+.skillMarks .skillMark{width:20px;height:20px;border:1.5px solid #19162e;margin:0;box-shadow:0 1px 3px #100d25aa}
+.slot .skillMark,.parade .skillMark{width:16px;height:16px}
+.big .skillMark,.jury .skillMark{width:24px;height:24px}
+.front .skillMarks{top:8px;left:8px;bottom:auto}
+.front .skillMark{width:30px;height:30px}
+.hand .speaker.specialist:enabled{border-color:var(--match);box-shadow:inset 0 0 0 1px var(--match);background:color-mix(in srgb,var(--match) 12%,#191728)}
+.hand .speaker:disabled{opacity:.57}
+@media(max-width:420px){.grid .skillMark{width:14px;height:14px;margin-right:2px}.jury .skillMark{width:20px;height:20px}}
 </style>
 
 <main><header><h1>PITCH <em>SHIFT</em></h1><small class="desktop">/ Agence média</small><button class="right" id="music" aria-pressed="false" onclick="toggleMusic()" title="Dernier métro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5v12a4 3.3 0 1 0 2 3V9l9-2v7a4 3.3 0 1 0 2 3V2Z"/></svg>Musique</button><button onclick="sound()" id="audio" aria-pressed="false" title="Bruitages">Effets</button><button class="openRules" onclick="help()" aria-label="Règles">?<span class="helpWord"> Règles</span></button></header>
@@ -159,7 +171,21 @@ document.addEventListener('visibilitychange',()=>{
 })
 function tone(f){if(!beepOn)return;try{ctx??=new AudioContext();let a=ctx.createOscillator(),v=ctx.createGain();a.type='triangle';a.frequency.value=f;a.connect(v).connect(ctx.destination);v.gain.setValueAtTime(.09,ctx.currentTime);v.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.2);a.start();a.stop(ctx.currentTime+.22)}catch{}}
 function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V2'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
-const euro=n=>n.toLocaleString('fr-FR')+' €',plus=n=>(n>0?'+':'')+euro(n),job=i=>s.accounts.find(a=>a.slots.includes(i)),power=i=>i<0?[0,0,0]:talents[i].map(v=>Math.max(1,v+s.level[i]-Math.floor((100-s.energy[i])/35))),face=(i,b='')=>tile(i===17?8:i>=8?i+1:i,b),tile=(i,b)=>'<div class="face '+(i>=9?"extra ":"")+b+'" style="background-position:'+i%3*50+'% '+Math.floor(i%9/3)*50+'%"></div>';
+const euro=n=>n.toLocaleString('fr-FR')+' €',plus=n=>(n>0?'+':'')+euro(n),job=i=>s.accounts.find(a=>a.slots.includes(i)),power=i=>i<0?[0,0,0]:talents[i].map(v=>Math.max(1,v+s.level[i]-Math.floor((100-s.energy[i])/35))),face=(i,b='')=>tile(i===17?8:i>=8?i+1:i,b,i),tile=(i,b,id)=>'<div class="face '+(i>=9?"extra ":"")+b+'" style="background-position:'+i%3*50+'% '+Math.floor(i%9/3)*50+'%">'+portraitMarks(id)+'</div>';
+function specialties(i){
+ if(i>=14)return i<17?[i-14]:[]
+ const stats=talents[i]
+ return stats.flatMap((v,k)=>v===Math.max(...stats)?[k]:[])
+}
+function skillMark(k){
+ const path=['M3 9h6l11-5v16L9 15H3z M9 9v6 M5 15l2 6h4l-2-6','M4 16L16 4a2.8 2.8 0 0 1 4 4L8 20l-5 1z M13 7l4 4 M4 16l4 4','M4 20v-8h3v8z M11 20V4h3v16z M18 20V9h3v11z'][k]
+ return '<svg class="skillMark" role="img" aria-label="'+skills[k]+'" style="background:'+colors[k]+'" viewBox="0 0 24 24"><title>'+skills[k]+'</title><path d="'+path+'" stroke="#19162e" stroke-width="2.2" stroke-linejoin="round" fill="'+(k===2?'#19162e':'none')+'"/></svg>'
+}
+function portraitMarks(i){
+ const list=specialties(i)
+ return list.length?'<div class="skillMarks" title="'+list.map(k=>skills[k]).join(' + ')+'">'+list.map(skillMark).join('')+'</div>':''
+}
+
 function sprite(c,i,x,y,t){
 let skin=['#ffbf95','#b96b4a','#e9a47a','#ffcf9f','#ac5e41','#f3ac7f'][i%6],hair=['#482945','#281931','#432035','#bb563b','#21172d','#ffdc91','#722d4c','#2c223a'][i%8],shirt=['#ff856d','#68cfca','#a38bef','#ffc255','#ef6293','#6b9ff6'][i%6];
 let r=(a,b,w,h,k)=>{c.fillStyle=k;c.fillRect(x+a,y+b,w,h)},dark='#1d162b';
@@ -192,7 +218,7 @@ function metrics(a){
 let [l,h]=a.slots,b=brands[a.id],v=power(l).map((n,k)=>n+power(h)[k]),q=l<0?0:Math.round(b[2].reduce((z,n,k)=>z+Math.min(1,v[k]/n),0)*100/3),active=a.live&&avail(a.id)&&l>=0,base=l<0?0:fees[a.id],commission=active?Math.round((b[3]-base)*(q/100)**2):0,rev=base+commission,margin=rev-a.slots.reduce((t,i)=>t+(wages[i]||0),0);
 return {v,q,active,base,commission,rev,margin}}
 const sum=f=>s.accounts.reduce((t,a)=>t+f(metrics(a)),0),pay=()=>s.team.reduce((t,i)=>t+wages[i],0),net=()=>sum(m=>m.rev)-pay()-450;
-function graph(v,n){return '<div class="grid">'+skills.map((k,j)=>'<div>'+k+' <b>'+v[j]+(n?' / '+n[j]:'')+'</b>'+bar(v[j]*100/(n?n[j]:10),colors[j])+'</div>').join('')+'</div>'}
+function graph(v,n){return '<div class="grid">'+skills.map((k,j)=>'<div>'+skillMark(j)+k+' <b>'+v[j]+(n?' / '+n[j]:'')+'</b>'+bar(v[j]*100/(n?n[j]:10),colors[j])+'</div>').join('')+'</div>'}
 function show(html,hold=false){modal.className='';locked=hold;modal.innerHTML=html;if(!modal.open)modal.showModal();modal.scrollTop=0}
 modal.oncancel=e=>{if(locked)e.preventDefault()};
 function closeM(){modal.close();locked=false;draw()}
@@ -548,7 +574,7 @@ function focusAccount(){if(s.chapter){let active=s.accounts.filter(a=>a.n);if(ac
 const panel=['Achats','Marque','Études'], moves=['Plan B','Nouveau hook','Audit GA4','Plan 360°','Vision de marque','Coupe express','Test de lift','Grand oral','Relance','UGC natif','Tunnel de vente','Négo média','Modèle causal','Buzz éclair']
 function briefing(){
 let a=focusAccount(),q=Math.round(a.sum/(a.n||1)),base=Math.round(10+q*.34)
-show('<span class="tag">Comité client • '+s.week/4+' / 4</span><h2>'+brandBadge(a.id,true)+brands[a.id][0]+' examine les résultats</h2><p>Brief couvert à '+q+' % · Confiance '+base+' / 70</p><div class="jury">'+panel.map((n,k)=>'<div>'+face(14+k)+'<b style="color:'+colors[k]+'">'+n+'</b></div>').join('')+'</div><div class="note">Choisis le client le plus impatient. Mobilise ton équipe pour faire tomber ses défenses, puis choisis ta réponse.</div><p>Vise 70 de confiance. Tu peux rejouer une fois. Le café calme toute la salle une fois.</p>'+btn(s.relaxed?'Mode détente • sans chrono':'Mode chrono • 60 s','s.relaxed=!s.relaxed;save();briefing()','wide')+btn('Entrer en réunion','startReview('+a.id+','+base+')','wide cta'),true)}
+show('<span class="tag">Comité client • '+s.week/4+' / 4</span><h2>'+brandBadge(a.id,true)+brands[a.id][0]+' examine les résultats</h2><p>Brief couvert à '+q+' % · Confiance '+base+' / 70</p><div class="jury">'+panel.map((n,k)=>'<div>'+face(14+k)+'<b style="color:'+colors[k]+'">'+n+'</b></div>').join('')+'</div><div class="note">Choisis le client le plus impatient. Les consultants qui ont le même badge sont encadrés. Compare leurs dégâts et le coût en points de parole ⚡.</div><p>Vise 70 de confiance. Tu peux rejouer une fois. Le café calme toute la salle une fois.</p>'+btn(s.relaxed?'Mode détente • sans chrono':'Mode chrono • 60 s','s.relaxed=!s.relaxed;save();briefing()','wide')+btn('Entrer en réunion','startReview('+a.id+','+base+')','wide cta'),true)}
 let lastTick,feedbackTimer
 function startReview(id,score,retry=null){
 let qset=retry?retry.crowd.map(o=>o.q):meetingCases(id)
@@ -560,7 +586,7 @@ function hit(i,k){return power(i)[k]+(s.accounts.find(a=>a.id===s.meet.id).slots
 function review(){
 clearInterval(clock);save();let m=s.meet,k=m.sel,o=m.crowd[k],a=cases[o.q]
 let html='<div class="row">'+brandBadge(m.id,true)+'<small>'+brands[m.id][0]+' • '+m.step+'/3</small><b class="right green" id="confidence"></b><b id="timer"></b></div><i><u id="trust"></u></i><div class="jury">'+m.crowd.map((v,j)=>btn(face(14+j)+'<b>'+panel[j]+'</b><small>'+(v.done?'Terminé':v.guard?'◆ '+v.guard+' · '+skills[j]:'Répondre')+'</small><i><u id="rage'+j+'"></u></i>','selectClient('+j+')',j===k?'chosen':'',v.done||o.guard<=0&&j!==k).replace('<button ','<button style="--c:'+colors[j]+'" ')).join('')+'</div><div class="bubble" style="border-color:'+colors[k]+'">'+a[1]+'</div>'
-if(o.guard>0)html+='<div class="row"><b style="color:'+colors[k]+'">'+skills[k]+' • Défense '+o.guard+'</b><b id="focus" class="right"></b></div><i><u id="charge"></u></i><div class="hand">'+s.team.map(i=>btn(face(i)+'<span>'+names[i]+'</span><b style="color:'+colors[k]+'">−'+hit(i,k)+'</b><small>⚡'+price(i)+'</small>','speak('+i+')','speaker').replace('<button ','<button data-i="'+i+'" ')).join('')+'</div><small id="hint"></small>'
+if(o.guard>0)html+='<div class="row"><b style="color:'+colors[k]+'">'+skillMark(k)+skills[k]+' • Défense '+o.guard+'</b><b id="focus" class="right"></b></div><i><u id="charge"></u></i><div class="hand">'+s.team.map(i=>btn(face(i)+'<span>'+names[i]+'</span><b>−'+hit(i,k)+'</b><small>⚡'+price(i)+'</small>','speak('+i+')','speaker'+(specialties(i).includes(k)?' specialist':'')).replace('<button ','<button style="--match:'+colors[k]+'" data-i="'+i+'" ')).join('')+'</div><small id="hint"></small>'
 else html+='<div class="green mono">DÉFENSE BRISÉE　•　Ta recommandation ?</div>'+options(o.q,'answer')
 html+='<div class="row bottom">'+btn(m.coffee?'Café • Recharge':'Café servi','coffee()','',!m.coffee)+btn('Ⅱ Pause','pauseBattle()','right')+'</div><div id="fx"></div>'
 show(html,true);modal.className='battle';lastTick=performance.now();updateBattle();clock=setInterval(tick,80)
@@ -661,6 +687,7 @@ function resetGame(){s=initial();tab=0;closeM()}
 function resetAsk(){show('<h2>Effacer la partie ?</h2><p>Tu repartiras avec 12 500 € et trois consultants.</p>'+btn('Annuler','closeM()')+btn('Recommencer','resetGame()','wide warn'))}
 function help(){show('<h2>La course au sommet</h2><p>Saison '+s.season+' • '+stages[s.chapter]+'. Vise '+mission()+' avec une trésorerie positive en 16 semaines. Les marques et les tarifs sont fictifs.</p>'+[
 ['Pyramide et carrière','Après chaque bilan, Lou te montre ton rang. Touche Classement pour revoir ton dernier mouvement. Première étape, Top 10 et 3 contrats. Ensuite, vise le Top 3 avec 4 contrats, puis la première place avec 5 contrats. Tu conserves tes acquis entre les saisons, sauf en cas de faillite.'],
+['Badges des portraits','Mégaphone bleu pour Média, crayon corail pour Créa, graphique violet pour Data. Deux badges indiquent une égalité. En bilan, le contour signale une spécialité qui correspond à la demande. Le chiffre indique les dégâts réels, bonus client inclus.'],
 ['Équipe et compétences','Affecte un lead et un renfort. Leurs compétences se cumulent. Après 4 vagues, +1 niveau. Sous 66 % puis 31 % d’énergie, −1 par palier. Une vague coûte 16, une semaine sans campagne rend 30.'],
 ['Recrutement','Les tirages utilisent la trésorerie du jeu. Sans doublons, les candidats restent disponibles. Chaque embauche coûte deux semaines de salaire.'],
 ['Forfaits et commissions','Un lead facture le forfait. Une campagne active ajoute une commission proportionnelle au carré du taux de couverture du brief. À 80 %, tu touches 64 %. Une vague manquée pèse sur le bilan. Tous les salaires sont dus.'],
