@@ -535,3 +535,14 @@ details[open] > summary span { transform: rotate(45deg); }
 @media print {
   .ps-theme-control, .ps-reading-progress { display: none !important; }
 }
+
+/* Pitch Shift */
+.lab-teaser.pitch-card { grid-template-columns:42% minmax(0,1fr); gap:clamp(1.25rem,3vw,2.4rem); padding:0; }
+.pitch-cover { display:block; }
+.pitch-cover img { display:block; width:100%; height:auto; }
+.pitch-card>div { padding:1.35rem 1.5rem 1.35rem 0; }
+.pitch-card .button { margin-top:1rem; }
+@media(max-width:740px){
+  .lab-teaser.pitch-card { grid-template-columns:1fr; gap:0; }
+  .pitch-card>div { padding:1.2rem; }
+}
