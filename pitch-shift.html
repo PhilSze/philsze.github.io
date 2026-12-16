@@ -29,6 +29,10 @@ header button[aria-pressed=true]{color:var(--lime);border-color:#a6cf54;backgrou
 #trackTitle{color:var(--lime);font:700 12px monospace}
 @media(max-width:500px){header{gap:5px}header button{font-size:12px;padding:9px 7px}header h1{font-size:clamp(18px,5.7vw,23px)}#audio,#music{gap:4px}#music svg{width:14px}#musicStrip:not([hidden]){bottom:3px;right:4px;padding:0 6px}#musicVolume{width:64px}#trackTitle{font-size:10px}}
 @media(max-width:380px){header .helpWord{display:none}header .openRules{min-width:31px}}
+
+.logo.brand{width:54px;height:54px;background-image:url("pitch-shift-brands.webp");background-size:300% 200%;background-repeat:no-repeat;box-shadow:0 2px 6px #100f2070;display:inline-block;vertical-align:middle}
+.brand.mini{width:32px;height:32px;border-radius:7px;margin-right:6px}
+@media(max-width:420px){.brand.mini{width:25px;height:25px;margin-right:3px}.battle .row:first-child{gap:3px}.battle #confidence{white-space:nowrap}}
 </style>
 
 <main><header><h1>PITCH <em>SHIFT</em></h1><small class="desktop">/ Agence média</small><button class="right" id="music" aria-pressed="false" onclick="toggleMusic()" title="Dernier métro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5v12a4 3.3 0 1 0 2 3V9l9-2v7a4 3.3 0 1 0 2 3V2Z"/></svg>Musique</button><button onclick="sound()" id="audio" aria-pressed="false" title="Bruitages">Effets</button><button class="openRules" onclick="help()" aria-label="Règles">?<span class="helpWord"> Règles</span></button></header>
@@ -45,8 +49,14 @@ const $=id=>document.getElementById(id), modal=$('modal'), colors=['#76dcfa','#f
 ['Véloce','Mobilité • Acquisition',[7,4,7],6500,8500,'#d1fa76','V'],
 ['Minuit','Mode • Collection capsule',[6,8,6],7800,11000,'#b7a2ff','✦']];
 let s,tab=0,ctx,beepOn=false,locked=false,clock,deadline;
-const initial=()=>({cash:12500,week:0,rep:10,team:[0,1,2],energy:names.map(()=>100),level:names.map(()=>0),accounts:[{id:0,slots:[0,-1],live:true,sum:0,n:0}],log:'Ajoute Sami en renfort chez Moka Club pour couvrir la création.',wins:0,phase:'desk',relaxed:false,pool:[],pulls:0,history:[],dry:0,xp:names.map(()=>0),offers:[],tried:[]});
+const initial=()=>({cash:12500,week:0,rep:10,team:[0,1,2],energy:names.map(()=>100),level:names.map(()=>0),accounts:[{id:0,slots:[0,-1],live:true,sum:0,n:0}],log:'Ajoute Sami en renfort chez Moka Club pour couvrir la création.',wins:0,phase:'desk',seenCases:[],relaxed:false,pool:[],pulls:0,history:[],dry:0,xp:names.map(()=>0),offers:[],tried:[]});
 try{s=JSON.parse(localStorage.pitchShift_v2)}catch{}s=s||initial();
+// Keep the original question IDs for saved bids and meetings.
+if(!s.seenCases){
+ const started=s.week>0||s.bid||s.meet
+ s.seenCases=started?Array.from({length:12},(_,i)=>i):[]
+}
+
 let soundtrack, trackLoading, trackNode, musicGain, musicOn=false, musicOffset=0, startedAt=0, audioEpoch=0
 const musicButton=$('music'), volume=$('musicVolume')
 try{const level=localStorage.getItem('pitchShift_musicVolume');if(level!==null&&Number(level)>0&&Number(level)<=100)volume.value=level}catch{}
@@ -166,7 +176,10 @@ function graph(v,n){return '<div class="grid">'+skills.map((k,j)=>'<div>'+k+' <b
 function show(html,hold=false){modal.className='';locked=hold;modal.innerHTML=html;if(!modal.open)modal.showModal();modal.scrollTop=0}
 modal.oncancel=e=>{if(locked)e.preventDefault()};
 function closeM(){modal.close();locked=false;draw()}
-function header(id){let b=brands[id];return '<div class="row"><div class="logo" style="background:'+b[5]+'">'+b[6]+'</div><div><h3>'+b[0]+'</h3><small>'+b[1]+'</small></div></div>'}
+function brandBadge(id,mini=false){
+ return '<span class="logo brand '+(mini?'mini':'')+'" aria-hidden="true" style="background-position:'+id%3*50+'% '+Math.floor(id/3)*100+'%"></span>'
+}
+function header(id){let b=brands[id];return '<div class="row">'+brandBadge(id)+'<div><h3>'+b[0]+'</h3><small>'+b[1]+'</small></div></div>'}
 function status(i){return '<b style="color:'+({R:'#8cd9ff',SR:'#cfabff',SSR:'#ffdb75',UR:'#8dffec'})[tier[i]]+'">'+tier[i]+'</b> · Niv. '+(s.level[i]+1)+' · '+s.energy[i]+'%'}
 function card(a,j){
 let id=a.id,m=metrics(a);
@@ -234,15 +247,89 @@ const cases=[
 [2,'Le brand lift est positif, mais non significatif. On communique dessus ?','Présenter la tendance avec son incertitude et revoir la puissance du test.','Projeter le lift sur la population entière.','Conclure que la campagne est sans effet.'],
 [0,'On nous demande plus de vues complètes à budget fixe. Que compares-tu ?','Le coût par complétion à durée et inventaire comparables.','Les CPM bruts de toutes les vidéos.','Les vues à deux secondes, toutes durées confondues.'],
 [1,'La marque veut recycler le film TV sur TikTok. Quel premier test ?','Une coupe native avec démo immédiate face au film original.','Un générique rallongé pour favoriser la mémorisation.','Une hausse de la répétition sans modifier le film.'],
-[2,'Les sessions Search et In-Feed remontent sous la même ligne. Comment les séparer ?','Différencier les UTM par placement et objectif puis tester les liens.','Répartir les sessions au prorata des dépenses.','Renommer les campagnes après la diffusion.']
+[2,'Les sessions Search et In-Feed remontent sous la même ligne. Comment les séparer ?','Différencier les UTM par placement et objectif puis tester les liens.','Répartir les sessions au prorata des dépenses.','Renommer les campagnes après la diffusion.'],
+[0, "Nos cafés sont bondés à midi, vides à 16 h. Où placer le budget goûter ?", "Autour des cafés, juste avant le creux.", "À midi, pour profiter du pic de fréquentation.", "Sur les heures au CPM national le plus bas.", 0],
+[0, "Le latte pistache est épuisé dans 8 cafés sur 12. On garde le plan ?", "Concentrer la promo autour des quatre cafés approvisionnés.", "Étendre la zone pour compenser la baisse de volume.", "Renforcer les quatre quartiers qui ont déjà tout vendu.", 0],
+[1, "Notre chat a plus de fans que notre café. Comment faire retenir le nouveau latte ?", "Montrer le chat qui sert le latte dès le premier plan.", "Réserver le latte au carton final après le sketch.", "Tester trois nouvelles voix pour le chat, sans changer les plans.", 0],
+[1, "Les gens viennent le dimanche pour une offre valable en semaine. Que change-t-on ?", "Afficher « du lundi au vendredi » à côté du prix.", "Renvoyer les horaires vers la bio du compte.", "Mettre les jours en fin de légende uniquement.", 0],
+[2, "10 000 coupons téléchargés. Combien de cafés ont vraiment été servis avec ?", "Compter les coupons uniques validés en caisse.", "Compter les ouvertures de la page du coupon.", "Compter les clics sur « Trouver un café ».", 0],
+[2, "Le latte se vend bien depuis la campagne. Il fait aussi 32 °C. Comment isoler notre effet ?", "Comparer des cafés similaires exposés ou témoins par temps comparable.", "Comparer la semaine de canicule à la semaine précédente.", "Comparer les ventes de latte glacé aux ventes de chocolat chaud.", 0],
+[0, "Nos essais gratuits explosent. On veut des abonnés payants. Quel coût doit guider le budget ?", "Le coût par abonné payant après la période d’essai.", "Le coût par essai lancé le jour même.", "Le coût par écoute de plus de trente secondes.", 1],
+[0, "On réserve une campagne de recrutement. Nos abonnés actifs voient déjà l’offre à moitié prix.", "Exclure les abonnés actifs identifiables de la prospection.", "Les garder pour améliorer le taux de clic.", "Augmenter les enchères sur les utilisateurs les plus fidèles.", 1],
+[1, "On vend du son dans un fil souvent regardé en sourdine. Quelle ouverture tester ?", "Une réaction visuelle au morceau avec le titre à l’écran.", "Un solo de basse sur fond noir pendant cinq secondes.", "Un jingle suivi du nom de la playlist en voix off.", 1],
+[1, "La pub promet une playlist personnalisée. Les gens pensent qu’on vend un casque.", "Montrer la création de la playlist dans l’application.", "Changer la couleur du casque et agrandir le logo.", "Remplacer le mannequin par un DJ avec le même casque.", 1],
+[2, "Nos essais durent 30 jours. Peut-on comparer les abonnements des inscrits d’hier à ceux de mai ?", "Attendre le même recul pour les deux cohortes.", "Comparer les taux cumulés observés aujourd’hui.", "Multiplier les conversions d’hier par trente.", 1],
+[2, "Le même abonné écoute sur téléphone et ordinateur. Comment compter les auditeurs connectés ?", "Dédupliquer les écoutes par identifiant de compte.", "Compter les appareils ayant lancé une piste.", "Additionner les utilisateurs uniques de chaque appareil.", 1],
+[0, "Notre parfum sort dans trois villes. On veut remplir les ateliers où il reste des places.", "Répartir le budget selon les places disponibles par ville.", "Partager le budget à parts égales jusqu’au dernier jour.", "Favoriser la ville au meilleur CPM, déjà complète.", 2],
+[0, "Une régie garantit une page d’accueil le jour du lancement. L’autre garantit plus de vues sur un mois. On veut le jour J.", "Vérifier la couverture garantie le jour J sur la cible.", "Choisir le plus grand volume mensuel.", "Comparer uniquement les coûts par vue du mois.", 2],
+[1, "Les gens reconnaissent notre égérie, mais citent le parfum concurrent. Quel test ?", "Associer le flacon distinctif à l’égérie dès l’ouverture.", "Donner plus de temps au portrait de l’égérie seule.", "Tourner la même scène avec un second mannequin.", 2],
+[1, "Comment faire imaginer une note de figue sans pouvoir la faire sentir ?", "Tester une figue fraîche coupée en gros plan avec le flacon.", "Tester deux polices sur le prix du coffret.", "Filmer plus longtemps la façade de la boutique.", 2],
+[2, "Les demandes d’échantillons ont doublé. A-t-on vendu davantage de flacons ?", "Comparer les achats de flacons à ceux d’un groupe témoin comparable.", "Valoriser chaque échantillon au prix du flacon.", "Utiliser les envois d’échantillons comme ventes confirmées.", 2],
+[2, "Le souvenir publicitaire passe de 20 % à 25 %. Quelle variation en points ?", "+5 points.", "+25 points.", "+4 points.", 2],
+[0, "Les vélos ne sont disponibles qu’à Paris et Lyon. Les leads les moins chers viennent de Lille.", "Cibler les zones desservies et suivre les essais réalisés.", "Renforcer Lille pour baisser le coût moyen du formulaire.", "Élargir à toutes les grandes villes pour gagner en volume.", 3],
+[0, "Les ateliers ne peuvent assurer que 30 essais par jour. On a déjà 90 demandes pour demain.", "Orienter le budget vers les prochains créneaux libres.", "Accélérer les réservations pour demain.", "Réduire le coût par demande, quelle que soit la date.", 3],
+[1, "Les prospects pensent que le vélo pliant ne rentre pas dans un coffre. Quel film ?", "Montrer le pliage et le rangement en un plan continu.", "Montrer un trajet complet à travers la ville.", "Gros plan sur la charnière et slogan sur la mobilité.", 3],
+[1, "Les gens cliquent pour acheter. La page propose un essai en boutique. Comment aligner la promesse ?", "Afficher « Réserver un essai en boutique » dès la vidéo.", "Conserver « Acheter » pour garder le taux de clic.", "Remplacer le bouton par « Profiter de la livraison ».", 3],
+[2, "Sur 200 réservations, 120 personnes se présentent. Pour 3 600 € dépensés, combien coûte un essai réalisé ?", "30 €.", "18 €.", "45 €.", 3],
+[2, "Le bouton de réservation déclenche une conversion avant le choix du créneau. Que mesurer ?", "La confirmation unique d’un créneau réservé.", "Le premier clic sur le calendrier.", "Chaque changement de date dans le formulaire.", 3],
+[0, "La collection sort à minuit. Le budget doit tenir jusqu’à 8 h. Comment éviter de tout dépenser à 1 h ?", "Fixer des enveloppes par tranche horaire et suivre le rythme.", "Engager toute l’enveloppe sur la première heure.", "Se fier au CPM moyen du lancement précédent.", 4],
+[0, "Les tailles les plus demandées sont épuisées. Nos annonces catalogue continuent de les pousser.", "Actualiser les stocks et retirer les variantes indisponibles.", "Augmenter les enchères sur les meilleures ventes historiques.", "Renvoyer tous les clics vers le même article épuisé.", 4],
+[1, "« À minuit » à Paris ou à Montréal ? Les deux marchés partagent la même annonce.", "Décliner l’heure locale de lancement pour chaque marché.", "Traduire seulement le nom de la collection.", "Remplacer le fuseau par un gros plan sur une horloge à minuit.", 4],
+[1, "Sur mobile, le sac noir disparaît dans le décor noir. Comment garder l’ambiance nocturne ?", "Tester un contre-jour qui dessine les contours du sac.", "Assombrir les ombres et augmenter la saturation.", "Agrandir le nom de la collection en bas de l’écran.", 4],
+[2, "Notre collection génère beaucoup de retours. Quel chiffre présenter pour les ventes nettes ?", "Les ventes après annulations et remboursements.", "La valeur de toutes les commandes à la validation.", "Le chiffre brut divisé par le nombre de nouveaux clients.", 4],
+[2, "Le lancement traverse minuit. La régie et la boutique n’ont pas les mêmes ventes par jour.", "Aligner les fuseaux et comparer les mêmes heures.", "Décaler toutes les ventes de la boutique de 24 h.", "Comparer le meilleur jour de chaque source.", 4],
+[0, "On a 6 000 € pour les 4 derniers jours. Quel rythme quotidien moyen viser ?", "1 500 €.", "2 000 €.", "1 200 €.", null],
+[0, "« 50 000 € tout compris. » Le plan prévoit déjà 50 000 € de diffusion, hors frais. On valide ?", "Recalculer le net média après déduction des frais.", "Ajouter les frais à la facture après diffusion.", "Garder le net média et réduire le CPM prévisionnel.", null],
+[0, "On veut étendre la couverture. Le retargeting concentre 70 % du budget sur une petite audience.", "Tester un transfert vers de nouvelles audiences.", "Raccourcir la fenêtre de retargeting à budget constant.", "Augmenter le plafond de répétition sur les visiteurs.", null],
+[0, "Le client veut une présence continue, mais le plan laisse dix jours sans diffusion.", "Réserver un socle quotidien et concentrer le surplus sur les temps forts.", "Doubler la pression la veille de la coupure.", "Maintenir deux pics et présenter la moyenne du mois.", null],
+[0, "Le client valide le plan vendredi. Les créations arriveront mardi. Que peut-on préparer lundi ?", "Monter les campagnes en pause et contrôler les paramètres.", "Diffuser les maquettes en attendant les fichiers définitifs.", "Activer la campagne précédente avec les nouveaux budgets.", null],
+[0, "Un placement capte 80 % des impressions. Le brief impose au moins 40 % sur un autre. Que faire ?", "Isoler le second placement et piloter sa part d’impressions.", "Lui réserver 40 % du budget, quel que soit son CPM.", "Dupliquer son annonce dans le même groupe sans autre réglage.", null],
+[1, "Le client veut savoir si le visage ou le produit accroche mieux. Que faire varier ?", "Le premier plan, avec la même suite et le même ciblage.", "Le premier plan et la durée totale de chaque version.", "Le premier plan et les audiences de diffusion.", null],
+[1, "Le bouton de l’application masque notre prix. Quelle vérification avant le lancement ?", "Prévisualiser chaque placement avec son interface.", "Valider le fichier plein écran sur ordinateur.", "Contrôler seulement le poids du fichier exporté.", null],
+[1, "On a six secondes et cinq bénéfices à raconter. Quelle piste pour tester le meilleur argument ?", "Une version par bénéfice avec une structure commune.", "Une vidéo avec les cinq arguments en petits caractères.", "Cinq promesses successives et le produit sur la dernière image.", null],
+[1, "Le créateur dit « lien en bio ». La publicité renvoie vers un bouton sous la vidéo.", "Adapter la fin pour montrer l’action réellement disponible.", "Reprendre la fin organique pour préserver le ton.", "Ajouter « lien en bio » en sous-titres plus visibles.", null],
+[1, "Le client préfère la V7. Le studio a livré V7, V7_finale et V7_finale_OK. On lance laquelle ?", "Faire confirmer l’aperçu exact et archiver la référence validée.", "Retenir le dernier fichier modifié sur le serveur.", "Prendre celui avec « OK » dans le nom.", null],
+[1, "Les sous-titres automatiques ont transformé le nom de la marque en celui d’un concurrent.", "Corriger la transcription et vérifier le rendu publié en aperçu.", "Ajouter le bon nom dans la légende sans toucher à la vidéo.", "Monter le volume de la voix off pour couvrir l’erreur.", null],
+[2, "Le pixel et le serveur remontent chacun la même commande. Comment éviter un double comptage ?", "Transmettre un identifiant commun pour dédupliquer l’achat.", "Créer deux identifiants distincts pour le même achat.", "Additionner les achats puis diviser systématiquement par deux.", null],
+[2, "Les clics restent stables. Les sessions chutent le jour où la page change. Premier contrôle ?", "Tester le parcours mobile, les redirections et le marquage.", "Modifier la cible avant de tester le nouveau lien.", "Changer de création sur toutes les campagnes.", null],
+[2, "Une ligne a 1 clic sur 10 impressions, l’autre 9 sur 990. Quel CTR global ?", "1 %.", "5,45 %.", "10 %.", null],
+[2, "Une publication sponsorisée apparaît déjà dans le total du compte. Comment la détailler dans le bilan ?", "Afficher une ligne « dont sponsoring » sans l’ajouter au total.", "Rajouter ses résultats au total du compte.", "Soustraire sa portée du total pour obtenir la portée exclusive.", null],
+[2, "Le bilan de lundi couvre 28 jours et celui de vendredi 32. Comment isoler les quatre derniers jours ?", "Extraire directement les quatre jours sur le même périmètre.", "Soustraire les deux taux de clic cumulés.", "Prendre quatre fois la moyenne des 32 jours.", null],
+[2, "Un tableau annonce 900 000 personnes touchées et 2,7 millions d’impressions. Quelle fréquence moyenne ?", "3.", "0,33.", "1,8.", null]
 ];
 function pitch(id,lead=0,support=1){
 let a={id,slots:[s.team[lead],s.team[support]]},m=metrics(a),base=Math.round(m.q*.62+s.rep*.12),fee=Math.round(cost(id)/4);
-show('<span class="tag">Compétition • '+rivals[id]+'</span><h2>'+brands[id][0]+'</h2><p>Choisis ton duo pour la soutenance. Il garde ses comptes mais perd 12 points d’énergie. Le rival marque '+need[id]+' points. Une bonne recommandation ajoute 22 points.</p>'+[lead,support].map((n,k)=>'<div class="person">'+face(s.team[n])+'<div><small>'+(k?'Expert':'Responsable')+'</small><h3>'+names[s.team[n]]+'</h3></div>'+btn('Changer ↻','pitch('+id+','+(k?lead:next(n,support))+','+(k?next(n,lead):support)+')','right')+'</div>').join('')+graph(m.v,brands[id][2])+'<div class="note">Dossier et réputation <b>'+base+' pts</b> • maximum '+(base+22)+'<br>Frais de pitch non remboursables '+euro(fee)+'<br>Signature en cas de victoire '+euro(cost(id))+'</div>'+btn('Retour','closeM()')+btn('Défendre le projet','fight('+id+','+lead+','+support+','+base+','+fee+')','wide cta',s.cash<fee||base+22<need[id]));
+show('<span class="tag">Compétition • '+rivals[id]+'</span><h2>'+brandBadge(id,true)+brands[id][0]+'</h2><p>Choisis ton duo pour la soutenance. Il garde ses comptes mais perd 12 points d’énergie. Le rival marque '+need[id]+' points. Une bonne recommandation ajoute 22 points.</p>'+[lead,support].map((n,k)=>'<div class="person">'+face(s.team[n])+'<div><small>'+(k?'Expert':'Responsable')+'</small><h3>'+names[s.team[n]]+'</h3></div>'+btn('Changer ↻','pitch('+id+','+(k?lead:next(n,support))+','+(k?next(n,lead):support)+')','right')+'</div>').join('')+graph(m.v,brands[id][2])+'<div class="note">Dossier et réputation <b>'+base+' pts</b> • maximum '+(base+22)+'<br>Frais de pitch non remboursables '+euro(fee)+'<br>Signature en cas de victoire '+euro(cost(id))+'</div>'+btn('Retour','closeM()')+btn('Défendre le projet','fight('+id+','+lead+','+support+','+base+','+fee+')','wide cta',s.cash<fee||base+22<need[id]));
 function next(n,other){let x=(n+1)%s.team.length;return x===other?(x+1)%s.team.length:x}}
-function fight(id,l,h,b,f){s.cash-=f;s.tried.push(id);for(let n of [l,h])s.energy[s.team[n]]=Math.max(0,s.energy[s.team[n]]-12);s.phase='bid';s.bid={id,b,q:(id*3+s.week)%cases.length};save();bidQuestion()}
-function options(q,fn){let a=[2,3,4],n=Math.floor(Math.random()*3);return a.slice(n).concat(a.slice(0,n)).map((k,j)=>btn('<b class="green">'+'ABC'[j]+'</b>'+cases[q][k],fn+'('+(k==2)+')','option')).join('')}
-function client(id){return '<div class="row">'+face(17,'big')+'<div><small>'+brands[id][0]+' • Direction marketing</small><h2>Véra Martin</h2></div></div>'}
+function fight(id,l,h,b,f){s.cash-=f;s.tried.push(id);for(let n of [l,h])s.energy[s.team[n]]=Math.max(0,s.energy[s.team[n]]-12);s.phase='bid';s.bid={id,b,q:newCase(id,null,true)};save();bidQuestion()}
+function chooseOne(list){return list[Math.floor(Math.random()*list.length)]}
+// Shared prompts that depend on a particular business model.
+const limitedCases=new Map([[2,[0,2,4]],[5,[2,4]],[54,[0,2,4]]])
+function newCase(id,skill,preferBrand){
+ const eligible=cases.map((_,q)=>q).filter(q=>(!limitedCases.has(q)||limitedCases.get(q).includes(id))&&(cases[q][5]==null||cases[q][5]===id)&&(skill==null||cases[q][0]===skill))
+ const seen=s.seenCases??=[]
+ let fresh=eligible.filter(q=>!seen.includes(q))
+ if(!fresh.length)fresh=seen.filter(q=>eligible.includes(q)).slice(0,1)
+ const preferred=fresh.filter(q=>preferBrand?cases[q][5]===id:cases[q][5]==null)
+ const q=chooseOne(preferred.length?preferred:fresh)
+ s.seenCases=seen.filter(i=>i!==q).concat(q)
+ return q
+}
+function meetingCases(id){
+ const shared=Math.floor(Math.random()*3)
+ return [0,1,2].map(k=>newCase(id,k,k!==shared))
+}
+function optionOrder(){
+ let order=[2,3,4]
+ for(let j=2;j>0;j--){let k=Math.floor(Math.random()*(j+1));[order[j],order[k]]=[order[k],order[j]]}
+ return order
+}
+function options(q,fn){
+ const item=fn==='verdict'?s.bid:s.meet.crowd[s.meet.sel]
+ if(!item.order){item.order=optionOrder();save()}
+ return item.order.map((k,j)=>btn('<b class="green">'+'ABC'[j]+'</b>'+cases[q][k],fn+'('+(k===2)+')','option')).join('')
+}
+function client(id){return '<div class="row">'+face(17,'big')+'<div><small>'+brandBadge(id,true)+brands[id][0]+' • Direction marketing</small><h2>Véra Martin</h2></div></div>'}
 function bidQuestion(){let {id,b,q}=s.bid;show(client(id)+'<div class="question">« '+cases[q][1]+' »</div>'+options(q,'verdict'),true)}
 function verdict(ok){let {id,b,q}=s.bid,n=b+(ok?22:0),won=n>=need[id];if(won)s.offers.push(id);s.phase='desk';s.log=brands[id][0]+' • '+(won?'Pitch gagné ! Signature disponible dans Pitchs.':'Pitch perdu. Retente la semaine prochaine.');save();tone(won?850:170);show('<small>'+rivals[id]+' / '+need[id]+' pts</small><h2>'+s.log+'</h2><p>'+n+' points. '+(ok?'Ta recommandation a convaincu le jury.':'Le jury attendait cette approche. '+cases[q][2])+'</p>'+btn('Retour','closeM()')+(won?btn('Signer • '+euro(cost(id)),'sign('+id+')','wide cta',s.cash<cost(id)):'') )}
 function sign(id){s.cash-=cost(id);s.offers=s.offers.filter(x=>x!=id);s.accounts.push({id,slots:[-1,-1],live:true,sum:0,n:0});s.log=brands[id][0]+' signé ! Affecte un lead pour facturer le forfait.';s.rep+=5;tab=0;closeM();tone(800)}
@@ -295,10 +382,10 @@ function focusAccount(){return s.accounts.slice().sort((a,b)=>(b.n>0)-(a.n>0)||b
 const panel=['Achats','Marque','Études'], moves=['Plan B','Nouveau hook','Audit GA4','Plan 360°','Vision de marque','Coupe express','Test de lift','Grand oral','Relance','UGC natif','Tunnel de vente','Négo média','Modèle causal','Buzz éclair']
 function briefing(){
 let a=focusAccount(),q=Math.round(a.sum/(a.n||1)),base=Math.round(10+q*.34)
-show('<span class="tag">Comité client • '+s.week/4+' / 4</span><h2>'+brands[a.id][0]+' remet le contrat en jeu</h2><p>Brief couvert à '+q+' % · Confiance '+base+' / 70</p><div class="jury">'+panel.map((n,k)=>'<div>'+face(14+k)+'<b style="color:'+colors[k]+'">'+n+'</b></div>').join('')+'</div><div class="note">Choisis le client le plus impatient. Mobilise ton équipe pour faire tomber ses défenses, puis choisis ta réponse.</div><p>À 70 de confiance, le contrat est sauvé. Le café calme toute la salle une fois.</p>'+btn(s.relaxed?'Mode détente • sans chrono':'Mode chrono • 60 s','s.relaxed=!s.relaxed;save();briefing()','wide')+btn('Entrer en réunion','startReview('+a.id+','+base+')','wide cta'),true)}
+show('<span class="tag">Comité client • '+s.week/4+' / 4</span><h2>'+brandBadge(a.id,true)+brands[a.id][0]+' remet le contrat en jeu</h2><p>Brief couvert à '+q+' % · Confiance '+base+' / 70</p><div class="jury">'+panel.map((n,k)=>'<div>'+face(14+k)+'<b style="color:'+colors[k]+'">'+n+'</b></div>').join('')+'</div><div class="note">Choisis le client le plus impatient. Mobilise ton équipe pour faire tomber ses défenses, puis choisis ta réponse.</div><p>À 70 de confiance, le contrat est sauvé. Le café calme toute la salle une fois.</p>'+btn(s.relaxed?'Mode détente • sans chrono':'Mode chrono • 60 s','s.relaxed=!s.relaxed;save();briefing()','wide')+btn('Entrer en réunion','startReview('+a.id+','+base+')','wide cta'),true)}
 let lastTick,feedbackTimer
 function startReview(id,score){
-let qset=[0,1,2].map(k=>k+3*(s.week/4-1))
+let qset=meetingCases(id)
 let urgency=[10,28,47].sort(()=>Math.random()-.5)
 s.phase='review';s.meet={id,score,base:score,time:60,focus:7,coffee:true,combo:0,sel:urgency.indexOf(47),crowd:qset.map((q,i)=>({q,rage:urgency[i],guard:5+s.week/4,done:false})),last:-1,feedback:'',points:0,step:0}
 riff([196,247,294,392]);review()}
@@ -306,7 +393,7 @@ function price(i){return ({R:2,SR:3,SSR:4,UR:5})[tier[i]]}
 function hit(i,k){return power(i)[k]+(s.accounts.find(a=>a.id===s.meet.id).slots.includes(i)?2:0)}
 function review(){
 clearInterval(clock);save();let m=s.meet,k=m.sel,o=m.crowd[k],a=cases[o.q]
-let html='<div class="row"><small>'+brands[m.id][0]+' • '+m.step+'/3</small><b class="right green" id="confidence"></b><b id="timer"></b></div><i><u id="trust"></u></i><div class="jury">'+m.crowd.map((v,j)=>btn(face(14+j)+'<b>'+panel[j]+'</b><small>'+(v.done?'Terminé':v.guard?'◆ '+v.guard+' · '+skills[j]:'Répondre')+'</small><i><u id="rage'+j+'"></u></i>','selectClient('+j+')',j===k?'chosen':'',v.done||o.guard<=0&&j!==k).replace('<button ','<button style="--c:'+colors[j]+'" ')).join('')+'</div><div class="bubble" style="border-color:'+colors[k]+'">'+a[1]+'</div>'
+let html='<div class="row">'+brandBadge(m.id,true)+'<small>'+brands[m.id][0]+' • '+m.step+'/3</small><b class="right green" id="confidence"></b><b id="timer"></b></div><i><u id="trust"></u></i><div class="jury">'+m.crowd.map((v,j)=>btn(face(14+j)+'<b>'+panel[j]+'</b><small>'+(v.done?'Terminé':v.guard?'◆ '+v.guard+' · '+skills[j]:'Répondre')+'</small><i><u id="rage'+j+'"></u></i>','selectClient('+j+')',j===k?'chosen':'',v.done||o.guard<=0&&j!==k).replace('<button ','<button style="--c:'+colors[j]+'" ')).join('')+'</div><div class="bubble" style="border-color:'+colors[k]+'">'+a[1]+'</div>'
 if(o.guard>0)html+='<div class="row"><b style="color:'+colors[k]+'">'+skills[k]+' • Défense '+o.guard+'</b><b id="focus" class="right"></b></div><i><u id="charge"></u></i><div class="hand">'+s.team.map(i=>btn(face(i)+'<span>'+names[i]+'</span><b style="color:'+colors[k]+'">−'+hit(i,k)+'</b><small>⚡'+price(i)+'</small>','speak('+i+')','speaker').replace('<button ','<button data-i="'+i+'" ')).join('')+'</div><small id="hint"></small>'
 else html+='<div class="green mono">DÉFENSE BRISÉE　•　Ta recommandation ?</div>'+options(o.q,'answer')
 html+='<div class="row bottom">'+btn(m.coffee?'Café • Recharge':'Café servi','coffee()','',!m.coffee)+btn('Ⅱ Pause','pauseBattle()','right')+'</div><div id="fx"></div>'
