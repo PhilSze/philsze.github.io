@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V3.2 — Paris • Jeu de gestion d’agence</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V3.3 — Paris • Jeu de gestion d’agence</title>
 <meta property="og:title" content="Pitch Shift — Jeu de gestion d’agence média">
 <meta property="og:description" content="Visez le Top 10 des agences indépendantes de Paris, puis le podium français et la première place mondiale.">
 <meta property="og:type" content="website">
@@ -119,7 +119,7 @@ dialog.skyline{width:min(96vw,540px);padding:16px;background:linear-gradient(160
 .career33{font-size:13px;line-height:1.55;border-top:1px solid var(--line);padding-top:8px;margin-top:8px;color:#cbbaff}
 .exit33{font-size:12px;padding:6px 0;color:#ffb6a2;border:0;background:transparent;margin-top:7px}
 .parade{flex-wrap:wrap}
-</style><main><header><h1>PITCH <em>SHIFT</em></h1><small class="desktop">/ Agence média</small><button class="right" id="music" aria-pressed="false" onclick="toggleMusic()" title="Dernier métro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5v12a4 3.3 0 1 0 2 3V9l9-2v7a4 3.3 0 1 0 2 3V2Z"/></svg>Musique</button><button onclick="sound()" id="audio" aria-pressed="false" title="Bruitages">Effets</button><button class="openRules" onclick="help()" aria-label="Règles">?<span class="helpWord"> Règles</span></button></header>
+</style><style>.auto34{margin-bottom:12px;padding:12px;border:1px solid #625783;background:#282540;border-radius:12px}.auto34 p{font-size:14px;line-height:1.35;margin:8px 0}.auto34 button{font-size:13px;padding:8px}.auto34 .row{gap:6px;flex-wrap:wrap}.auto34 .on{background:var(--lime);color:#17162a}.scout34{margin:12px 0}</style><main><header><h1>PITCH <em>SHIFT</em></h1><small class="desktop">/ Agence média</small><button class="right" id="music" aria-pressed="false" onclick="toggleMusic()" title="Dernier métro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5v12a4 3.3 0 1 0 2 3V9l9-2v7a4 3.3 0 1 0 2 3V2Z"/></svg>Musique</button><button onclick="sound()" id="audio" aria-pressed="false" title="Bruitages">Effets</button><button class="openRules" onclick="help()" aria-label="Règles">?<span class="helpWord"> Règles</span></button></header>
 <div class="scene"><div style="position:relative"><canvas id="city" width="544" height="106"></canvas><div class="caption mono" id="locationTag"></div><div id="musicStrip" hidden><span role="status" id="trackTitle"></span><input aria-label="Volume de la musique" id="musicVolume" type="range" min="1" max="100" step="1" value="38" oninput="volumeChange()"></div></div><div class="stats" id="stats"></div></div>
 <button id="agenda" onclick="agenda()"></button><div id="progress32"></div><div class="layout"><section><nav id="tabs"></nav><div id="board"></div></section><aside id="side"></aside></div>
 <footer><small id="save"></small><button class="right" onclick="resetAsk()">Recommencer</button></footer></main>
@@ -227,8 +227,8 @@ document.addEventListener('visibilitychange',()=>{
  else if(!trackNode)playTrack()
 })
 function tone(f){if(!beepOn)return;try{ctx??=new AudioContext();let a=ctx.createOscillator(),v=ctx.createGain();a.type='triangle';a.frequency.value=f;a.connect(v).connect(ctx.destination);v.gain.setValueAtTime(.09,ctx.currentTime);v.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.2);a.start();a.stop(ctx.currentTime+.22)}catch{}}
-function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V3.2.1'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
-const euro=n=>n.toLocaleString('fr-FR')+' €',plus=n=>(n>0?'+':'')+euro(n),job=i=>s.accounts.find(a=>a.slots.includes(i)),fatigue=i=>Math.floor((100-s.energy[i])/35),power=i=>i<0?[0,0,0]:talents[i].map((v,k)=>Math.max(1,v+s.level[i]+boostFounder(i,k)-fatigue(i))),face=(i,b='')=>tile(i===103?8:i>=100?15+i-100:i>=14?18+i-14:i>=8?i+1:i,b,i),tile=(i,b,id)=>'<div class="face '+(i>=18?"new33 ":i>=9?"extra ":"")+b+'" style="background-position:'+i%3*50+'% '+Math.floor(i%9/3)*50+'%">'+portraitMarks(id)+'</div>';
+function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V3.3'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
+const euro=n=>n.toLocaleString('fr-FR')+' €',plus=n=>(n>0?'+':'')+euro(n),job=i=>s.accounts.find(a=>a.slots.includes(i)),fatigue=(i,bonus=0)=>Math.floor((100-s.energy[i]-bonus)/35),power=(i,bonus=0)=>i<0?[0,0,0]:talents[i].map((v,k)=>Math.max(1,v+s.level[i]+boostFounder(i,k)-fatigue(i,bonus))),face=(i,b='')=>tile(i===103?8:i>=100?15+i-100:i>=14?18+i-14:i>=8?i+1:i,b,i),tile=(i,b,id)=>'<div class="face '+(i>=18?"new33 ":i>=9?"extra ":"")+b+'" style="background-position:'+i%3*50+'% '+Math.floor(i%9/3)*50+'%">'+portraitMarks(id)+'</div>';
 function specialties(i){
  if(i>=100)return i<103?[i-100]:[]
  const stats=talents[i]
@@ -368,7 +368,7 @@ function boost(id,w=s.week+1){
  const event=retail(w)
  return event?.[2].includes(id)&&bursts[id][(w-1)%4]==='1'?event[1]:0
 }
-const hireCost=i=>wages[i]*2*(promo()==='hire'?7:10)/10,
+const hireCost=i=>Math.round(salary(i)*2*(promo()==='hire'?7:10)/10),
  trainCost=i=>(promo()==='train'?780:1300)*(1+s.level[i]),
  restGain=i=>Math.min(40,100-s.energy[i]),
  restCost=i=>Math.round(restGain(i)*(promo()==='rest'?225:450)/40)
@@ -401,10 +401,83 @@ function agenda(selected=Math.min(16,s.week+1)){
  show(body)
 }
 
-function metrics(a){
-let [l,h]=a.slots,b=brands[a.id],v=power(l).map((n,k)=>n+power(h)[k]),q=l<0?0:Math.round(b[2].reduce((z,n,k)=>z+Math.min(1,v[k]/n),0)*100/3),active=a.live&&avail(a.id)&&l>=0,base=l<0?0:fees[a.id],normal=active?Math.round((b[3]-base)*(q/100)**2):0,extra=Math.round(normal*boost(a.id)/100),commission=normal+extra,rev=base+commission,margin=rev-a.slots.reduce((t,i)=>t+(wages[i]||0),0);
+const salary=i=>i<0?0:wages[i]+Math.round(wages[i]*.04)*(s.raises?.[i]||0)
+const away=i=>Math.max(0,(s.returnsAt?.[i]||0)-((s.season-1)*16+s.week))
+function planRival(){
+ if(!scope()||legacyMarket()||s.plan.recruitAt!=null)return
+ const dates=[5,7,9,11,13].filter(w=>w>s.week)
+ s.plan.recruitAt=dates.length?chooseOne(dates):-1
+}
+function rivalApproach(){
+ if(!scope()||s.phase!=='desk'||s.week!==s.plan.recruitAt||s.plan.approached)return
+ const possible=s.team.filter(i=>i>=3&&(s.raises?.[i]||0)<2)
+ if(!possible.length)return
+ const i=chooseOne(possible),id=job(i)?.id
+ const firm=chooseOne(rivals.slice(scope()===1?5:8,scope()===1?8:11))
+ s.plan.approached=true
+ s.approach={i,firm,raise:Math.round(wages[i]*.04)}
+}
+function offerDialog(){
+ const {i,firm,raise}=s.approach,a=job(i)
+ const handover=a?.slots[0]===i?a.slots[1]:-1
+ const impact=!a?'Aucun compte à réaffecter.':brands[a.id][0]+' · '+(a.slots[0]!==i?'Le lead reste seul.':handover>=0?names[handover]+' reprend le rôle de lead.':'Il faudra affecter un nouveau lead pour facturer.')
+ show('<small>Offre concurrente　/　'+firm+'</small><div class="row scout34">'+face(i,'big')+'<div><h2>'+names[i]+'</h2>'+roles[i]+'<small>'+status(i,false)+'</small></div></div><p>« '+firm+' m’a proposé '+euro(salary(i)+raise)+' par semaine. Si on s’aligne, je reste. »</p><div class="note"><small>Salaire hebdomadaire</small><b>'+euro(salary(i))+' → '+euro(salary(i)+raise)+'</b><p>+'+euro(raise)+' par semaine, soit '+euro(raise*(16-s.week))+' de plus sur le reste de la saison. La hausse est permanente.</p></div><p>En cas de départ, retour dans les candidatures après deux semaines, au niveau et au salaire actuels.</p><p>'+impact+'</p>'+btn('S’aligner · +'+euro(raise)+' / sem.','resolveOffer(true)','wide cta')+btn('Laisser partir '+names[i],'resolveOffer(false)','wide'),true)
+}
+function resolveOffer(keep){
+ if(!s.approach)return
+ const {i,firm,raise}=s.approach,a=job(i)
+ if(keep){
+  s.raises??={};s.raises[i]=(s.raises[i]||0)+1
+  s.log=names[i]+' reste dans l’équipe. Salaire augmenté de '+euro(raise)+' par semaine.'
+ }else{
+  if(a)a.slots=[a.slots[0]===i?a.slots[1]:a.slots[0],-1]
+  s.team=s.team.filter(x=>x!==i)
+  s.pool.unshift(i)
+  s.returnsAt??={};s.returnsAt[i]=(s.season-1)*16+s.week+2
+  s.log=names[i]+' rejoint '+firm+'. Retour possible dans deux semaines.'+(a&&a.slots[0]<0?' Affecte un lead chez '+brands[a.id][0]+'.':'')
+ }
+ s.approach=null;tab=keep?1:0;closeM()
+}
+// Compare every useful rest combination per live account, then allocate one weekly envelope.
+function restPlan(accounts=s.accounts){
+ const cap=scope()?Math.min(s.autoRest||0,Math.max(0,s.cash)):0
+ const empty={cost:0,gain:0,ids:[]}
+ if(!cap)return empty
+ let plans=[empty]
+ for(const a of accounts){
+  const before=metrics(a)
+  if(!before.active)continue
+  const tired=a.slots.filter(i=>i>=0&&s.energy[i]<66)
+  if(!tired.length)continue
+  const options=[]
+  for(let mask=1;mask<(1<<tired.length);mask++){
+   const ids=tired.filter((i,j)=>mask&(1<<j))
+   const cost=ids.reduce((sum,i)=>sum+restCost(i),0)
+   if(cost>cap)continue
+   const gain=metrics(a,ids).rev-before.rev-cost
+   if(gain>0)options.push({ids,cost,gain})
+  }
+  const byCost=new Map(plans.map(p=>[p.cost,p]))
+  for(const p of plans)for(const opt of options){
+   const cost=p.cost+opt.cost,gain=p.gain+opt.gain
+   if(cost<=cap&&gain>(byCost.get(cost)?.gain??0))byCost.set(cost,{cost,gain,ids:p.ids.concat(opt.ids)})
+  }
+  plans=[...byCost.values()].sort((a,b)=>a.cost-b.cost)
+  let best=-1
+  plans=plans.filter(p=>{if(p.gain<=best)return false;best=p.gain;return true})
+ }
+ return plans.at(-1)
+}
+function autoPanel(plan){
+ if(!scope())return ''
+ return '<section class="auto34"><div class="row"><b>Repos automatique</b>'+btn(s.autoRest?'Activé ✓':'Désactivé','autoSet('+(s.autoRest?0:900)+')','right '+(s.autoRest?'green':''))+'</div><p>Sous 66 % d’énergie, une pause par personne au maximum. Le jeu ne paie que les pauses qui rapportent plus qu’elles ne coûtent cette semaine.</p>'+(s.autoRest?'<small>Plafond par semaine</small><div class="row">'+[450,900,1800].map(n=>btn(euro(n),'autoSet('+n+')',s.autoRest===n?'on':'')).join('')+'</div><p>'+(plan.cost?plan.ids.map(i=>names[i]).join(', ')+' · '+euro(plan.cost)+' de repos<br><b class="green">Gain net prévu '+plus(plan.gain)+'</b>':'Aucune pause rentable dans le budget cette semaine.')+'</p>':'')+'</section>'
+}
+function autoSet(n){s.autoRest=scope()?n:0;draw()}
+
+function metrics(a,rested=[]){
+let [l,h]=a.slots,b=brands[a.id],v=power(l,rested.includes(l)?restGain(l):0).map((n,k)=>n+power(h,rested.includes(h)?restGain(h):0)[k]),q=l<0?0:Math.round(b[2].reduce((z,n,k)=>z+Math.min(1,v[k]/n),0)*100/3),active=a.live&&avail(a.id)&&l>=0,base=l<0?0:fees[a.id],normal=active?Math.round((b[3]-base)*(q/100)**2):0,extra=Math.round(normal*boost(a.id)/100),commission=normal+extra,rev=base+commission,margin=rev-a.slots.reduce((t,i)=>t+(salary(i)||0),0);
 return {v,q,active,base,extra,commission,rev,margin}}
-const sum=f=>s.accounts.reduce((t,a)=>t+f(metrics(a)),0),pay=()=>s.team.reduce((t,i)=>t+wages[i],0),net=()=>sum(m=>m.rev)-pay()-450;
+const sum=f=>s.accounts.reduce((t,a)=>t+f(metrics(a)),0),pay=()=>s.team.reduce((t,i)=>t+salary(i),0),net=()=>sum(m=>m.rev)-pay()-450;
 function graph(v,n){return '<div class="grid">'+skills.map((k,j)=>'<div>'+skillMark(j)+k+' <b>'+v[j]+(n?' / '+n[j]:'')+'</b>'+bar(v[j]*100/(n?n[j]:10),colors[j])+'</div>').join('')+'</div>'}
 function show(html,hold=false){modal.className='';locked=hold;modal.innerHTML=html;if(!modal.open)modal.showModal();modal.scrollTop=0}
 modal.oncancel=e=>{if(locked)e.preventDefault()};
@@ -474,10 +547,10 @@ let slots=a.slots.map(x=>x===i?-1:x);slots[k]=i;let m=metrics({...a,slots});cons
 function place(j,k,i){s.accounts.forEach(a=>a.slots=a.slots.map(x=>x===i?-1:x));s.accounts[j].slots[k]=i;s.log=brands[s.accounts[j].id][0]+' • '+metrics(s.accounts[j]).q+' % du brief couvert.';tone(520);closeM()}
 function terms(id){return '<p>Forfait hebdo avec lead <b>'+euro(fees[id])+'</b><br>Commission de '+rates[id]+' % sur '+euro(Math.round(budget(id)*(1+boost(id)/100)))+(boost(id)?' (bonus inclus)':'')+' de média par vague active, pondérée par le carré du taux de couverture du brief (80 % du brief donne 64 % de commission).<br>Semaines actives chaque mois <b>'+[...bursts[id]].map((x,i)=>x=='1'?i+1:'–').join(' · ')+'</b></p>'}
 function detail(j){let a=s.accounts[j],m=metrics(a);show(header(a.id)+terms(a.id)+'<div class="note">Forfait '+euro(m.base)+' + commission '+euro(m.commission)+' − salaires '+euro(m.rev-m.margin)+'<h2>'+plus(m.margin)+' cette semaine</h2></div><p>Une campagne en pause pendant une vague rapporte seulement le forfait et pénalise le bilan. Hors vague, le forfait reste acquis et l’équipe récupère.</p>'+btn('Retour','closeM()'))}
-function person(i,hire=false){return '<article><div class="row">'+face(i,'big')+'<div><small>'+status(i,false)+'</small><h2>'+names[i]+'</h2>'+roles[i]+'</div></div>'+energyPanel(i)+'<p>« '+lines[i]+' »</p>'+graph(power(i))+'<small>'+euro(wages[i])+' / sem. · '+(job(i)?brands[job(i).id][0]:hire?'Candidature':'Disponible')+'</small><footer>'+(hire?btn('Recruter • '+euro(hireCost(i)),'hire('+i+')','green',s.cash<hireCost(i)):btn(restGain(i)?'Repos +'+restGain(i)+' • '+euro(restCost(i)):'Repos · Énergie max','rest('+i+')','',s.energy[i]>=100||s.cash<restCost(i))+btn(s.level[i]>=4?'Niveau max':'Former • '+euro(trainCost(i)),'train('+i+')','',s.level[i]>=4||s.cash<trainCost(i))+'</footer><small>'+ (s.level[i]<4?'Expérience '+s.xp[i]+' / 4':'')+'</small>')+(!hire?(i<3?career(i):btn('Licencier…','confirmExit('+i+')','exit33')):'')+'</article>'}
+function person(i,hire=false){return '<article><div class="row">'+face(i,'big')+'<div><small>'+status(i,false)+'</small><h2>'+names[i]+'</h2>'+roles[i]+'</div></div>'+energyPanel(i)+'<p>« '+lines[i]+' »</p>'+graph(power(i))+'<small>'+euro(salary(i))+' / sem. · '+(job(i)?brands[job(i).id][0]:hire?'Candidature':'Disponible')+'</small><footer>'+(hire?btn('Recruter • '+euro(hireCost(i)),'hire('+i+')','green',s.cash<hireCost(i)||away(i)>0):btn(restGain(i)?'Repos +'+restGain(i)+' • '+euro(restCost(i)):'Repos · Énergie max','rest('+i+')','',s.energy[i]>=100||s.cash<restCost(i))+btn(s.level[i]>=4?'Niveau max':'Former • '+euro(trainCost(i)),'train('+i+')','',s.level[i]>=4||s.cash<trainCost(i))+'</footer><small>'+ (s.level[i]<4?'Expérience '+s.xp[i]+' / 4':'')+'</small>')+(!hire?(i<3?career(i):btn('Licencier…','confirmExit('+i+')','exit33')):'')+'</article>'}
 function rest(i){if(s.energy[i]>=100||s.cash<restCost(i))return;s.cash-=restCost(i);s.energy[i]+=restGain(i);draw()}
 function train(i){if(s.level[i]>=4||s.cash<trainCost(i))return;s.cash-=trainCost(i);s.level[i]++;tone(740);draw()}
-function hire(i){if(!s.pool.includes(i)||s.cash<hireCost(i))return;s.cash-=hireCost(i);s.pool=s.pool.filter(x=>x!=i);s.team.push(i);s.log=names[i]+' rejoint l’agence.';tone(640);draw();welcome(i)}
+function hire(i){if(away(i)||!s.pool.includes(i)||s.cash<hireCost(i))return;s.cash-=hireCost(i);s.pool=s.pool.filter(x=>x!=i);s.team.push(i);s.log=names[i]+' rejoint l’agence.';tone(640);draw();welcome(i)}
 tier.push('R','R','SR','SSR','SSR','UR')
 roles.push('Social Ads','UGC','E-commerce','Conseil média','Économétrie','Création virale')
 lines.push('Je l’ai lancé. On attend juste les droits.','Je filme ça dans l’ascenseur.','Le panier marche. Le bouton Payer, moins.','Le CPM a baissé. On va fêter ça en comité.','Je te fais la version courte. Quarante slides.','J’ai coupé les quinze premières secondes. Il en reste une.')
@@ -506,7 +579,7 @@ function career(i){
 function confirmExit(i){
  if(i<3||!s.team.includes(i))return
  const a=job(i)
- show('<h2>Licencier '+names[i]+' ?</h2><p>'+ (a?'Le poste chez '+brands[a.id][0]+' sera libéré. '+(a.slots[0]===i?'Sans lead, le compte ne rapporte rien.':'Le brief sera recalculé.'):'Aucun compte affecté.')+'</p><div class="note">Salaire économisé · '+euro(wages[i])+' par semaine<br>Résultat prévu après départ · '+plus(net()+wages[i]+(a?metrics({...a,slots:a.slots.map(x=>x===i?-1:x)}).rev-metrics(a).rev:0))+'</div><p>Son profil reste dans les candidatures avec son niveau. Une nouvelle embauche sera payante.</p>'+btn('Garder '+names[i],'closeM()','wide cta')+btn('Confirmer le licenciement','releaseStaff('+i+')','wide warn'),true)
+ show('<h2>Licencier '+names[i]+' ?</h2><p>'+ (a?'Le poste chez '+brands[a.id][0]+' sera libéré. '+(a.slots[0]===i?'Sans lead, le compte ne rapporte rien.':'Le brief sera recalculé.'):'Aucun compte affecté.')+'</p><div class="note">Salaire économisé · '+euro(salary(i))+' par semaine<br>Résultat prévu après départ · '+plus(net()+salary(i)+restPlan(s.accounts.map(x=>({...x,slots:x.slots.map(n=>n===i?-1:n)}))).gain+(a?metrics({...a,slots:a.slots.map(x=>x===i?-1:x)}).rev-metrics(a).rev:0))+'</div><p>Son profil reste dans les candidatures avec son niveau. Une nouvelle embauche sera payante.</p>'+btn('Garder '+names[i],'closeM()','wide cta')+btn('Confirmer le licenciement','releaseStaff('+i+')','wide warn'),true)
 }
 function releaseStaff(i){
  if(i<3||!s.team.includes(i)||s.phase!=='desk')return
@@ -526,7 +599,7 @@ function soloNote(a,j){
 function soloLead(j){let a=s.accounts[j];a.slots=[a.slots[1],-1];closeM()}
 // Search by increasing headcount. A bit represents one unique consultant.
 function staffingPlan(){
- const team=s.team,stats=team.map(power),jobs=s.accounts.map((a,j)=>{
+ const team=s.team,stats=team.map(i=>power(i)),jobs=s.accounts.map((a,j)=>{
   const needs=brands[a.id][2],options=[]
   const fits=(x,y)=>needs.every((n,k)=>stats[x][k]+(y==null?0:stats[y][k])>=n)
   for(let x=0;x<team.length;x++){
@@ -535,7 +608,7 @@ function staffingPlan(){
     if(y>=0&&(fits(y)||!fits(x,y)))continue
     let ids=[team[x],y<0?-1:team[y]]
     if(y>=0&&a.slots[0]===ids[1])ids.reverse()
-    options.push({ids,mask:(1<<x)|(y<0?0:1<<y),size:y<0?1:2,keep:ids.filter(i=>i>=0&&a.slots.includes(i)).length,cost:wages[team[x]]+(wages[team[y]]||0)})
+    options.push({ids,mask:(1<<x)|(y<0?0:1<<y),size:y<0?1:2,keep:ids.filter(i=>i>=0&&a.slots.includes(i)).length,cost:salary(team[x])+salary(team[y]??-1)})
    }
   }
   options.sort((a,b)=>a.size-b.size||b.keep-a.keep||a.cost-b.cost)
@@ -563,8 +636,8 @@ function staffingPlan(){
 function previewStaff(){
  const plan=staffingPlan()
  if(!plan.slots)return show('<h2>Couverture des briefs</h2><p>'+(plan.missing.length?'Aucun duo disponible ne couvre à 100 % les briefs suivants. '+plan.missing.join(', ')+'.':'Je n’ai pas trouvé de répartition qui couvre tous les briefs à 100 % avec cette équipe.')+'</p><p>Vérifie la fatigue et les formations avant de recruter. Tu peux conserver une couverture partielle.</p>'+btn('Garder mes affectations','closeM()','wide cta'))
- const result=net()+s.accounts.reduce((v,a,j)=>v+metrics({...a,slots:plan.slots[j]}).rev-metrics(a).rev,0)
- show('<small>Briefs couverts à 100 % · Énergie actuelle</small><h2>'+plan.n+' en poste · '+(s.team.length-plan.n)+' en réserve</h2><div class="note">Résultat prévu　'+plus(net())+' → '+plus(result)+'</div>'+s.accounts.map((a,j)=>'<div class="plan33"><b>'+brands[a.id][0]+'</b><span>'+plan.slots[j].filter(i=>i>=0).map(i=>names[i]).join(' + ')+'</span></div>').join('')+'<p>Les campagnes en pause le restent. La réserve récupère son énergie et reste salariée.</p>'+btn('Appliquer les affectations','','wide cta apply33')+btn('Annuler','closeM()','wide'),true)
+ const result=net()+restPlan(s.accounts.map((a,j)=>({...a,slots:plan.slots[j]}))).gain+s.accounts.reduce((v,a,j)=>v+metrics({...a,slots:plan.slots[j]}).rev-metrics(a).rev,0)
+ show('<small>Briefs couverts à 100 % · Énergie actuelle</small><h2>'+plan.n+' en poste · '+(s.team.length-plan.n)+' en réserve</h2><div class="note">Résultat prévu　'+plus(net()+restPlan().gain)+' → '+plus(result)+'</div>'+s.accounts.map((a,j)=>'<div class="plan33"><b>'+brands[a.id][0]+'</b><span>'+plan.slots[j].filter(i=>i>=0).map(i=>names[i]).join(' + ')+'</span></div>').join('')+'<p>Les campagnes en pause le restent. La réserve récupère son énergie et reste salariée.</p>'+btn('Appliquer les affectations','','wide cta apply33')+btn('Annuler','closeM()','wide'),true)
  modal.querySelector('.apply33').onclick=()=>{s.accounts.forEach((a,j)=>a.slots=plan.slots[j]);s.log='Tous les briefs sont couverts à 100 % avec l’énergie actuelle.';closeM()}
 }
 
@@ -581,7 +654,7 @@ if(rare.length>=common.length)return rare
 return rare.flatMap(i=>Array(2*common.length).fill(i)).concat(common.flatMap(i=>Array(common.length-rare.length).fill(i)))}
 function market(){
 let n=left().length,h=odds(),total=talents.filter((_,i)=>unlocked(i)).length
-return '<article class="banner"><small>Chasse de talents • '+(total-n)+' / '+total+'</small><h2>'+(n?'Prochaine recrue':total<names.length?'Vivier complet à cette étape':'Collection complète')+'</h2>'+(n?'<div class="row">'+btn('×1 · 750 €','scout(1)','cta',s.cash<750)+btn('×3 · 2 100 €','scout(3)','',s.cash<2100||n<3)+'</div><details><summary>Chances du prochain tirage</summary>'+Object.keys(shades).map(t=>'<b style="color:'+shades[t]+'">'+t+' '+(100*h.filter(i=>tier[i]===t).length/h.length).toFixed(1)+'% </b>').join('')+'<p>Sans doublons. Après 4 tirages sans SSR ou UR, le suivant garantit un de ces rangs si disponible. Embauche en supplément.</p></details>':'')+'</article><small>Candidatures • '+s.pool.length+'</small>'+s.pool.map(i=>'<div class="person">'+face(i)+'<div><b style="color:'+shades[tier[i]]+'">'+tier[i]+' · '+names[i]+'</b><small>'+roles[i]+'</small></div>'+btn('Voir →','candidate('+i+')','right')+'</div>').join('')
+return '<article class="banner"><small>Chasse de talents • '+(total-n)+' / '+total+'</small><h2>'+(n?'Prochaine recrue':total<names.length?'Vivier complet à cette étape':'Collection complète')+'</h2>'+(n?'<div class="row">'+btn('×1 · 750 €','scout(1)','cta',s.cash<750)+btn('×3 · 2 100 €','scout(3)','',s.cash<2100||n<3)+'</div><details><summary>Chances du prochain tirage</summary>'+Object.keys(shades).map(t=>'<b style="color:'+shades[t]+'">'+t+' '+(100*h.filter(i=>tier[i]===t).length/h.length).toFixed(1)+'% </b>').join('')+'<p>Sans doublons. Après 4 tirages sans SSR ou UR, le suivant garantit un de ces rangs si disponible. Embauche en supplément.</p></details>':'')+'</article><small>Candidatures • '+s.pool.length+'</small>'+s.pool.map(i=>'<div class="person">'+face(i)+'<div><b style="color:'+shades[tier[i]]+'">'+tier[i]+' · '+names[i]+'</b><small>'+roles[i]+'</small></div>'+btn(away(i)?'Dans '+away(i)+' sem.':'Voir →','candidate('+i+')','right',away(i)>0)+'</div>').join('')
 }
 function candidate(i){show(person(i,true)+btn('Retour','closeM()'))}
 function scout(n=1){
@@ -600,7 +673,7 @@ function finish(){if(done)return;done=true;clearTimeout(revealTimer);modal.class
 el.onclick=()=>{if(!done)return finish();if(j+1<batch.length)reveal(batch,j+1);else closeM()}
 riff([220,277,330],140);revealTimer=setTimeout(finish,reduce?0:rare?1480:1050)
 }
-function welcome(i){show('<div class="signed">'+face(i,'big')+'<h2>'+names[i]+' rejoint l’agence</h2><strong>SIGNÉ !</strong><p>'+roles[i]+' • '+euro(wages[i])+' / sem.</p>'+btn('Au bureau','tab=0;closeM()','cta')+'</div>');riff([392,523,659,784])}
+function welcome(i){show('<div class="signed">'+face(i,'big')+'<h2>'+names[i]+' rejoint l’agence</h2><strong>SIGNÉ !</strong><p>'+roles[i]+' • '+euro(salary(i))+' / sem.</p>'+btn('Au bureau','tab=0;closeM()','cta')+'</div>');riff([392,523,659,784])}
 const levels=[
  [76,100,'Collectifs'],[51,75,'Studios'],[21,50,'Indépendantes'],[11,20,'Challengers'],[4,10,'Nationales'],[2,3,'Podium'],[1,1,'Leader']
 ]
@@ -816,12 +889,12 @@ function pyramid(auto=false,replay=false,demo=false){
 }
 
 function draw(){
-planSeason();agendaBar();save();paint();$('locationTag').textContent='0'+(scope()+1)+' / 03　'+stageLabel();
-$('stats').innerHTML='<div><small>Trésorerie</small><b>'+euro(s.cash)+'</b></div><div><small>Résultat prévu</small><b class="'+(net()<0?'warn':'green')+'">'+plus(net())+'</b></div><div><button class="rankOpen" onclick="pyramid()" title="Voir le classement '+rankArea()+'"><small>Rang · '+areaName()+'</small><b>#'+rank()+' ▴</b></button></div><div><small>S'+s.season+' · Mois '+Math.min(4,1+Math.floor(s.week/4))+' · Sem. '+(s.week%4+1)+' / 4</small><div class="steps">'+[0,1,2,3].map(i=>'<span class="'+(i<=s.week%4?'lit':'')+'"></span>').join('')+'</div></div>'+btn('Lancer la semaine  ▶','runWeek()','cta');
+planSeason();planRival();agendaBar();save();paint();const pauses=restPlan(),forecast=net()+pauses.gain;$('locationTag').textContent='0'+(scope()+1)+' / 03　'+stageLabel();
+$('stats').innerHTML='<div><small>Trésorerie</small><b>'+euro(s.cash)+'</b></div><div><small>Résultat prévu</small><b class="'+(forecast<0?'warn':'green')+'">'+plus(forecast)+'</b></div><div><button class="rankOpen" onclick="pyramid()" title="Voir le classement '+rankArea()+'"><small>Rang · '+areaName()+'</small><b>#'+rank()+' ▴</b></button></div><div><small>S'+s.season+' · Mois '+Math.min(4,1+Math.floor(s.week/4))+' · Sem. '+(s.week%4+1)+' / 4</small><div class="steps">'+[0,1,2,3].map(i=>'<span class="'+(i<=s.week%4?'lit':'')+'"></span>').join('')+'</div></div>'+btn('Lancer la semaine  ▶','runWeek()','cta');
 $('progress32').innerHTML=legacyMarket()?legacyNotice():scope()?'<div class="goal32"><b>'+mission()+'</b><button onclick="tab=2;draw()">Pitchs ›</button></div>':''
 $('tabs').innerHTML=['Comptes','Équipe','Pitchs','Recruter'].map((l,i)=>btn(l,'tab='+i+';draw()',tab==i?'on':'')).join('');
-$('board').innerHTML=tab==0?(s.accounts.length>1?btn('Optimiser les affectations · '+s.team.filter(i=>!job(i)).length+' libres','previewStaff()','wide planBtn33'):'')+s.accounts.map(card).join('')+btn('＋   Voir les appels d’offres','tab=2;draw()','wide'):tab==1?'<small>'+s.team.length+' consultants · '+s.team.filter(i=>!job(i)).length+' libres · '+euro(pay())+' / sem.</small><br>'+s.team.map(i=>person(i)).join(''):tab==2?pitchOrder().filter(id=>!own(id)).map(id=>'<article>'+header(id)+shortTerms(id)+'<small>Besoins média / créa / data • '+brands[id][2].join(' / ')+'</small>'+btn(s.offers.includes(id)?'Signer • '+euro(cost(id)):s.tried.includes(id)?'Prochaine tentative la semaine prochaine':'Affronter '+rivals[id]+'  →',s.offers.includes(id)?'sign('+id+')':'pitch('+id+')','wide',s.offers.includes(id)?s.cash<cost(id):s.tried.includes(id))+'</article>').join('')||'<p>Tous les comptes sont signés.</p>':market();
-$('side').innerHTML='<div class="row"><span class="tag">Worklist</span><small class="right">'+mission()+'</small></div><button id="backerLink" onclick="investor(true)">Le pari de Marius ↗</button><div class="note">'+s.log+'</div><div class="row"><b>Bilan dans '+(4-s.week%4)+' sem.</b>'+btn(s.relaxed?'Sans chrono':'Chrono ✓','s.relaxed=!s.relaxed;draw()','right')+'</div><div class="roster">'+s.team.map(i=>btn(face(i)+'<small>'+names[i]+'</small>'+bar(s.energy[i],energyColor(i)),'tab=1;draw();profile('+i+')')).join('')+'</div><details><summary>Résultat prévu　'+plus(net())+'</summary>'+[['Forfaits',sum(m=>m.base)],['Commissions',sum(m=>m.commission)],['Salaires',-pay()],['Bureaux',-450]].map(([l,n])=>'<div class="row">'+l+'<b class="right">'+plus(n)+'</b></div>').join('')+'</details>'
+$('board').innerHTML=tab==0?(s.accounts.length>1?btn('Optimiser les affectations · '+s.team.filter(i=>!job(i)).length+' libres','previewStaff()','wide planBtn33'):'')+s.accounts.map(card).join('')+btn('＋   Voir les appels d’offres','tab=2;draw()','wide'):tab==1?autoPanel(pauses)+'<small>'+s.team.length+' consultants · '+s.team.filter(i=>!job(i)).length+' libres · '+euro(pay())+' / sem.</small><br>'+s.team.map(i=>person(i)).join(''):tab==2?pitchOrder().filter(id=>!own(id)).map(id=>'<article>'+header(id)+shortTerms(id)+'<small>Besoins média / créa / data • '+brands[id][2].join(' / ')+'</small>'+btn(s.offers.includes(id)?'Signer • '+euro(cost(id)):s.tried.includes(id)?'Prochaine tentative la semaine prochaine':'Affronter '+rivals[id]+'  →',s.offers.includes(id)?'sign('+id+')':'pitch('+id+')','wide',s.offers.includes(id)?s.cash<cost(id):s.tried.includes(id))+'</article>').join('')||'<p>Tous les comptes sont signés.</p>':market();
+$('side').innerHTML='<div class="row"><span class="tag">Worklist</span><small class="right">'+mission()+'</small></div><button id="backerLink" onclick="investor(true)">Le pari de Marius ↗</button><div class="note">'+s.log+'</div><div class="row"><b>Bilan dans '+(4-s.week%4)+' sem.</b>'+btn(s.relaxed?'Sans chrono':'Chrono ✓','s.relaxed=!s.relaxed;draw()','right')+'</div><div class="roster">'+s.team.map(i=>btn(face(i)+'<small>'+names[i]+'</small>'+bar(s.energy[i],energyColor(i)),'tab=1;draw();profile('+i+')')).join('')+'</div><details><summary>Résultat prévu　'+plus(forecast)+'</summary>'+[['Forfaits',sum(m=>m.base)],['Commissions',sum(m=>m.commission)+pauses.cost+pauses.gain],...(s.autoRest&&scope()?[['Repos auto',-pauses.cost]]:[]),['Salaires',-pay()],['Bureaux',-450]].map(([l,n])=>'<div class="row">'+l+'<b class="right">'+plus(n)+'</b></div>').join('')+'</details>'
 }
 function profile(i){modal.close();document.querySelectorAll('#board article')[s.team.indexOf(i)]?.scrollIntoView({block:'center'})}
 function shortTerms(id){return (scope()&&!legacyMarket()?'<div class="terms32">Signature '+euro(cost(id))+' · +'+signGain(id)+' places<br>'+[...bursts[id]].filter(x=>x==='1').length+' vagues / mois · '+(brandMarket(id)===scope()?'Compte pour l’objectif':'Ancien marché')+'<br>Frais de pitch '+euro(Math.round(cost(id)/4))+' · Rival '+need[id]+' pts</div>':'')+'<p>'+euro(fees[id])+' fixe + jusqu’à '+euro(Math.round((brands[id][3]-fees[id])*(1+boost(id)/100)))+' / sem. active</p><details><summary>Calendrier et commission</summary>'+terms(id)+'</details>'}
@@ -945,19 +1018,23 @@ function client(id){return '<div class="row">'+face(103,'big')+'<div><small>'+br
 function bidQuestion(){let {id,b,q}=s.bid;show(client(id)+'<div class="question">« '+cases[q][1]+' »</div>'+options(q,'verdict'),true)}
 function verdict(ok){let {id,b,q}=s.bid,n=b+(ok?22:0),won=n>=need[id];if(won)s.offers.push(id);s.phase='desk';s.log=brands[id][0]+' • '+(won?'Pitch gagné ! Signature disponible dans Pitchs.':'Pitch perdu. Retente la semaine prochaine.');save();tone(won?850:170);show('<small>'+rivals[id]+' / '+need[id]+' pts</small><h2>'+s.log+'</h2><p>'+n+' points. '+(ok?'Ta recommandation a convaincu le jury.':'Le jury attendait cette approche. '+cases[q][2])+'</p>'+btn('Retour','closeM()')+(won?btn('Signer • '+euro(cost(id)),'sign('+id+')','wide cta',s.cash<cost(id)):'') )}
 function sign(id){if(!canPitch(id)||own(id)||!s.offers.includes(id)||s.cash<cost(id))return;s.cash-=cost(id);s.offers=s.offers.filter(x=>x!=id);s.accounts.push({id,slots:[-1,-1],live:true,sum:0,n:0});s.log=brands[id][0]+' signé ! Affecte un lead pour facturer le forfait.';let from=rank();s.rep+=legacyMarket()?1:signGain(id);recordRank(from,'Signature · '+brands[id][0]);tab=0;closeM();tone(800);pyramid(true)}
-function runWeek(){let profit=net(),report='',ride=s.accounts.map(a=>{let m=metrics(a);return [a.id,m.rev,a.slots[0],clientComment(a,m)]});s.history.push(profit);
+function runWeek(){
+ if(s.approach)return offerDialog()
+ const pauses=restPlan()
+ for(const i of pauses.ids)s.energy[i]+=restGain(i)
+ let profit=net()-pauses.cost,report='',ride=s.accounts.map(a=>{let m=metrics(a);return [a.id,m.rev,a.slots[0],clientComment(a,m)]});s.history.push(profit);
 for(let a of s.accounts){let m=metrics(a);if(avail(a.id)){a.n++;a.sum+=m.active?m.q:0}
 report+='<div class="person"><div><b>'+brands[a.id][0]+'</b><small>'+(!avail(a.id)?'Hors vague':m.active?m.q+' % du brief':'Vague manquée')+'</small></div><b class="right">'+plus(m.margin)+'</b></div>';
 }
 let busy=s.team.filter(i=>job(i)&&metrics(job(i)).active);
 for(let i of s.team){s.energy[i]=Math.max(0,Math.min(100,s.energy[i]+(busy.includes(i)?-16:promo()==='bridge'?60:30)));if(busy.includes(i)&&s.level[i]<4&&++s.xp[i]>=4){s.level[i]++;s.xp[i]=0;report+='<small class="green">'+names[i]+' passe niveau '+(s.level[i]+1)+'</small>'}}
 let bonus=sum(m=>m.extra);s.cash+=profit;s.week++;s.tried=[];s.log='Semaine terminée • '+plus(profit)+'. '+(s.team.some(i=>s.energy[i]<66)?'Fatigue en hausse. Prévois du repos dans Équipe.':'Un pitch à tenter ?');
-s.phase=s.cash<0?'end':s.week%4==0?'brief':'desk';tab=0;draw();tone(profit>=0?660:180);
-collect(profit,report,ride,bonus)}
-function collect(profit,report,ride,bonus){
+s.phase=s.cash<0?'end':s.week%4==0?'brief':'desk';rivalApproach();tab=0;draw();tone(profit>=0?660:180);
+collect(profit,report,ride,bonus,pauses)}
+function collect(profit,report,ride,bonus,pauses){
 let week=s.week,month=week%4===0,total=s.history.slice(-4).reduce((a,b)=>a+b,0),cars=ride.filter(a=>a[1]>0),gross=cars.reduce((n,a)=>n+a[1],0)
 let lines=['« La V12_finale est validée ! »','« Qui a renommé les UTM ? »','« On a enfin les accès au BM ! »','« Le client a répondu. Juste “OK”. »','« C’était pour hier, apparemment. »','« Le pixel remonte deux fois. Joie. »','« Personne ne touche au fichier ! »','« On a survécu à la worklist. »']
-show('<div class="settle"><div class="row"><span class="tag">Semaine '+week+' / 16</span><small class="right">'+(month?'Clôture du mois '+week/4:'Encaissements')+'</small></div><div id="driver" aria-live="polite"></div><canvas width="270" height="100" id="street"></canvas><div class="count"><small id="source"></small><h2 id="amount"></h2></div><div id="receipt" hidden><div class="row"><span>Honoraires '+euro(gross)+'</span><span class="right">Charges '+euro(gross-profit)+'</span></div>'+(bonus?'<div class="green">'+retail(week)[0]+' · dont '+plus(bonus)+' de commission bonus</div>':'')+(month?'<div class="note">Exploitation du mois <b>'+plus(total)+'</b><small>Hors primes et investissements</small></div>':'')+(cars.length?'<details><summary>Échos clients · '+cars.length+'</summary>'+cars.map(clientQuote).join('')+'</details>':'')+'<details><summary>Marges et niveaux</summary>'+report+'</details></div><button id="go" class="wide">Passer ››</button></div>',true)
+show('<div class="settle"><div class="row"><span class="tag">Semaine '+week+' / 16</span><small class="right">'+(month?'Clôture du mois '+week/4:'Encaissements')+'</small></div><div id="driver" aria-live="polite"></div><canvas width="270" height="100" id="street"></canvas><div class="count"><small id="source"></small><h2 id="amount"></h2></div><div id="receipt" hidden><div class="row"><span>Honoraires '+euro(gross)+'</span><span class="right">Charges '+euro(gross-profit)+'</span></div>'+(pauses.cost?'<div class="note">Repos auto · '+pauses.ids.map(i=>names[i]).join(', ')+'<br>'+euro(pauses.cost)+' inclus dans les charges · gain net '+plus(pauses.gain)+'</div>':'')+(bonus?'<div class="green">'+retail(week)[0]+' · dont '+plus(bonus)+' de commission bonus</div>':'')+(month?'<div class="note">Exploitation du mois <b>'+plus(total)+'</b><small>Hors primes et investissements</small></div>':'')+(cars.length?'<details><summary>Échos clients · '+cars.length+'</summary>'+cars.map(clientQuote).join('')+'</details>':'')+'<details><summary>Marges et niveaux</summary>'+report+'</details></div><button id="go" class="wide">Passer ››</button></div>',true)
 let canvas=$('street'),c=canvas.getContext('2d'),start=performance.now(),interval=2250,len=1150+cars.length*interval,prev=-1,stop=false
 const rect=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(Math.floor(x),Math.floor(y),w,h)},ink='#1b1630',gold='#ffd773'
 function frame(now){
@@ -983,7 +1060,7 @@ if(phase!==prev){prev=phase;$('driver').innerHTML=phase<cars.length?clientQuote(
 $('source').textContent=done?(profit<0?'Déficit':'Résultat net'):j<cars.length?brands[cars[j][0]][0]+' • '+plus(cars[j][1]):'Salaires et bureaux'
 $('amount').textContent=plus(val);$('amount').className=val<0?'warn':'green'
 if(done){
-stop=true;let go=$('go');go.textContent=s.phase==='brief'?'Au bilan client →':s.phase==='end'?'Fin de saison →':'Continuer →';go.classList.add('cta');go.onclick=resume;$('receipt').hidden=false
+stop=true;let go=$('go');go.textContent=s.approach?'Offre concurrente →':s.phase==='brief'?'Au bilan client →':s.phase==='end'?'Fin de saison →':'Continuer →';go.classList.add('cta');go.onclick=resume;$('receipt').hidden=false
 rect(6,6,181,18,'#211932');c.fillStyle='#ffedcd';c.font='bold 8px sans-serif';c.fillText(lines[(week-1)%lines.length],10,18)
 riff(profit<0?[294,220,147]:month?[392,494,587,784,988,1175]:[523,659,784])
 }else requestAnimationFrame(frame)
@@ -1106,14 +1183,14 @@ function count(t){if(!w.isConnected)return;let p=reduce?1:Math.min(1,Math.max(0,
 count(start);riff(ok?[262,330,392,523,659,784,1047]:[349,330,294,262],140)
 }
 function confirmRestart(){show('<h2>Repartir de zéro ?</h2><p>Tu perdras ton équipe, tes contrats et ton classement.</p>'+btn('Revenir au bilan','end()')+btn('Recommencer','resetGame()','wide warn'),true)}
-function resume(keep=false){modal.close();draw();if(s.rankPending)return pyramid(true);if(s.investorPending&&s.phase==='desk')return investor();if(keep!==true&&legacyLoss())return oldVerdict();({bid:bidQuestion,brief:briefing,review,reaction,retry:retryOffer,end}[s.phase]||(()=>{}))()}
+function resume(keep=false){modal.close();draw();if(s.approach)return offerDialog();if(s.rankPending)return pyramid(true);if(s.investorPending&&s.phase==='desk')return investor();if(keep!==true&&legacyLoss())return oldVerdict();({bid:bidQuestion,brief:briefing,review,reaction,retry:retryOffer,end}[s.phase]||(()=>{}))()}
 function resetGame(){s=initial();tab=0;resume()}
 function resetAsk(){show('<h2>Effacer la partie ?</h2><p>Tu repartiras avec 12 500 € et trois consultants.</p>'+btn('Annuler','closeM()')+btn('Recommencer','resetGame()','wide warn'))}
 function help(){show('<h2>La course au sommet</h2><p>Saison '+s.season+' • '+stageLabel()+'. Vise '+mission()+' avec une trésorerie positive en 16 semaines. Les marques et les tarifs sont fictifs.</p>'+[
 ['Marius Valmont','Votre ami et actionnaire investit au capital. Il souhaite une trésorerie positive en fin de saison. Aucun remboursement à prévoir. Le classement et les contrats déterminent le passage au marché suivant.'],['Calendrier commercial','Ouvre le calendrier pour anticiper les 16 semaines. Les remises sont automatiques. Le budget média supplémentaire augmente uniquement la commission des campagnes actives. Les bonus expirent en fin de semaine.'],
 ['Pyramide et carrière','Après chaque bilan, Lou te montre ton rang. Touche Classement pour revoir ton dernier mouvement. À Paris, entre dans le Top 10 des agences indépendantes avec 3 contrats. Tu entres ensuite au rang 100 en France, puis au rang 100 mondial. Vise le podium en France puis la première place mondiale. À chaque nouveau marché, signe au moins deux de ses trois comptes. Si tu rates un objectif, tu gardes ton rang. Tu conserves tes acquis entre les saisons, sauf en cas de faillite.'],
 ['Badges des portraits','Mégaphone bleu pour Média, crayon corail pour Créa, graphique violet pour Data. Deux badges indiquent une égalité. En bilan, le contour signale une spécialité qui correspond à la demande. Le chiffre indique les dégâts réels, bonus client inclus.'],
-['Évolution des fondateurs','Dès le niveau 3 en France, Lou et Sami passent SR et Inès SSR. Chacun gagne 1 point dans sa spécialité. Au niveau 5 dans le monde, tous sont SSR avec un second point de spécialité et 1 point complémentaire. La prise de parole coûte 3 points dès la première promotion.'],['Affectations','Un seul lead suffit si ses notes couvrent le brief. Optimiser propose une répartition à 100 % avec le moins de personnes possible selon l’énergie actuelle. Les consultants libres restent salariés. Tu peux licencier une recrue et la réembaucher depuis les candidatures. Les fondateurs restent dans l’agence. Quatre profils se débloquent en France et cinq dans le monde.'],['Équipe et compétences','Affecte un lead et un renfort. Leurs compétences se cumulent. Après 4 vagues, +1 niveau. Sous 66 % puis 31 % d’énergie, −1 par palier. Une vague coûte 16, une semaine sans campagne rend 30. Le repos rend jusqu’à 40 points pour 450 € maximum. Seuls les points récupérés sont facturés.'],
+['Salaires et démarchage','Chaque consultant a un salaire fixe indépendant de son niveau. Dès la France, une agence peut approcher une recrue par saison. Pour la garder, ajoute 4 % du salaire initial, arrondis à l’euro, deux fois maximum sur sa carrière. Sinon, tu peux la réembaucher après deux semaines. Les fondateurs restent à tes côtés.'],['Repos automatique','Dès la France, active cette option dans Équipe. Le jeu sélectionne les pauses les plus rentables dans ton budget et ta trésorerie disponible. Il tient compte des promotions et des affectations au lancement de la semaine.'],['Évolution des fondateurs','Dès le niveau 3 en France, Lou et Sami passent SR et Inès SSR. Chacun gagne 1 point dans sa spécialité. Au niveau 5 dans le monde, tous sont SSR avec un second point de spécialité et 1 point complémentaire. La prise de parole coûte 3 points dès la première promotion.'],['Affectations','Un seul lead suffit si ses notes couvrent le brief. Optimiser propose une répartition à 100 % avec le moins de personnes possible selon l’énergie actuelle. Les consultants libres restent salariés. Tu peux licencier une recrue et la réembaucher depuis les candidatures. Les fondateurs restent dans l’agence. Quatre profils se débloquent en France et cinq dans le monde.'],['Équipe et compétences','Affecte un lead et un renfort. Leurs compétences se cumulent. Après 4 vagues, +1 niveau. Sous 66 % puis 31 % d’énergie, −1 par palier. Une vague coûte 16, une semaine sans campagne rend 30. Le repos rend jusqu’à 40 points pour 450 € maximum. Seuls les points récupérés sont facturés.'],
 ['Recrutement','Les tirages utilisent la trésorerie du jeu. Sans doublons, les candidats restent disponibles. Chaque embauche coûte deux semaines de salaire avant remise.'],
 ['Forfaits et commissions','Un lead facture le forfait. Une campagne active ajoute une commission proportionnelle au carré du taux de couverture du brief. À 80 %, tu touches 64 %. Une vague manquée pèse sur le bilan. Tous les salaires sont dus.'],
 ['Pitchs','Choisis un duo et affronte une agence. Les frais sont engagés même en cas de défaite. Une signature rapporte 5 places en début de carrière, puis 8 pour un contrat du marché actuel ou 2 pour un ancien marché.'],
