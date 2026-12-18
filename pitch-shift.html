@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V4.4 — Paris • Jeu de gestion d’agence</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V4.5 — Paris • Jeu de gestion d’agence</title>
 <meta property="og:title" content="Pitch Shift — Jeu de gestion d’agence média">
 <meta property="og:description" content="Visez le Top 10 des agences indépendantes de Paris, puis le podium français et la première place mondiale.">
 <meta property="og:type" content="website">
@@ -282,6 +282,17 @@ button.print44{display:block;width:min(100%,345px);margin:14px auto;padding:4px;
 @keyframes roll44{from{transform:perspective(650px) rotateY(-70deg);opacity:.2}}
 @keyframes foil44{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
 }
+</style><style>button.entry45{background:linear-gradient(110deg,#492953,#302455);color:#ffe28c;border-color:#bd815c;margin:8px 0}
+.pick45{margin:10px 0;text-align:left;line-height:1.35}
+.pick45 small{color:#ffdc89}
+.pick45>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+button.pick45:focus-visible,button.pick45:hover{border-color:#ffdc89}
+#gala45{width:100%;height:auto;image-rendering:pixelated;border-radius:12px;border:2px solid #ffca7b}
+#result45{border-left:3px solid #ffce77;padding:8px 10px;margin-bottom:12px;background:#ffffff09;line-height:1.35}
+#result45 strong{font-size:24px;font-style:italic;display:block}
+#result45 small{margin:4px 0 7px}
+button.pick45.row{display:flex;align-items:center;gap:12px;padding:12px 10px}
+button.pick45.row .right{font-size:23px;color:#ffde8e}
 </style><main><header><h1>PITCH <em>SHIFT</em></h1><small class="desktop">/ Agence média</small><button class="right" id="music" aria-pressed="false" onclick="toggleMusic()" title="Dernier métro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5v12a4 3.3 0 1 0 2 3V9l9-2v7a4 3.3 0 1 0 2 3V2Z"/></svg>Musique</button><button onclick="sound()" id="audio" aria-pressed="false" title="Bruitages">Effets</button><button class="openRules" onclick="help()" aria-label="Codex">Codex</button></header>
 <div class="scene"><div style="position:relative"><canvas role="img" id="city" width="544" height="106"></canvas><div class="caption mono" id="locationTag"></div><button hidden id="signal43" onclick="open43()" aria-label="Au bureau · Nouvelle scène"></button><div id="musicStrip" hidden><span role="status" id="trackTitle"></span><input aria-label="Volume de la musique" id="musicVolume" type="range" min="1" max="100" step="1" value="38" oninput="volumeChange()"></div></div><div class="stats" id="stats"></div></div>
 <button id="agenda" onclick="agenda()"></button><div id="progress32"></div><div class="layout"><section><div id="labZone39"></div><nav id="tabs"></nav><div id="coach39"></div><div id="board"></div></section><aside id="side"></aside></div>
@@ -390,7 +401,7 @@ document.addEventListener('visibilitychange',()=>{
  else if(!trackNode)playTrack()
 })
 function tone(f){if(!beepOn)return;try{ctx??=new AudioContext();let a=ctx.createOscillator(),v=ctx.createGain();a.type='triangle';a.frequency.value=f;a.connect(v).connect(ctx.destination);v.gain.setValueAtTime(.09,ctx.currentTime);v.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.2);a.start();a.stop(ctx.currentTime+.22)}catch{}}
-function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V4.4'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
+function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V4.5'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
 const euro=n=>n.toLocaleString('fr-FR')+' €',plus=n=>(n>0?'+':'')+euro(n),job=i=>s.accounts.find(a=>a.slots.includes(i)),fatigue=(i,bonus=0)=>Math.floor((100-s.energy[i]-bonus)/35),power=(i,bonus=0)=>i<0?[0,0,0]:permanent(i).map(v=>Math.max(1,v-fatigue(i,bonus))),face=(i,b='')=>i>=23&&i<100?portrait37(i,b):tile(i===103?8:i>=100?15+i-100:i>=14?18+i-14:i>=8?i+1:i,b,i),tile=(i,b,id)=>'<div class="face '+(i>=18?"new33 ":i>=9?"extra ":"")+b+'" style="background-position:'+i%3*50+'% '+Math.floor(i%9/3)*50+'%">'+portraitMarks(id)+'</div>';
 function specialties(i){
  if(i>=100)return i<103?[i-100]:[]
@@ -1138,7 +1149,7 @@ function nextSeason(){
    s.investorPending=true
   }
  }
- s.accounts.forEach(a=>{a.sum=0;a.n=0});s.season++;delete s.voucher42;s.tech39=[];s.committed39=[];s.pilots39=[-1,-1,-1];s.week=0;s.phase='desk';s.wins=0;s.history=[];s.tried=[];s.meet=null
+ s.accounts.forEach(a=>{a.sum=0;a.n=0});s.season++;delete s.festival45;delete s.voucher42;s.tech39=[];s.committed39=[];s.pilots39=[-1,-1,-1];s.week=0;s.phase='desk';s.wins=0;s.history=[];s.tried=[];s.meet=null
  s.log=stageLabel()+' • '+mission()+'. '+(s.chapter?'Le compte au brief le moins couvert passera au bilan.':'Tu conserves ton équipe et tes contrats.')
  tab=0;if(s.newBoard&&!s.investorPending)return enterMarket();resume()
 }
@@ -1491,7 +1502,7 @@ if(scope()&&m.active&&combo40(...a.slots)){
  const raw=metrics(a,[],brands[a.id],extra39(a.id),-1)
  report+='<small class="green">'+brands[a.id][0]+' · '+combo40(...a.slots)+(m.rev>raw.rev?' · '+plus(m.rev-raw.rev):'')+'</small>'
 }
-week44(a,m)
+week44(a,m);week45(a,m)
 if(m.active&&m.q>=95&&(a.tier38||0)===(a.unlock38||0))a.steps38=Math.min(2,(a.steps38||0)+1)
 if(avail(a.id)){a.n++;a.sum+=m.active?m.q:0}
 report+='<div class="person"><div><b>'+brands[a.id][0]+'</b><small>'+(!avail(a.id)?'Hors vague':m.active?m.q+' % du brief':'Vague manquée')+'</small></div><b class="right">'+plus(m.margin)+'</b></div>';
@@ -1663,7 +1674,7 @@ if(debut41())return
 if(s.chapter===2&&!legacyMarket()&&qualified()&&!s.champion35)return champion35()
 
 let ok=qualified(),bankrupt=s.cash<0,months=Array.from({length:Math.ceil(s.week/4)},(_,j)=>s.history.slice(j*4,j*4+4).reduce((a,b)=>a+b,0)),top=Math.max(1,...months.map(Math.abs))
-show('<div class="season"><small>Saison '+s.season+' • '+stageLabel()+'</small><h2>'+(bankrupt?'Dépôt de bilan':ok?[rank()===1?'Nº 1 à Paris !':'Top 10 à Paris !',rank()===1?'Nº 1 en France !':'Podium national !','Nº 1 mondial !','Titre mondial conservé !'][s.chapter]:'Objectif manqué')+'</h2><div class="parade">'+s.team.map((i,j)=>'<div style="animation-delay:'+j*.08+'s">'+face(i)+'</div>').join('')+'</div><div class="row"><strong>#'+rank()+'</strong><div class="right endcap"><small>Trésorerie</small><h2 id="wallet"></h2></div></div><div class="note">'+s.accounts.length+' contrat'+(s.accounts.length>1?'s':'')+' • '+s.wins+' bilans gagnés • '+s.pulls+' tirages</div><small>Exploitation par mois</small>'+months.map((v,j)=>'<div class="row month"><b>M'+(j+1)+'</b><i><u style="width:'+Math.abs(v)/top*100+'%;background:'+(v<0?'salmon':'var(--lime)')+';animation-delay:'+(.15+j*.15)+'s"></u></i><b>'+plus(v)+'</b></div>').join('')+'<p>'+(bankrupt?'La trésorerie est passée sous zéro.':legacyMarket()?'Prochaine saison · entrée au rang 100 du classement '+areaName()+'. Tes comptes et ton équipe restent en place.':ok?['Marius investira 20 000 € pour le national. Entrée au rang 100 en France. Top 3 et 2 comptes nationaux. Le compte le moins bien servi passe en comité.','Marius investira 35 000 € pour l’international. Départ au rang 100 mondial. Vise la première place avec 2 comptes mondiaux.','Tu es nº 1. Garde tes comptes mondiaux et défends ta place.','Un nouveau cycle commence. Reste nº 1 avec 2 comptes mondiaux.'][s.chapter]:'Retente ce palier avec la même équipe et tes contrats. Objectif '+mission()+' et une trésorerie positive.')+'</p>'+(bankrupt?'':btn('Continuer l’aventure →','nextSeason()','wide cta'))+btn('Repartir de zéro','confirmRestart()','wide')+'</div>',true)
+show('<div class="season"><small>Saison '+s.season+' • '+stageLabel()+'</small><h2>'+(bankrupt?'Dépôt de bilan':ok?[rank()===1?'Nº 1 à Paris !':'Top 10 à Paris !',rank()===1?'Nº 1 en France !':'Podium national !','Nº 1 mondial !','Titre mondial conservé !'][s.chapter]:'Objectif manqué')+'</h2><div class="parade">'+s.team.map((i,j)=>'<div style="animation-delay:'+j*.08+'s">'+face(i)+'</div>').join('')+'</div><div class="row"><strong>#'+rank()+'</strong><div class="right endcap"><small>Trésorerie</small><h2 id="wallet"></h2></div></div><div class="note">'+s.accounts.length+' contrat'+(s.accounts.length>1?'s':'')+' • '+s.wins+' bilans gagnés • '+s.pulls+' tirages</div><small>Exploitation par mois</small>'+months.map((v,j)=>'<div class="row month"><b>M'+(j+1)+'</b><i><u style="width:'+Math.abs(v)/top*100+'%;background:'+(v<0?'salmon':'var(--lime)')+';animation-delay:'+(.15+j*.15)+'s"></u></i><b>'+plus(v)+'</b></div>').join('')+'<p>'+(bankrupt?'La trésorerie est passée sous zéro.':legacyMarket()?'Prochaine saison · entrée au rang 100 du classement '+areaName()+'. Tes comptes et ton équipe restent en place.':ok?['Marius investira 20 000 € pour le national. Entrée au rang 100 en France. Top 3 et 2 comptes nationaux. Le compte le moins bien servi passe en comité.','Marius investira 35 000 € pour l’international. Départ au rang 100 mondial. Vise la première place avec 2 comptes mondiaux.','Tu es nº 1. Garde tes comptes mondiaux et défends ta place.','Un nouveau cycle commence. Reste nº 1 avec 2 comptes mondiaux.'][s.chapter]:'Retente ce palier avec la même équipe et tes contrats. Objectif '+mission()+' et une trésorerie positive.')+'</p>'+entry45()+(bankrupt?'':btn('Continuer l’aventure →','nextSeason()','wide cta'))+btn('Repartir de zéro','confirmRestart()','wide')+'</div>',true)
 let start=performance.now(),w=$('wallet'),n=s.cash
 function count(t){if(!w.isConnected)return;let p=reduce?1:Math.min(1,Math.max(0,(t-start)/1600));w.textContent=euro(Math.round(n*(1-(1-p)**3)));if(p<1)requestAnimationFrame(count)}
 count(start);riff(ok?[262,330,392,523,659,784,1047]:[349,330,294,262],140)
@@ -1687,7 +1698,8 @@ const entries39=[
 ['Combos et ultimes','Dès la France, brise la défense avec un spécialiste de la bonne couleur. Active le combo puis choisis une autre carte dorée pour gagner 1 en impact et calmer les autres de 8. Ou conserve la charge et brise une deuxième défense avec un autre spécialiste. L’ultime du troisième donne +4 en Média, +2 et deux secondes en Créa ou +2 et 1 ⚡ rendue en Data. Une technique par tentative. Coût habituel. Le chrono est suspendu pendant l’animation. Les réponses et le seuil de confiance restent identiques.'],
 ['Relations plateformes','Dès la France, choisis un contact de S2 à S6, puis de S10 à S14. Une réponse par période. Ignorer les messages est sans effet. Une réponse franche rend jusqu’à 6 points d’énergie à la personne la plus fatiguée. Les relations restent acquises entre les saisons, avec un maximum de 4 par contact. Dépense 2 points pour un seul coup de pouce par saison. Les remises expirent en fin de saison. Scènes fictives.'],
 ['Au bureau','Après le premier bilan de chaque saison, touche la bulle dans le bureau pour jouer une scène facultative avec ton équipe. Ton choix détermine la chute au prochain encaissement. Aucun effet sur les comptes ni sur les bilans. Retrouve les 18 derniers souvenirs dans Les coulisses.'],
-['Duos cultes','Trois semaines de campagne à 95 % du brief ou plus avec le même duo débloquent une carte souvenir. Touche-la pour lire les mots des consultants. Aucun effet sur les performances.']
+['Duos cultes','Trois semaines de campagne à 95 % du brief ou plus avec le même duo débloquent une carte souvenir. Touche-la pour lire les mots des consultants. Aucun effet sur les performances.'],
+['Les Pigeons d’Or de Cannes','Au bilan de saison, inscris gratuitement une campagne sélectionnée par le jury. Le prix est honorifique. Retrouve les cérémonies dans Les coulisses.']
 ]
 const variants=[
  [1,'Spotifaille','Musique • Abonnements','#66ea96','♫','Les essais passent en Premium !','Nos playlists tournent en boucle.'],
@@ -2119,7 +2131,7 @@ function intro39(){
 const groups39=[
  ['Clients',[9,13,14,1,0,3]],
  ['Équipe',[18,10,5,11,8,7,6,21,22]],
- ['Carrière',[4,2,12,15,19,16,20,17]]
+ ['Carrière',[4,2,12,15,19,16,20,17,23]]
 ]
 function index39(q){
  const norm=v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()
@@ -2131,7 +2143,7 @@ function index39(q){
 }
 function entry39(i){
  const [title,copy]=entries39[i],query=$('find39')?.value||''
- const act=[['Simuler un contrat','growth38(0)'],['Marché','marketInfo37()'],['Revoir Marius','investor(true)'],['Calendrier','agenda()'],['Classement','pyramid()'],['Équipe','go39(1)'],['Équipe','go39(1)'],['Équipe','go39(1)'],['Équipe','go39(1)'],['Comptes','go39(0)'],['Équipe','go39(1)'],['Recruter','go39(3)'],['Comptes','go39(0)'],['Voir le contrat','detail(0)'],['Pitchs','go39(2)'],['Entraînement','academy38()'],['Lab produits','lab39()'],['Rivales','league36()'],['Tester une équipe','studio40(0)'],['S’entraîner aux questions','academy38()'],['Contacts','hub42()'],['Les coulisses','gallery41()'],['Duos cultes','album44()']][i]
+ const act=[['Simuler un contrat','growth38(0)'],['Marché','marketInfo37()'],['Revoir Marius','investor(true)'],['Calendrier','agenda()'],['Classement','pyramid()'],['Équipe','go39(1)'],['Équipe','go39(1)'],['Équipe','go39(1)'],['Équipe','go39(1)'],['Comptes','go39(0)'],['Équipe','go39(1)'],['Recruter','go39(3)'],['Comptes','go39(0)'],['Voir le contrat','detail(0)'],['Pitchs','go39(2)'],['Entraînement','academy38()'],['Lab produits','lab39()'],['Rivales','league36()'],['Tester une équipe','studio40(0)'],['S’entraîner aux questions','academy38()'],['Contacts','hub42()'],['Les coulisses','gallery41()'],['Duos cultes','album44()'],['Cannes','shelf45()']][i]
  show('<small>Codex · '+areaName()+'</small><h2>'+title+'</h2><p>'+copy+'</p>'+([0,7,16,17,18,20].includes(i)&&!scope()?'<small>Disponible en France</small>':btn(act[0]+' →',act[1],'wide cta'))+'<button id="back39" class="wide">‹ Codex</button>'+btn('Fermer','closeM()','wide'))
  $('back39').onclick=()=>help(query);tone(554)
 }
@@ -2334,7 +2346,7 @@ const films41=[
 ]
 function earned41(i){return s.films41?.includes(i)||s.chapter>i||i===2&&s.champion35}
 function gallery41(){
- show('<small>Pitch Shift · Archives</small><h2>Les coulisses</h2>'+btn('★ Duos cultes · '+pairs44().filter(d=>d.n===3).length,'album44()','wide green')+archive43()+'<small>Films de chapitre</small>'+films41.map(([area,title,sub,_,actor],i)=>btn(face(actor)+'<span><small>'+area+'</small>'+title+'<small>'+(earned41(i)?'▶ Revoir · 7 s':'Termine le chapitre')+'</small></span>','cinema41('+i+',true)','row wide shelf41',!earned41(i))).join('')+btn('Retour','closeM()','wide'))
+ show('<small>Pitch Shift · Archives</small><h2>Les coulisses</h2>'+btn('★ Duos cultes · '+pairs44().filter(d=>d.n===3).length,'album44()','wide green')+(archive45().length?btn('★ Cannes · Palmarès','shelf45()','wide entry45'):'')+archive43()+'<small>Films de chapitre</small>'+films41.map(([area,title,sub,_,actor],i)=>btn(face(actor)+'<span><small>'+area+'</small>'+title+'<small>'+(earned41(i)?'▶ Revoir · 7 s':'Termine le chapitre')+'</small></span>','cinema41('+i+',true)','row wide shelf41',!earned41(i))).join('')+btn('Retour','closeM()','wide'))
 }
 function cinema41(i,replay=false){
  if(!earned41(i))return
@@ -2697,6 +2709,165 @@ function album44(page=0){
  (list.length>1?'<div class="row">'+btn('‹ Préc.','album44('+((page+list.length-1)%list.length)+')')+'<small>'+(page+1)+' / '+list.length+'</small>'+btn('Suiv. ›','album44('+((page+1)%list.length)+')','right')+'</div>':'')+
  '<p>Trois semaines de campagne ensemble à 95 % du brief ou plus. Tu peux inverser les rôles et changer de client. Ces souvenirs ne donnent aucun bonus.</p>'+
  (draft.length?'<small>En cours</small>'+draft.map(d=>'<div class="row track44">'+face(d.i)+face(d.j)+'<b>'+names[d.i]+' × '+names[d.j]+'</b><small class="right">'+d.n+' / 3</small></div>').join(''):''))
+}
+
+const sections45=['Solo en scène','Tandem','Fil rouge'],metals45=['Bronze','Argent','Or']
+const bars45=[[2,4,6],[2,4,6],[3,6,9]]
+const jokes45=[
+ ['Le jury cherche encore la deuxième personne sur la facture.','Un seul badge, quatre métiers. La sécurité a demandé des explications.','Le discours de remerciement a duré deux secondes. « Merci, moi. »'],
+ ['Le jury a aimé la complémentarité. Surtout au moment de porter le kakémono.','Deux noms sur le trophée. Un seul billet retour remboursé.','Le duo se partage le trophée. Une semaine sur deux, vacances comprises.'],
+ ['Le jury a tenu à saluer la régularité. Le client a demandé un reporting hebdo.','La campagne a connu sept responsables marketing. Le même fichier Excel les a tous vus passer.','Le client souhaite reconduire la campagne à l’identique. Avec un autre concept.']
+]
+// Count actual delivered weeks. One record per client and cast, regardless of lead order.
+function week45(a,m){
+ if(!m.active||m.q<95)return
+ const cast=a.slots.filter(i=>i>=0).sort((a,b)=>a-b)
+ if(!cast.length)return
+ const pool=s.festival45??={}
+ function add(cat){
+  const key=[cat,a.id,...(cat===2?[]:cast)].join('-')
+  const d=pool[key]??={cat,id:a.id,n:0,perfect:0}
+  if(d.last===s.week)return
+  d.last=s.week;d.n++;d.cast=cast;d.perfect+=Number(m.q===100)
+ }
+ add(cast.length-1)
+ if(brandMarket(a.id)===scope())add(2)
+}
+function nominees45(){
+ return sections45.map((_,cat)=>{
+ const best=Object.values(s.festival45||{}).filter(d=>d.cat===cat&&d.n>=bars45[cat][0]).sort((a,b)=>grade45(b)-grade45(a)||b.n-a.n||b.perfect-a.perfect||b.id-a.id)[0]
+ if(!best)return null
+ const medal=grade45(best)
+ return {...best,medal,season:s.season,area:scope()}
+ })
+}
+const archive45=()=>s.prizes45||[]
+const winner45=()=>archive45().find(d=>d.season===s.season)
+const name45=d=>d.cast.map(i=>names[i]).join(' & ')
+const prize45=d=>'Pigeon '+['de bronze','d’argent','d’or'][d.medal]
+function entry45(){
+ if(s.cash<0||s.week!==16)return ''
+ const d=winner45()
+ if(!d&&!nominees45().some(Boolean))return ''
+ return btn('★ Cannes · '+(d?prize45(d)+' ↻':'Inscrire une campagne ›'),'festival45()','wide entry45')
+}
+function festival45(){
+ if(s.phase!=='end'||s.week!==16||s.cash<0)return
+ if(winner45())return gala45(winner45(),false)
+ const list=nominees45()
+ show('<small>La Croisette · Saison '+s.season+'</small><h2>Les Pigeons d’Or</h2><p>Le jury a retenu la meilleure campagne de chaque catégorie. Choisis une seule inscription, gratuite et honorifique.</p>'+
+ list.map((d,c)=>d?btn(brandBadge(d.id,true)+'<span><small>'+sections45[c]+' · '+scopeNames[brandMarket(d.id)]+'</small><b>'+brands[d.id][0]+'</b><br>'+name45(d)+'<small>'+d.n+' sem. ≥ 95 % · '+d.perfect+' à 100 %</small></span><b class="right">›</b>','submit45('+c+')','row wide pick45'):'').join('')+
+ '<details><summary>Critères du jury</summary>'+rules45()+'</details>'+btn('Retour au bilan','end()','wide'),true)
+}
+function rules45(){
+ return '<p>Sur un même client, seules les semaines actives à 95 % du brief ou plus comptent. L’or est réservé au marché du chapitre. Le jury compare le métal, puis les semaines qualifiées, puis les semaines à 100 %.</p><p>Solo ou tandem fixe, même en inversant les rôles · bronze à 2 semaines, argent à 4, or à 6 dont 3 à 100 %.</p><p>Fil rouge · client du marché actuel, équipe libre. Bronze à 3 semaines, argent à 6, or à 9 dont 5 à 100 %. La dernière équipe qualifiée monte sur scène.</p>'
+}
+function submit45(c){
+ if(s.phase!=='end'||s.week!==16||s.cash<0||winner45())return
+ const d=nominees45()[c]
+ if(!d)return
+ s.prizes45??=[];s.prizes45.unshift(d)
+ save();gala45(d,false)
+}
+function shelf45(){
+ show('<small>La Croisette · Cannes</small><h2>Palmarès</h2>'+btn('‹ Les coulisses','gallery41()','wide')+
+ (archive45().map((d,j)=>btn(brandBadge(d.id,true)+'<span><small>S'+d.season+' · '+scopeNames[d.area]+' · '+sections45[d.cat]+'</small><b>'+prize45(d)+'</b><br>'+brands[d.id][0]+' · '+name45(d)+'</span><b class="right">↻</b>','gala45(archive45()['+j+'],true)','row wide pick45')).join('')||'<p>La première inscription se fait au bilan de saison.</p>')+
+ '<details><summary>Critères du jury</summary>'+rules45()+'</details>')
+}
+function gala45(d,archive){
+ show('<div class="row"><small>Cannes · Saison '+d.season+'</small>'+btn(archive?'Palmarès':'Bilan de saison',archive?'shelf45()':'end()','right')+'</div><h2>Les Pigeons d’Or</h2><canvas id="gala45" width="288" height="164" aria-label="Cérémonie sur la Croisette"></canvas><div class="row pick45">'+brandBadge(d.id,true)+'<span><small>'+sections45[d.cat]+' · '+scopeNames[d.area]+'</small><b>'+brands[d.id][0]+'</b><br>'+name45(d)+'</span></div><div id="result45" aria-live="polite"></div><button id="skip45" class="wide cta">Ouvrir l’enveloppe ›</button>',true)
+ const canvas=$('gala45'),out=$('result45'),skip=$('skip45'),start=performance.now()
+ let fast=reduce,shown=false,beat=-1
+ skip.onclick=()=>{if(shown)return archive?shelf45():end();fast=true;frame(performance.now())}
+ function frame(now){
+  if(!canvas.isConnected||!modal.open)return
+  const t=fast?6:Math.min(6,(now-start)/1000)
+  stage45(canvas.getContext('2d'),d,t)
+  const k=Math.floor(t*1.25)
+  if(k!==beat&&k<4){beat=k;tone([294,370,440,554][k]);out.textContent=k<2?'Les marches, puis le tapis rouge…':'Et le Pigeon est attribué à…'}
+  if(t>=3.2&&!shown){
+   shown=true
+   out.innerHTML='<strong style="color:'+palette45[d.medal][1]+'">'+prize45(d)+' !</strong><small>'+d.n+' sem. ≥ 95 % · '+d.perfect+' à 100 %</small>'+jokes45[d.cat][d.medal]
+   skip.textContent=archive?'Retour au palmarès':'Retour au bilan →'
+   riff([523,659,784,1047,784,1047],90)
+  }
+  if(t<6)requestAnimationFrame(frame)
+ }
+ frame(start)
+}
+const palette45=[['#9b4838','#ffac76','#ffe5bc'],['#6384b7','#c2e2ff','#ffffff'],['#be6432','#ffcd48','#fff7a4']]
+function stage45(c,d,t){
+ const r=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(Math.round(x),Math.round(y),w,h)}
+ const sin=Math.sin,dark='#18132e',gold='#ffd97b',pink='#f87c90',T=Math.floor(t*14)
+ const sky=c.createLinearGradient(0,0,0,94)
+ sky.addColorStop(0,'#1c1552');sky.addColorStop(.64,'#ac4882');sky.addColorStop(1,'#ffb478')
+ r(0,0,288,94,sky)
+ for(let i=0;i<60;i++)r((73*i)%288,(29*i)%61,1,i%4?1:2,sin(i+t*4)>.4?'#fffbd0':'#b192cb')
+ for(let y=-13;y<=13;y++){const w=Math.round(Math.sqrt(169-y*y));r(222-w,67+y,w*2,1,'#ffde88')}
+ r(0,90,288,28,'#4e4395')
+ for(let i=0;i<88;i++)r((i*71+T*.35)%288,91+i*11%22,3+i%8,1,i%3?'#a475b0':'#f2b298')
+ for(let i=0;i<27;i++){
+ const x=i*11,h=6+i*19%14
+ r(x,91-h,12,h,dark)
+ for(let n=0;n<3;n++)r(x+2+n*3,94-h,1,3,n===1?pink:gold)
+ }
+ for(const x of [49+t*2,223-t*2]){
+  r(x,99,21,2,'#ffeda1');r(x+3,101,15,2,dark);r(x+6,96,10,3,'#fff6dc');r(x+11,88,1,9,'#ffeabd')
+ }
+ for(const side of [0,1]){
+  c.save();if(side){c.translate(288,0);c.scale(-1,1)}
+  for(let i=0;i<22;i++)r(13+i*.5,109-i*3,5,4,dark)
+  for(const z of [-1,1])for(let i=0;i<10;i++){
+   const y=45+Math.round(.28*(i-4)**2)
+   r(24+z*3*i,y,4,4,dark);r(24+z*2*i,y-10+i,3,6,dark);r(24+z*i,y+4+i,3,5,dark)
+  }
+  for(let y=0;y<106;y++){
+   let x=38+(106-y)*(.53+.33*sin(t*1.6))
+   r(x,y,Math.ceil((106-y)*.34),1,'#ffeda532')
+  }
+  r(34,104,11,7,dark);r(37,103,7,3,'#fffba1')
+  c.restore()
+ }
+ r(0,111,288,53,'#392445')
+ for(let y=0;y<6;y++){
+  r(68-11*y,111+6*y,152+22*y,5,y%2?'#b82f63':'#de4262')
+  r(68-11*y,111+6*y,152+22*y,1,gold)
+ }
+ for(let i=0;i<4;i++)r(124+3*i,109-3*i,40-6*i,3,i%2?gold:dark)
+ const u=Math.min(1,t/2.1),v=1-(1-u)**2
+ d.cast.forEach((id,j)=>{
+  const x=j?288-v*119:-28+v*113,y=89+(1-v)*31-(u<1?T%4:0)-(t>3.2?Math.max(0,4*sin(8*t+j)):0)
+  c.save();c.translate(Math.round(x),Math.round(y));c.scale(1.4,1.4)
+  for(const l of [0,1])r(5+l*6,20,4,4+(u<1?(l+Math.floor(T/2))%2*2:0),dark)
+  sprite(c,id,0,0,T);c.restore()
+ })
+ for(let i=0;i<46;i++){
+ const x=i*31%290-5,y=139+i*13%21+(i%3)
+ r(x,y,12,16,i%2?dark:'#27193d');r(x+2,y-3,8,4,dark)
+ if(i%5===0){r(x,y-7,8,6,dark);r(x+2,y-6,5,3,'#9776c8');if((T+i)%17===1){r(x-1,y-7,10,1,'white');r(x+4,y-12,1,10,'white')}}
+ }
+ if(t<3.2){
+  r(125,57,38,24,'#ed9965');r(125,56,38,20,'#fff0c1')
+  for(let i=0;i<10;i++)r(125+2*i,56+i,38-4*i,1,'#ffd382')
+  r(141,64,7,7,'#b33762');r(143,66,3,3,gold)
+ }else{
+  const [sh,m,hi]=palette45[d.medal]
+  for(let i=0;i<80;i++)r((i*59+10*sin(t*3+i))%289,((t-3.2)*(32+i%31)+i*7%69)-68,2,3,[gold,pink,'#91ffff','#c4ff68'][i%4])
+  const drop=Math.min(1,(t-3.2)*1.4)
+  c.save();c.translate(144,Math.round(93-119*(1-drop)**2));c.scale(2,2)
+  r(-7,1,14,2,sh);r(-6,0,12,2,m);r(-4,-2,8,2,hi)
+  r(-3,-6,2,5,m);r(2,-6,2,5,m)
+  r(-7,-12,14,6,sh);r(-5,-9,10,5,sh);r(-8,-13,15,6,m);r(-4,-9,10,4,m)
+  r(1,-19,7,12,m);r(2,-20,5,2,hi);r(5,-17,2,2,dark);r(8,-16,3,2,sh);r(8,-16,2,1,hi)
+  r(-11,-10,5,3,sh);r(-12,-12,5,3,m)
+  for(let i=0;i<6;i++){const y=-11-Math.round(i*(drop<1?1+sin(t*19):.55));r(-2-i,y,5,4,sh);r(-3-i,y-1,5,3,hi)}
+  c.restore()
+  for(let i=0;i<4;i++){const x=i%2?173:115,y=i<2?48:79,w=2+Math.round(2*sin(t*6+i));r(x-w,y,2*w+1,1,hi);r(x,y-w,1,2*w+1,hi)}
+ }
+}
+function grade45(d){
+ const [,silver,gold]=bars45[d.cat]
+ return brandMarket(d.id)===scope()&&d.n>=gold&&d.perfect>=Math.ceil(gold/2)?2:d.n>=silver?1:0
 }
 
 setup37()
