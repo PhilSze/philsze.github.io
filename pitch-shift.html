@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V4.3 — Paris • Jeu de gestion d’agence</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V4.4 — Paris • Jeu de gestion d’agence</title>
 <meta property="og:title" content="Pitch Shift — Jeu de gestion d’agence média">
 <meta property="og:description" content="Visez le Top 10 des agences indépendantes de Paris, puis le podium français et la première place mondiale.">
 <meta property="og:type" content="website">
@@ -260,6 +260,28 @@ dialog.vn43{padding:16px;background:linear-gradient(155deg,#433161,#211a37 66%);
 @keyframes say43{from{opacity:.1;transform:translateX(-6px)}}}
 @media(prefers-reduced-motion:reduce){.actor43{transition:none}}
 .book43{max-height:min(38vh,310px);overflow-y:auto;padding:0 4px 5px}
+</style><style>.gain44 summary{color:#ffd27b;font-weight:800}
+button.print44{display:block;width:min(100%,345px);margin:14px auto;padding:4px;background:linear-gradient(125deg,#fff7c0,var(--a),#fff6de 44%,var(--b),#ffce60);border:none;box-shadow:0 6px 0 #120e24;border-radius:17px;white-space:normal;text-align:center;overflow:hidden}
+.print44>span:not([hidden]){display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:8px;min-height:294px;border-radius:13px;padding:14px 10px;overflow:hidden;position:relative}
+.print44>span[hidden]{display:none}
+.print44 .front44{background:radial-gradient(#ffffff25 1px,transparent 1.4px) 0 0/6px 6px,linear-gradient(152deg,#201838 20%,#513871 55%,#19122a 56%);color:#fff3dd}
+.print44 small{color:#ffdc8c;font-size:12px;letter-spacing:1px}
+.print44 .shot44{display:flex;width:94%;justify-content:center;margin:10px 0 0}
+.shot44 .face{width:53%;height:auto;aspect-ratio:1;border:3px solid #fff3da;border-radius:9px;transform:rotate(-8deg);box-shadow:3px 4px #181226}
+.shot44 .face+.face{margin-left:-6%;transform:rotate(8deg)}
+.print44 strong{display:block;position:relative;transform:rotate(-4deg);font:bold italic clamp(18px,5vw,25px)/1.1 Arial,sans-serif;letter-spacing:-.7px;padding:5px 10px;color:#190f2c;background:#caff5b;box-shadow:4px 4px #1a1529;margin:-17px 0 5px}
+.print44 .front44>b{font-size:21px}
+.print44 .back44{background:repeating-linear-gradient(#fff0cc 0 22px,#e2d6c6 22px 23px);color:#241933}
+.back44 div{text-align:left;line-height:23px;font-size:16px;font-weight:500;max-width:94%;font-style:italic}
+.back44 b{display:block;color:#6b3289;font-weight:900}
+.print44 .back44 small{color:#62367a}
+.track44{margin:8px 0;font-size:14px}.track44 .face{width:34px;height:34px}.track44 .face+.face{margin-left:-12px}
+@media(prefers-reduced-motion:no-preference){
+.print44>span:not([hidden]){animation:roll44 .35s ease-out}
+.front44:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 37%,#ffffff66,transparent 60%);animation:foil44 1.1s both}
+@keyframes roll44{from{transform:perspective(650px) rotateY(-70deg);opacity:.2}}
+@keyframes foil44{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
+}
 </style><main><header><h1>PITCH <em>SHIFT</em></h1><small class="desktop">/ Agence média</small><button class="right" id="music" aria-pressed="false" onclick="toggleMusic()" title="Dernier métro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5v12a4 3.3 0 1 0 2 3V9l9-2v7a4 3.3 0 1 0 2 3V2Z"/></svg>Musique</button><button onclick="sound()" id="audio" aria-pressed="false" title="Bruitages">Effets</button><button class="openRules" onclick="help()" aria-label="Codex">Codex</button></header>
 <div class="scene"><div style="position:relative"><canvas role="img" id="city" width="544" height="106"></canvas><div class="caption mono" id="locationTag"></div><button hidden id="signal43" onclick="open43()" aria-label="Au bureau · Nouvelle scène"></button><div id="musicStrip" hidden><span role="status" id="trackTitle"></span><input aria-label="Volume de la musique" id="musicVolume" type="range" min="1" max="100" step="1" value="38" oninput="volumeChange()"></div></div><div class="stats" id="stats"></div></div>
 <button id="agenda" onclick="agenda()"></button><div id="progress32"></div><div class="layout"><section><div id="labZone39"></div><nav id="tabs"></nav><div id="coach39"></div><div id="board"></div></section><aside id="side"></aside></div>
@@ -368,7 +390,7 @@ document.addEventListener('visibilitychange',()=>{
  else if(!trackNode)playTrack()
 })
 function tone(f){if(!beepOn)return;try{ctx??=new AudioContext();let a=ctx.createOscillator(),v=ctx.createGain();a.type='triangle';a.frequency.value=f;a.connect(v).connect(ctx.destination);v.gain.setValueAtTime(.09,ctx.currentTime);v.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.2);a.start();a.stop(ctx.currentTime+.22)}catch{}}
-function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V4.3'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
+function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V4.4'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
 const euro=n=>n.toLocaleString('fr-FR')+' €',plus=n=>(n>0?'+':'')+euro(n),job=i=>s.accounts.find(a=>a.slots.includes(i)),fatigue=(i,bonus=0)=>Math.floor((100-s.energy[i]-bonus)/35),power=(i,bonus=0)=>i<0?[0,0,0]:permanent(i).map(v=>Math.max(1,v-fatigue(i,bonus))),face=(i,b='')=>i>=23&&i<100?portrait37(i,b):tile(i===103?8:i>=100?15+i-100:i>=14?18+i-14:i>=8?i+1:i,b,i),tile=(i,b,id)=>'<div class="face '+(i>=18?"new33 ":i>=9?"extra ":"")+b+'" style="background-position:'+i%3*50+'% '+Math.floor(i%9/3)*50+'%">'+portraitMarks(id)+'</div>';
 function specialties(i){
  if(i>=100)return i<103?[i-100]:[]
@@ -1274,7 +1296,7 @@ $('stats').innerHTML='<div><small>Trésorerie</small><b>'+euro(s.cash)+'</b></di
 $('progress32').innerHTML=legacyMarket()?legacyNotice():scope()?'<div class="goal32"><b>'+mission()+'</b><button onclick="tab=2;draw()">Pitchs ›</button></div>':''
 $('tabs').innerHTML=['Comptes','Équipe','Pitchs','Recruter'].map((l,i)=>btn(l,'tab='+i+';draw()',tab==i?'on':'')).join('');
 $('board').innerHTML=tab==0?(s.accounts.length>1?btn('Optimiser les affectations · '+s.team.filter(i=>!job(i)).length+' libres','previewStaff()','wide planBtn33'):'')+s.accounts.map(card).join('')+btn('＋   Voir les appels d’offres','tab=2;draw()','wide'):tab==1?notice42('formation')+autoPanel(pauses)+'<small>'+s.team.length+' consultants · '+s.team.filter(i=>!job(i)).length+' libres · '+euro(pay())+' / sem.</small><br>'+s.team.map(i=>person(i)).join(''):tab==2?btn('Marché de la partie · 11 sur 23 ↗','marketInfo37()','wide')+(active36()?btn('Agences rivales · '+areaName()+' ↗','league36()','wide planBtn33'):'')+(pitchOrder().filter(id=>!own(id)).map(id=>'<article>'+header(id)+shortTerms(id)+'<small>Besoins média / créa / data • '+brands[id][2].join(' / ')+'</small>'+btn(s.offers.includes(id)?'Signer • '+euro(cost(id)):s.tried.includes(id)?'Prochaine tentative la semaine prochaine':'Affronter '+rivals[id]+'  →',s.offers.includes(id)?'sign('+id+')':'pitch('+id+')','wide',s.offers.includes(id)?s.cash<cost(id):s.tried.includes(id))+'</article>').join('')||'<p>Tous les comptes sont signés.</p>'):market();
-$('side').innerHTML='<div class="row"><span class="tag">Worklist</span><small class="right">'+mission()+'</small></div><button id="backerLink" onclick="investor(true)">Le pari de Marius ↗</button>'+btn('Les coulisses · Films et souvenirs','gallery41()','wide')+btn('Studio Paid Social · Entraînement','academy38()','wide planBtn33')+(active36()?btn('Agences rivales ↗','league36()','wide'):'')+((s.chapter===3||s.champion35)?btn('Le mot de Marius ★','champion35(true)','wide'):'')+'<div class="note">'+s.log+'</div><div class="row"><b>Bilan dans '+(4-s.week%4)+' sem.</b>'+btn(s.relaxed?'Sans chrono':'Chrono ✓','s.relaxed=!s.relaxed;draw()','right')+'</div><div class="roster">'+s.team.map(i=>btn(face(i)+'<small>'+names[i]+'</small>'+bar(s.energy[i],energyColor(i)),'tab=1;draw();profile('+i+')')).join('')+'</div><details><summary>Résultat prévu　'+plus(forecast)+'</summary>'+[['Forfaits',sum(m=>m.base)],['Commissions',sum(m=>m.commission)+pauses.cost+pauses.gain],...(s.autoRest&&scope()?[['Repos auto',-pauses.cost]]:[]),['Salaires',-pay()],['Bureaux',-450],...(overhead()>450?[['Coordination',450-overhead()]]:[])].map(([l,n])=>'<div class="row">'+l+'<b class="right">'+plus(n)+'</b></div>').join('')+'</details>'
+$('side').innerHTML='<div class="row"><span class="tag">Worklist</span><small class="right">'+mission()+'</small></div><button id="backerLink" onclick="investor(true)">Le pari de Marius ↗</button>'+btn('Les coulisses · Duos, films et souvenirs','gallery41()','wide')+btn('Studio Paid Social · Entraînement','academy38()','wide planBtn33')+(active36()?btn('Agences rivales ↗','league36()','wide'):'')+((s.chapter===3||s.champion35)?btn('Le mot de Marius ★','champion35(true)','wide'):'')+'<div class="note">'+s.log+'</div><div class="row"><b>Bilan dans '+(4-s.week%4)+' sem.</b>'+btn(s.relaxed?'Sans chrono':'Chrono ✓','s.relaxed=!s.relaxed;draw()','right')+'</div><div class="roster">'+s.team.map(i=>btn(face(i)+'<small>'+names[i]+'</small>'+bar(s.energy[i],energyColor(i)),'tab=1;draw();profile('+i+')')).join('')+'</div><details><summary>Résultat prévu　'+plus(forecast)+'</summary>'+[['Forfaits',sum(m=>m.base)],['Commissions',sum(m=>m.commission)+pauses.cost+pauses.gain],...(s.autoRest&&scope()?[['Repos auto',-pauses.cost]]:[]),['Salaires',-pay()],['Bureaux',-450],...(overhead()>450?[['Coordination',450-overhead()]]:[])].map(([l,n])=>'<div class="row">'+l+'<b class="right">'+plus(n)+'</b></div>').join('')+'</details>'
 $('labZone39').innerHTML=labBar39()+link42();coach39();signal43()
 }
 function profile(i){modal.close();document.querySelectorAll('#board article')[s.team.indexOf(i)]?.scrollIntoView({block:'center'})}
@@ -1469,6 +1491,7 @@ if(scope()&&m.active&&combo40(...a.slots)){
  const raw=metrics(a,[],brands[a.id],extra39(a.id),-1)
  report+='<small class="green">'+brands[a.id][0]+' · '+combo40(...a.slots)+(m.rev>raw.rev?' · '+plus(m.rev-raw.rev):'')+'</small>'
 }
+week44(a,m)
 if(m.active&&m.q>=95&&(a.tier38||0)===(a.unlock38||0))a.steps38=Math.min(2,(a.steps38||0)+1)
 if(avail(a.id)){a.n++;a.sum+=m.active?m.q:0}
 report+='<div class="person"><div><b>'+brands[a.id][0]+'</b><small>'+(!avail(a.id)?'Hors vague':m.active?m.q+' % du brief':'Vague manquée')+'</small></div><b class="right">'+plus(m.margin)+'</b></div>';
@@ -1482,7 +1505,7 @@ collect(profit,report,ride,bonus,pauses)}
 function collect(profit,report,ride,bonus,pauses){
 let week=s.week,month=week%4===0,total=s.history.slice(-4).reduce((a,b)=>a+b,0),cars=ride.filter(a=>a[1]>0),gross=cars.reduce((n,a)=>n+a[1],0)
 let lines=['« La V12_finale est validée ! »','« Qui a renommé les UTM ? »','« On a enfin les accès au BM ! »','« Le client a répondu. Juste “OK”. »','« C’était pour hier, apparemment. »','« Le pixel remonte deux fois. Joie. »','« Personne ne touche au fichier ! »','« On a survécu à la worklist. »']
-show('<div class="settle"><div class="row"><span class="tag">Semaine '+week+' / 16</span><small class="right">'+(month?'Clôture du mois '+week/4:'Encaissements')+'</small></div><div id="driver" aria-live="polite"></div><canvas width="270" height="100" id="street"></canvas><div class="count"><small id="source"></small><h2 id="amount"></h2></div><div id="receipt" hidden><div class="row"><span>Honoraires '+euro(gross)+'</span><span class="right">Charges '+euro(gross-profit)+'</span></div>'+(pauses.cost?'<div class="note">Repos auto · '+pauses.ids.map(i=>names[i]).join(', ')+'<br>'+euro(pauses.cost)+' inclus dans les charges · gain net '+plus(pauses.gain)+'</div>':'')+(bonus?'<div class="green">'+retail(week)[0]+' · dont '+plus(bonus)+' de commission bonus</div>':'')+(month?'<div class="note">Exploitation du mois <b>'+plus(total)+'</b><small>Hors primes et investissements</small></div>':'')+(cars.length?'<details><summary>Échos clients · '+cars.length+'</summary>'+cars.map(clientQuote).join('')+'</details>':'')+echo43()+'<details><summary>Marges et niveaux</summary>'+report+'</details></div><div class="row"><button id="fast38" aria-label="Vitesse des encaissements">×'+(s.speed38||1)+'</button><button id="go" style="flex:1">Passer ››</button></div></div>',true)
+show('<div class="settle"><div class="row"><span class="tag">Semaine '+week+' / 16</span><small class="right">'+(month?'Clôture du mois '+week/4:'Encaissements')+'</small></div><div id="driver" aria-live="polite"></div><canvas width="270" height="100" id="street"></canvas><div class="count"><small id="source"></small><h2 id="amount"></h2></div><div id="receipt" hidden><div class="row"><span>Honoraires '+euro(gross)+'</span><span class="right">Charges '+euro(gross-profit)+'</span></div>'+(pauses.cost?'<div class="note">Repos auto · '+pauses.ids.map(i=>names[i]).join(', ')+'<br>'+euro(pauses.cost)+' inclus dans les charges · gain net '+plus(pauses.gain)+'</div>':'')+(bonus?'<div class="green">'+retail(week)[0]+' · dont '+plus(bonus)+' de commission bonus</div>':'')+(month?'<div class="note">Exploitation du mois <b>'+plus(total)+'</b><small>Hors primes et investissements</small></div>':'')+(cars.length?'<details><summary>Échos clients · '+cars.length+'</summary>'+cars.map(clientQuote).join('')+'</details>':'')+echo43()+earned44()+'<details><summary>Marges et niveaux</summary>'+report+'</details></div><div class="row"><button id="fast38" aria-label="Vitesse des encaissements">×'+(s.speed38||1)+'</button><button id="go" style="flex:1">Passer ››</button></div></div>',true)
 let canvas=$('street'),c=canvas.getContext('2d'),start=performance.now(),interval=2250,len=1150+cars.length*interval,prev=-1,stop=false
 const rect=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(Math.floor(x),Math.floor(y),w,h)},ink='#1b1630',gold='#ffd773'
 function frame(now){
@@ -1663,7 +1686,8 @@ const entries39=[
 ['Synergies et passifs','Dès la France, le lead détermine le talent actif. Autonomie donne un point en solo. Endurance ou Relais économise de l’énergie pour le lead ou le renfort. Mentorat accélère la progression d’un renfort junior. Un renfort de la spécialité recherchée ajoute un point au brief dans la spécialité principale du lead. Compatible avec le Lab. Aucun bonus sur les pitchs. Teste les deux ordres avant de valider.'],
 ['Combos et ultimes','Dès la France, brise la défense avec un spécialiste de la bonne couleur. Active le combo puis choisis une autre carte dorée pour gagner 1 en impact et calmer les autres de 8. Ou conserve la charge et brise une deuxième défense avec un autre spécialiste. L’ultime du troisième donne +4 en Média, +2 et deux secondes en Créa ou +2 et 1 ⚡ rendue en Data. Une technique par tentative. Coût habituel. Le chrono est suspendu pendant l’animation. Les réponses et le seuil de confiance restent identiques.'],
 ['Relations plateformes','Dès la France, choisis un contact de S2 à S6, puis de S10 à S14. Une réponse par période. Ignorer les messages est sans effet. Une réponse franche rend jusqu’à 6 points d’énergie à la personne la plus fatiguée. Les relations restent acquises entre les saisons, avec un maximum de 4 par contact. Dépense 2 points pour un seul coup de pouce par saison. Les remises expirent en fin de saison. Scènes fictives.'],
-['Au bureau','Après le premier bilan de chaque saison, touche la bulle dans le bureau pour jouer une scène facultative avec ton équipe. Ton choix détermine la chute au prochain encaissement. Aucun effet sur les comptes ni sur les bilans. Retrouve les 18 derniers souvenirs dans Les coulisses.']
+['Au bureau','Après le premier bilan de chaque saison, touche la bulle dans le bureau pour jouer une scène facultative avec ton équipe. Ton choix détermine la chute au prochain encaissement. Aucun effet sur les comptes ni sur les bilans. Retrouve les 18 derniers souvenirs dans Les coulisses.'],
+['Duos cultes','Trois semaines de campagne à 95 % du brief ou plus avec le même duo débloquent une carte souvenir. Touche-la pour lire les mots des consultants. Aucun effet sur les performances.']
 ]
 const variants=[
  [1,'Spotifaille','Musique • Abonnements','#66ea96','♫','Les essais passent en Premium !','Nos playlists tournent en boucle.'],
@@ -2094,7 +2118,7 @@ function intro39(){
 }
 const groups39=[
  ['Clients',[9,13,14,1,0,3]],
- ['Équipe',[18,10,5,11,8,7,6,21]],
+ ['Équipe',[18,10,5,11,8,7,6,21,22]],
  ['Carrière',[4,2,12,15,19,16,20,17]]
 ]
 function index39(q){
@@ -2107,7 +2131,7 @@ function index39(q){
 }
 function entry39(i){
  const [title,copy]=entries39[i],query=$('find39')?.value||''
- const act=[['Simuler un contrat','growth38(0)'],['Marché','marketInfo37()'],['Revoir Marius','investor(true)'],['Calendrier','agenda()'],['Classement','pyramid()'],['Équipe','go39(1)'],['Équipe','go39(1)'],['Équipe','go39(1)'],['Équipe','go39(1)'],['Comptes','go39(0)'],['Équipe','go39(1)'],['Recruter','go39(3)'],['Comptes','go39(0)'],['Voir le contrat','detail(0)'],['Pitchs','go39(2)'],['Entraînement','academy38()'],['Lab produits','lab39()'],['Rivales','league36()'],['Tester une équipe','studio40(0)'],['S’entraîner aux questions','academy38()'],['Contacts','hub42()'],['Les coulisses','gallery41()']][i]
+ const act=[['Simuler un contrat','growth38(0)'],['Marché','marketInfo37()'],['Revoir Marius','investor(true)'],['Calendrier','agenda()'],['Classement','pyramid()'],['Équipe','go39(1)'],['Équipe','go39(1)'],['Équipe','go39(1)'],['Équipe','go39(1)'],['Comptes','go39(0)'],['Équipe','go39(1)'],['Recruter','go39(3)'],['Comptes','go39(0)'],['Voir le contrat','detail(0)'],['Pitchs','go39(2)'],['Entraînement','academy38()'],['Lab produits','lab39()'],['Rivales','league36()'],['Tester une équipe','studio40(0)'],['S’entraîner aux questions','academy38()'],['Contacts','hub42()'],['Les coulisses','gallery41()'],['Duos cultes','album44()']][i]
  show('<small>Codex · '+areaName()+'</small><h2>'+title+'</h2><p>'+copy+'</p>'+([0,7,16,17,18,20].includes(i)&&!scope()?'<small>Disponible en France</small>':btn(act[0]+' →',act[1],'wide cta'))+'<button id="back39" class="wide">‹ Codex</button>'+btn('Fermer','closeM()','wide'))
  $('back39').onclick=()=>help(query);tone(554)
 }
@@ -2310,7 +2334,7 @@ const films41=[
 ]
 function earned41(i){return s.films41?.includes(i)||s.chapter>i||i===2&&s.champion35}
 function gallery41(){
- show('<small>Pitch Shift · Archives</small><h2>Les coulisses</h2>'+archive43()+'<small>Films de chapitre</small>'+films41.map(([area,title,sub,_,actor],i)=>btn(face(actor)+'<span><small>'+area+'</small>'+title+'<small>'+(earned41(i)?'▶ Revoir · 7 s':'Termine le chapitre')+'</small></span>','cinema41('+i+',true)','row wide shelf41',!earned41(i))).join('')+btn('Retour','closeM()','wide'))
+ show('<small>Pitch Shift · Archives</small><h2>Les coulisses</h2>'+btn('★ Duos cultes · '+pairs44().filter(d=>d.n===3).length,'album44()','wide green')+archive43()+'<small>Films de chapitre</small>'+films41.map(([area,title,sub,_,actor],i)=>btn(face(actor)+'<span><small>'+area+'</small>'+title+'<small>'+(earned41(i)?'▶ Revoir · 7 s':'Termine le chapitre')+'</small></span>','cinema41('+i+',true)','row wide shelf41',!earned41(i))).join('')+btn('Retour','closeM()','wide'))
 }
 function cinema41(i,replay=false){
  if(!earned41(i))return
@@ -2593,6 +2617,86 @@ function choose43(k){
  e.pick=k;s.episodes43??=[];s.episodes43.push(e)
  if(s.episodes43.length>18)s.episodes43.shift()
  save();signal43();current43.step=3;play43();riff([523,659,784],64)
+}
+
+// Canonical key survives role swaps, transfers and rehires. Record only the first unlock.
+const key44=(i,j)=>Math.min(i,j)*100+Math.max(i,j)
+function week44(a,m){
+ const [i,j]=a.slots
+ if(!m.active||m.q<95||!(i>=0&&j>=0)||i===j)return
+ const pairs=s.duos44??={},d=pairs[key44(i,j)]??={n:0}
+ if(d.n===3||d.season===s.season&&d.week===s.week+1)return
+ Object.assign(d,{n:d.n+1,i,j,client:a.id,area:scope(),season:s.season,week:s.week+1})
+}
+const pairs44=()=>Object.values(s.duos44||{}).sort((a,b)=>b.n-a.n||b.season-a.season||b.week-a.week)
+const notes44=[
+ 'J’ai mis un cap à deux relances par jour. Pour nous aussi.',
+ 'J’ai gardé le fou rire au début. C’est notre meilleur hook.',
+ 'Tu es la seule personne à qui je laisse modifier mes UTM.',
+ 'Le mot de passe des macros, c’est ton prénom. Garde ça pour toi.',
+ 'Merci d’avoir posé la question que tout le monde évitait depuis le brief.',
+ 'J’ai encadré ton premier croquis. Même la tache de café est bien placée.',
+ 'On devrait tester une semaine sans toi. Je refuse de faire partie du groupe témoin.',
+ 'Notre meilleur argument, c’était ton silence après l’annonce du budget.',
+ 'Tu te rends compte ? On a toujours les accès.',
+ 'J’ai retrouvé la vidéo de l’ascenseur. On aurait dû garder le voisin.',
+ 'J’ai gardé le ticket de notre première vente. En fait, c’était ma mère.',
+ 'La prochaine baisse de CPM, on la fête ailleurs qu’en comité.',
+ 'J’ai résumé notre histoire en une slide. Les annexes sont à part.',
+ 'J’ai coupé tout ce qui dépassait. Sauf ton rire.',
+ 'Mon meilleur achat reste ce café à deux, juste avant le pitch.',
+ 'Je te dois un tirage du premier visuel. Sans le macaron promo.',
+ 'Sur tous les contacts de cette campagne, je garde surtout ton numéro.',
+ 'Trois écrans, deux trains, un seul chargeur. Merci du prêt.',
+ 'J’ai gardé la prise où ton pouce passe devant l’objectif.',
+ 'Pour une fois, le beau temps n’y était pour rien.',
+ 'Quand tu m’as écrit « bonne nuit », je prenais mon petit déjeuner.',
+ 'J’ai gardé le jaune que tu détestes. Maintenant, c’est notre couleur.',
+ 'J’ai appelé la variable qui explique tout par ton prénom.',
+ 'Sur le dernier bus, on voyait notre affiche. J’ai fait le trajet deux fois.',
+ 'La prochaine fois, on mange le plat avant le shooting.',
+ 'J’ai réservé la même table pour le prochain brief. Cette fois on ira.',
+ 'Notre meilleur éclairage, c’était la fenêtre à côté de ton bureau.',
+ 'On a raté le but. Au moins, on a filmé la tribune.',
+ 'Si on nous commande une saison deux, je veux le même casting.',
+ 'J’ai fait une photo du rayon pour toi. Le vigile aussi.',
+ 'J’ai gardé ton idée de laisser du blanc. Même ici.',
+ 'Ta sonnerie de téléphone est encore dans le refrain.',
+ 'Le magasin a gardé notre affiche après les soldes. Ça compte double.',
+ 'J’ai toujours nos cartes d’embarquement. Le client a fini par préférer une visio.',
+ 'Merci d’avoir repéré le biais avant la publication. Mon ego s’en remet.'
+]
+const originals44={
+ 1:['Deux secondes chrono','Tu te rappelles notre premier budget ? On pouvait sponsoriser le générique.','On a viré le générique. On a gardé le café.'],
+ 2:['Source directe','Notre première vente, tu te souviens d’où elle venait ?','De ton portable, Lou. J’ai encore l’UTM « test_ne_pas_compter ».'],
+ 102:['Le test du siècle','Tu m’avais promis qu’on testerait mes deux montages.','Oui. Tu avais envoyé deux fois le même. Ils ont fait égalité.']
+}
+const titles44=[['Plein écran','Prime time','Les insomniaques'],['Stop au scroll','La bonne prise','Hors format'],['Dernier clic','Sous le radar','La ligne verte'],null,['Plan séquence','Le montage final','Sans filtre'],['Pixel parfait','Le plan témoin','Courbe libre'],null,null,['Double lecture','Les atypiques','Marge d’erreur']]
+function story44({i,j,client}){
+ const k=key44(i,j),o=originals44[k],x=badges40[i][0],y=badges40[j][0]
+ if(o)return i<j?o:[o[0],o[2],o[1]]
+ return [titles44[3*Math.min(x,y)+Math.max(x,y)][(i+j+client)%3],notes44[i],notes44[j]]
+}
+function card44(d){
+ const {i,j,area,client,season,week}=d,[title,a,b]=story44(d)
+ const sign=(n,t)=>'<div><b>'+names[n]+'</b> '+t+'</div>'
+ return '<button class="print44" style="--a:'+colors[badges40[i][0]]+';--b:'+colors[badges40[j][0]]+'" aria-pressed="false" onclick="flip44(this)"><span class="front44"><small>★ '+['Paris','France','Monde'][area]+'　/　S'+season+' · Sem. '+week+'</small><span class="shot44">'+face(i)+face(j)+'</span><strong>'+title+'</strong><b>'+names[i]+' × '+names[j]+'</b><small>'+brands[client][0]+'　↻ Retourner</small></span><span class="back44" hidden><small>Au dos · '+brands[client][0]+'</small>'+sign(i,a)+sign(j,b)+'<small>↻ Revoir le duo</small></span></button>'
+}
+function flip44(el){
+ const on=el.firstChild.hidden=!el.firstChild.hidden
+ el.lastChild.hidden=!on;el.setAttribute('aria-pressed',String(on));tone(on?659:494)
+}
+function earned44(){
+ const list=pairs44().filter(d=>d.n===3&&d.season===s.season&&d.week===s.week)
+ return list.length?'<details class="gain44"><summary>★ '+(list.length===1?'Carte duo · '+names[list[0].i]+' × '+names[list[0].j]:list.length+' nouvelles cartes duo')+'</summary>'+list.map(card44).join('')+'<small>À retrouver dans Les coulisses</small></details>':''
+}
+function album44(page=0){
+ const all=pairs44(),list=all.filter(d=>d.n===3),draft=all.filter(d=>d.n<3)
+ show('<div class="row"><small>Les coulisses</small>'+btn('Retour','gallery41()','right')+'</div><h2>Duos cultes · '+list.length+'</h2>'+
+ (list.length?card44(list[page]):'')+
+ (list.length>1?'<div class="row">'+btn('‹ Préc.','album44('+((page+list.length-1)%list.length)+')')+'<small>'+(page+1)+' / '+list.length+'</small>'+btn('Suiv. ›','album44('+((page+1)%list.length)+')','right')+'</div>':'')+
+ '<p>Trois semaines de campagne ensemble à 95 % du brief ou plus. Tu peux inverser les rôles et changer de client. Ces souvenirs ne donnent aucun bonus.</p>'+
+ (draft.length?'<small>En cours</small>'+draft.map(d=>'<div class="row track44">'+face(d.i)+face(d.j)+'<b>'+names[d.i]+' × '+names[d.j]+'</b><small class="right">'+d.n+' / 3</small></div>').join(''):''))
 }
 
 setup37()
