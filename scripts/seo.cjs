@@ -154,6 +154,8 @@ function toolList(html,path,lang) {
   items.push({"@type":"ListItem",position:items.length+1,item:{"@id":canonical(monitor)+"#application","@type":"WebApplication",name:"Campaign Performance Monitor",url:canonical(monitor),inLanguage:lang,isAccessibleForFree:true,applicationCategory:"BusinessApplication",creator:{"@id":AUTHOR}}});
   const game=canonical(lang==="en"?"campaign-simulator-en.html":"campaign-simulator.html");
   items.push({"@type":"ListItem",position:items.length+1,item:{"@id":game+"#application","@type":"WebApplication",name:"Campaign Simulator",url:game,inLanguage:lang,isAccessibleForFree:true,applicationCategory:"GameApplication",creator:{"@id":AUTHOR}}});
+  const pitch=canonical("pitch-shift.html");
+  items.push({"@type":"ListItem",position:items.length+1,item:{"@id":pitch+"#application","@type":"WebApplication",name:"Pitch Shift",url:pitch,inLanguage:"fr",isAccessibleForFree:true,applicationCategory:"GameApplication",creator:{"@id":AUTHOR}}});
   return {"@type":"ItemList","@id":url+"#tools",numberOfItems:items.length,itemListElement:items};
 }
 function graphFor(html,path,info,records) {
@@ -266,7 +268,7 @@ function audit(pages,records,sitemap) {
       if(BENCH.has(path))check(graph.some(n=>n.name==="PS Benchmarks"&&n["@type"]==="WebApplication"&&n.url===url),"Missing benchmarks: "+path);
       if(PLANNER.has(path))check(graph.some(n=>n.name==="PS Media Planner"&&n["@type"]==="WebApplication"&&n.url===url),"Missing planner: "+path);
       if(MONITOR.has(path))check(graph.some(n=>n["@type"]==="WebApplication"&&n.isAccessibleForFree),"Missing WebApplication: "+path);
-      if(LAB.has(path))check(graph.find(n=>n["@type"]==="ItemList")?.itemListElement.length===LAB_TOOLS.length+6,"Missing Media Lab tools: "+path);
+      if(LAB.has(path))check(graph.find(n=>n["@type"]==="ItemList")?.itemListElement.length===LAB_TOOLS.length+7,"Missing Media Lab tools: "+path);
       const crumbs=graph.find(n=>n["@type"]==="BreadcrumbList");
       if(crumbs)check(crumbs.itemListElement.every((x,i)=>x.position===i+1&&x.item.startsWith(SITE)),"Breadcrumb: "+path);
     }

@@ -5,11 +5,12 @@ Site statique servi par GitHub Pages sur `https://philippeszelag.fr/`.
 ## Structure du site
 
 - `index.html` / `en.html` : accueil et études de cas anonymisées.
-- `media-lab.html` / `media-lab-en.html` : neuf calculateurs média et Marketing Science, le planificateur, le tableau de bord et le jeu Campaign Simulator.
+- `media-lab.html` / `media-lab-en.html` : neuf calculateurs média et Marketing Science, le planificateur, le tableau de bord et les jeux Campaign Simulator et Pitch Shift.
 - [PS Media Academy](media-academy.html) et [PS Benchmarks](benchmarks.html) proposent des exercices interactifs et un outil de comparaison en français et en anglais.
 - [PS Media Planner](media-planner.html) et [version anglaise](media-planner-en.html) permettent de préparer un plan média et de l’exporter en Excel et en PDF.
 - `campaign-monitor.html` / `campaign-monitor-en.html` : dashboard, import CSV local et données fictives. Aucune balise analytics sur ces pages.
 - [Campaign Simulator](campaign-simulator.html) et [version anglaise](campaign-simulator-en.html) proposent trois campagnes fictives et un bilan exportable en CSV.
+- [Pitch Shift](https://philippeszelag.fr/pitch-shift.html) est un jeu de gestion d’agence média en français. Recrutez votre équipe, répondez aux appels d’offres et présentez vos bilans aux clients.
 - `insights.html` / `insights-en.html` : veille éditoriale et sources.
 - `parcours.html` / `career.html` : frise interactive.
 - `cv.html` / `resume.html` : CV public et téléchargements PDF/TXT dans `downloads/`.
