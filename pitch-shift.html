@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V4.6 — Paris • Jeu de gestion d’agence</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V4.7 — Paris • Jeu de gestion d’agence</title>
 <meta property="og:title" content="Pitch Shift — Jeu de gestion d’agence média">
 <meta property="og:description" content="Visez le Top 10 des agences indépendantes de Paris, puis le podium français et la première place mondiale.">
 <meta property="og:type" content="website">
@@ -300,6 +300,25 @@ button.pick45.row .right{font-size:23px;color:#ffde8e}
 .call46 b,.fix46 small{color:#ffdc95}
 .hint46{font-size:14px;line-height:1.35}
 button.flag46{color:#ffdc95;margin:7px 0;font-size:14px}
+</style><style>dialog.dm47{width:min(94vw,480px);padding:16px;background:linear-gradient(145deg,#392956,#19162d 70%)}
+.profile47{isolation:isolate;position:relative;display:flex;align-items:center;margin:14px 0;gap:12px;padding:14px;min-height:155px;border:1px solid var(--ink36);border-radius:14px;overflow:hidden;background:radial-gradient(#ffffff20 1px,transparent 1.4px) 0 0/5px 5px,#1b152d}
+.profile47:before{content:'';position:absolute;inset:0 56% 0 -12%;transform:skew(-16deg);background:var(--ink36);z-index:-1}
+.profile47 .head36{flex:0 0 44%;transform:rotate(-5deg);border:3px solid #fff3da;box-shadow:4px 5px #19142b}
+.profile47 small{color:var(--ink36);line-height:1.35;text-shadow:1px 1px 3px #000}
+.profile47 h2{font-size:clamp(22px,6vw,32px);font-style:italic;line-height:1.02;margin:7px 0;color:#fffae5}
+.profile47 b{font:700 12px monospace}
+.chat47{line-height:1.35}
+.bubble47{width:fit-content;max-width:92%;background:#42385c;border-radius:14px 14px 14px 2px;padding:12px;margin:12px 0}
+.mine47{margin-left:auto;border-radius:14px 14px 2px 14px;background:#d1ff65;color:#17112b;font-weight:700}
+button.say47{white-space:normal;border-color:#9678c8;text-align:left;padding:11px 15px}
+button.say47:before{content:'↳ ';color:#cbff59}
+button.dmLink47{color:#e1c4ff;padding:8px;font-size:14px;margin-bottom:0}
+@media(prefers-reduced-motion:no-preference){
+ .profile47 .head36{animation:head47 .36s ease-out}
+ .reply47{animation:reply47 .36s .13s both}
+ @keyframes head47{from{transform:translateX(-25px) rotate(-13deg);opacity:.2}}
+ @keyframes reply47{from{transform:translateY(12px);opacity:0}}
+}
 </style><main><header><h1>PITCH <em>SHIFT</em></h1><small class="desktop">/ Agence média</small><button class="right" id="music" aria-pressed="false" onclick="toggleMusic()" title="Dernier métro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5v12a4 3.3 0 1 0 2 3V9l9-2v7a4 3.3 0 1 0 2 3V2Z"/></svg>Musique</button><button onclick="sound()" id="audio" aria-pressed="false" title="Bruitages">Effets</button><button class="openRules" onclick="help()" aria-label="Codex">Codex</button></header>
 <div class="scene"><div style="position:relative"><canvas role="img" id="city" width="544" height="106"></canvas><div class="caption mono" id="locationTag"></div><button hidden id="signal43" onclick="open43()" aria-label="Au bureau · Nouvelle scène"></button><div id="musicStrip" hidden><span role="status" id="trackTitle"></span><input aria-label="Volume de la musique" id="musicVolume" type="range" min="1" max="100" step="1" value="38" oninput="volumeChange()"></div></div><div class="stats" id="stats"></div></div>
 <button id="agenda" onclick="agenda()"></button><div id="progress32"></div><div class="layout"><section><div id="labZone39"></div><nav id="tabs"></nav><div id="coach39"></div><div id="board"></div></section><aside id="side"></aside></div>
@@ -408,7 +427,7 @@ document.addEventListener('visibilitychange',()=>{
  else if(!trackNode)playTrack()
 })
 function tone(f){if(!beepOn)return;try{ctx??=new AudioContext();let a=ctx.createOscillator(),v=ctx.createGain();a.type='triangle';a.frequency.value=f;a.connect(v).connect(ctx.destination);v.gain.setValueAtTime(.09,ctx.currentTime);v.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.2);a.start();a.stop(ctx.currentTime+.22)}catch{}}
-function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V4.6'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
+function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V4.7'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
 const euro=n=>n.toLocaleString('fr-FR')+' €',plus=n=>(n>0?'+':'')+euro(n),job=i=>s.accounts.find(a=>a.slots.includes(i)),fatigue=(i,bonus=0)=>Math.floor((100-s.energy[i]-bonus)/35),power=(i,bonus=0)=>i<0?[0,0,0]:permanent(i).map(v=>Math.max(1,v-fatigue(i,bonus))),face=(i,b='')=>i>=23&&i<100?portrait37(i,b):tile(i===103?8:i>=100?15+i-100:i>=14?18+i-14:i>=8?i+1:i,b,i),tile=(i,b,id)=>'<div class="face '+(i>=18?"new33 ":i>=9?"extra ":"")+b+'" style="background-position:'+i%3*50+'% '+Math.floor(i%9/3)*50+'%">'+portraitMarks(id)+'</div>';
 function specialties(i){
  if(i>=100)return i<103?[i-100]:[]
@@ -809,16 +828,95 @@ function quote36(id,line,tag='',big=false){
  const [who,,k,color]=boss36(id)
  return '<div class="duel36 '+(big?'big36':'')+'" style="--ink36:'+color+'"><div class="head36" style="background-position:'+((id-5)%3*50)+'% '+(id>7?100:0)+'%"></div><div><small>'+rivals[id]+(tag?' · '+tag:'')+'</small><b>'+who+'</b><div>« '+line+' »</div></div></div>'
 }
+// Each leader has two personal threads. Replies only affect dialogue.
+const voices47=[
+ ['La patronne de terrain','À 6 h 12, Diane est déjà sur le quai. Elle vérifie elle-même si les affiches sont visibles depuis le train.',
+ 'On prend le premier train demain ? Je vous montre ce qu’on rate depuis Paris.',
+ ['Oui. Je prends les cafés.','Sans sucre. Et prenez deux billets retour, on va rater le premier.','Vous avez pensé au café ? Ce jury se réveille lentement.','Le café était bon. La deuxième place a un goût amer.','Il me manque quelqu’un pour la tournée de six heures.'],
+ ['Je vous enverrai une carte postale.','Écrivez gros. À 300 km/h, on lit mal les petites lignes.','Votre carte postale est arrivée. Elle est au mur de la salle de pitch.','J’ai reçu la carte. Pas besoin de m’envoyer le classement.','Je cherche quelqu’un qui connaît la carte mieux que vous.'],
+ 'Cette fois, vous avez regardé au-delà du périphérique ?','Je reprends le même train demain. Vous savez où me trouver.','Cette fois, c’est moi qui ai raté la correspondance.'],
+ ['Le roi de la punchline','Gaspard teste ses slogans au comptoir du café d’en face. La serveuse a déjà sauvé trois campagnes.',
+ 'On m’a demandé de résumer votre agence en trois mots. Vous me soufflez la réponse ?',
+ ['On vous écoute.','Trois mots. Et en plus vous me faites parler. Très fort.','Trois mots pour le jury. Le reste, je vous l’offre.','On. Vous. Suit. Ça fait trois.','Vous écoutez bien. Votre équipe aussi, j’espère.'],
+ ['Devant vous, bientôt.','Je le garde. Si ça arrive, je vous facture la conception.','J’ai apporté la facture. À vous de prouver que vous la méritez.','Je vous envoie la facture. Paiement à trente jours.','Je veux savoir qui a écrit votre fameux « bientôt ».'],
+ 'La dernière fois, le jury a ri. Cette fois, il faut le faire signer.','Vous voulez le numéro de ma rédactrice ? Elle est au café.','J’ai fait rire le jury. Vous lui avez fait sortir le chéquier.'],
+ ['Le sceptique','Armand lit les annexes avant la couverture. Son stylo rouge a sa propre ligne dans les frais généraux.',
+ 'Page 42, vous écrivez « résultat exceptionnel ». Par rapport à quoi ?',
+ ['Je vous envoie le détail du test.','Un fichier source sans mot de passe. Vous venez de gagner mon estime.','J’ai lu votre protocole. J’ai deux questions. Enfin, douze.','J’ai refait le calcul. Vous êtes bien devant.','Je cherche la personne qui a conçu votre protocole.'],
+ ['À votre campagne précédente.','Touché. Je viens de créer une colonne à votre nom.','Votre colonne est prête. Voyons ce que je vais y mettre.','Votre colonne vient de passer devant la mienne.','J’aimerais savoir qui tient votre tableau comparatif.'],
+ 'Vous avez refait vos hypothèses depuis notre dernier passage ?','Le résultat se confirme. Pour la troisième décimale, on attendra.','J’ai relu votre annexe. Cette fois, je n’ai rien souligné.'],
+ ['La chasseuse de signaux','Yuna compare les marchés à l’aube. Elle appelle ses intuitions « des hypothèses en avance sur leur planning ».',
+ 'Mon tableau de bord prévoit qu’on va se croiser souvent. Je crée une alerte ?',
+ ['Mettez-moi en copie.','D’accord. Ne vous étonnez pas si le premier mail arrive à quatre heures.','Vous avez vu le mail de quatre heures ? Ça commence.','Vous êtes en copie de la mauvaise nouvelle. Pour moi.','Je voudrais ajouter une autre personne à notre boucle.'],
+ ['Coupez le son, ça va biper.','Trop tard. Mon équipe a déjà donné votre nom à la sonnerie.','Mes collègues ont mis des bouchons d’oreilles.','Ça bipe dans trois fuseaux horaires. Merci.','Je cherche quelqu’un pour faire taire cette alerte.'],
+ 'On relance le test ? Même jury, nouvelle hypothèse.','Pour l’instant, mon modèle tient. Je garde l’alerte active.','Mon modèle ne prévoyait pas ça. Voilà qui devient intéressant.'],
+ ['Le capitaine','Malik finit chaque négociation debout. Il chronomètre ses présentations avec la montre de son premier entraîneur.',
+ 'On fait un tour de piste avant la présentation ? Sans les équipes, sans les slides.',
+ ['D’accord, à votre allure.','Alors on va pouvoir parler. Je cours beaucoup moins vite que ma réputation.','Comme à l’entraînement. On garde du souffle pour la fin.','Vous aviez encore du souffle. Bien joué.','Je cherche un partenaire pour mes tours de piste.'],
+ ['Je vous attends à l’arrivée.','Gardez-moi une bouteille d’eau. On ne sait jamais.','J’ai apporté deux bouteilles. Par précaution.','Je vais prendre cette bouteille, finalement.','Votre banc me plaît autant que votre équipe titulaire.'],
+ 'Vous avez travaillé le départ depuis notre dernier sprint ?','Même ligne d’arrivée. Il faut changer quelque chose au départ.','C’est sur les derniers mètres que vous m’avez eu.'],
+ ['La directrice de création','Vera garde les premières maquettes dans un carton à chaussures. Elle dit que les bonnes idées survivent rarement à la V12.',
+ 'J’ai trouvé votre toute première maquette. Pourquoi avoir changé la fin ?',
+ ['Le client avait peur du silence.','La prochaine fois, appelez-moi. Je peux tenir huit minutes sans parler en comité.','Si le jury se tait, laissez-le réfléchir. Même si ça dure huit minutes.','Je vais tenir ma promesse. Huit minutes de silence.','J’ai besoin de quelqu’un qui sache défendre un silence.'],
+ ['On garde la vraie fin pour vous.','Très bien. Je réserve le premier rang. Ne me gâchez pas la surprise.','Premier rang, comme promis. Surprenez-moi.','Vue imprenable sur votre victoire, depuis le premier rang.','Il me faut la personne qui connaît la vraie fin.'],
+ 'On reprend à la scène où vous aviez perdu le jury ?','La salle a applaudi. Mais c’est notre générique qui est resté.','Cette fois, je suis restée jusqu’à la fin du générique.']
+]
+const voice47=id=>voices47[id-5]
+function thread47(id){
+ const pin=past36(id).pin47
+ return pin?voice47(id)[3+pin.pick]:null
+}
+function memory47(id){
+ const h=past36(id),v=voice47(id)
+ if(h.move47)return h.move47.keep?names[h.move47.i]+' a décliné mon offre. Vous savez retenir votre équipe.':'Je me souviens du jour où '+names[h.move47.i]+' a accepté mon offre.'
+ if(h.last47===false||(!h.w&&h.l))return v[5]
+ if(h.last47===true||h.w)return 'Je n’ai pas oublié le pitch de '+brands[id][0]+'. '+(h.l?'Belle revanche.':'Bien joué.')
+ return ''
+}
+function portrait47(id){
+ return '<div class="head36" style="background-position:'+((id-5)%3*50)+'% '+(id>7?100:0)+'%"></div>'
+}
+function private47(id,pick){
+ if(!active36()||!boss36(id)||brandMarket(id)>scope()||s.phase!=='desk'||s.issue34||s.approach||s.rankPending)return
+ const v=voice47(id),[name,,k,color]=boss36(id),market=brandMarket(id)
+ if((pick===0||pick===1)&&!past36(id).pin47){
+  s.duels36??={}
+  const h=s.duels36[id]??={w:0,l:0}
+  h.pin47={pick,season:s.season,week:s.week+1}
+  save();riff([440,554,659],70)
+ }
+ const h=past36(id),a=thread47(id),pin=h.pin47
+ const back='league36('+market+')'
+ show('<div class="row"><small>En aparté · '+rivals[id]+'</small>'+btn('‹ Rivales',back,'right')+'</div>'+
+ '<div class="profile47" style="--ink36:'+color+'">'+portrait47(id)+'<div><small>'+v[0]+'</small><h2>'+name+'</h2><b>'+skills[k]+' · '+h.w+' V / '+h.l+' D</b></div></div>'+
+ '<div class="chat47">'+(a?'<small>Saison '+pin.season+' · Sem. '+pin.week+'</small>':'<p>'+v[1]+'</p>')+
+ '<div class="bubble47">'+v[2]+'</div>'+
+ (a?'<div class="bubble47 mine47">'+a[0]+'</div><div class="bubble47 reply47">'+a[1]+'</div>'+btn('Retour aux rivales',back,'wide cta'):
+ [0,1].map(n=>btn(v[3+n][0],'private47('+id+','+n+')','wide say47')).join('')+'<small>Ta réponse change les dialogues, sans effet sur les scores.</small>')+'</div>')
+ modal.className='dm47'
+}
+function retort47(id,h,won){
+ const v=voice47(id),d=boss36(id)
+ if(won&&h.l&&h.w===1)return v[7]
+ if(!won&&h.l>1)return v[6]
+ if(id===5&&!won)return 'Notre équipe était sur place avant le brief. Ça a fait la différence.'
+ if(id===6&&won)return 'Vous avez le budget. Je garde ma meilleure vanne pour le prochain pitch.'
+ return d[won?5:6]
+}
+
 function challenge36(id){
  if(!active36()||!boss36(id))return ''
  const h=past36(id),d=boss36(id)
- return quote36(id,h.l&&!h.w?'Vous revenez pour la revanche ? Cette fois, je vous écoute.':rank()<=d[1]&&brandMarket(id)===scope()?'Vous nous avez dépassés. Pour ce budget, il faudra encore me battre.':d[4],h.l?'Revanche':'Pitch')
+ const a=thread47(id),rematch=h.l&&!h.w
+ return quote36(id,rematch?voice47(id)[5]:a?a[2]:memory47(id)||(rank()<=d[1]&&brandMarket(id)===scope()?'Vous nous avez dépassés. Pour ce budget, il faudra encore me battre.':d[4]),rematch?'Revanche':'Pitch')
 }
 function result36(id,won){
  if(!active36()||!boss36(id))return ''
  const h=note36(id,(won?'Victoire':'Défaite')+' · '+brands[id][0])
  h[won?'w':'l']++
- return quote36(id,won&&h.l?'Vous avez retenu la leçon. Belle revanche.':boss36(id)[won?5:6],h.w+' – '+h.l,true)
+ h.last47=won
+ delete h.move47
+ return quote36(id,retort47(id,h,won),h.w+' – '+h.l,true)
 }
 function passed36(from,to){
  return firms36().filter(id=>from>boss36(id)[1]&&to<=boss36(id)[1])
@@ -827,7 +925,7 @@ function reaction36(event){
  if(!active36()||!event)return ''
  if(event.entry){let id=firms36()[0];return quote36(id,boss36(id)[4],'Premier contact')}
  const id=passed36(event.from,event.to).pop()
- if(id)return quote36(id,boss36(id)[7],'Agence dépassée')
+ if(id)return quote36(id,thread47(id)?.[3]||boss36(id)[7],'Agence dépassée')
  return ''
 }
 function hunters36(){
@@ -840,7 +938,7 @@ function league36(m=scope()){
   const [who,pos,k,color,hello,,,,seek]=boss36(id),h=past36(id)
   const ahead=m===scope()?rank()<=pos:true
   let line=m!==scope()?'Archives':ahead?'#'+(pos+1)+' · Dépassée':'#'+pos+' · +'+(rank()-pos)+' pl.'
-  return '<article class="card36">'+quote36(id,ahead?boss36(id)[7]:hello,line,true)+'<div class="row"><b>'+skills[k]+' · '+brands[id][0]+'</b><span class="right">'+h.w+' V / '+h.l+' D</span></div>'+(h.log||[]).map(l=>'<div class="log36">'+l+'</div>').join('')+'</article>'
+  return '<article class="card36">'+quote36(id,memory47(id)||(ahead?(thread47(id)?.[3]||boss36(id)[7]):thread47(id)?.[1]||hello),line,true)+'<div class="row"><b>'+skills[k]+' · '+brands[id][0]+'</b><span class="right">'+h.w+' V / '+h.l+' D</span></div>'+btn((h.pin47?'Revoir l’échange':'En aparté')+' · '+who.split(' ')[0]+' ›','private47('+id+')','wide dmLink47')+(h.log?.length?'<details><summary>Historique</summary>'+h.log.map(l=>'<div class="log36">'+l+'</div>').join('')+'</details>':'')+'</article>'
  }).join('')
  show('<small>Concurrence · '+scopeNames[m]+'</small><h2>Agences rivales</h2><p>'+(m===scope()?'Ton agence est nº '+rank()+'.':'Ton parcours en France.')+' Les scores indiquent tes victoires et défaites en pitch.</p>'+rows+(scope()===2?btn(m===2?'Archives France':'Retour au classement mondial','league36('+(3-m)+')','wide'):'')+btn('Retour','closeM()','wide cta return36'))
 }
@@ -867,7 +965,7 @@ function offerDialog(){
  const {i,firm,raise}=s.approach,a=job(i)
  const handover=a?.slots[0]===i?a.slots[1]:-1
  const impact=!a?'Aucun compte à réaffecter.':brands[a.id][0]+' · '+(a.slots[0]!==i?'Le lead reste seul.':handover>=0?names[handover]+' reprend le rôle de lead.':'Il faudra affecter un nouveau lead pour facturer.')
- show('<small>Offre concurrente　/　'+firm+'</small>'+quote36(rivals.indexOf(firm),boss36(rivals.indexOf(firm))?.[8])+'<div class="row scout34">'+face(i,'big')+'<div><h2>'+names[i]+'</h2>'+roles[i]+'<small>'+status(i,false)+'</small></div></div><p>« '+firm+' m’a proposé '+euro(salary(i)+raise)+' par semaine. Si on s’aligne, je reste. »</p><div class="note"><small>Salaire hebdomadaire</small><b>'+euro(salary(i))+' → '+euro(salary(i)+raise)+'</b><p>+'+euro(raise)+' par semaine, soit '+euro(raise*(16-s.week))+' de plus sur le reste de la saison. La hausse est permanente.</p></div><p>En cas de départ, retour dans les candidatures après deux semaines, au niveau et au salaire actuels.</p><p>'+impact+'</p>'+btn('S’aligner · +'+euro(raise)+' / sem.','resolveOffer(true)','wide cta')+btn('Laisser partir '+names[i],'resolveOffer(false)','wide'),true)
+ show('<small>Offre concurrente　/　'+firm+'</small>'+quote36(rivals.indexOf(firm),(boss36(rivals.indexOf(firm))&&thread47(rivals.indexOf(firm))?.[4])||boss36(rivals.indexOf(firm))?.[8])+'<div class="row scout34">'+face(i,'big')+'<div><h2>'+names[i]+'</h2>'+roles[i]+'<small>'+status(i,false)+'</small></div></div><p>« '+firm+' m’a proposé '+euro(salary(i)+raise)+' par semaine. Si on s’aligne, je reste. »</p><div class="note"><small>Salaire hebdomadaire</small><b>'+euro(salary(i))+' → '+euro(salary(i)+raise)+'</b><p>+'+euro(raise)+' par semaine, soit '+euro(raise*(16-s.week))+' de plus sur le reste de la saison. La hausse est permanente.</p></div><p>En cas de départ, retour dans les candidatures après deux semaines, au niveau et au salaire actuels.</p><p>'+impact+'</p>'+btn('S’aligner · +'+euro(raise)+' / sem.','resolveOffer(true)','wide cta')+btn('Laisser partir '+names[i],'resolveOffer(false)','wide'),true)
 }
 function resolveOffer(keep){
  if(!s.approach)return
@@ -883,7 +981,7 @@ function resolveOffer(keep){
   s.returnsAt??={};s.returnsAt[i]=(s.season-1)*16+s.week+2
   s.log=names[i]+' rejoint '+firm+'. Retour possible dans deux semaines.'+(a&&a.slots[0]<0?' Affecte un lead chez '+brands[a.id][0]+'.':'')
  }
- if(boss36(rivals.indexOf(firm)))note36(rivals.indexOf(firm),names[i]+(keep?' reste chez toi':' rejoint '+firm))
+ if(boss36(rivals.indexOf(firm)))note36(rivals.indexOf(firm),names[i]+(keep?' reste chez toi':' rejoint '+firm)).move47={i,keep}
  s.approach=null;tab=keep?1:0;closeM()
 }
 // Compare every useful rest combination per live account, then allocate one weekly envelope.
@@ -1765,7 +1863,7 @@ const entries39=[
 ['Pitchs','Choisis un duo et affronte une agence. Les frais sont engagés même en cas de défaite. Une signature rapporte 5 places en début de carrière, puis 8 pour un contrat du marché actuel ou 2 pour un ancien marché.'],
 ['Comités clients','Toutes les 4 semaines, le plus gros compte actif passe en comité. Dès le chapitre national, c’est celui qui couvre le moins bien son brief. Vise 70 de confiance. Calme les jauges rouges en alternant les consultants. Chaque bonne réponse rapporte 18 points. Une erreur coûte 4. En cas d’échec, tu peux rejouer le bilan une fois gratuitement. Le café recharge la parole et réduit la tension. Gagner rapporte jusqu’à 19 places en début de carrière, puis jusqu’à 19 en France et dans le monde avant bonus presse. Vise au moins 94 % puis 95 % de couverture moyenne des briefs pour le gain maximal. Chaque compte en vague compte autant. Une défaite coûte 3 places. Tu gardes tes contrats et ta trésorerie.']
 ,['Lab produits','En France, déploie une innovation sur un compte. Au Monde, deux branches sur deux comptes. Un point par mois, cumulable sur la saison. Choisis la base puis une seule évolution par branche. Tu peux annuler les recherches de la semaine avant de la lancer. Les pilotes sont réaffectables. Ces effets sont fictifs et ne modifient ni les salaires ni les pitchs.'],
-['Agences rivales','À partir de la France, consulte tes rivales dans Pitchs. Elles réagissent à ta progression et peuvent démarcher ton équipe.'],
+['Agences rivales','À partir de la France, consulte tes rivales dans Pitchs. Ouvre « En aparté » pour répondre à chaque dirigeant. Tes mots peuvent revenir en pitch, au classement ou lors d’un débauchage. Aucun effet sur les scores.'],
 ['Synergies et passifs','Dès la France, le lead détermine le talent actif. Autonomie donne un point en solo. Endurance ou Relais économise de l’énergie pour le lead ou le renfort. Mentorat accélère la progression d’un renfort junior. Un renfort de la spécialité recherchée ajoute un point au brief dans la spécialité principale du lead. Compatible avec le Lab. Aucun bonus sur les pitchs. Teste les deux ordres avant de valider.'],
 ['Combos et ultimes','Dès la France, brise la défense avec un spécialiste de la bonne couleur. Active le combo puis choisis une autre carte dorée pour gagner 1 en impact et calmer les autres de 8. Ou conserve la charge et brise une deuxième défense avec un autre spécialiste. L’ultime du troisième donne +4 en Média, +2 et deux secondes en Créa ou +2 et 1 ⚡ rendue en Data. Une technique par tentative. Coût habituel. Le chrono est suspendu pendant l’animation. Les réponses et le seuil de confiance restent identiques.'],
 ['Relations plateformes','Dès la France, choisis un contact de S2 à S6, puis de S10 à S14. Une réponse par période. Ignorer les messages est sans effet. Une réponse franche rend jusqu’à 6 points d’énergie à la personne la plus fatiguée. Les relations restent acquises entre les saisons, avec un maximum de 4 par contact. Dépense 2 points pour un seul coup de pouce par saison. Les remises expirent en fin de saison. Scènes fictives.'],
