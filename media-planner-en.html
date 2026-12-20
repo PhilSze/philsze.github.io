@@ -11,12 +11,14 @@
   <link rel="icon" href="img/favicon.svg?v=ps-2026" type="image/svg+xml">
   <script src="js/theme.js?v=20261212-theme"></script>
   <link rel="stylesheet" href="css/home.css?v=20261212-theme">
-  <link rel="stylesheet" href="css/planner.css?v=3">
+  <link rel="stylesheet" href="css/planner.css?v=4">
   <script defer src="js/planner-core.js?v=3"></script>
   <script defer src="js/planner-xlsx.js?v=3"></script>
   <script defer src="js/planner-pdf.js?v=2"></script>
   <script defer src="js/planner-insights.js?v=3"></script>
-  <script defer src="js/planner.js?v=3"></script>
+  <script defer src="js/planner-import.js?v=4"></script>
+  <script defer src="js/planner-model.js?v=4"></script>
+  <script defer src="js/planner.js?v=4"></script>
 <!-- PS SEO: BEGIN -->
 <link rel="canonical" href="https://philippeszelag.fr/media-planner-en.html">
 <link rel="alternate" hreflang="fr" href="https://philippeszelag.fr/media-planner.html">
@@ -119,6 +121,7 @@
     <noscript>Enable JavaScript to edit the plan and generate files.</noscript>
     <p id="issue" role="alert" hidden></p>
     <div id="brief"></div>
+    <div id="private" hidden></div>
     <div class="workspace">
       <div class="editor">
         <nav class="tabs" aria-label="Plan sections">
@@ -127,6 +130,8 @@
           <button data-do="tab" data-i="2">Fees</button>
           <button data-do="tab" data-i="3">Scenarios</button>
           <button data-do="tab" data-i="4">Analysis</button>
+          <button data-do="tab" data-i="5">Benchmarks</button>
+          <button data-do="tab" data-i="6">Optimization</button>
         </nav>
         <button id="quick" type="button" data-do="summary"></button>
         <div id="panel"></div>

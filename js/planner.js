@@ -32,7 +32,7 @@
       }
     }catch(e){if(!(e instanceof SyntaxError))warn();}
   }
-  function save(){if(local)try{sessionStorage.setItem(key,JSON.stringify({...p,version:2}));}catch{warn();}}
+  function save(){if(beforeImport)return;if(local)try{sessionStorage.setItem(key,JSON.stringify({...p,version:2}));}catch{warn();}}
   function message(s){
     const n=$('#notice');n.textContent=s;
     clearTimeout(timeout);timeout=setTimeout(()=>n.textContent='',3600);
@@ -185,10 +185,12 @@
   }
   function paint(focus){
     compute();brief();
-    $('.workspace').classList.toggle('reporting',tab===4);
-    $('#detail').hidden=tab===4;
+    $('#private').hidden=!beforeImport;
+    $('#private').innerHTML=beforeImport?t('Mode privé · Le rechargement efface les imports et les modifications depuis le premier import. Seuls les exports manuels créent des fichiers.','Private mode · Reload clears imports and edits since first import. Only manual exports create files.')+button('erase',t('Effacer et revenir au plan','Erase and return to plan'),'outline'):'';
+    $('.workspace').classList.toggle('reporting',tab>=4);
+    $('#detail').hidden=tab>=4;
     all('.tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===tab)));
-    $('#panel').innerHTML=[editor,calendar,fees,choices,report][tab]();
+    $('#panel').innerHTML=[editor,calendar,fees,choices,report,benchmarks,simulate][tab]();
     if(tab===1){
       lengths();
       $('[data-do=prev]').disabled=!weekIndex;
@@ -291,7 +293,7 @@
       [L.fees,t('Chaque tarif activé est multiplié par les impressions de la ligne puis divisé par 1 000 et arrondi au centime. Le total HT ajoute ces frais et le forfait fixe au net média.','Multiply each enabled rate by line impressions, divide by 1,000 and round to cents. Total before tax includes media, these charges and the fixed fee.')],
       [L.reach,t('Par ligne, le reach vaut le minimum entre impressions / fréquence, potentiel de la ligne et taille de la cible. Le modèle indépendant multiplie les parts non touchées pour estimer la part non exposée. Le réglage de recouvrement rapproche le résultat du reach de la plus grande ligne. À 50 %, ces deux résultats ont le même poids.','Line reach is the minimum of impressions / frequency, line potential and audience size. The independent model multiplies unreached shares to estimate the unexposed audience. The overlap setting moves that estimate toward the largest line’s reach. At 50%, the two estimates have equal weight.')],
       [t('Limites','Limitations'),t('Les lignes, même sur une même régie, partagent cette hypothèse. Si leurs audiences sont très proches, augmentez le recouvrement dans Scénarios. Seule une mesure dédupliquée peut confirmer la couverture réelle. Les scénarios gardent les CPM et taux saisis et répartissent le net uniformément sur les jours de chaque ligne.','All lines use the same assumption, including lines on the same platform. For similar audiences, increase overlap under Scenarios. Only deduplicated measurement can establish actual reach. Scenarios hold CPM and rates constant and pace each line evenly over its dates.')],
-      [t('Confidentialité et exports','Privacy and exports'),t('Le plan reste dans le stockage de session de cet onglet. Pour le conserver, téléchargez le classeur Excel. Les cellules bleues y sont modifiables. Le PDF reprend le scénario retenu et la comparaison des trois budgets.','This tab stores the plan for the session. Download the Excel workbook to keep it. Blue cells are editable. The PDF includes the selected plan and compares all three budgets.')]
+      [t('Confidentialité et exports','Privacy and exports'),t('Avant import Excel, le plan reste dans la session de cet onglet. Après import, les données et modifications restent uniquement en mémoire jusqu’au rechargement, au départ de la page ou à l’effacement. Pour le conserver, téléchargez le classeur Excel. Les cellules bleues y sont modifiables. Le PDF reprend le scénario retenu et la comparaison des trois budgets.','Before importing Excel this tab stores the plan for the session. After import all edits and imported data stay in memory until you reload, leave or clear. Download the Excel workbook to keep it. Blue cells are editable. The PDF includes the selected plan and compares all three budgets.')]
     ];
     open(t('Méthode de calcul','How it works'),items.map(([a,b])=>'<h3>'+a+'</h3><p>'+b+'</p>').join(''));
   }
@@ -417,7 +419,7 @@
   }
   $('#panel').addEventListener('change',e=>{
     const k=e.target.dataset.pick,v=e.target.value;
-    if(!k)return;
+    if(!k||k.startsWith('lab-'))return;
     if(k==='from')from=v;else if(k==='until')until=v;else if(k==='mode')mode=v;
     else if(k==='view'){view=v;sort='';}
     else if(k==='group')group=v;
@@ -496,11 +498,268 @@
     f.line.onchange=()=>{f.weeks.value=(p.rows[+f.line.value].weeks||[]).map(w=>w.join('\t')).join('\n');};
     f.line.onchange();
   }
+  // An import forks the current plan in RAM. The original session is untouched.
+  let books=[],beforeImport=null,generation=0,loading=false,errors=[],selection={},by='platform',target='',indicator='cpm';
+  let goal='views',scope='all',bound=20,pressure=50,curve=0,source='forecast',proposal=null,undo=null;
+  const M=window.MediaResponse;
+  const options=(k,l,values,v)=>picker('lab-'+k,l,values,String(v));
+  const controls={file:t('Fichier','File'),platform:L.platform,campaign:t('Activation / campagne','Activation / campaign'),objective:L.objective,format:'Format',segment:'Audience',period:t('Période / volet','Period / segment'),creative:t('Création','Creative'),event:t('Conversion suivie','Conversion event')};
+  const ratios={...A.specs,threeRate:['VTR 3 s','three','imp',100],thruRate:['ThruPlay / imp.','thru','imp',100],resultRate:[t('Résultats 15 s / imp.','15s results / imp.'),'results15','imp',100],rawCpl:['CPL plateforme','spend','rawLeads']};
+  delete ratios.coverage;
+  const totalOf=(rows,k)=>rows.reduce((s,r)=>s+(r[k]??0),0);
+  function reference(rows,k){
+    const [,a,b,m=1]=ratios[k];
+    const valid=rows.filter(r=>r[a]!=null&&r[b]!=null);
+    const denominator=totalOf(valid,b);
+    const mixed=(a==='conversions'||b==='conversions')&&new Set(valid.map(r=>r.event)).size>1;
+    const value=!denominator||mixed?null:totalOf(valid,a)*m/denominator;
+    const values=valid.filter(r=>r[b]>0).map(r=>r[a]*m/r[b]).sort((a,b)=>a-b);
+    const q=p=>{const x=p*(values.length-1),i=Math.floor(x);return values.length?values[i]+(x-i)*(values[Math.ceil(x)]-values[i]):null;};
+    return {value,n:valid.length,p25:q(.25),median:q(.5),p75:q(.75),mixed};
+  }
+  const formatRef=(k,v)=>v==null?'—':ratios[k][3]===100?pct(v,3):ratios[k][1]==='spend'?cash(v,4):num(v,3);
+  const allRows=()=>books.flatMap(b=>b.rows);
+  const chosen=()=>allRows().filter(r=>Object.entries(selection).every(([k,v])=>!v||(r[k]||'—')===v));
+  const samePlatform=(a,b)=>a.toLowerCase()===b.toLowerCase();
+  function candidates(rows){
+    const platforms=[...new Set(rows.map(r=>r.platform))];
+    if(platforms.length!==1||!platforms[0])return {};
+    return Object.fromEntries(p.rows.flatMap((r,i)=>samePlatform(C.platforms[r.platform],platforms[0])?[[i,nameOf(r,i)]]:[]));
+  }
+  function assumptions(rows){
+    const result={};
+    for(const k of ['cpm','ctr','vtr','hook','long','complete','landing','basket','quality','cvr']){
+      const {value,n}=reference(rows,k);
+      if(value==null||n!==rows.length)continue;
+      const v=Math.round(value*1000)/1000;
+      if(k==='cpm'?C.validNum('cpm',v):v>=0&&v<=100)result[k]=v;
+    }
+    return result;
+  }
+  function makeHistorical(){
+    const groups=new Map();
+    for(const r of chosen()){
+      const platform=C.platforms.findIndex(name=>samePlatform(r.platform,name));
+      if(platform<0)return t('Plateforme inconnue. Filtrez les plateformes reconnues.','Unknown platform. Filter to supported platforms.');
+      const key=JSON.stringify([platform,r[by],r.event]);
+      if(!groups.has(key))groups.set(key,{platform,label:r[by]||'—',list:[]});
+      groups.get(key).list.push(r);
+    }
+    const rows=[];
+    for(const {platform,label,list} of groups.values()){
+      const spend=C.money(totalOf(list,'spend')),values=assumptions(list);
+      if(!spend)continue;
+      if(!values.cpm||!C.validNum('net',spend))return t('CPM ou budget hors limites. Changez de regroupement.','CPM or budget outside limits. Change the grouping.');
+      const real={};
+      for(const k of Object.keys(A.counts)){
+        if(k==='reach'&&list.length>1)continue;
+        if(list.every(r=>r[k]!=null))real[k]=totalOf(list,k);
+      }
+      const objective=real.conversions?3:real.views||real.full?1:real.clicks?2:0;
+      const row=C.line(plan.period.start,plan.period.end,p.audience,spend,platform,objective);
+      const frequency=real.reach?Math.round(real.imp/real.reach*100)/100:0;
+      if(C.validNum('frequency',frequency))row.frequency=frequency;
+      rows.push({...row,vtr:0,ctr:0,cvr:0,...values,real,wave:label.slice(0,90),event:list[0].event.slice(0,90)});
+    }
+    if(!rows.length||rows.length>C.maxRows)return t('Choisissez entre 1 et 150 groupes avec dépenses.','Select 1–150 groups with spend.');
+    return {...p,name:t('Simulation privée','Private simulation'),goal:t('Simulation sur les résultats importés','Scenario based on imported results'),rows,active:1,fees:[0,0,0],fixed:0};
+  }
+  function historical(){
+    const next=makeHistorical();
+    if(typeof next==='string'){open(t('Sélection à ajuster','Adjust selection'),'<p>'+next+'</p>');return;}
+    const summary=table([L.platform,controls[by],L.spend],next.rows.map(r=>'<tr><th>'+C.platforms[r.platform]+'</th><td>'+escape(r.wave)+'</td><td>'+cash(r.net)+'</td></tr>').join(''),'','Preview');
+    open(t('Créer une simulation privée','Create a private simulation'),`<p>${next.rows.length} ${t('lignes','lines')} · ${cash(totalOf(next.rows,'net'))}</p>${summary}
+      <p>${t('Remplace le plan de travail temporaire. Une ligne par groupe, plateforme et événement avec dépenses. Les cumuls alimentent le réalisé. Dates et cible du plan courant, frais à zéro. Vérifiez la fréquence (4 par défaut sans reach unique), les objectifs et les taux manquants (0 pour CTR, CVR ou VTR 6 s). Effacer rétablit le plan antérieur au premier import.','Replaces the temporary working plan. One line per group, platform and event with spend. Totals populate actuals. Current dates and audience, zero fees. Review frequency (default 4 without unique reach), objectives and missing rates (0 for CTR, CVR or 6s VTR). Erasing restores the plan before the first import.')}</p>`,()=>{
+        source='actual';scope='all';target='';curve=0;undo=null;tab=6;weekIndex=0;clearReport();
+        goal=['conversions','views','full','lpv','clicks','atc','sales'].find(k=>next.rows.some(r=>r.real[k]>0))||'clicks';
+        return next;
+      },t('Simuler','Simulate'));
+  }
+  function applyReference(){
+    const rows=chosen(),i=+target,values=assumptions(rows);
+    if(!Object.hasOwn(candidates(rows),target)||!values.cpm)return;
+    const checks=Object.entries(values).map(([k,v])=>`<label class="metric-check"><input type="checkbox" name="${k}" ${k==='cvr'?'':'checked'}>${ratios[k][0]} · ${formatRef(k,p.rows[i][k])} → ${formatRef(k,v)}</label>`).join('');
+    open(t('Reprendre les hypothèses','Use assumptions'),`<p>${escape(nameOf(p.rows[i],i))}</p>${checks}<p class="sub">${t('Vérifiez les définitions de clics et de conversions. Seuls les taux disponibles sur toutes les lignes sont proposés. Le budget reste inchangé.','Check click and conversion definitions. Only fully covered rates are offered. Budget stays unchanged.')}</p>`,d=>{
+      const next={...p.rows[i]};
+      for(const [k,v] of Object.entries(values))if(d[k])next[k]=v;
+      undo=null;
+      return {...p,rows:p.rows.map((r,j)=>i===j?next:r)};
+    });
+  }
+  function clearBooks(){
+    generation++;loading=false;source='forecast';goal='views';scope='all';curve=0;books=[];errors=[];selection={};target='';by='platform';indicator='cpm';undo=proposal=null;
+    if(beforeImport){p=beforeImport;beforeImport=null;clearReport();weekIndex=0;}
+    modal.close();modal.replaceChildren();
+    paint();
+  }
+  async function importFiles(input){
+    const files=Array.from(input.files),id=++generation;
+    input.value='';
+    if(!files.length)return;
+    if(!beforeImport){beforeImport=structuredClone(p);undo=null;}
+    loading=true;errors=[];paint();
+    for(const f of files){
+      if(id!==generation)return;
+      if(books.length>=12){errors.push(t('Limite de 12 classeurs.','12 workbook limit.'));break;}
+      try{
+        const book=await window.ReadMediaBook(f);
+        if(id!==generation)return;
+        if(books.some(b=>b.file===f.name||JSON.stringify(b.rows.map(({file,...r})=>r))===JSON.stringify(book.rows))){
+          errors.push(f.name+' · '+t('Doublon ignoré','Duplicate ignored'));continue;
+        }
+        book.file=f.name;
+        book.rows.forEach(r=>r.file=f.name);
+        books.push(book);
+      }catch(e){
+        if(id!==generation)return;
+        errors.push(f.name+' · '+(e.message==='size'?t('Classeur trop volumineux','Workbook too large'):e.message==='headers'?t('Tableau réel non reconnu. Vérifiez les colonnes de dépenses et impressions.','No actuals table recognized. Check spend and impressions.'):t('Fichier illisible, protégé ou navigateur incompatible.','Unreadable or protected file, or unsupported browser.')));
+      }
+    }
+    if(id===generation){
+      loading=false;selection={};target='';
+      const data=allRows();
+      by=['platform','format','campaign','segment','creative'].find(k=>new Set(data.map(r=>r[k]).filter(Boolean)).size>1)||'platform';
+      paint();
+    }
+  }
+  function benchmarks(){
+    const rows=chosen(),all=allRows();
+    let html=`<div class="insight lab">${head(t('Benchmarks privés','Private benchmarks'),books.length?button('resetBench',t('Tous les résultats','All results'),'link'):'')}
+      <p class="sub">${t('Sélectionnez un ou plusieurs bilans Excel. Lecture dans cet onglet, sans envoi ni sauvegarde automatique. Les macros ne sont pas exécutées.','Select one or more Excel reports. Read in this tab without uploads or autosave. Macros never run.')}</p>
+      <label class="pickfile">${loading?t('Lecture en cours…','Reading…'):t('Importer des bilans','Import reports')} · XLSX / XLSM
+      <input id="reports" type="file" autocomplete="off" multiple accept=".xlsx,.xlsm" ${loading?'disabled':''}></label>
+      <p class="sub">${t('32 Mo par fichier. Un tableau de détail par classeur. Valeurs Excel enregistrées, montants en euros. Évitez les périodes en double.','32 MB per file. One detail table per workbook. Saved cell values, amounts in EUR. Avoid overlapping reports.')}</p>
+      ${errors.map(s=>'<p role="alert">'+escape(s)+'</p>').join('')}`;
+    if(!books.length)return html+`<p>${t('Feuilles prioritaires','Preferred sheets')} · Datas, Données, DATA SOCIAL, Semaines, Réalisé.</p></div>`;
+    html+=books.map((b,i)=>`<details class="book"><summary>${escape(b.file)} · ${b.rows.length} ${t('lignes','rows')} · ${cash(totalOf(b.rows,'spend'))}</summary>
+      <p>${escape(b.sheet)} · ${b.start}–${b.end} · ${num(totalOf(b.rows,'imp'))} impressions · ${b.skipped} ${t('écartées','skipped')}</p>
+      <p class="sub">${Object.entries(b.headers).map(([k,v])=>escape((controls[k]||A.labels[k]||k)+' ← '+v)).join(' · ')}</p>
+      ${button('removeBook',t('Retirer du calcul','Exclude workbook'),'outline',i)}</details>`).join('');
+    const filters=Object.entries(controls).map(([k,l])=>{
+      const values=[...new Set(all.map(r=>r[k]||'—'))].sort();
+      return values.length>1?options('f-'+k,l,{'':t('Tous','All'),...Object.fromEntries(values.map(v=>[v,v]))},selection[k]||''):'';
+    }).join('');
+    const available=Object.fromEntries(Object.entries(ratios).filter(([k,[,a,b]])=>all.some(r=>r[a]!=null&&r[b]!=null)).map(([k,[name]])=>[k,name]));
+    if(!available[indicator])indicator='cpm';
+    const stats=reference(rows,indicator);
+    html+=`<details open><summary>${t('Filtres','Filters')}</summary><div class="picks">${filters}</div></details>
+      <div class="picks">${options('indicator','KPI',available,indicator)}${options('by',t('Regrouper par','Group by'),controls,by)}</div>
+      <div class="recap">${box(t('Sélection','Selected'),rows.length+' / '+all.length)}${box(L.spend,cash(totalOf(rows,'spend')))}${box('Impressions',num(totalOf(rows,'imp')))}${box(ratios[indicator][0],formatRef(indicator,stats.value))}</div>`;
+    if(!rows.length)return html+'<p>'+t('Aucun résultat. Retirez un filtre.','No results. Remove a filter.')+'</p></div>';
+    const groups=new Map();
+    for(const r of rows){const key=r[by]||'—';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);}
+    const lines=[...groups].map(([key,list])=>{
+      const s=reference(list,indicator),f=v=>formatRef(indicator,v);
+      return '<tr><th>'+escape(key)+'</th><td>'+s.n+' / '+list.length+'</td><td>'+cash(totalOf(list,'spend'))+'</td><td>'+f(s.value)+'</td>'+[s.p25,s.median,s.p75].map(v=>'<td>'+f(s.mixed?null:v)+'</td>').join('')+'</tr>';
+    }).join('');
+    const targets=candidates(rows),values=assumptions(rows);
+    if(!Object.hasOwn(targets,target))target='';
+    if(books.length>1&&!selection.file)html+='<p class="sub">'+t('Plusieurs bilans sélectionnés. Vérifiez le périmètre et les éventuels doublons avant de simuler.','Multiple reports selected. Check scope and potential overlaps before simulating.')+'</p>';
+    html+=button('historical',t('Simuler avec cette sélection','Simulate selection'),'solid');
+    return html+table([controls[by],t('Exploitables','Usable'),L.spend,ratios[indicator][0],'P25',t('Médiane','Median'),'P75'],lines,'','Benchmarks')+
+      `<p class="sub">${t('KPI sur les sommes des lignes renseignées. Quartiles par ligne avec dénominateur positif. Les lignes peuvent représenter des jours ou des créations. Fréquence = impressions / somme des reach par ligne, sans déduplication. Les événements différents ne sont pas cumulés.','KPI uses totals for reported rows. Quartiles use rows with positive denominators. Rows can represent days or creatives. Frequency uses summed line reach without deduplication. Different events are kept separate.')}</p>
+      <details><summary>${t('Tous les indicateurs','All metrics')}</summary>${table(['KPI',t('Valeur','Value'),t('Lignes','Rows')],Object.entries(available).map(([k,l])=>{const x=reference(rows,k);return '<tr><th>'+l+'</th><td>'+formatRef(k,x.value)+'</td><td>'+x.n+' / '+rows.length+'</td></tr>';}).join(''),'','KPI')}</details>
+      ${head(t('Calibrer une ligne','Calibrate a line'))}
+      ${Object.keys(targets).length&&values.cpm?'<div class="picks">'+options('target',t('Ligne du plan','Plan line'),{'':t('Choisir une ligne','Choose a line'),...targets},target)+'</div>'+(target!==''?button('applyReference',t('Comparer les hypothèses','Compare assumptions'),'outline'):''):t('Filtrez une seule plateforme présente au plan avec un CPM exploitable.','Filter to one platform present in the plan with a usable CPM.')}
+      </div>`;
+  }
+  function chart(l,next){
+    const y=v=>183-158*M.response(l,l.base*v)/M.response(l,l.base*2);
+    const x=v=>52+260*v;
+    const points=Array.from({length:101},(_,i)=>x(i/50)+','+y(i/50)).join(' ');
+    const tick=v=>`<text x="${x(v)}" y="207" text-anchor="middle">${v*100}%</text>`;
+    return `<svg class="curve" role="img" aria-label="${t('Volume simulé selon le budget','Simulated volume by spend')}" viewBox="0 0 620 222">
+    <rect x="${x(l.min/l.base)}" y="14" width="${260*(l.max-l.min)/l.base}" height="169" fill="currentColor" opacity=".08"/>
+    <path d="M52 14V183H572 M52 ${y(1)}H572" stroke="currentColor" opacity=".35"/>
+    <polyline points="${points}" stroke="currentColor" stroke-width="3" fill="none"/>
+    <path d="M312 183V${y(1)}" stroke="currentColor" stroke-dasharray="4 4"/>
+    <circle cx="312" cy="${y(1)}" r="6" fill="currentColor"/>
+    <circle cx="${x(next/l.base)}" cy="${y(next/l.base)}" r="9" stroke="#dc7b29" stroke-width="4" fill="none"/>
+    <g fill="currentColor" stroke="none" font-size="14">${[0,.5,1,1.5,2].map(tick).join('')}<text x="45" y="${y(1)+4}" text-anchor="end">100%</text></g></svg>`;
+  }
+  function simulate(){
+    proposal=null;
+    const goals={views:A.labels.views,full:t('Vues complètes','Completions'),clicks:L.clicks,lpv:'LPV',atc:'ATC',conversions:'Conversions',sales:A.labels.sales};
+    const lines=[];
+    let missing=0;
+    plan.rows.forEach((r,i)=>{
+      if(!r.net||scope!=='all'&&String(r.objective)!==scope)return;
+      const real=source==='actual';
+      const volume=real?(r.real?.spend>0&&r.real[goal]!=null?r.real[goal]*r.spend/r.real.spend:null):A.forecast(r)[goal];
+      if(!(volume>0)){missing++;return;}
+      const base=Math.round(r.net*100),change=Math.floor(base*bound/100);
+      lines.push({i,base,volume,min:base-change,max:Math.min(1e10,base+change),h:pressure/100});
+    });
+    let html=`<div class="insight lab">${head(t('Réallocation du budget','Budget reallocation'),undo&&undo.after===JSON.stringify(p)?button('undoBudget',t('Annuler le transfert','Undo transfer'),'outline'):'')}
+    <p class="sub">${t('Simulez une redistribution du net de référence à budget constant. Les lignes en pause, sans résultat positif ou hors périmètre restent inchangées.','Redistribute a fixed base budget. Paused, out-of-scope and nonpositive lines remain unchanged.')}</p>
+    <div class="picks">${options('goal','KPI',goals,goal)}
+    ${options('scope',L.objective,{all:t('Tous','All'),...objectives},scope)}
+    ${options('source','Base',{forecast:t('Hypothèses du plan','Plan assumptions'),actual:t('Efficacité réalisée','Actual efficiency')},source)}
+    ${options('bound',t('Variation max. par ligne','Max change per line'),{5:'±5%',10:'±10%',20:'±20%',30:'±30%',50:'±50%'},bound)}
+    ${options('pressure',t('Saturation supposée','Assumed saturation'),{15:t('Faible','Low')+' · 0.15',50:t('Moyenne','Medium')+' · 0.50',100:t('Forte','High')+' · 1',200:t('Très forte','Very high')+' · 2'},pressure)}</div>
+    <p class="sub">${scenarios[p.active]} · ${lines.length} ${t('lignes éligibles','eligible lines')} · ${missing} ${t('sans volume exploitable. Comparez des périodes et définitions identiques.','without usable volume. Compare matching periods and definitions.')}</p>`;
+    if(lines.length===1)html+='<p>'+t('Une ligne suffit pour explorer la courbe. Pour une réallocation, sélectionnez plusieurs groupes avec un volume positif.','One line supports a curve. Use multiple groups with positive volume for reallocation.')+'</p>';
+    if(!lines.length)return html+t('Renseignez les taux ou le réalisé des lignes concernées.','Enter rates or actuals for the relevant lines.')+'</div>';
+    if(goal==='conversions'&&new Set(lines.map(l=>p.rows[l.i].event||'')).size>1)return html+t('Isolez un seul événement de conversion.','Select a single conversion event.')+'</div>';
+    const amounts=M.allocate(lines),next=structuredClone(p);
+    let initial=0,after=0,transfer=0;
+    lines.forEach((l,j)=>{
+      next.rows[l.i].net=amounts[j]/100;
+      initial+=l.volume;after+=M.response(l,amounts[j]);transfer+=Math.max(0,amounts[j]-l.base);
+    });
+    const future=C.calculate(next),display=v=>goal==='sales'?cash(v):num(v,1);
+    const gain=after-initial,delta=future.total.gross-plan.total.gross;
+    if(transfer>0&&gain>1e-6)proposal=next;
+    html+=`<div class="recap">${box(t('Net à déplacer · base','Base transfer'),cash(transfer/100))}${box(goals[goal],display(initial)+' → '+display(after))}${box(t('Gain simulé','Modeled gain'),pct(gain/initial*100,2))}${box(t('Écart HT','Gross change'),cash(delta))}</div>`;
+    if(!lines.some(l=>l.i===curve))curve=lines[0].i;
+    const j=lines.findIndex(l=>l.i===curve),l=lines[j],b=amounts[j];
+    const marginal=(l,b)=>display(M.slope(l,b)*10000/plan.scale);
+    const names=Object.fromEntries(lines.map(l=>[l.i,nameOf(p.rows[l.i],l.i)]));
+    html+=head(t('Saturation et rendement marginal','Saturation and marginal yield'))+
+      `<div class="picks">${options('curve',t('Ligne à explorer','Explore line'),names,curve)}</div>
+       <div class="curveGrid"><div>${chart(l,b)}<p class="sub">${t('Budget en % du niveau actuel · point plein actuel · cercle orange proposé · zone autorisée en fond','Spend as % of current · filled point current · orange ring proposed · shaded range allowed')}</p></div>
+       <div><p>${goals[goal]} · ${display(l.volume)} → ${display(M.response(l,b))}</p><p>${t('Rendement marginal pour 100 €','Marginal yield per €100')} · ${marginal(l,l.base)} → ${marginal(l,b)}</p>
+       ${table([t('Budget','Spend'),goals[goal]], [.5,.75,1,1.25,1.5,2].map(v=>'<tr><th>'+cash(l.base*v*plan.scale/100)+'</th><td>'+display(M.response(l,l.base*v))+'</td></tr>').join(''),'','Simulation')}</div></div>`;
+    html+=table([t('Ligne','Line'),t('Net de base','Base net'),t('Proposé','Proposed'),'Δ €','Δ '+goals[goal],t('Marginal / 100 € avant','Current / €100')],lines.map((l,i)=>{
+      const d=(amounts[i]-l.base)/100;
+      return '<tr><th>'+escape(names[l.i])+'</th><td>'+cash(l.base/100)+'</td><td>'+cash(amounts[i]/100)+'</td><td>'+(d>0?'+':'')+cash(d)+'</td><td>'+display(M.response(l,amounts[i])-l.volume)+'</td><td>'+marginal(l,l.base)+'</td></tr>';
+    }).join(''),'','Allocation');
+    return html+`<p class="sub">${t('Simulation, pas une prévision causale. Le choix de saturation est une hypothèse. Volume relatif = x × (1 + h) / (1 + h × x), x étant le ratio de budget et h la saturation. Le réalisé est extrapolé au budget actif. Le calcul favorise le meilleur rendement marginal dans les bornes choisies. Seuls les budgets changent, les projections standard du plan restent linéaires.','Scenario only. Saturation is assumed, not estimated. Relative volume = x × (1 + h) / (1 + h × x), with spend ratio x and saturation h. Actual efficiency is scaled to active spend. The calculation favors marginal yield within bounds. Only budgets change. Standard plan projections remain linear.')}</p>
+    ${proposal?button('adopt',t('Appliquer les budgets','Apply budgets'),'solid'):t('Aucun transfert avantageux dans ce périmètre.','No beneficial transfer in this selection.')}</div>`;
+  }
+  function adopt(){
+    if(!proposal)return;
+    const next=proposal;
+    open(t('Appliquer la réallocation ?','Apply allocation?'),'<p>'+t('Les budgets de référence changent pour les trois scénarios. Vérifiez le total HT du scénario actif.','Base amounts change for all scenarios. Check the active scenario total.')+'</p><strong>'+cash(plan.total.gross)+' → '+cash(C.calculate(next).total.gross)+'</strong>',()=>{
+      undo={before:structuredClone(p),after:JSON.stringify(next)};return next;
+    },t('Appliquer','Apply'));
+  }
+  $('#panel').addEventListener('change',e=>{
+    if(e.target.id==='reports'){importFiles(e.target);return;}
+    const pick=e.target.dataset.pick;
+    if(!pick?.startsWith('lab-'))return;
+    const k=pick.slice(4),v=e.target.value;
+    if(k.startsWith('f-')){selection[k.slice(2)]=v;target='';}
+    else if(k==='by')by=v;
+    else if(k==='indicator')indicator=v;
+    else if(k==='target')target=v;
+    else if(k==='source')source=v;
+    else if(k==='goal')goal=v;
+    else if(k==='scope')scope=v;
+    else if(k==='bound')bound=+v;
+    else if(k==='pressure')pressure=+v;
+    else if(k==='curve')curve=+v;
+    paint('[data-pick="'+pick+'"]');
+  });
   function go(i){
     tab=i;paint('.tabs [data-i="'+tab+'"]');
     if($('.tabs').getBoundingClientRect().top<0||$('.tabs').getBoundingClientRect().top>innerHeight/2)$('.tabs').scrollIntoView();
   }
   const actions={
+    historical,applyReference,adopt,undoBudget:()=>{if(undo&&undo.after===JSON.stringify(p)){p=undo.before;undo=null;save();paint();}},
+    erase:()=>{tab=0;clearBooks();},
+    resetBench:()=>{selection={};target='';paint();},
+    removeBook:i=>{books.splice(i,1);selection={};target='';paint();},
     backup,restore,bulk,actuals,reverse,weekly,clear:()=>{clearReport();paint();},
     sort:i=>{const k=A.sets[view][i];ascending=sort===k?!ascending:false;sort=k;paint();},
     tab:go,fees:()=>go(2),scenarios:()=>go(3),help,close:()=>modal.close(),
@@ -552,7 +811,10 @@
   });
   $('#panel').addEventListener('change',e=>{if(e.target.dataset.number)e.target.reportValidity();});
   $('#panel').addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target.dataset.number)paint();});
-  window.addEventListener('pageshow',e=>{if(e.persisted&&local){load();paint();}});
+  window.addEventListener('pageshow',e=>{if(e.persisted&&local&&!beforeImport){load();paint();}});
+  window.addEventListener('pagehide',()=>{if(beforeImport){tab=0;clearBooks();}});
+  if(location.hash==='#benchmarks')tab=5;
+  if(location.hash==='#optimization')tab=6;
   load();paint();
 })();
 
