@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V6.6 — Jeu de gestion d’agence média</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V6.7 — Jeu de gestion d’agence média</title>
 <meta property="og:title" content="Pitch Shift — Jeu de gestion d’agence média">
 <meta property="og:description" content="Visez le Top 10 des agences indépendantes de Paris, puis le podium français et la première place mondiale.">
 <meta property="og:type" content="website">
@@ -595,6 +595,32 @@ button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px soli
  #musicStrip:not([hidden]){max-width:46%}
  #trackTitle{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 }
+dialog.opening67{width:min(94vw,640px);padding:0;overflow-x:hidden;background:#1f1933;border:1px solid #685782;box-shadow:0 20px 70px #08071888}
+dialog.opening67::backdrop{background:radial-gradient(ellipse at 50% 30%,#3d2850,#100d21 76%)}
+.art67{position:relative;overflow:hidden}
+.art67 canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.logo67{position:absolute;inset:0;text-align:center;padding-top:8%;background:linear-gradient(#1e123938,transparent 65%)}
+.logo67 small{font:bold clamp(10px,2vw,14px) monospace;color:#fff4db;letter-spacing:4px;text-shadow:1px 2px #221937}
+.logo67 h1{font:italic 1000 clamp(32px,10.6vw,74px)/1 Arial,sans-serif;letter-spacing:-.075em;color:#fff5da;margin:2% 0 0;text-shadow:0 4px #ad4567,3px 7px #24182f;transform:skewX(-5deg)}
+.logo67 em{color:var(--lime)}
+.deck67{padding:18px 10% 26px}
+.deck67 .row{margin-bottom:14px}
+.deck67 button{min-height:44px;margin:6px 0}
+.save67{text-align:center;color:#cbbfe0;font-size:13px;margin:4px 0 10px;overflow-wrap:anywhere}
+.bar67,.talk67 .row{display:flex;align-items:center;gap:12px}
+.bar67{padding:6px 16px}
+.bar67 button,.talk67 #pause67{background:transparent;color:#e3daf4;border:1px solid #645674;padding:8px 11px;font-size:13px}
+.talk67{position:relative;border-top:3px solid var(--voice);padding:18px 24px 16px;background:linear-gradient(125deg,#332746,#1a1831)}
+.talk67>b{display:inline-block;background:var(--voice);padding:6px 14px;position:absolute;top:-18px;color:#211832;font:bold italic 17px Arial;box-shadow:3px 4px #19142b;transform:skewX(-6deg)}
+.talk67 p{font-size:clamp(16px,2.4vw,19px);line-height:1.45;min-height:4.35em;margin:8px 0 12px;color:#fff5df}
+.talk67 button{min-height:42px}
+.time67{position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--voice);transform-origin:left;transform:scaleX(0)}
+.plaque67{position:absolute;left:50%;top:6%;transform:translateX(-50%);padding:4px 14px;background:#1e1634;color:#ddff86;border:2px solid #af9374;white-space:nowrap;max-width:90%;text-overflow:ellipsis;overflow:hidden}
+.settings67 label{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.settings67 input{accent-color:var(--lime);width:18px;height:18px}
+.settings67 input[type=range]{width:60%}
+@media(max-width:520px){.talk67{padding:18px 13px 12px}.talk67 p{min-height:7.25em}.bar67,.talk67 .row{gap:6px}.bar67{padding:7px 10px}.bar67 small,.talk67 small{font-size:10px}.talk67 button,.talk67 #pause67{padding:8px;font-size:12px}.plaque67{font-size:12px}.deck67{padding:16px 7%}}
+@media(prefers-reduced-motion:no-preference){.talk67 p{animation:say43 .2s ease-out}}
 </style><main><button id="mini51" hidden onclick="top51()"></button><header><h1>PITCH <em>SHIFT</em></h1><small class="desktop">/ Agence média</small><button class="right" id="music" aria-pressed="false" onclick="toggleMusic()" title="Dernier métro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5v12a4 3.3 0 1 0 2 3V9l9-2v7a4 3.3 0 1 0 2 3V2Z"/></svg>Musique</button><button onclick="sound()" id="audio" aria-pressed="false" title="Bruitages">Effets</button><button class="openRules" onclick="help()" aria-label="Codex">Codex</button></header><section id="guide66" aria-label="Premières missions" aria-live="polite"></section>
 <div class="scene"><div style="position:relative"><canvas role="img" id="city" width="544" height="106"></canvas><button id="sign52" onclick="studio52()" title="Identité de l’agence"></button><div class="caption mono" id="locationTag"></div><button hidden id="signal43" onclick="open43()" aria-label="Au bureau · Nouvelle scène"></button><div id="musicStrip" hidden><span role="status" id="trackTitle"></span><input aria-label="Volume de la musique" id="musicVolume" type="range" min="1" max="100" step="1" value="38" oninput="volumeChange()"></div></div><div class="stats" id="stats"></div></div>
 <button id="agenda" onclick="agenda()"></button><div id="progress32"></div><div class="layout"><section><div id="labZone39"></div><nav id="tabs" aria-label="Navigation du jeu"></nav><div id="coach39"></div><div id="board"></div></section><aside id="side"></aside></div>
@@ -727,7 +753,7 @@ document.addEventListener('visibilitychange',()=>{
  else if(!trackNode)playTrack()
 })
 function tone(f){note51(f)}
-function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V6.6'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
+function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V6.7'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
 const euro=n=>n.toLocaleString('fr-FR')+' €',plus=n=>(n>0?'+':'')+euro(n),job=i=>s.accounts.find(a=>a.slots.includes(i)),fatigue=(i,bonus=0)=>Math.floor((100-s.energy[i]-bonus)/35),power=(i,bonus=0)=>i<0?[0,0,0]:permanent(i).map(v=>Math.max(1,v-fatigue(i,bonus))),face=(i,b='')=>worn54(i)?night54(i,b):base54(i,b),base54=(i,b='')=>i>=23&&i<100?portrait37(i,b):tile(i===103?8:i>=100?15+i-100:i>=14?18+i-14:i>=8?i+1:i,b,i),tile=(i,b,id)=>'<div class="face '+(i>=18?"new33 ":i>=9?"extra ":"")+b+'" style="background-position:'+i%3*50+'% '+Math.floor(i%9/3)*50+'%">'+portraitMarks(id)+'</div>';
 function specialties(i){
  if(i>=100)return i<103?[i-100]:[]
@@ -1834,7 +1860,7 @@ modal.oncancel=e=>{
  if(!locked)closeM()
 }
 function pending651(){
- return s.phase!=='desk'||s.founding52||s.issue34||s.approach||s.rankPending||s.investorPending
+ return s.intro67!=null||s.phase!=='desk'||s.founding52||s.issue34||s.approach||s.rankPending||s.investorPending
 }
 // close events are queued. A new dialog may already own the current step.
 function recover651(){
@@ -2113,6 +2139,182 @@ const rounds31=[
  ['Paris vous connaît','France','Ce matin, une holding m’a demandé si je connaissais « la petite agence du 11ᵉ ». J’ai dit que je vous avais déjà vus à la cantine.','À Paris, les grandes agences vous ignoraient. Hier, Traverse m’a demandé votre numéro. Je remets au pot pour que vous alliez chercher des budgets partout en France. Vous entrez 100ᵉ en France. Deux nouveaux clients nationaux et une place sur le podium, ça vous tente ?',20000],
  ['On passe les frontières','Monde','J’ai reçu une offre de rachat pour votre agence. Je leur ai répondu avec le tarif d’un conteneur pour Singapour.','Vous êtes sur le podium français. Maintenant, faites connaître l’agence à l’étranger. Je finance le départ. Vous entrez 100ᵉ au classement mondial. Signez deux comptes internationaux et décrochez la première place.',35000]
 ]
+function marius67(box,finale){
+  const ink='#20192f',skin='#c98257',gold='#ffd576'
+  box(3,17,18,8,'#385373');box(6,15,12,7,'#59739b');box(9,14,6,6,skin)
+  box(9,18,6,7,'#f8ebd3');box(11,19,2,6,'#ed7958')
+  box(5,4,14,9,skin);box(7,12,10,4,skin)
+  box(4,3,16,5,ink);box(6,1,13,4,ink);box(9,0,9,2,ink)
+  box(4,6,3,5,'#b3a5a9');box(8,6,11,2,skin)
+  box(8,9,13,1,ink);box(9,9,5,3,ink);box(16,9,4,3,ink)
+  box(10,9,2,1,gold);box(17,9,2,1,gold);box(13,14,4,1,'#fff1c8')
+  box(20,18,5,3,skin);if(!finale){box(23,14,5,5,gold);box(24,15,3,3,ink);box(25,19,1,5,gold);box(26,22,2,2,gold)}
+  else{
+   box(21,8,12,5,gold);box(22,9,10,3,ink);box(23,7,8,7,gold);box(24,14,6,1,gold);box(26,15,2,3,gold);box(24,18,6,1,gold);box(24,8,2,4,'#fff6b8')
+  }
+}
+// Prologue. Only the story cursor is saved. The first-month coach has its own settings.
+const script67=[
+ [1,'Si on me demande encore une « V12 finale définitive », je rends mon badge.'],
+ [0,'Et si on le rendait tous les trois ? Sami à la créa, Inès aux chiffres, moi aux médias. Notre agence.'],
+ [2,'J’ai fait le calcul sur la nappe. On peut payer le loyer… ou acheter trois chaises.'],
+ [3,'Gardez la nappe. C’est le premier business plan que je lis jusqu’au bout.'],
+ [0,'Marius ? Depuis quand tu finances les idées de tes vieux copains de lycée ?'],
+ [3,'Depuis que j’ai des bureaux vides dans le 11ᵉ. Je mets le capital. Vous avez 16 semaines pour entrer dans le Top 10 de Paris avec trois clients et du cash.'],
+ [3,'Marché conclu ? Alors dites-moi… quel nom je fais graver sur la porte ?'],
+ [1,'Trois bureaux, trois chaises… et notre nom sur la porte. Inès, tu peux refaire tes calculs.'],
+ [3,'J’ai parlé de vous au patron de Moka Club. Il lance son café sur TikTok. Vous avez votre premier client.'],
+ [0,'Je m’occupe des médias. Pour la création, il me faut du renfort. On regarde le brief ensemble ?']
+]
+const cast67=['Lou','Sami','Inès','Marius Valmont'],colors67=['#ffaf91','#80e6da','#c2adff','#ffdb83']
+let paused67=false
+function title67(){
+ const existing=!s.founding52||s.intro67!=null
+ show('<div class="art67"><canvas width="320" height="139" id="paris67" aria-label="Paris au crépuscule"></canvas><div class="logo67"><small>PARIS　/　11ᵉ</small><h1>PITCH <em>SHIFT</em></h1></div></div><div class="deck67"><div class="row"><small>Gestion d’agence média</small><small class="right">V6.7</small></div>'+
+ (existing?btn('Continuer →','resume()','wide cta')+'<div class="save67"></div>':'')+
+ btn('Nouvelle partie',existing?'again67()':'start67()','wide'+(existing?'':' cta'))+btn('Paramètres','options67()','wide')+'</div>',true)
+ modal.className='opening67 title67'
+ if(existing)modal.querySelector('.save67').textContent=s.founding52?'Prologue en cours':clean52(s.agency52?.name)+' · '+areaName()+' · Saison '+s.season+' · Semaine '+Math.min(16,s.week+1)
+ city67(-1)
+}
+function again67(){
+ show('<small>Nouvelle partie</small><h2>Remplacer la partie en cours ?</h2><p>Tu garderas tes distinctions. Ta progression actuelle sera effacée.</p>'+btn('Garder ma partie','title67()','wide cta')+btn('Recommencer','resetGame()','wide warn'),true)
+}
+function options67(){
+ show('<small>Pitch Shift · Paramètres</small><h2>Son et dialogues</h2><div class="settings67"><label><input id="music66" type="checkbox" onchange="toggleMusic()" '+(musicOn?'checked':'')+'> Musique · Dernier métro</label><label>Volume <input type="range" min="1" max="100" value="'+volume.value+'" oninput="volume.value=this.value;volumeChange()"></label><label><input type="checkbox" onchange="sound()" '+(beepOn?'checked':'')+'> Effets sonores</label><label><input type="checkbox" onchange="auto67(this.checked)" '+(!paused67?'checked':'')+'> Enchaîner les dialogues automatiquement</label></div>'+btn('Retour au titre','title67()','wide cta'),true)
+}
+function auto67(on){
+ paused67=!on
+ try{localStorage.setItem('pitchShift_dialogues',on?'auto':'manual')}catch{}
+}
+function start67(){s.intro67=0;resume()}
+function enter67(){
+ delete s.intro67
+ s.investorPending=false
+ tab=0;closeM();focusGuide66()
+}
+function skip67(){
+ if(!s.founding52)return enter67()
+ s.intro67=-1;save();studio52()
+}
+function story67(){
+ const n=s.intro67
+ if(n===10||n===-1)return studio52()
+ const [actor,line]=script67[n],office=n>=7
+ const last=n===9,cta=n===6?'Créer l’agence →':last?'Découvrir le brief →':'Suite ▸'
+ show('<div class="bar67"><small>'+(office?'11ᵉ · Lundi, 9 h':'Paris · Vendredi, 21 h')+'</small>'+btn('Passer l’intro','skip67()','right')+'</div><div class="art67"><canvas id="paris67" width="320" height="139" aria-label="'+(office?'Installation dans les nouveaux bureaux':'Les fondateurs à la terrasse d’un café')+'"></canvas>'+(office?'<b class="plaque67" dir="auto"></b>':'')+'</div><div class="talk67" style="--voice:'+colors67[actor]+'"><b>'+cast67[actor]+(n===8?' · Message':'')+'</b><p aria-live="polite">'+line+'</p><div class="row"><button id="pause67"></button><small>'+(n+1)+' / 10</small><button class="cta right" id="next67">'+cta+'</button></div><div class="time67"></div></div>',true)
+ modal.className='opening67'
+ if(office)modal.querySelector('.plaque67').textContent=clean52(s.agency52?.name)
+ const next=$('next67'),pause=$('pause67'),meter=modal.querySelector('.time67')
+ function advance(){
+  if(!next.isConnected||!modal.open||s.intro67!==n)return
+  if(last)return enter67()
+  s.intro67=n===6?10:n+1;save();story67()
+ }
+ next.onclick=advance
+ function label(){pause.textContent=paused67?'▷ Auto':'Ⅱ Pause';pause.setAttribute('aria-label',paused67?'Lecture automatique':'Suspendre le défilement')}
+ pause.onclick=()=>{auto67(paused67);label()}
+ label();next.focus({preventScroll:true})
+ const duration=[4500,6100,4900,4400,4900,8200,4600,5500,5600,5400][n]
+ let elapsed=0,prev=performance.now()
+ function clock67(now){
+  if(!next.isConnected||!modal.open)return
+  if(!paused67&&!document.hidden)elapsed+=Math.min(150,now-prev)
+  prev=now
+  meter.style.transform='scaleX('+Math.min(1,elapsed/duration)+')'
+  if(elapsed>=duration)return advance()
+  requestAnimationFrame(clock67)
+ }
+ requestAnimationFrame(clock67);city67(n)
+}
+function city67(n){
+ const cv=$('paris67'),c=cv.getContext('2d'),start=performance.now(),day=n>=7,title=n<0,who=script67[n]?.[0]
+ const ink='#1c1732',gold='#ffd58a',r=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(Math.round(x),Math.round(y),w,h)}
+ function line(x,y,a,b,k){
+  const count=Math.max(Math.abs(x-a),Math.abs(y-b),1)
+  for(let i=0;i<=count;i++)r(x+(a-x)*i/count,y+(b-y)*i/count,1,1,k)
+ }
+ function frame(now){
+  if(!cv.isConnected||!modal.open)return
+  let t=reduce?90:Math.floor((now-start)/95),u=reduce?1:Math.min(1,t/14)
+  const sky=c.createLinearGradient(0,0,0,100)
+  ;(day?['#498bc0','#91dedf','#ffe4aa']:['#211842','#674589','#e27289','#ffb478']).forEach((col,i)=>sky.addColorStop(i/(day?2:3),col))
+  c.fillStyle=sky;c.fillRect(0,0,320,139)
+  for(let j=0;j<37;j++)r(j*83%320,j*13%62,1,1,(t+j)%31<4?'#fffad1':'#fff0c973')
+  for(let j=-11;j<=11;j++){const w=Math.round(Math.sqrt(121-j*j));r(266-w,31+j,w*2+1,1,'#ffecbe')}
+  for(let i=0;i<8;i++)r((i*71+t*.28)%410-65,25+i*7%40,21+i*4,2,day?'#fff8dd77':'#fca6a74d')
+  for(let z=0;z<2;z++)for(let i=0;i<22;i++){
+   const x=i*16-4*z,y=63+z*17+(i*17+z*11)%22,k=z?'#45315e':'#825483'
+   r(x,y,16,52,k);r(x+3,y-4,10,5,k);r(x+11,y-8,2,8,k)
+   for(let j=0;j<4;j++)for(let l=0;l<3;l++)r(x+2+l*5,y+3+j*6,2,3,(i*7+j+l)%4===0?gold:'#c07c9a')
+  }
+  const tower=title?60:257
+  for(let i=0;i<56;i++){
+   const w=Math.round(1+i*i/195)
+   for(const d of [-1,1])r(tower+d*w-1,36+i,3,1,ink)
+   if(i%5===0)r(tower-w,36+i,w*2,1,'#4e3059')
+  }
+  r(tower,26,1,13,ink);r(tower-6,57,13,3,ink);r(tower-12,76,25,3,ink);r(tower,26,1,2,t%10<4?'#fffbd7':gold)
+  if(title){
+   r(0,104,320,36,ink)
+   for(let i=0;i<26;i++){r(i*13,106,2,16,'#65406a');r(i*13,126,9,1,'#49345f')}
+   const x=(t*4+33)%545-206
+   for(let a=0;a<4;a++){
+    let p=x+a*51;r(p,88,49,15,'#edc3b1');r(p,96,49,5,'#2fb7b7');r(p+2,86,45,2,ink)
+    for(let i=0;i<6;i++)r(p+2+8*i,90,5,5,i===5?'#744369':'#ffe99f')
+    r(p+6,102,6,2,ink);r(p+38,102,6,2,ink)
+   }
+   for(let i=0;i<5;i++){r(i*75+8,78,2,61,ink);r(i*75+6,75,6,5,gold)}
+   line(0,74,320,74,ink)
+  }else{
+   r(0,99,320,40,day?'#6c4a69':ink);r(0,97,320,3,'#211d38')
+   if(day){
+    for(let x=0;x<321;x+=80)r(x,0,5,101,ink)
+    r(0,0,320,8,ink);r(0,38,320,3,ink)
+    for(let j=0;j<3;j++){
+     let x=55+j*98;r(x-18,90,39,26,'#393052');r(x-16,92,35,23,'#825284')
+    }
+   }else{
+    for(let x=0;x<320;x+=16){r(x,0,16,8,x%32?'#b84868':'#edd1ad');r(x+1,8,14,3,x%32?'#853654':'#ce9e94')}
+    for(let i=0;i<320;i++)r(i,13+Math.sin(i/50)*6,1,1,ink)
+    for(let x=10;x<320;x+=22)r(x,14+Math.sin(x/50)*6,3,4,gold)
+   }
+   const positions=day?[55,153,251]:n<3?[77,160,243]:[111,181,250]
+   positions.forEach((p,i)=>{
+    const walk=day&&n===7?Math.max(0,1-Math.max(0,(t-i*3)/12)):0
+    const bob=reduce?0:Math.round(Math.sin(t*.4+i)*(who===i?1.8:.6))
+    const x=Math.round(p-20-walk*90),y=66+bob-(who===i?5:0)-(walk?Math.abs(t%4-2)*2:0)
+    c.save();c.translate(x,Math.round(y));c.scale(2,2);sprite(c,i,0,0,t+i*16)
+    if(i===who&&t%5<3)r(10,12,2,2,'#762d42')
+    c.restore()
+    if(who===i){r(x+16,y-9,9,2,colors67[i]);r(x+18,y-7,5,2,colors67[i]);r(x+20,y-5,1,2,colors67[i])}
+   })
+   if(n>=3&&!day){
+    c.save();c.translate(Math.round(15-80*(n===3?1-u:0)**3),55+(reduce?0:Math.round(Math.sin(t*.5))));c.scale(2,2)
+    marius67(r,false);c.restore()
+   }
+   r(0,103,320,36,'#9b586e');r(0,103,320,3,'#ffb48e');r(0,130,320,9,'#58314e')
+   for(const x of positions){
+    if(day){
+     r(x-17,95,34,21,ink);r(x-15,97,30,17,'#414568');r(x-3,103,6,5,'#9df4cb');r(x-20,116,40,2,'#efbea8')
+    }else{
+     r(x-6,105,12,10,'#f8dec8');r(x+6,107,3,5,'#f8dec8');r(x-5,105,10,2,'#6c424d')
+     for(let j=0;j<3;j++)r(x+Math.sin(t*.6+j)*2,101-(t+j*4)%12,2,2,'#fffada99')
+    }
+   }
+   if(n===8){
+    const y=reduce?108:108+Math.round(Math.sin(t*.9))
+    r(193,y,20,12,ink);r(195,y+2,16,8,gold)
+    line(195,y+2,203,y+7,ink);line(203,y+7,210,y+2,ink)
+    if(t%6<4){r(189,y+3,2,6,gold);r(215,y+3,2,6,gold)}
+   }
+   if(!day){r(96,112,38,13,'#ffe9c2');for(let i=0;i<3;i++)r(100,115+i*3,15+i*4,1,'#96607c')}
+  }
+  if(!reduce)setTimeout(()=>{if(cv.isConnected)requestAnimationFrame(frame)},80)
+ }
+ frame(start)
+}
+
 function investorScene(finale=false,home=false){
  const backdrop=home?document.createElement('canvas'):$('city')
  if(home){backdrop.width=544;backdrop.height=106;paint(backdrop,0,[])}
@@ -2134,18 +2336,7 @@ function investorScene(finale=false,home=false){
    c.save();c.translate(115+j*42,26+Math.round(Math.sin(7*p+j)));c.scale(2,2);sprite(c,j,0,0,17);c.restore()
   }
   c.save();c.translate(Math.round(31-85*(1-p)**3),19);c.scale(2,2)
-  const ink='#20192f',skin='#c98257',gold='#ffd576'
-  box(3,17,18,8,'#385373');box(6,15,12,7,'#59739b');box(9,14,6,6,skin)
-  box(9,18,6,7,'#f8ebd3');box(11,19,2,6,'#ed7958')
-  box(5,4,14,9,skin);box(7,12,10,4,skin)
-  box(4,3,16,5,ink);box(6,1,13,4,ink);box(9,0,9,2,ink)
-  box(4,6,3,5,'#b3a5a9');box(8,6,11,2,skin)
-  box(8,9,13,1,ink);box(9,9,5,3,ink);box(16,9,4,3,ink)
-  box(10,9,2,1,gold);box(17,9,2,1,gold);box(13,14,4,1,'#fff1c8')
-  box(20,18,5,3,skin);if(!finale){box(23,14,5,5,gold);box(24,15,3,3,ink);box(25,19,1,5,gold);box(26,22,2,2,gold)}
-  else{
-   box(21,8,12,5,gold);box(22,9,10,3,ink);box(23,7,8,7,gold);box(24,14,6,1,gold);box(26,15,2,3,gold);box(24,18,6,1,gold);box(24,8,2,4,'#fff6b8')
-  }
+  marius67(box,finale)
   c.restore()
   box(0,69,270,14,'#975571');box(0,69,270,2,'#ffb989')
   for(let x of [133,177,215]){box(x,70,19,6,'#ffefd3');box(x+3,72,10,1,'#9686ae')}
@@ -2155,8 +2346,7 @@ function investorScene(finale=false,home=false){
 }
 function investor(replay=false){
  if(!replay&&!scope()&&s.season===1&&!s.week&&s.accounts.length===1){
-  show('<div class="backer31"><small>Paris · Ton premier mois</small><h2>Fais entrer ton agence dans le Top 10</h2><canvas id="founders31" width="270" height="83" aria-label="Marius et les fondateurs"></canvas><p><b>Marius</b> — « Je vous confie '+euro(s.cash)+'. Dans 16 semaines, je veux vous voir dans le Top 10 de Paris avec au moins 3 clients et de l’argent en caisse. »</p><div class="note"><b class="green">Chaque semaine</b><br>Répartis les consultants selon les besoins des clients, puis lance la semaine pour encaisser tes revenus.<p><b class="green">Pour grimper au classement</b><br>Signe de nouveaux clients grâce aux pitchs et défends tes résultats en réunion toutes les 4 semaines.</p></div><p>Ton premier client, '+brands[0][0]+', a besoin de renfort en création. Lou va te guider.</p>'+btn('Commencer avec Lou →','dismissInvestor()','wide cta')+btn('Jouer sans guide','s.skip39=true;dismissInvestor()','wide')+'</div>',true)
-  investorScene();return
+  s.intro67=8;save();return story67()
  }
  const n=Math.min(2,s.chapter),[heading,area,a,b,money]=rounds31[n]
  show('<div class="backer31">'+signature52()+'<small>'+(replay?'Archives':'Étape 0'+(n+1))+' · '+stages[n]+'</small><h2>'+heading+'</h2><canvas id="founders31" width="270" height="83" aria-label="Marius rejoint Lou, Sami et Inès · '+offices[n]+'"></canvas><small class="green">'+offices[n]+'</small><h3>Marius Valmont</h3><small>Ami du lycée · Actionnaire de l’agence</small><p>« '+a+'</p><p>'+b+' »</p><div class="note"><small>'+(n?'Apport en capital':'Trésorerie de départ')+' · '+area+'</small><b class="green">'+euro(n?money:cash65(origin65()))+'</b>　•　'+['Top 10 à Paris','Top 3 en France','Nº 1 mondial'][n]+' · '+(['3 contrats','2 comptes nationaux','2 comptes mondiaux'][n])+'<small>16 semaines · Trésorerie positive</small></div>'+(!n&&origin65()?'<p>'+text65(origin65())+'</p>':'')+(n&&mode65()!==1?'<p>'+modes65[mode65()][0]+' · '+modes65[mode65()][1]+'</p>':'')+btn(replay?'Retour au bureau':n?'Lancer le chapitre →':'Prendre les clés →','dismissInvestor()','wide cta')+'</div>',true)
@@ -3415,13 +3605,15 @@ function studio52(){
   s.agency52={name:clean52(field.value),mark,mode}
   if(fresh)begin65()
   delete s.founding52
-  chord51('deal');closeM()
-  if(fresh)investor()
+  chord51('deal')
+  if(!fresh)return closeM()
+  if(s.intro67===-1)return enter67()
+  s.intro67=7;draw();story67()
  }
 }
 
-function resume(keep=false){modal.close();draw();if(s.founding52)return studio52();if(s.issue34)return issueDialog();if(s.approach)return offerDialog();if(s.rankPending)return pyramid(true);if(s.investorPending&&s.phase==='desk')return investor();if(keep!==true&&legacyLoss())return oldVerdict();({bid:bidQuestion,brief:briefing,review,reaction,retry:retryOffer,end}[s.phase]||(()=>{}))()}
-function resetGame(){const medals=s.medals65,last=s.quest65?.id??s.previous65,old=s.market37,prev={1:league61(1)?.foe??s.previous61?.[1],2:league61(2)?.foe??s.previous61?.[2]};s=initial();s.medals65=medals;s.previous65=last;s.previous61=prev;setup37(old);tab=0;filter51='all';order51=[];resume()}
+function resume(keep=false){modal.close();draw();if(s.intro67!=null)return story67();if(s.founding52)return start67();if(s.issue34)return issueDialog();if(s.approach)return offerDialog();if(s.rankPending)return pyramid(true);if(s.investorPending&&s.phase==='desk')return investor();if(keep!==true&&legacyLoss())return oldVerdict();({bid:bidQuestion,brief:briefing,review,reaction,retry:retryOffer,end}[s.phase]||(()=>{}))()}
+function resetGame(){const medals=s.medals65,last=s.quest65?.id??s.previous65,old=s.market37,prev={1:league61(1)?.foe??s.previous61?.[1],2:league61(2)?.foe??s.previous61?.[2]};s=initial();s.medals65=medals;s.previous65=last;s.previous61=prev;setup37(old);tab=0;filter51='all';order51=[];start67()}
 function resetAsk(){show('<h2>Effacer la partie ?</h2><p>Tu retrouveras Lou, Sami et Inès au départ. Tes distinctions resteront acquises.</p>'+btn('Annuler','closeM()')+btn('Recommencer','resetGame()','wide warn'))}
 const entries39=[
 ['Développer un compte','Dès la France, ouvre le bouton Contrat sous un client. Deux semaines de campagne à 95 % ou plus au même niveau débloquent un projet. Les réussites de Paris comptent. Le niveau 3 arrive au Monde. Un plus gros budget exige plus de compétences. Tu peux revenir gratuitement à un brief déjà acquis. Le contrat reste sur son marché initial.'],['Marché et affinités','Une nouvelle partie réunit 5 clients parisiens, 3 nationaux et 3 internationaux. Moka Club reste ton premier contrat. Le tirage est conservé entre les saisons. Dès la France, une affinité donne +1 dans une spécialité pour le client indiqué, en pitch, en campagne et en bilan. Le salaire reste identique.'],['Marius Valmont','Votre ami et actionnaire investit au capital. Il souhaite une trésorerie positive en fin de saison. Aucun remboursement à prévoir. Le classement et les contrats déterminent le passage au marché suivant.'],['Calendrier commercial','Ouvre le calendrier pour anticiper les 16 semaines. Les remises sont automatiques. Le budget média supplémentaire augmente uniquement la commission des campagnes actives. Les bonus expirent en fin de semaine.'],
@@ -3978,7 +4170,7 @@ function contract66(id){
 function firstMonth66(){
  const el=$('guide66')
  el.innerHTML=''
- if(!guide39()||s.mute39||s.founding52||s.phase!=='desk'||tab===3)return false
+ if(!guide39()||s.mute39||s.intro67!=null||s.founding52||s.phase!=='desk'||tab===3)return false
  const [i,txt,title,fn,at,mark,heading,step]=task39()
  const target=Array.from(document.querySelectorAll('#stats button,#board button')).find(b=>b.getAttribute('onclick')===mark)
  if(target)target.classList.add('point39')
@@ -5127,5 +5319,6 @@ function finale50(){
 
 preferences66()
 setup37()
-resume()
+try{paused67=localStorage.getItem('pitchShift_dialogues')==='manual'}catch{}
+title67()
 </script></html>
