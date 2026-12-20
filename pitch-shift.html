@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V6.7 — Jeu de gestion d’agence média</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V6.8 — Jeu de gestion d’agence média</title>
 <meta property="og:title" content="Pitch Shift — Jeu de gestion d’agence média">
 <meta property="og:description" content="Visez le Top 10 des agences indépendantes de Paris, puis le podium français et la première place mondiale.">
 <meta property="og:type" content="website">
@@ -599,14 +599,6 @@ dialog.opening67{width:min(94vw,640px);padding:0;overflow-x:hidden;background:#1
 dialog.opening67::backdrop{background:radial-gradient(ellipse at 50% 30%,#3d2850,#100d21 76%)}
 .art67{position:relative;overflow:hidden}
 .art67 canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
-.logo67{position:absolute;inset:0;text-align:center;padding-top:8%;background:linear-gradient(#1e123938,transparent 65%)}
-.logo67 small{font:bold clamp(10px,2vw,14px) monospace;color:#fff4db;letter-spacing:4px;text-shadow:1px 2px #221937}
-.logo67 h1{font:italic 1000 clamp(32px,10.6vw,74px)/1 Arial,sans-serif;letter-spacing:-.075em;color:#fff5da;margin:2% 0 0;text-shadow:0 4px #ad4567,3px 7px #24182f;transform:skewX(-5deg)}
-.logo67 em{color:var(--lime)}
-.deck67{padding:18px 10% 26px}
-.deck67 .row{margin-bottom:14px}
-.deck67 button{min-height:44px;margin:6px 0}
-.save67{text-align:center;color:#cbbfe0;font-size:13px;margin:4px 0 10px;overflow-wrap:anywhere}
 .bar67,.talk67 .row{display:flex;align-items:center;gap:12px}
 .bar67{padding:6px 16px}
 .bar67 button,.talk67 #pause67{background:transparent;color:#e3daf4;border:1px solid #645674;padding:8px 11px;font-size:13px}
@@ -621,6 +613,58 @@ dialog.opening67::backdrop{background:radial-gradient(ellipse at 50% 30%,#3d2850
 .settings67 input[type=range]{width:60%}
 @media(max-width:520px){.talk67{padding:18px 13px 12px}.talk67 p{min-height:7.25em}.bar67,.talk67 .row{gap:6px}.bar67{padding:7px 10px}.bar67 small,.talk67 small{font-size:10px}.talk67 button,.talk67 #pause67{padding:8px;font-size:12px}.plaque67{font-size:12px}.deck67{padding:16px 7%}}
 @media(prefers-reduced-motion:no-preference){.talk67 p{animation:say43 .2s ease-out}}
+dialog.title67[open]{display:block;position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#191335;color:#fff4db;overflow:auto;animation:none}
+#pan68{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.home68{isolation:isolate;position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:7vh 0 8vh 8vw;background:linear-gradient(90deg,#181137c9,transparent 58%),linear-gradient(0deg,#100e27a8,transparent 22%)}
+.home68 h1{width:min(42vw,71vh);margin:0 0 5vh;line-height:1;filter:drop-shadow(0 6px 0 #140e2b55)}
+.home68 svg{display:block;width:100%;overflow:visible}
+.home68 .genre68{font:700 clamp(10px,1.5vh,16px) monospace;letter-spacing:.21em;margin:0 0 2vh 1vw;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.genre68::before{content:'';height:3px;width:32px;background:#d9ff63;box-shadow:-6px 5px #ff7792;transform:skewX(-22deg)}
+.menu68{width:min(36vw,53vh);display:grid;gap:clamp(7px,1.3vh,14px)}
+.menu68 button{display:flex;align-items:center;text-align:left;gap:12px;background:#1f193af2;color:#fff4e3;border:1px solid #a48bc998;border-radius:7px;min-height:clamp(46px,7.1vh,72px);font:700 clamp(16px,2.4vh,24px) Arial;padding:9px 5%;box-shadow:0 4px #130e2f;transition:background .12s}
+.menu68 button::before{content:'';display:block;flex:none;width:10px;height:13px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%);opacity:.35}
+.menu68 button:first-child{background:#d6ff63;color:#1b1732;border-color:#eeffa4;box-shadow:0 4px #79ac52,0 8px #170f30}
+.menu68 button:first-child::before,.menu68 button:focus-visible::before,.menu68 button:hover::before{opacity:1}
+.menu68 button:hover,.menu68 button:focus-visible{background:#493b66;border-color:#fff4da;outline:2px solid #ffbb88;outline-offset:3px}
+.menu68 button:first-child:hover,.menu68 button:first-child:focus-visible{background:#ecff9d}
+.menu68 button:active{filter:brightness(.92)}
+.menu68 .save68{display:block;text-transform:none;font:600 clamp(11px,1.6vh,15px)/1.4 Arial;letter-spacing:0;color:#3c4530;overflow-wrap:anywhere;margin-top:3px}
+.home68 footer{position:absolute;inset:auto 4vw max(3vh,env(safe-area-inset-bottom)) 4vw;font:bold 12px monospace;letter-spacing:.14em;color:#d4cae5;justify-content:space-between;margin:0;border:0;padding:0}
+.home68 footer span:first-child{color:#ffcca7}
+@media(max-aspect-ratio: 11/10){
+ .home68{align-items:center;justify-content:flex-start;padding: max(5dvh,env(safe-area-inset-top)) 0 max(7dvh,42px);background:linear-gradient(0deg,#130e2b 0%,#15112eeb 20%,transparent 35%)}
+ .home68 h1{width:min(83vw,43dvh);margin:0}
+ .home68 .genre68{margin:0 0 1.8dvh;font-size:clamp(10px,1.55dvh,14px);letter-spacing:.16em}
+ .menu68{margin-top:auto;width:min(84vw,440px);gap:10px}
+ .menu68 button{min-height:clamp(43px,6.1dvh,64px);font-size:clamp(16px,2.1dvh,20px)}
+ .home68 footer{font-size:10px;inset-inline:8vw}
+}
+@media(max-height:540px) and (min-aspect-ratio:11/10){
+ .home68{padding:4vh 0 8vh 6vw}
+ .home68 h1{width:min(35vw,55vh);margin:0 0 3vh}
+ .home68 .genre68{font-size:9px}
+ .menu68{width:min(42vw,320px)}
+ .menu68 button{min-height:33px;padding:5px 12px;font-size:14px}
+ .home68 footer{font-size:9px;bottom:2vh}
+}
+@media(prefers-reduced-motion:no-preference){
+ .home68 h1{animation:land68 .52s cubic-bezier(.16,.88,.4,1.2) both}
+ @keyframes land68{from{opacity:0;transform:translateX(-22px) scale(.95)}}
+}
+.home68 .genre68{text-shadow:0 1px 3px #201535,0 0 8px #201535}
+@media(max-aspect-ratio:11/10){
+ .home68 h1{width:min(82vw,39dvh)}
+ .home68 .genre68{margin-bottom:1.2dvh}
+ .save68{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .menu68 button>span{min-width:0}
+}
+@media(max-aspect-ratio:11/10) and (max-height:740px){
+ .home68{padding-top:3dvh;padding-bottom:6dvh}
+ .home68 footer{bottom:1.8dvh}
+ .home68 h1{width:35dvh}
+ .menu68{gap:8px}
+ .menu68 button{padding-block:6px;min-height:40px}
+}
 </style><main><button id="mini51" hidden onclick="top51()"></button><header><h1>PITCH <em>SHIFT</em></h1><small class="desktop">/ Agence média</small><button class="right" id="music" aria-pressed="false" onclick="toggleMusic()" title="Dernier métro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5v12a4 3.3 0 1 0 2 3V9l9-2v7a4 3.3 0 1 0 2 3V2Z"/></svg>Musique</button><button onclick="sound()" id="audio" aria-pressed="false" title="Bruitages">Effets</button><button class="openRules" onclick="help()" aria-label="Codex">Codex</button></header><section id="guide66" aria-label="Premières missions" aria-live="polite"></section>
 <div class="scene"><div style="position:relative"><canvas role="img" id="city" width="544" height="106"></canvas><button id="sign52" onclick="studio52()" title="Identité de l’agence"></button><div class="caption mono" id="locationTag"></div><button hidden id="signal43" onclick="open43()" aria-label="Au bureau · Nouvelle scène"></button><div id="musicStrip" hidden><span role="status" id="trackTitle"></span><input aria-label="Volume de la musique" id="musicVolume" type="range" min="1" max="100" step="1" value="38" oninput="volumeChange()"></div></div><div class="stats" id="stats"></div></div>
 <button id="agenda" onclick="agenda()"></button><div id="progress32"></div><div class="layout"><section><div id="labZone39"></div><nav id="tabs" aria-label="Navigation du jeu"></nav><div id="coach39"></div><div id="board"></div></section><aside id="side"></aside></div>
@@ -753,7 +797,7 @@ document.addEventListener('visibilitychange',()=>{
  else if(!trackNode)playTrack()
 })
 function tone(f){note51(f)}
-function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V6.7'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
+function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V6.8'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
 const euro=n=>n.toLocaleString('fr-FR')+' €',plus=n=>(n>0?'+':'')+euro(n),job=i=>s.accounts.find(a=>a.slots.includes(i)),fatigue=(i,bonus=0)=>Math.floor((100-s.energy[i]-bonus)/35),power=(i,bonus=0)=>i<0?[0,0,0]:permanent(i).map(v=>Math.max(1,v-fatigue(i,bonus))),face=(i,b='')=>worn54(i)?night54(i,b):base54(i,b),base54=(i,b='')=>i>=23&&i<100?portrait37(i,b):tile(i===103?8:i>=100?15+i-100:i>=14?18+i-14:i>=8?i+1:i,b,i),tile=(i,b,id)=>'<div class="face '+(i>=18?"new33 ":i>=9?"extra ":"")+b+'" style="background-position:'+i%3*50+'% '+Math.floor(i%9/3)*50+'%">'+portraitMarks(id)+'</div>';
 function specialties(i){
  if(i>=100)return i<103?[i-100]:[]
@@ -2168,14 +2212,160 @@ const script67=[
 ]
 const cast67=['Lou','Sami','Inès','Marius Valmont'],colors67=['#ffaf91','#80e6da','#c2adff','#ffdb83']
 let paused67=false
+function logo68(){
+ const glyph={
+ P:'M0 0H43L53 10V36L43 46H19V68H0ZM19 15V31H34V15Z',
+ I:'M0 0H19V68H0Z',
+ T:'M0 0H54V16H37V68H17V16H0Z',
+ C:'M10 0H45L54 9V26H35V16H19V52H35V42H54V59L45 68H10L0 58V10Z',
+ H:'M0 0H19V25H35V0H54V68H35V42H19V68H0Z',
+ S:'M10 0H54V16H19V25H44L54 35V58L44 68H0V52H35V42H10L0 32V10Z',
+ F:'M0 0H52V16H19V28H46V44H19V68H0Z'
+ }
+ const word=(w,x,y)=>[...w].map(k=>{
+  const g='<path transform="translate('+x+' '+y+')" d="'+glyph[k]+'"/>'
+  x+=k==='I'?23:58
+  return g
+ }).join('')
+ return '<svg viewBox="0 0 353 175" aria-hidden="true" fill-rule="evenodd"><defs><g id="ps68" transform="skewX(-13)">'+word('PITCH',43,6)+word('SHIFT',88,80)+'</g></defs><g stroke-linejoin="round"><use href="#ps68" y="12" stroke="#181332" stroke-width="10"/><use href="#ps68" y="7" stroke="#181332" stroke-width="10"/><use href="#ps68" stroke="#181332" stroke-width="10"/><use href="#ps68" y="8" fill="#ca405f"/><use href="#ps68" y="4" fill="#ff9271"/><g transform="skewX(-13)"><g fill="#fff5db">'+word('PITCH',43,6)+'</g><g fill="#d6ff60">'+word('SHIFT',88,80)+'</g><path fill="#ff8975" d="M22 84H76V95H38ZM8 104H76V115H25ZM28 124H76V135H44Z"/><path fill="#d6ff60" d="M316 0h6v-8h6v8h7v6h-7v8h-6V6h-6Z"/></g></g></svg>'
+}
 function title67(){
  const existing=!s.founding52||s.intro67!=null
- show('<div class="art67"><canvas width="320" height="139" id="paris67" aria-label="Paris au crépuscule"></canvas><div class="logo67"><small>PARIS　/　11ᵉ</small><h1>PITCH <em>SHIFT</em></h1></div></div><div class="deck67"><div class="row"><small>Gestion d’agence média</small><small class="right">V6.7</small></div>'+
- (existing?btn('Continuer →','resume()','wide cta')+'<div class="save67"></div>':'')+
- btn('Nouvelle partie',existing?'again67()':'start67()','wide'+(existing?'':' cta'))+btn('Paramètres','options67()','wide')+'</div>',true)
- modal.className='opening67 title67'
- if(existing)modal.querySelector('.save67').textContent=s.founding52?'Prologue en cours':clean52(s.agency52?.name)+' · '+areaName()+' · Saison '+s.season+' · Semaine '+Math.min(16,s.week+1)
- city67(-1)
+ show('<canvas id="pan68" aria-hidden="true"></canvas><div class="home68"><div class="genre68">Gestion d’agence média</div><h1 aria-label="Pitch Shift">'+logo68()+'</h1><div class="menu68">'+
+ (existing?btn('<span>Continuer<small class="save68"></small></span>','resume()'):'')+
+ btn('Nouvelle partie',existing?'again67()':'start67()')+btn('Paramètres','options67()')+'</div><footer><span>PARIS　/　11ᵉ</span><span>V6.8</span></footer></div>',true)
+ modal.className='title67'
+ if(existing)modal.querySelector('.save68').textContent=s.founding52?'Prologue en cours':clean52(s.agency52?.name)+' · '+areaName()+' · S'+s.season+' · Sem. '+Math.min(16,s.week+1)
+ const menu=modal.querySelector('.menu68'),choices=[...menu.children]
+ menu.onkeydown=e=>{
+  if(!['ArrowDown','ArrowUp'].includes(e.key))return
+  e.preventDefault()
+  choices[(choices.indexOf(document.activeElement)+(e.key==='ArrowDown'?1:-1)+choices.length)%choices.length].focus()
+ }
+ choices[0].focus({preventScroll:true})
+ panorama68($('pan68'))
+}
+function panorama68(cv){
+ const c=cv.getContext('2d',{alpha:false}),start=performance.now()
+ const R=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(Math.floor(x),Math.floor(y),Math.ceil(w),Math.ceil(h))}
+ function line(x,y,a,b,k){
+  const n=Math.max(Math.abs(x-a),Math.abs(y-b),1)
+  for(let i=0;i<=n;i++)R(x+(a-x)*i/n,y+(b-y)*i/n,1,1,k)
+ }
+ function disc(x,y,r,k){
+  for(let j=-r;j<=r;j++){const a=Math.round(Math.sqrt(r*r-j*j));R(x-a,y+j,a*2+1,1,k)}
+ }
+ const dark='#15112d',ink='#271c45',light='#ffbd85'
+ function frame(now){
+  if(!cv.isConnected||!modal.open)return
+  const portrait=cv.clientWidth<=cv.clientHeight*1.1,H=portrait?398:270,W=Math.round(H*cv.clientWidth/Math.max(1,cv.clientHeight))
+  if(W<=0)return
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const t=reduce?0:(now-start)/1000
+  let seed=68
+  const rand=n=>(seed=seed*16807%2147483647)%n
+  const lift=portrait&&modal.querySelector('.save68')?Math.max(0,Math.round((760-cv.clientHeight)*.15)):0
+  const horizon=portrait?213-lift:162,roof=portrait?272-lift:226,tx=Math.round(W*(portrait?.69:.79)),sx=tx-(portrait?32:44),sy=horizon-40
+  const sky=c.createLinearGradient(0,0,0,horizon)
+  ;['#191744','#433078','#935298','#f27d82','#ffb46f','#ffe19d'].forEach((col,i)=>sky.addColorStop(i/5,col))
+  c.fillStyle=sky;c.fillRect(0,0,W,H)
+  const glow=c.createRadialGradient(sx,sy,7,sx,sy,101)
+  glow.addColorStop(0,'#ffec849e');glow.addColorStop(1,'#ffb46100')
+  c.fillStyle=glow;c.fillRect(0,0,W,horizon)
+  for(let i=0;i<W/3;i++){
+   const x=rand(W),y=rand(horizon-60),shine=Math.sin(i+t*2)
+   if(portrait&&y<36&&x>W*.12&&x<W*.88)continue
+   R(x,y,1,1,shine>.3?'#ffe9cf':'#f3c8ff6e')
+   if(i%13===1&&shine>.4){R(x-1,y,3,1,'#fff2cd');R(x,y-2,1,5,'#fff2cd')}
+  }
+  disc(sx,sy,portrait?19:26,'#fff1af')
+  for(let i=0;i<24;i++){
+   let x=(rand(W+130)+t*(.65+i%3*.3))%(W+130)-110,y=26+rand(horizon-40),w=rand(65)+20
+   for(let j=0;j<7;j++){
+    const a=rand(w),b=rand(21)+7,h=rand(5)+1
+    R(x+a,y-h,b,h,'#64398666');R(x+a,y,b,1,y>70?'#ffbf90a8':'#e888b070')
+   }
+  }
+  for(let i=0;i<6;i++){
+   const x=(W*.52+i*7+t*3)%(W+40)-20,y=horizon-76+Math.sin(i*2)*6
+   const wing=Math.sin(t*5+i)>0?1:-1
+   R(x,y,1,1,ink);R(x+1,y-wing,2,1,ink);R(x-2,y-wing,2,1,ink)
+  }
+  for(let x=0;x<W;x+=6)R(x,horizon-rand(13),7,36,'#bd637c')
+  function tower(){
+   const top=horizon-(portrait?89-Math.floor(lift*0.55):122),h=horizon-top
+   R(tx,top-12,1,16,ink);R(tx-1,top-3,3,9,ink)
+   if(t%2<1)R(tx,top-12,1,2,'#fff6b8')
+   for(let j=0;j<=h;j++){
+    const w=1+Math.pow(j/h,2.65)*26
+    for(let d of [-1,1]){
+     R(tx+d*w-1,top+j,Math.ceil(w*.22)+1,1,'#503057')
+     R(tx+d*w,top+j,1,1,ink)
+    }
+    if(j%6===0){R(tx-w,top+j,w*2+1,1,'#774164');if(j<h*.8){line(tx-w,top+j,tx+w,top+j+6,'#8e4a67');line(tx+w,top+j,tx-w,top+j+6,'#8e4a67')}}
+   }
+   for(const [p,w] of [[.06,3],[.53,9],[.79,18]]){
+    R(tx-w,top+h*p,w*2+1,4,ink);R(tx-w+1,top+h*p+1,w*2-1,1,'#c37468')
+    for(let k=-w+2;k<w;k+=3)R(tx+k,top+h*p+1,1,1,'#ffdf95')
+   }
+   for(let x=-18;x<=18;x++)R(tx+x,horizon-22,1,Math.max(1,7+x*x/30),'#523051')
+  }
+  tower()
+  function buildings(z,base,wall,cap){
+   for(let x=-3;x<W;){
+    const w=12+rand(14)+z*5,y=base-rand(14+z*6),h=4+z*3
+    R(x,y,w,70,wall);R(x,y,2,50,cap)
+    R(x+3,y-h,w-6,h,cap);R(x+1,y-3,w-2,4,cap);R(x+w-9,y-h-5,3,6,cap)
+    R(x+3,y-h,w-6,1,'#ffb58a99')
+    for(let a=4;a<w-2;a+=5+z){
+     R(x+a,y-h+1,3,h-1,wall)
+     for(let j=0;j<6;j++){
+      R(x+a,y+3+j*(6+z),3,4,cap)
+      if(rand(5)<2)R(x+a,y+3+j*(6+z),2,3,rand(2)?'#ffcd89':'#f48777')
+     }
+    }
+    if(z===2){R(x,y+9,w,2,cap);R(x,y+26,w,2,cap)}
+    x+=w
+   }
+  }
+  buildings(0,horizon+9,'#a35277','#75416a')
+  buildings(1,horizon+26,'#704077','#4a2d60')
+  const track=horizon+28
+  for(let x=0;x<W;x+=46){R(x,track,3,23,ink);R(x,track-17,1,19,ink)}
+  R(0,track-16,W,1,'#392047')
+  const train=(t*20+W*.74+45)%(W+280)-45
+  for(let i=0;i<5;i++){
+   const x=train-205+i*42
+   R(x,track-11,41,11,ink);R(x+1,track-10,39,8,'#e9988c');R(x+1,track-5,39,3,'#378798')
+   for(let a=3;a<38;a+=6)R(x+a,track-9,4,4,'#ffe7a0')
+   R(x+13,track-9,5,7,'#3b496e');R(x+2,track-12,34,1,ink)
+   if(i===4)R(x+40,track-4,2,2,'#fff4c4')
+  }
+  R(0,track,W,5,ink);R(0,track+1,W,1,'#d08183')
+  buildings(2,track+36,'#382759','#221b40')
+  R(0,roof,W,H-roof,dark);R(0,roof,W,3,'#975074');R(0,roof+3,W,3,'#4e305d')
+  for(let i=0;i<50;i++)R(rand(W),roof+8+rand(30),rand(18)+2,1,'#31204c')
+  const mid=Math.round(W*(portrait?.49:.72))
+  for(let i=0;i<3;i++){
+   const x=mid+(i-1)*27,y=roof-30-(i===1?4:0)+Math.round(Math.sin(2*t+i)*.6)
+   const hair=['#482443','#231631','#351935'][i],shirt=['#ff7569','#54cfc3','#ab8cf1'][i],shade=['#ad4260','#317f92','#7455ac'][i]
+   R(x-10,y+17,21,17,dark);R(x-8,y+15,17,14,shade);R(x-10,y+18,20,7,shirt)
+   R(x-12,y+21,4,9,shade);R(x+8,y+21,4,9,shade)
+   R(x-7,y+16,13,12,shirt);R(x-6,y+24,12,4,shade);R(x-8,y+28,16,3,shade)
+   R(x-9,y+19,1,7,light);R(x-6,y+14,11,2,'#ed9377')
+   R(x-8,y+4,16,9,hair);R(x-6,y+2,12,14,hair);R(x-4,y,9,4,hair)
+   if(i===0){R(x-6,y-4,8,7,hair);R(x-5,y-5,6,1,light);R(x-7,y+1,6,1,'#ef7363')}
+   if(i===1){for(let j=0;j<4;j++)R(x-7+j*4,y-1+j%2,4,5,hair);R(x-7,y+12,14,2,'#6a3651')}
+   if(i===2){R(x-8,y+9,17,12,hair);R(x-7,y+20,13,3,hair);R(x+8,y+14,3,6,hair);R(x+6,y+5,2,8,'#653050')}
+   R(x-7,y+3,1,7,light);R(x-5,y+1,8,1,'#d17171')
+  }
+  if(!reduce)setTimeout(()=>{if(cv.isConnected)requestAnimationFrame(frame)},65)
+ }
+ if(reduce){
+  const watch=new ResizeObserver(()=>{if(!cv.isConnected)watch.disconnect();else frame(start)})
+  watch.observe(cv)
+ }
+ frame(start)
 }
 function again67(){
  show('<small>Nouvelle partie</small><h2>Remplacer la partie en cours ?</h2><p>Tu garderas tes distinctions. Ta progression actuelle sera effacée.</p>'+btn('Garder ma partie','title67()','wide cta')+btn('Recommencer','resetGame()','wide warn'),true)
