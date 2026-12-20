@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V5.9 — Jeu de gestion d’agence média</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V6.0 — Jeu de gestion d’agence média</title>
 <meta property="og:title" content="Pitch Shift — Jeu de gestion d’agence média">
 <meta property="og:description" content="Visez le Top 10 des agences indépendantes de Paris, puis le podium français et la première place mondiale.">
 <meta property="og:type" content="website">
@@ -641,7 +641,7 @@ document.addEventListener('visibilitychange',()=>{
  else if(!trackNode)playTrack()
 })
 function tone(f){note51(f)}
-function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V5.9'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
+function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V6.0'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
 const euro=n=>n.toLocaleString('fr-FR')+' €',plus=n=>(n>0?'+':'')+euro(n),job=i=>s.accounts.find(a=>a.slots.includes(i)),fatigue=(i,bonus=0)=>Math.floor((100-s.energy[i]-bonus)/35),power=(i,bonus=0)=>i<0?[0,0,0]:permanent(i).map(v=>Math.max(1,v-fatigue(i,bonus))),face=(i,b='')=>worn54(i)?night54(i,b):base54(i,b),base54=(i,b='')=>i>=23&&i<100?portrait37(i,b):tile(i===103?8:i>=100?15+i-100:i>=14?18+i-14:i>=8?i+1:i,b,i),tile=(i,b,id)=>'<div class="face '+(i>=18?"new33 ":i>=9?"extra ":"")+b+'" style="background-position:'+i%3*50+'% '+Math.floor(i%9/3)*50+'%">'+portraitMarks(id)+'</div>';
 function specialties(i){
  if(i>=100)return i<103?[i-100]:[]
@@ -1313,9 +1313,71 @@ function duo57(id){
 }
 function autoSet(n){s.autoRest=scope()?n:0;draw()}
 
+// The account carries its history across seasons. Only final verdicts count.
+function adjustment60(a,variable){
+ if(!active36()||!variable||!a.rel60)return 0
+ const r=a.rel60
+ return r.share?-Math.round(variable*r.share/100):r.partner?Math.min(180,Math.round(variable*.03)):0
+}
+function status60(a,m,detail=false){
+ if(!active36())return ''
+ const r=a.rel60||{}
+ const state=r.bid?'Remise en compétition · '+rivals[r.bid]+' · vise 90 % ce mois-ci':r.share?'Lot partagé · −'+r.share+' % ce mois-ci':r.alert?(r.partner?'★ Partenaire · alerte':'Alerte · prochain bilan à gagner'):r.partner?'★ Partenaire · +3 %':('Fidélité · '+(r.months||0)+'/3 mois à 90 %')
+ const info=r.bid?'Le prochain comité est réservé à ce client. Couvre 90 % du brief en moyenne ou gagne le bilan pour défendre toute la commission.':r.share?'Le forfait reste intact. Tu récupères la totalité des commissions après le prochain comité.':'Trois mois consécutifs à 90 % de couverture moyenne ou deux bilans gagnés pour ce client donnent +3 % sur la commission, jusqu’à 180 € par vague. Deux bilans ratés de suite avec ce même client ouvrent une compétition.'
+ return '<small class="'+(r.bid||r.share||r.alert?'warn':r.partner?'green':'')+'">'+state+(m.adjust60?' · '+plus(m.adjust60):'')+'</small>'+(detail?'<p>'+info+'</p><small>Bilans gagnés · '+(r.wins||0)+'　Couverture du mois · '+(a.n?Math.round(a.sum/a.n)+' %':'à venir')+'</small>':'')
+}
+function decide60(){
+ if(!active36()||s.phase!=='brief')return
+ const r=focusAccount().rel60
+ if(!r?.bid)return
+ r.safe=!r.safe;save();briefing()
+}
+function brief60(a,q){
+ if(!active36())return ''
+ const r=a.rel60||{}
+ if(!r.bid)return r.alert?'<p class="warn">Un échec précédent. Si tu rates ce bilan après rattrapage, le client ouvrira une compétition le mois prochain. Contrat maintenu.</p>':''
+ return quote36(r.bid,['Les achats nous ont demandé un plan B. On a même prévu la slide de transition.','On nous a demandé une reco à budget constant. On a commencé par vos honoraires.','Ton client vient de nous ajouter à la worklist. Tu veux que je te transfère l’invitation ?'][boss36(r.bid)[2]],'Remise en compétition')+
+ (q>=90?'<p class="green">Budget défendu grâce aux campagnes. Le bilan reste décisif pour le classement.</p>':
+ '<div class="note"><b>'+(r.safe?'Accord amiable':'Défense intégrale')+'</b><p>'+(r.safe?'Tu cèdes 5 % de la commission le mois prochain, quel que soit le résultat.':'Gagne le bilan pour tout garder. En cas d’échec, la rivale touchera 15 % de la commission pendant un mois.')+'</p><small>Tout partage remet la fidélité à zéro.</small>'+btn(r.safe?'Défendre toute la commission':'Garantir 95 % de la commission','decide60()','wide option60')+'</div>')
+}
+function settle60(m,won){
+ if(!active36())return ''
+ const a=s.accounts.find(x=>x.id===m.id)
+ if(!a)return ''
+ let message='',promoted=[]
+ for(const x of s.accounts){
+  const r=x.rel60??={months:0,wins:0}
+  const good=x.n>0&&Math.round(x.sum/x.n)>=90
+  if(x.n)r.months=good?r.months+1:0
+  r.share=0
+  if(x===a){
+   if(won)r.wins++
+   if(r.bid){
+    r.share=good?0:r.safe?5:won?0:15
+    message=r.share?rivals[r.bid]+' prend '+r.share+' % de la commission pour un mois. Forfait conservé.':'Budget défendu à 100 % face à '+rivals[r.bid]+'.'
+    note36(r.bid,brands[x.id][0]+' · '+(r.share?'Partage à '+r.share+' %':'Budget défendu'))
+    delete r.bid;delete r.safe;r.alert=false
+    if(r.share){r.partner=false;r.wins=0;r.months=0}
+   }else if(won){
+    if(r.alert)message='Confiance rétablie.'
+    r.alert=false
+   }else if(r.alert){
+    r.bid=firms36()[(x.id+s.season+s.week/4)%3];r.alert=false
+    message='Deuxième échec. '+rivals[r.bid]+' entre en compétition. Couvre 90 % du brief le mois prochain ou gagne le bilan pour tout garder.'
+   }else{
+    r.alert=true;message='Premier avertissement. Gagne le prochain bilan de ce client pour lever l’alerte.'
+   }
+  }
+  if(!r.partner&&!r.bid&&!r.alert&&(r.months>=3||r.wins>=2)){
+   r.partner=true;promoted.push(brands[x.id][0])
+  }
+ }
+ return (message?' '+message:'')+(promoted.length?' ★ Partenaire · '+promoted.join(', ')+' · +3 % sur les commissions.':'')
+}
+
 function metrics(a,rested=[],b=brands[a.id],bonus=extra39(a.id),point=a.live==null?-1:point40(...a.slots)){
-let [l,h]=a.slots,v=powered37(l,a.id,rested.includes(l)?restGain(l):0).map((n,k)=>n+powered37(h,a.id,rested.includes(h)?restGain(h):0)[k]+(l>=0?bonus[k]:0)+(point===k?1:0)),q=l<0?0:Math.round(b[2].reduce((z,n,k)=>z+Math.min(1,v[k]/n),0)*100/3),active=a.live&&avail(a.id)&&l>=0,base=l<0?0:fees[a.id],normal=active?Math.round((b[3]-base)*(q/100)**2):0,extra=Math.round(normal*boost(a.id)/100),adjust52=variable52(normal,q),commission=normal+extra+adjust52,rev=base+commission,margin=rev-coordination(a.id)-a.slots.reduce((t,i)=>t+(salary(i)||0),0);
-return {v,q,active,base,extra,commission,rev,margin,adjust52}}
+let [l,h]=a.slots,v=powered37(l,a.id,rested.includes(l)?restGain(l):0).map((n,k)=>n+powered37(h,a.id,rested.includes(h)?restGain(h):0)[k]+(l>=0?bonus[k]:0)+(point===k?1:0)),q=l<0?0:Math.round(b[2].reduce((z,n,k)=>z+Math.min(1,v[k]/n),0)*100/3),active=a.live&&avail(a.id)&&l>=0,base=l<0?0:fees[a.id],normal=active?Math.round((b[3]-base)*(q/100)**2):0,extra=Math.round(normal*boost(a.id)/100),adjust52=variable52(normal,q),adjust60=adjustment60(a,normal+extra+adjust52),commission=normal+extra+adjust52+adjust60,rev=base+commission,margin=rev-coordination(a.id)-a.slots.reduce((t,i)=>t+(salary(i)||0),0);
+return {v,q,active,base,extra,commission,rev,margin,adjust52,adjust60}}
 const sum=f=>s.accounts.reduce((t,a)=>t+f(metrics(a)),0),pay=()=>s.team.reduce((t,i)=>t+salary(i),0),net=()=>sum(m=>m.rev)-pay()-overhead()+plan56().net;
 function graph(v,n){return '<div class="grid">'+skills.map((k,j)=>'<div>'+skillMark(j)+k+' <b>'+v[j]+(n?' / '+n[j]:'')+'</b>'+bar(v[j]*100/(n?n[j]:10),colors[j])+'</div>').join('')+'</div>'}
 function show(html,hold=false){modal.className='';locked=hold;modal.innerHTML=html;if(!modal.open)modal.showModal();modal.scrollTop=0}
@@ -1406,7 +1468,7 @@ function clientQuote([id,,,line,name,ink]){
 function status(i,compact=true){return '<b style="color:'+({R:'#8cd9ff',SR:'#cfabff',SSR:'#ffdb75',UR:'#8dffec',LG:'#ffdc80'})[grade(i)]+'">'+grade(i)+'</b> · Niv. '+(s.level[i]+1)+(compact?'<small style="color:'+energyColor(i)+'">Énergie '+s.energy[i]+' %</small>':'')}
 function card(a,j){
 let id=a.id,m=after57(()=>metrics(a));
-return '<article>'+header(id)+alert59(id)+(delegated58(a)?'<small class="green">Gestion déléguée</small>':'')+hint50(a)+flag46(a)+badge39(id)+(m.adjust52?'<small class="'+(m.adjust52>0?'green':'warn')+'">Performance · '+plus(m.adjust52)+'</small>':'')+(boost(id)?'<small class="green">'+retail()[0]+' · +'+boost(id)+' % média · '+(m.active?plus(m.extra)+' de commission':'Campagne inactive')+'</small>':'')+graph(m.v,brands[id][2])+'<div class="row">'+a.slots.map((i,k)=>btn((i>=0?face(i):'<b class="green">＋</b>')+'<span><small>'+(k?'Renfort':'Lead')+'</small>'+(i<0?'Affecter':names[i]+' <small>'+status(i,false)+'</small><small style="color:'+energyColor(i)+'">Énergie '+s.energy[i]+' %</small>')+'</span>','assign('+j+','+k+')','slot '+(i>=0?'full':''))).join('')+'</div><footer><div><small>Marge '+(full57()?'prévue ':'')+'• '+m.q+'% du brief</small><b class="money '+(m.margin<0?'warn':'green')+'">'+plus(m.margin)+'</b></div>'+btn('Contrat','detail('+j+')','right')+btn(!avail(id)?'Hors vague':a.live?'● En ligne':'▶ Activer','toggle('+j+')',m.active?'green':'',!avail(id)||a.slots[0]<0)+'</footer>'+summary40(a,j)+after57(()=>soloNote(a,j)+growthBar(a,j))+'</article>'}
+return '<article>'+header(id)+alert59(id)+status60(a,m)+(delegated58(a)?'<small class="green">Gestion déléguée</small>':'')+hint50(a)+flag46(a)+badge39(id)+(m.adjust52?'<small class="'+(m.adjust52>0?'green':'warn')+'">Performance · '+plus(m.adjust52)+'</small>':'')+(boost(id)?'<small class="green">'+retail()[0]+' · +'+boost(id)+' % média · '+(m.active?plus(m.extra)+' de commission':'Campagne inactive')+'</small>':'')+graph(m.v,brands[id][2])+'<div class="row">'+a.slots.map((i,k)=>btn((i>=0?face(i):'<b class="green">＋</b>')+'<span><small>'+(k?'Renfort':'Lead')+'</small>'+(i<0?'Affecter':names[i]+' <small>'+status(i,false)+'</small><small style="color:'+energyColor(i)+'">Énergie '+s.energy[i]+' %</small>')+'</span>','assign('+j+','+k+')','slot '+(i>=0?'full':''))).join('')+'</div><footer><div><small>Marge '+(full57()?'prévue ':'')+'• '+m.q+'% du brief</small><b class="money '+(m.margin<0?'warn':'green')+'">'+plus(m.margin)+'</b></div>'+btn('Contrat','detail('+j+')','right')+btn(!avail(id)?'Hors vague':a.live?'● En ligne':'▶ Activer','toggle('+j+')',m.active?'green':'',!avail(id)||a.slots[0]<0)+'</footer>'+summary40(a,j)+after57(()=>soloNote(a,j)+growthBar(a,j))+'</article>'}
 function toggle(j){let a=s.accounts[j];a.live=!a.live;draw()}
 function after57(fn){return full57()?forecast57(batch57().energy,fn):fn()}
 function assign(j,k,free=false){
@@ -1423,7 +1485,7 @@ let a=s.accounts[j];show('<small>'+brands[a.id][0]+' / '+(k?'Renfort':'Lead')+'<
 let slots=a.slots.map(x=>x===i?-1:x);slots[k]=i;let m=forecast57(energy,()=>metrics({...a,slots}));const solo=forecast57(energy,()=>metrics({...a,slots:[i,-1]})).q===100;return btn(face(i)+'<div>'+names[i]+' · '+status(i)+'<small>'+(job(i)?brands[job(i).id][0]:'Disponible')+' · '+euro(salary(i))+'/sem.</small>'+forecast57(energy,()=>powered37(i,a.id)).join(' / ')+hint37(i,a.id)+(scope()&&combo40(...slots)?'<small class="green">'+combo40(...slots)+'</small>':'')+(solo?'<small class="green">100 % en solo</small>':'')+'</div><div class="right end green">'+m.q+' %<small>'+plus(m.margin)+'</small></div>','place('+j+','+k+','+i+')',guide39()&&((!j&&k&&i===1)||(j&&!k&&!job(i)))?'option point39':'option')}).join('')+'<footer>'+btn('Retour','closeM()')+btn('Libérer le poste','place('+j+','+k+',-1)','right')+'</footer>')}
 function place(j,k,i){s.accounts.forEach(a=>a.slots=a.slots.map(x=>x===i?-1:x));s.accounts[j].slots[k]=i;if(guide39()&&after57(()=>metrics(s.accounts[j])).q===100)riff([523,659,784]);s.log=brands[s.accounts[j].id][0]+' • '+after57(()=>metrics(s.accounts[j])).q+' % du brief couvert.';tone(520);closeM()}
 function terms(id){return (mode52()===1?'<p>'+styles52[1][3]+' '+styles52[1][4]+'</p>':'')+'<p>'+(coordination(id)?'Coordination hebdo · '+euro(coordination(id))+'<br>':'')+'Forfait hebdo avec lead <b>'+euro(fees[id])+'</b><br>Commission de '+rates[id]+' % sur '+euro(Math.round(budget(id)*(1+boost(id)/100)))+(boost(id)?' (bonus inclus)':'')+' de média par vague active, pondérée par le carré du taux de couverture du brief (80 % du brief donne 64 % de commission).<br>Semaines actives chaque mois <b>'+[...bursts[id]].map((x,i)=>x=='1'?i+1:'–').join(' · ')+'</b></p>'}
-function detail(j){let a=s.accounts[j],m=after57(()=>metrics(a));show(header(a.id)+terms(a.id)+'<div class="note">Forfait '+euro(m.base)+' + commission '+euro(m.commission)+' − salaires '+euro(m.rev-m.margin-coordination(a.id))+(coordination(a.id)?' − coordination '+euro(coordination(a.id)):'')+'<h2>'+plus(m.margin)+' cette semaine</h2></div>'+comparePay(a)+'<p>Une campagne en pause pendant une vague rapporte seulement le forfait et pénalise le bilan. Hors vague, le forfait reste acquis et l’équipe récupère.</p>'+btn('Retour','closeM()'))}
+function detail(j){let a=s.accounts[j],m=after57(()=>metrics(a));show(header(a.id)+status60(a,m,true)+terms(a.id)+'<div class="note">Forfait '+euro(m.base)+' + commission '+euro(m.commission)+' − salaires '+euro(m.rev-m.margin-coordination(a.id))+(coordination(a.id)?' − coordination '+euro(coordination(a.id)):'')+'<h2>'+plus(m.margin)+' cette semaine</h2></div>'+comparePay(a)+'<p>Une campagne en pause pendant une vague rapporte seulement le forfait et pénalise le bilan. Hors vague, le forfait reste acquis et l’équipe récupère.</p>'+btn('Retour','closeM()'))}
 function person(i,hire=false){return '<article><div class="row">'+face(i,'big')+'<div><small>'+status(i,false)+'</small><h2>'+names[i]+'</h2>'+roles[i]+'</div></div>'+energyPanel(i)+'<p>« '+lines[i]+' »</p>'+hint37(i)+traits40(i)+graph(power(i))+payslip(i)+'<small>'+(job(i)?brands[job(i).id][0]:hire?'Candidature':'Disponible')+'</small><footer>'+(hire?btn('Recruter • '+euro(hireCost(i)),'hire('+i+')','green',s.cash<hireCost(i)||away(i)>0):btn(restGain(i)?'Repos +'+restGain(i)+' • '+euro(restCost(i)):'Repos · Énergie max','rest('+i+')','',s.energy[i]>=100||s.cash<restCost(i))+btn(s.level[i]>=4?'Niveau max':'Former · '+euro(trainCost(i))+'<small>Salaire '+plus(nextPay(i))+' / sem.</small>','train('+i+')','',s.level[i]>=4||s.cash<trainCost(i))+'</footer><small>'+ (s.level[i]<4?'Expérience '+s.xp[i]+' / 4':'')+'</small>')+(!hire?(i<3?career(i):btn('Licencier…','confirmExit('+i+')','exit33')):'')+'</article>'}
 function rest(i){if(s.energy[i]>=100||s.cash<restCost(i))return;s.cash-=restCost(i);s.energy[i]+=restGain(i);chord51('rest');draw()}
 function train(i){if(s.level[i]>=4||s.cash<trainCost(i))return;s.cash-=trainCost(i);if(discount42('formation'))delete s.voucher42;s.level[i]++;s.log=names[i]+' · Nouveau salaire de '+euro(salary(i))+' / sem.';chord51('level');draw()}
@@ -1629,7 +1691,7 @@ function nextSeason(challenge=null){
   }
  }
  s.accounts.forEach(a=>{a.sum=0;a.n=0});s.season++;delete s.deal59;delete s.pending46;delete s.festival45;delete s.voucher42;s.tech39=[];s.committed39=[];s.pilots39=[-1,-1,-1];s.week=0;s.phase='desk';s.wins=0;s.history=[];s.tried=[];s.meet=null
- s.log=stageLabel()+' • '+mission()+'. '+(s.chapter?'Le compte au brief le moins couvert passera au bilan.':'Tu conserves ton équipe et tes contrats.')
+ s.log=stageLabel()+' • '+mission()+'. '+(s.chapter?'Le bilan priorise les remises en compétition, puis le brief le moins couvert.':'Tu conserves ton équipe et tes contrats.')
  tab=0;if(s.newBoard&&!s.investorPending)return enterMarket();resume()
 }
 function placeLevel(n){return levels.findIndex(([lo,hi])=>lo<=n&&hi>=n)}
@@ -2567,6 +2629,7 @@ if(scope()&&m.active&&combo40(...a.slots)){
 }
 week53(a,m);week44(a,m);week45(a,m);check46(a,m);check50(a,m)
 if(m.active&&m.q>=95&&(a.tier38||0)===(a.unlock38||0))a.steps38=Math.min(2,(a.steps38||0)+1)
+if(m.adjust60)report+='<small>'+brands[a.id][0]+' · '+(m.adjust60>0?'Partenaire':'Partage')+' · '+plus(m.adjust60)+'</small>'
 if(avail(a.id)){a.n++;a.sum+=m.active?m.q:0}
 report+='<div class="person"><div><b>'+brands[a.id][0]+'</b><small>'+(!avail(a.id)?'Hors vague':m.active?m.q+' % du brief':'Vague manquée')+'</small></div><b class="right">'+plus(m.margin)+'</b></div>';
 }
@@ -2618,11 +2681,11 @@ $('fast38').onclick=()=>{
 }
 $('go').onclick=()=>frame(start+len+50);frame(start+(reduce||s.instant57?len+1:0))
 }
-function focusAccount(){if(s.chapter){let active=s.accounts.filter(a=>a.n);if(active.length)return active.sort((a,b)=>a.sum/a.n-b.sum/b.n||brands[b.id][3]-brands[a.id][3])[0]}return s.accounts.slice().sort((a,b)=>(b.n>0)-(a.n>0)||brands[b.id][3]-brands[a.id][3])[0]}
+function focusAccount(){if(active36()){const pending=s.accounts.find(a=>a.rel60?.bid);if(pending)return pending}if(s.chapter){let active=s.accounts.filter(a=>a.n);if(active.length)return active.sort((a,b)=>a.sum/a.n-b.sum/b.n||brands[b.id][3]-brands[a.id][3])[0]}return s.accounts.slice().sort((a,b)=>(b.n>0)-(a.n>0)||brands[b.id][3]-brands[a.id][3])[0]}
 const panel=['Achats','Marque','Études'], moves=['Plan B','Nouveau hook','Audit GA4','Plan 360°','Vision de marque','Coupe express','Test de lift','Grand oral','Relance','UGC natif','Tunnel de vente','Négo média','Modèle causal','Buzz éclair','Couverture locale','Démo produit','Contrôle CRM','Plan média','Montage express','Lecture du lift','Achat global','Concept mondial','Test témoin']
 function briefing(){
 let a=focusAccount(),jury=juryFor(a.id),q=Math.round(a.sum/(a.n||1)),base=Math.round(10+q*.34)
-show('<span class="tag">Comité client • '+s.week/4+' / 4</span><h2>'+brandBadge(a.id,true)+brands[a.id][0]+' examine les résultats</h2><p>Brief couvert à '+q+' % · Confiance '+base+' / 70</p>'+(scope()&&!legacyMarket()?'<b class="green">Victoire · +'+Math.min(rank()-1,Math.ceil(committeeGain()*(promo(s.week)==='press'?1.5:1)))+' places</b>':'')+(guide39()||(!s.mute39&&s.week===4&&s.season===1)?'<div class="coachbox39">'+face(2)+'<div>Choisis un consultant de la bonne couleur. Réduis la défense à zéro, puis réponds. Alterne les voix. Pour apprendre à ton rythme, passe en mode détente ci-dessous.</div></div>':'')+'<div class="jury">'+panel.map((n,k)=>'<div>'+portrait(jury[k])+'<b style="color:'+colors[k]+'">'+profiles[jury[k]][0]+'</b><small>'+skills[k]+'</small><small>'+profiles[jury[k]][2]+'</small></div>').join('')+'</div><div class="note">'+profiles[jury[focus38(a.id)]][0]+' ouvre le comité. « '+tips34[jury[focus38(a.id)]]+' »</div><p>Vise 70 de confiance. Un rattrapage gratuit.'+(scope()?' Deux bonnes réponses de suite rechargent la jauge ⚡ et calment la salle.</p><p>◆ Brise une défense avec la couleur du client. Active le combo au prochain tour ou réussis un deuxième bris avec un autre spécialiste pour débloquer l’ultime.':' Le café calme toute la salle une fois.')+'</p>'+btn(s.relaxed?'Mode détente • sans chrono':'Mode chrono • 60 s','s.relaxed=!s.relaxed;save();briefing()','wide')+btn('Entrer en réunion','startReview('+a.id+','+base+')','wide cta'),true)}
+show('<span class="tag">Comité client • '+s.week/4+' / 4</span><h2>'+brandBadge(a.id,true)+brands[a.id][0]+' examine les résultats</h2><p>Brief couvert à '+q+' % · Confiance '+base+' / 70</p>'+brief60(a,q)+(scope()&&!legacyMarket()?'<b class="green">Victoire · +'+Math.min(rank()-1,Math.ceil(committeeGain()*(promo(s.week)==='press'?1.5:1)))+' places</b>':'')+(guide39()||(!s.mute39&&s.week===4&&s.season===1)?'<div class="coachbox39">'+face(2)+'<div>Choisis un consultant de la bonne couleur. Réduis la défense à zéro, puis réponds. Alterne les voix. Pour apprendre à ton rythme, passe en mode détente ci-dessous.</div></div>':'')+'<div class="jury">'+panel.map((n,k)=>'<div>'+portrait(jury[k])+'<b style="color:'+colors[k]+'">'+profiles[jury[k]][0]+'</b><small>'+skills[k]+'</small><small>'+profiles[jury[k]][2]+'</small></div>').join('')+'</div><div class="note">'+profiles[jury[focus38(a.id)]][0]+' ouvre le comité. « '+tips34[jury[focus38(a.id)]]+' »</div><p>Vise 70 de confiance. Un rattrapage gratuit.'+(scope()?' Deux bonnes réponses de suite rechargent la jauge ⚡ et calment la salle.</p><p>◆ Brise une défense avec la couleur du client. Active le combo au prochain tour ou réussis un deuxième bris avec un autre spécialiste pour débloquer l’ultime.':' Le café calme toute la salle une fois.')+'</p>'+btn(s.relaxed?'Mode détente • sans chrono':'Mode chrono • 60 s','s.relaxed=!s.relaxed;save();briefing()','wide')+btn('Entrer en réunion','startReview('+a.id+','+base+')','wide cta'),true)}
 let lastTick,feedbackTimer
 function startReview(id,score,retry=null){
 let qset=retry?retry.crowd.map(o=>o.q):meetingCases(id)
@@ -2703,13 +2766,14 @@ function settleReview(){
  s.rep=Math.max(1,s.rep+gain);recordRank(from,'Bilan · '+brands[m.id][0])
  settle50(won)
  if(won)s.cash+=2400
- const prize59=pay59()
+ const prize59=pay59(),news60=settle60(m,won)
  s.accounts.forEach(a=>{a.sum=0;a.n=0})
  const recovery=s.recoveredReview
  if(!recovery)s.team.forEach(i=>s.energy[i]=Math.min(100,s.energy[i]+32))
  s.recoveredReview=false
  s.visits34??={};s.visits34[m.id]=(s.visits34[m.id]||0)+1;s.wins+=+won;s.phase=s.week>=16||s.cash<0?'end':'desk'
  s.log=brands[m.id][0]+(won?' renouvelle son contrat ! +2 400 €':' demande des ajustements. Contrat conservé, aucune pénalité financière.')
+ s.log+=news60
  if(prize59)s.log+=' Exclusivité · '+plus(prize59)+'.'
  if(extraPlaces)s.log+=' Presse · +'+extraPlaces+' place'+(extraPlaces>1?'s':'')+' incluse'+(extraPlaces>1?'s':'')+'.'
  s.rankPending=true;draw();tone(won?590:190);pyramid(true)
@@ -3330,8 +3394,9 @@ function intro39(){
  const [i,txt,title,fn]=task39()
  show('<small>Codex · Bien démarrer</small><h2>Ta prochaine action</h2><div class="coachbox39">'+face(i)+'<div>'+(guide39()?txt:'Couvre les briefs, signe de nouveaux clients et défends les résultats toutes les quatre semaines.')+'</div></div>'+btn(guide39()?title:'Revenir aux comptes',guide39()?'modal.close();'+fn:'go39(0)','wide cta')+btn('Tester une question','academy38()','wide')+btn('‹ Codex','help()','wide'))
 }
+entries39.push(['Fidélité et remises en compétition','Dès la France, chaque compte classique peut devenir partenaire après trois mois consécutifs à 90 % de couverture moyenne ou deux bilans gagnés. Bonus de 3 % sur les commissions, limité à 180 € par vague. Deux échecs consécutifs face au même client ouvrent une compétition. Seul le résultat final du rattrapage compte. Au comité suivant, couvre 90 % du brief sur le mois ou gagne le bilan. Sinon, une rivale prend 15 % de la commission pendant un mois. Avant la réunion, tu peux lui céder 5 % pour garantir le reste. Un partage remet la fidélité à zéro. Le contrat et le forfait restent acquis. Les marques des groupes conservent leur propre système de confiance.'])
 const groups39=[
- ['Clients',[9,13,14,1,0,3]],
+ ['Clients',[9,13,14,1,0,3,entries39.length-1]],
  ['Équipe',[18,10,5,11,8,7,6,21,22,25]],
  ['Carrière',[4,2,12,15,19,16,20,17,23,24]]
 ]
@@ -3345,8 +3410,8 @@ function index39(q){
 }
 function entry39(i){
  const [title,copy]=entries39[i],query=$('find39')?.value||''
- const act=[['Simuler un contrat','growth38(0)'],['Marché','marketInfo37()'],['Revoir Marius','investor(true)'],['Calendrier','agenda()'],['Classement','pyramid()'],['Équipe','go39(1)'],['Équipe','go39(1)'],['Équipe','go39(1)'],['Équipe','go39(1)'],['Comptes','go39(0)'],['Équipe','go39(1)'],['Recruter','go39(3)'],['Comptes','go39(0)'],['Voir le contrat','detail(0)'],['Pitchs','go39(2)'],['Entraînement','academy38()'],['Lab produits','lab39()'],['Rivales','league36()'],['Tester une équipe','studio40(0)'],['S’entraîner aux questions','academy38()'],['Contacts','hub42()'],['Les coulisses','gallery41()'],['Duos cultes','album44()'],['Cannes','shelf45()'],['Réputation','journal46()'],['Légendes','show48()']][i]
- show('<small>Codex · '+areaName()+'</small><h2>'+title+'</h2><p>'+copy+'</p>'+([0,7,16,17,18,20,24,25].includes(i)&&!scope()?'<small>Disponible en France</small>':btn(act[0]+' →',act[1],'wide cta'))+'<button id="back39" class="wide">‹ Codex</button>'+btn('Fermer','closeM()','wide'))
+ const act=[['Simuler un contrat','growth38(0)'],['Marché','marketInfo37()'],['Revoir Marius','investor(true)'],['Calendrier','agenda()'],['Classement','pyramid()'],['Équipe','go39(1)'],['Équipe','go39(1)'],['Équipe','go39(1)'],['Équipe','go39(1)'],['Comptes','go39(0)'],['Équipe','go39(1)'],['Recruter','go39(3)'],['Comptes','go39(0)'],['Voir le contrat','detail(0)'],['Pitchs','go39(2)'],['Entraînement','academy38()'],['Lab produits','lab39()'],['Rivales','league36()'],['Tester une équipe','studio40(0)'],['S’entraîner aux questions','academy38()'],['Contacts','hub42()'],['Les coulisses','gallery41()'],['Duos cultes','album44()'],['Cannes','shelf45()'],['Réputation','journal46()'],['Légendes','show48()'],['Mes comptes','go39(0)']][i]
+ show('<small>Codex · '+areaName()+'</small><h2>'+title+'</h2><p>'+copy+'</p>'+([0,7,16,17,18,20,24,25,entries39.length-1].includes(i)&&!scope()?'<small>Disponible en France</small>':btn(act[0]+' →',act[1],'wide cta'))+'<button id="back39" class="wide">‹ Codex</button>'+btn('Fermer','closeM()','wide'))
  $('back39').onclick=()=>help(query);tone(554)
 }
 
