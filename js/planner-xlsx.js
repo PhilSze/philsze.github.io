@@ -185,14 +185,34 @@
     schedule.row(count+6,[cell('Total',20),null,null,null,null,fx(sum('F',6,5+count),x.spend,22),null,
       ...amounts.map((v,i)=>fx(sum(col(i+8),6,5+count),v,22))],30);
     const sheets=[brief,sheetPlan,compare,schedule];
+    if(typeof window!=="undefined"&&window.PlanInsights){
+      const api=window.PlanInsights(C,en);
+      for(const actual of [false,true]){
+        const [cols,...rows]=api.snapshot(selected,actual);
+        const ws=sheet(cols.map((_,i)=>i===0?8:23),2,2);
+        ws.banner(1,title(t('Instantané à l’export • taux en points de % • ','Export snapshot • rates in percentage points • ')+scenarios[p.active]),10);
+        ws.row(2,headers(cols));
+        rows.forEach((row,i)=>ws.row(i+3,row.map(v=>typeof v==='number'?cell(v,4):v)));
+        sheets.push(ws);
+        names.push(actual?t('Réalisé','Actuals'):t('Prévisions','Forecast'));
+      }
+    }
+    const weekly=sheet([9,20,20,19,19,18,18,18],2,1);
+    weekly.row(1,headers(['#',L.platform,t('Lundi','Monday'),L.imp,'Reach',L.frequency,t('Cible / 7 j','Target / 7 days'),t('Écart','Gap')]));
+    let numWeek=2;
+    selected.rows.forEach((r,i)=>(r.weeks||[]).forEach(([date,imp,reach])=>{
+      weekly.row(numWeek++,[i+1,C.platforms[r.platform],date,imp,reach,imp/reach,r.weekly||null,r.weekly?imp/reach-r.weekly:null]);
+    }));
+    sheets.push(weekly);names.push(t('Répétition','Frequency'));
     const files={
       '[Content_Types].xml':`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${type}sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${type}styles+xml"/>${names.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="${type}worksheet+xml"/>`).join('')}</Types>`,
       '_rels/.rels':`<Relationships xmlns="${pkg}"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
       'xl/workbook.xml':`<workbook xmlns="${main}" xmlns:r="${rel}"><bookViews><workbookView/></bookViews><sheets>${names.map((name,i)=>`<sheet name="${name}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets><calcPr calcId="191029" calcMode="auto" fullCalcOnLoad="1"/></workbook>`,
-      'xl/_rels/workbook.xml.rels':`<Relationships xmlns="${pkg}">${names.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${rel}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId5" Type="${rel}/styles" Target="styles.xml"/></Relationships>`,
+      'xl/_rels/workbook.xml.rels':`<Relationships xmlns="${pkg}">${names.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${rel}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${names.length+1}" Type="${rel}/styles" Target="styles.xml"/></Relationships>`,
       'xl/styles.xml':styles()
     };
     sheets.forEach((s,i)=>files['xl/worksheets/sheet'+(i+1)+'.xml']=s.output());
     return zip(files);
   };
 });
+

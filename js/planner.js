@@ -108,7 +108,7 @@
       ${p.rows.map((r,i)=>{
         const id=rowName(r,i),edit=t('Modifier ','Edit ')+id;
         return `<div class="grid-row allocation">
-          ${button('row','<strong>'+flag(r)+'</strong><small>'+objectives[r.objective]+'</small>','channel',i,edit)}
+          ${button('row','<strong>'+flag(r)+'</strong><small>'+escape([objectives[r.objective],r.placement,r.asset||r.segment].filter(Boolean).join(' · '))+'</small>','channel',i,edit)}
           <label><span>${t('Net de base (€)','Base net (€)')}</span>${input('net',r.net,fields.net+' · '+id,'data-row="'+i+'"')}</label>
           <label><span>CPM (€)</span>${input('cpm',r.cpm,'CPM · '+id,'data-row="'+i+'"')}</label>
           <span data-share="${i}"></span>
@@ -185,8 +185,10 @@
   }
   function paint(focus){
     compute();brief();
+    $('.workspace').classList.toggle('reporting',tab===4);
+    $('#detail').hidden=tab===4;
     all('.tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===tab)));
-    $('#panel').innerHTML=[editor,calendar,fees,choices][tab]();
+    $('#panel').innerHTML=[editor,calendar,fees,choices,report][tab]();
     if(tab===1){
       lengths();
       $('[data-do=prev]').disabled=!weekIndex;
@@ -246,11 +248,12 @@
       const {name,target,goal,audience,start}=d;
       if(fresh){
         if(d.end<start)return dateError;
-        tab=0;weekIndex=0;
+        clearReport();tab=0;weekIndex=0;
         return {name,target,goal,audience,active:1,overlap:0,low:80,high:120,fees:[0,0,0],fixed:0,
           rows:[C.line(start,d.end,audience,d.net,+d.platform,+d.objective)]};
       }
       const delta=C.numberOfDay(start)-C.numberOfDay(a);
+      if(delta&&p.rows.some(r=>r.weeks?.length))return t('Des relevés hebdomadaires sont liés aux dates actuelles.','Weekly data is linked to current dates.');
       if(!C.validDate(C.shift(plan.period.end,delta)))return t('La dernière ligne dépasserait 2099.','The last flight would end after 2099.');
       const rows=p.rows.map(r=>({...r,start:C.shift(r.start,delta),end:C.shift(r.end,delta)}));
       return {...p,name,target,goal,audience,rows};
@@ -266,6 +269,7 @@
        ${sel('platform',C.platforms,r.platform)}${sel('objective',objectives,r.objective)}
        ${dates('start',r.start)}${dates('end',r.end)}
        ${['net','cpm','potential','frequency','vtr','ctr','cvr'].map(k=>editNum(k,r[k])).join('')}
+       ${advanced(r)}
        <fieldset class="wide"><legend>${L.fees}</legend>${L.charges.map((s,j)=>`<label><input type="checkbox" name="tag${j}" ${r.tags[j]?'checked':''}>${s}</label>`).join('')}</fieldset>
        </div><p class="sub">${t('L’objectif décrit la ligne. Renseignez les CPM et les taux correspondant à votre stratégie. Le CTR et le taux de vues s’appliquent aux impressions.','The objective labels the line. Set CPM and rates to match your strategy. CTR and view rate apply to impressions.')}</p>`,
       d=>{
@@ -273,12 +277,15 @@
         const tags=L.charges.map((_,j)=>d['tag'+j]);
         tags.forEach((_,j)=>delete d['tag'+j]);
         const rows=p.rows.slice();
-        rows[add?rows.length:i]={...d,platform:+d.platform,objective:+d.objective,tags};
+        for(const k of [...Object.keys(A.rates),'value','weekly'])d[k]=parseOptional(d[k]);
+        if(!add&&r.weeks?.some(([day])=>day>d.end||C.shift(day,6)<d.start))return t('Relevé hebdomadaire hors période.','Weekly data outside flight.');
+        rows[add?rows.length:i]={...(add?{}:r),...d,platform:+d.platform,objective:+d.objective,tags};
         return {...p,rows};
       },add?t('Ajouter','Add'):t('Enregistrer','Save'),extra);
   }
   function help(){
     const items=[
+      [t('Analyse et bilan','Analysis and reporting'),t('Dans Analyse & bilan, renseignez les cumuls par ligne et les relevés par semaine séparément. Comparez uniquement des événements, fenêtres d’attribution et définitions vidéo compatibles. Les écarts comparent les cumuls au plan complet du scénario actif. Le fichier JSON permet de reprendre le travail. Les feuilles détaillées Excel sont des instantanés du plan entier, hors filtres.','Enter cumulative results and weekly data separately. Compare like events, attribution windows and video definitions. Variances compare actuals to the full selected scenario. Use JSON to resume work. Detailed Excel tabs capture the entire unfiltered plan at export time.')],
       [t('Construction du plan','Building a plan'),t('Le brief fixe la cible commune. Chaque ligne précise une plateforme, une optimisation, des dates et ses propres hypothèses. Les objectifs ne modifient pas les taux saisis. Une ligne à 0 € est en pause.','The brief defines a shared audience. Each line has a platform, objective, schedule and assumptions. Objectives do not override the entered rates. A line with €0 spend is paused.')],
       [t('Coûts et volumes','Costs and volumes'),t('Impressions = net média × 1 000 / CPM. Les vues à 6 s et les clics utilisent les taux sur impressions. Les conversions sont calculées sur les clics. La fréquence visée est une hypothèse minimale lorsque l’audience sature.','Impressions = net spend × 1,000 / CPM. Six-second views and clicks use impression-based rates. Conversions use clicks. Target frequency is a floor when the audience saturates.')],
       [L.fees,t('Chaque tarif activé est multiplié par les impressions de la ligne puis divisé par 1 000 et arrondi au centime. Le total HT ajoute ces frais et le forfait fixe au net média.','Multiply each enabled rate by line impressions, divide by 1,000 and round to cents. Total before tax includes media, these charges and the fixed fee.')],
@@ -298,11 +305,204 @@
       message(t('Export généré','Export generated')+' · '+kind.toUpperCase());
     }catch{message(t('Impossible de générer le fichier. Rechargez la page puis réessayez.','Unable to generate file. Reload and retry.'));}
   }
+  const A=window.PlanInsights(C,en);
+  const dimensions={platform:L.platform,objective:L.objective,...A.dims};
+  const dim=(r,k)=>k==='platform'?C.platforms[r.platform]:k==='objective'?objectives[r.objective]:r[k]||'—';
+  let from='',until='';
+  const filter={},sets=Object.keys(A.sets);
+  let group='',view=sets[0],mode='plan',sort='',ascending=false;
+  const optional=(k,label,v,max=100)=>`<label>${label}<input type="number" min="0" max="${max}" step="any" name="${k}" value="${v??''}"></label>`;
+  function advanced(r){
+    return `<h3 class="wide">${t('Découpage du plan','Breakdowns')}</h3>`+
+      Object.entries(A.dims).map(([k,l])=>`<label>${l}<input name="${k}" maxlength="90" value="${escape(r[k]||'')}"></label>`).join('')+
+      `<h3 class="wide">${t('Hypothèses facultatives','Optional assumptions')}</h3>`+
+      Object.entries(A.rates).map(([k,l])=>optional(k,l+' (%)',r[k])).join('')+
+      optional('value',t('Valeur par conversion (€)','Conversion value (€)'),r.value,1e8)+
+      optional('weekly',t('Fréquence visée / 7 j','Target frequency / 7 days'),r.weekly,1000);
+  }
+  const parseOptional=v=>v===''?null:Number(v);
+  function actuals(i){
+    const r=p.rows[i];
+    open(rowName(r,i),`<p class="sub">${t('Saisissez les cumuls de la ligne. Laissez vides les données inconnues. Utilisez les clics de destination.','Enter cumulative line results. Leave unknowns blank. Use destination clicks.')}</p><div class="form-fields">`+
+      Object.entries(A.counts).map(([k,l])=>optional(k,l+(['spend','sales'].includes(k)?' (€)':''),r.real?.[k],1e13)).join('')+'</div>',d=>{
+        const real=Object.fromEntries(Object.entries(d).map(([k,v])=>[k,parseOptional(v)]));
+        if(real.imp!=null&&real.reach>real.imp)return t('Le reach dépasse les impressions.','Reach exceeds impressions.');
+        return {...p,rows:p.rows.map((v,j)=>j===i?{...v,real}:v)};
+      });
+  }
+  function reverse(i){
+    const r=p.rows[i],x=A.forecast(plan.rows[i]);
+    const options={reach:1000/r.cpm/r.frequency,imp:1000/r.cpm,views:10*r.vtr/r.cpm,clicks:10*r.ctr/r.cpm,conversions:r.ctr*r.cvr/(10*r.cpm)};
+    const quote=d=>{
+      if(!options[d.kpi]||!d.amount)return null;
+      if(d.kpi==='reach'&&+d.amount>Math.min(r.potential,p.audience))return null;
+      const net=Math.ceil(+d.amount/options[d.kpi]/plan.scale*100)/100;
+      if(!C.validNum('net',net))return null;
+      return {...p,rows:p.rows.map((v,j)=>i===j?{...v,net}:v)};
+    };
+    const error=t('Vérifiez le potentiel, le taux et le volume cible.','Check potential, rate and target volume.');
+    open(t('Budget par objectif','Budget by goal')+' · '+C.platforms[r.platform],
+      `<div class="form-fields"><label>KPI<select name="kpi">${Object.keys(options).map(k=>`<option value="${k}">${A.labels[k]}</option>`).join('')}</select></label>
+      <label>${t('Volume visé','Target volume')}<input type="number" min="1" required name="amount" value="${Math.max(1,Math.round(x.reach))}"></label></div>
+      <p class="sub">${scenarios[p.active]} · ${t('CPM et taux constants. Appliquer modifie le budget de référence de cette ligne pour tous les scénarios.','Constant CPM and rates. Applying changes this line’s base budget for all scenarios.')}</p><strong id="quote"></strong>`,d=>quote(d)||error,t('Appliquer','Apply'));
+    function preview(){
+      const result=quote(Object.fromEntries(new FormData($('#form'))));
+      if(!result){$('#quote').textContent=error;return;}
+      const next=C.calculate(result);
+      $('#quote').textContent=L.spend+' '+cash(next.rows[i].spend)+' · '+t('Plan HT','Plan excl. tax')+' '+cash(next.total.gross);
+    }
+    $('#form').addEventListener('input',preview);preview();
+  }
+  const fmt=(k,v)=>v==null?'—':A.specs[k]?.[3]===100?pct(v,2):['spend','sales'].includes(k)||A.specs[k]?.[1]==='spend'?cash(v,4):num(v,A.specs[k]?2:0);
+  const picker=(id,label,opts,val)=>`<label>${label}<select data-pick="${id}">${Object.entries(opts).map(([k,l])=>`<option value="${escape(k)}" ${val===k?'selected':''}>${escape(l)}</option>`).join('')}</select></label>`;
+  const nameOf=(r,i)=>[i+1,C.platforms[r.platform],r.wave,r.placement,r.asset||r.segment].filter(Boolean).join(' · ');
+  function report(){
+    const any=t('Tous','All'),keys=A.sets[view];
+    let filters='';
+    for(const [k,l] of Object.entries(dimensions)){
+      const values=[...new Set(plan.rows.map(r=>dim(r,k)))].sort();
+      if(!values.includes(filter[k]))delete filter[k];
+      if(values.length>1)filters+=picker(k,l,{'':any,...Object.fromEntries(values.map(v=>[v,v]))},filter[k]||'');
+    }
+    filters+='<label>'+t('Actif à partir du','Active from')+'<input type="date" data-pick="from" value="'+from+'"></label><label>'+t('Jusqu’au','Through')+'<input type="date" data-pick="until" value="'+until+'"></label>';
+    const activeFilters=Object.keys(filter).length+Number(!!from)+Number(!!until);
+    const rows=plan.rows.map((r,i)=>({...r,i})).filter(r=>(!from||r.end>=from)&&(!until||r.start<=until)&&(!from||!until||from<=until)&&Object.entries(filter).every(([k,v])=>!v||dim(r,k)===v));
+    const groups=new Map();
+    for(const r of rows){
+      const id=group?dim(r,group):nameOf(r,r.i);
+      if(!groups.has(id))groups.set(id,[]);
+      groups.get(id).push(r);
+    }
+    function pair(lines){
+      const est=A.aggregate(lines.map(A.forecast)),real=A.aggregate(lines.map(r=>({...r.real,potential:r.potential})));
+      if(new Set(lines.map(r=>r.event||'')).size>1){
+        for(const k of ['conversions','cvr','cpa'])est[k]=real[k]=null;
+      }
+      return {est,real};
+    }
+    const list=Array.from(groups,([id,lines])=>({id,lines,...pair(lines)}));
+    const value=(item,k)=>mode==='plan'?item.est[k]:item.real[k];
+    if(sort)list.sort((a,b)=>{
+      const x=value(a,sort),y=value(b,sort);
+      return x==null?+(y!=null):y==null?-1:(ascending?1:-1)*(x-y);
+    });
+    const cells=item=>keys.map(k=>{
+      const a=item.est[k],b=item.real[k],delta=a>0&&b!=null?(b/a-1)*100:null;
+      return '<td>'+fmt(k,value(item,k))+(mode==='compare'?'<small>'+fmt(k,a)+' · '+(delta==null?'—':(delta>0?'+':'')+pct(delta,1))+'</small>':'')+'</td>';
+    }).join('');
+    const body=list.map(item=>{
+      const i=item.lines[0].i;
+      return `<tr><th scope="row">${escape(item.id)}${group?' ('+item.lines.length+')':'<small>'+button('actuals',t('Saisir le réel','Enter actuals'),'link',i)+' · '+button('reverse',t('Budget cible','Goal budget'),'link',i)+'</small>'}</th>${cells(item)}</tr>`;
+    }).join('');
+    const totals=pair(rows),logged=rows.filter(r=>r.real?.spend!=null);
+    const spent=logged.reduce((s,r)=>s+r.real.spend,0),budget=logged.reduce((s,r)=>s+r.spend,0);
+    const recap=[box(t('Lignes retenues','Selected lines'),rows.length+' / '+plan.rows.length),box(t('Net prévu','Planned net'),cash(totals.est.spend||0)),box(t('Dépensé','Spent')+' · '+logged.length+'/'+rows.length,logged.length?cash(spent):'—'),box(t('Solde renseigné','Reported balance'),logged.length?cash(budget-spent):'—')].join('');
+    return `<div class="insight">${head(t('Analyse du plan','Plan analysis'),button('clear',t('Réinitialiser','Reset'),'link'))}
+      <div class="picks">${picker('mode',t('Lecture','Mode'),{plan:t('Prévu','Forecast'),real:t('Réalisé','Actuals'),compare:t('Réel vs prévu','Actual vs plan')},mode)}
+      ${picker('view',t('Indicateurs','Metrics'),Object.fromEntries(sets.map(s=>[s,s])),view)}
+      ${picker('group',t('Regrouper par','Group by'),{'':t('Ligne','Line'),...dimensions},group)}</div>
+      <details ${activeFilters?'open':''}><summary>${t('Filtres','Filters')} · ${activeFilters}</summary><div class="picks">${filters||t('Aucune dimension variable.','No varying dimensions.')}</div><p class="sub">${t('Les dates sélectionnent des lignes actives, sans proratiser les cumuls.','Dates select intersecting flights without prorating totals.')}</p></details>
+      <div class="section-head">${button('bulk',t('Coller le réalisé','Paste actuals'),'outline')}<span>${button('backup',t('Sauvegarder (.json)','Save (.json)'),'link')} · ${button('restore',t('Rouvrir','Reopen'),'link')}</span></div>
+      <div class="recap">${recap}</div>
+      <p class="sub">${scenarios[p.active]} · ${t('Solde sur les lignes renseignées uniquement. Cliquez sur un indicateur pour trier.','Balance covers reported lines only. Click a metric to sort.')}
+      ${mode==='compare'?t('En dessous du réel, prévision et écart relatif.','Forecast and relative variance appear below actuals.'):''}</p>
+      ${rows.length?table([dimensions[group]||t('Ligne','Line'),...keys.map(k=>button('sort',A.labels[k]+(sort===k?ascending?' ↑':' ↓':' ↕'),'plain',keys.indexOf(k)))],body,'<th>Total</th>'+cells(totals),view):t('Aucune ligne. Retirez un filtre.','No lines. Remove a filter.')}
+      <p class="sub">${t('Les ratios utilisent les volumes cumulés. Un tiret indique une donnée manquante ou non agrégeable. Reach et fréquence restent par ligne. La couverture utilise le potentiel de la ligne. CVR = conversions / clics. Les VTR utilisent les impressions.','Ratios use summed volumes. Dashes indicate missing or non-additive data. Reach and frequency stay at line level. Coverage uses line potential. CVR = conversions / clicks. VTRs use impressions.')}</p>
+      ${weeklyReport(rows)}
+      </div>`;
+  }
+  function clearReport(){
+    for(const k of Object.keys(filter))delete filter[k];
+    from=until=group=sort='';mode='plan';view=sets[0];ascending=false;
+  }
+  $('#panel').addEventListener('change',e=>{
+    const k=e.target.dataset.pick,v=e.target.value;
+    if(!k)return;
+    if(k==='from')from=v;else if(k==='until')until=v;else if(k==='mode')mode=v;
+    else if(k==='view'){view=v;sort='';}
+    else if(k==='group')group=v;
+    else if(v)filter[k]=v;else delete filter[k];
+    paint('[data-pick="'+k+'"]');
+  });
+  function bulk(){
+    const keys=Object.keys(A.counts);
+    open(t('Importer les cumuls','Import cumulative results'),
+      `<p class="sub">${t('Collez les colonnes Excel dans cet ordre, sans en-tête. Le numéro correspond à la ligne du plan. Les cellules vides conservent les valeurs précédentes. Saisissez 0 pour un zéro mesuré.','Paste spreadsheet columns in this order without headers. Use plan row numbers. Blanks preserve previous values. Enter 0 for measured zero.')}</p>
+      <p># · ${Object.values(A.counts).join(' · ')}</p><div class="form-fields"><label class="wide">${t('Données cumulées','Cumulative results')}<textarea required name="data" rows="7" placeholder="1&#9;1200&#9;240000&#9;80000"></textarea></label></div>`,d=>{
+        const rows=p.rows.slice(),used=new Set();
+        for(const [j,line] of d.data.split(/\r?\n/).entries()){
+          const [id,...values]=line.split(/\t|;/),i=Number(id)-1;
+          const error=t('Vérifiez les colonnes et le numéro à la ligne ','Check columns and ID on row ')+(j+1);
+          if(!rows[i]||used.has(i)||!values.length||values.length>keys.length)return error;
+          used.add(i);
+          const real={...rows[i].real};
+          for(const [n,raw] of values.entries()){
+            if(!raw.trim())continue;
+            const v=raw.replace(/[\s€]/g,'').replace(',','.');
+            if(!/^\d+(\.\d+)?$/.test(v)||+v>1e13)return error;
+            real[keys[n]]=Number(v);
+          }
+          if(real.imp!=null&&real.reach>real.imp)return error;
+          rows[i]={...rows[i],real};
+        }
+        mode='compare';return {...p,rows};
+      },t('Mettre à jour','Update'));
+  }
+  function backup(){
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([JSON.stringify({...p,version:2})],{type:'application/json'}));
+    a.download='PS-Media-Plan.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  }
+  function restore(){
+    let data;
+    open(t('Rouvrir un plan','Reopen plan'),`<p>${t('Le fichier JSON remplacera le plan actuel dans cet onglet.','The JSON file will replace the current plan in this tab.')}</p><input type="file" id="source" accept=".json" required>`,()=>{
+      if(!data)return t('Sélectionnez un fichier de plan valide.','Choose a valid plan file.');
+      clearReport();tab=weekIndex=0;
+      return data;
+    },t('Remplacer','Replace'));
+    const source=$('#source');
+    source.onchange=async()=>{
+      data=null;
+      const file=source.files[0];
+      try{
+        if(!file||file.size>4000000)throw Error();
+        const obj=JSON.parse(await file.text());
+        if(!C.valid(obj)||obj.version!==2||obj.rows.some(r=>!A.valid(r)))throw Error();
+        if(source.files[0]===file)data=obj;
+      }catch{$('#error').textContent=t('Fichier invalide ou trop volumineux.','Invalid or oversized file.');}
+    };
+  }
+  function weeklyReport(rows){
+    const data=rows.flatMap(r=>(r.weeks||[]).filter(([day])=>(!from||C.shift(day,6)>=from)&&(!until||day<=until)).map(([date,imp,reach])=>({r,date,imp,reach,f:imp/reach}))).sort((a,b)=>a.date.localeCompare(b.date));
+    const title=t('Répétition hebdomadaire','Weekly frequency');
+    return head(title,button('weekly',t('Coller depuis Excel','Paste from Excel'),'outline'))+
+      (data.length?table([t('Ligne','Line'),t('Lundi','Monday'),L.imp,'Reach',L.frequency,t('Cible / 7 j','Target / 7 days'),t('Écart','Gap')],
+      data.map(({r,date,imp,reach,f})=>`<tr><th>${escape(nameOf(r,r.i))}</th><td>${date}</td><td>${num(imp)}</td><td>${num(reach)}</td><td>${num(f,2)}</td><td>${r.weekly||'—'}</td><td>${r.weekly?(f>r.weekly?'▲ +':'')+num(f-r.weekly,2):'—'}</td></tr>`).join(''),'',title):
+      '<p class="sub">'+t('Importez les impressions et le reach de chaque semaine. Définissez la cible sur la ligne du plan.','Import each week’s impressions and reach. Set a target in line settings.')+'</p>');
+  }
+  function weekly(){
+    open(t('Relevés hebdomadaires','Weekly data'),`<div class="form-fields"><label class="wide">${t('Ligne','Line')}<select name="line">${p.rows.map((r,i)=>`<option value="${i}">${escape(nameOf(r,i))}</option>`).join('')}</select></label>
+      <label class="wide">${t('Lundi (AAAA-MM-JJ), impressions, reach. Trois colonnes Excel sans en-tête. Remplace le relevé de cette ligne uniquement.','Monday (YYYY-MM-DD), impressions, reach. Three spreadsheet columns without headers. Replaces this line’s weekly data only.')}<textarea name="weeks" rows="8" placeholder="2027-01-04&#9;300000&#9;100000"></textarea></label></div>`,d=>{
+        const i=+d.line,r=p.rows[i],weeks=[],seen=new Set();
+        for(const line of d.weeks?d.weeks.split(/\r?\n/):[]){
+          const parts=line.split(/[;\t]/),date=parts[0].trim();
+          const [imp,reach]=parts.slice(1).map(s=>Number(s.replace(/\s/g,'')));
+          if(parts.length!==3||!C.validDate(date)||new Date(date).getUTCDay()!==1||date>r.end||C.shift(date,6)<r.start||seen.has(date)||!Number.isSafeInteger(imp)||!Number.isSafeInteger(reach)||reach<=0||imp<reach)return t('Vérifiez la semaine, la période et les volumes, ligne ','Check week, dates and volumes on row ')+(weeks.length+1);
+          weeks.push([date,imp,reach]);seen.add(date);
+        }
+        return {...p,rows:p.rows.map((r,j)=>i===j?{...r,weeks}:r)};
+      });
+    const f=$('#form').elements;
+    f.line.onchange=()=>{f.weeks.value=(p.rows[+f.line.value].weeks||[]).map(w=>w.join('\t')).join('\n');};
+    f.line.onchange();
+  }
   function go(i){
     tab=i;paint('.tabs [data-i="'+tab+'"]');
     if($('.tabs').getBoundingClientRect().top<0||$('.tabs').getBoundingClientRect().top>innerHeight/2)$('.tabs').scrollIntoView();
   }
   const actions={
+    backup,restore,bulk,actuals,reverse,weekly,clear:()=>{clearReport();paint();},
+    sort:i=>{const k=A.sets[view][i];ascending=sort===k?!ascending:false;sort=k;paint();},
     tab:go,fees:()=>go(2),scenarios:()=>go(3),help,close:()=>modal.close(),
     summary:()=>{$('#summary').focus({preventScroll:true});$('#summary').scrollIntoView({block:'center'});},
     brief:()=>editBrief(false),new:()=>editBrief(true),row:i=>editLine(i),add:()=>editLine(p.rows.length),
@@ -310,7 +510,7 @@
     delete:i=>open(t('Supprimer la ligne ?','Remove this line?'),'<p>'+rowName(p.rows[i],i)+' · '+cash(p.rows[i].net)+'</p>',
       ()=>({...p,rows:p.rows.filter((_,j)=>i!==j)}),t('Supprimer','Delete')),
     reset:()=>open(t('Recharger l’exemple ?','Restore example?'),'<p>'+t('Le plan courant sera remplacé par le brief Luma.','The Luma brief will replace your current plan.')+'</p>',
-      ()=>{tab=weekIndex=0;return C.demo(en);},t('Recharger','Restore')),
+      ()=>{clearReport();tab=weekIndex=0;return C.demo(en);},t('Recharger','Restore')),
     choose:i=>{p.active=i;save();paint('[data-do=choose][data-i="'+i+'"]');message(t('Scénario sélectionné','Selected scenario')+' · '+scenarios[i]);},
     prev:()=>{weekIndex=Math.max(0,weekIndex-1);paint('[data-do=prev]');},
     next:()=>{weekIndex++;paint('[data-do=next]');},
@@ -355,3 +555,4 @@
   window.addEventListener('pageshow',e=>{if(e.persisted&&local){load();paint();}});
   load();paint();
 })();
+

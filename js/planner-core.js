@@ -17,7 +17,9 @@
   const money=n=>Math.round((n+Number.EPSILON*n)*100)/100;
   const sum=(rows,k)=>rows.reduce((v,r)=>v+r[k],0);
   const div=(n,d)=>d?n/d:0;
-  const maxRows=40;
+  const maxRows=150;
+  let extra;
+  const validExtra=r=>(extra ||= window.PlanInsights(window.MediaPlan,false)).valid(r);
   const limits={
     audience:[1,1000000000,1],overlap:[0,100,0.1],low:[1,100,.1],high:[100,500,.1],
     fixed:[0,10000000,.01],fee:[0,100,.001],
@@ -29,7 +31,7 @@
     return Number.isFinite(v)&&v>=min&&v<=max&&Math.abs(v-Math.round(v/step)*step)<1e-7;
   }
   function validRow(r){
-    return r&&Number.isInteger(r.platform)&&!!platforms[r.platform]&&[0,1,2,3].includes(r.objective)&&
+    return r&&(typeof window==='undefined'||!window.PlanInsights||validExtra(r))&&Number.isInteger(r.platform)&&!!platforms[r.platform]&&[0,1,2,3].includes(r.objective)&&
       ['net','cpm','frequency','vtr','ctr','cvr','potential'].every(k=>validNum(k,r[k]))&&
       validDate(r.start)&&validDate(r.end)&&r.end>=r.start&&Array.isArray(r.tags)&&r.tags.length===3&&
       r.tags.every(x=>typeof x==='boolean');
@@ -58,7 +60,10 @@
         make(1,1,45000,7,34,6100000,5.1,3.5,26,.85,1.4),
         make(2,0,27000,0,20,3900000,3.1,4,11,.6,.9),
         make(3,2,18000,21,41,3200000,4.6,3,13,1.3,1.8)
-      ]
+      ].map((r,i)=>({...r,wave:i<2?'A':'B',placement:['Feed','In-Feed','Stories','Home'][i],
+        segment:i===3?'Retargeting':'Prospecting',buy:i===0?'R&F':'Auction',format:i===3?'Video Pin':'Video',
+        hook:[25,42,30,28][i],long:[4,9,5,6][i],complete:[3,7,4,4][i],landing:76,basket:8,quality:65,value:80,weekly:3
+        }))
     };
   }
   function period(p){
@@ -123,3 +128,4 @@
   }
   return {platforms,colors,tags,limits,maxRows,validDate,validRow,validNum,valid,line,demo,period,calculate,week,dictionary,shift,iso,numberOfDay,money};
 });
+

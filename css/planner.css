@@ -247,3 +247,23 @@
   .mp .eyebrow {letter-spacing:.025em;font-size:.68rem}
   #quick b,#quick strong {font-size:.8rem}
 }
+
+.mp .tabs{flex-wrap:wrap;row-gap:0}
+.mp .workspace.reporting{grid-template-columns:minmax(0,1fr)}
+.reporting :is(#summary,#quick){display:none!important}
+.insight .picks,.insight .recap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:.9rem;margin:1rem 0}
+.insight .picks label,.insight .recap span{font-size:.84rem;color:var(--muted);font-weight:550;min-width:0}
+.insight select{margin-top:.35rem}
+.insight summary{cursor:pointer;color:var(--teal);font-weight:600}
+.insight .recap{background:var(--studio);padding:1.2rem;border-radius:.9rem}
+.insight .recap span{color:#cde2dc}
+.insight .recap strong{display:block;color:white;font-size:1.28rem;overflow-wrap:anywhere}
+.insight .recap div:first-child strong{color:var(--mint)}
+.insight .scroller{max-height:65vh}
+.insight .scroller th:first-child{max-width:16rem;white-space:normal;overflow-wrap:anywhere;min-width:11rem}
+.insight .scroller small{display:block;white-space:nowrap;font-size:.79rem}
+.insight .scroller button{font-size:.83rem;min-height:32px}
+.insight .section-head{flex-wrap:wrap;margin-top:1rem}
+.insight .scroller thead th{position:sticky;top:0;background:var(--field-bg);z-index:2}
+.mp .channel small{overflow-wrap:anywhere}
+@media(max-width:600px){.insight .recap,.insight .picks{grid-template-columns:repeat(2,minmax(0,1fr))}.insight .recap strong{font-size:1rem}.mp .tabs button{min-height:42px}.mp .tabs{column-gap:.7rem;justify-content:flex-start}}
