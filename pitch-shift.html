@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V7.0 — Jeu de gestion d’agence média</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V7.1 — Jeu de gestion d’agence média</title>
 <meta property="og:title" content="Pitch Shift — Jeu de gestion d’agence média">
 <meta property="og:description" content="Visez le Top 10 des agences indépendantes de Paris, puis le podium français et la première place mondiale.">
 <meta property="og:type" content="website">
@@ -680,6 +680,11 @@ dialog.office70{width:min(94vw,800px)}.officeBar70{position:sticky;top:0;z-index
 .picture70{padding:0;border:none;overflow:hidden}
 .zoom70{width:min(100%,390px);margin:auto;border-radius:10px}
 @media(max-width:680px){.rooms70{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.room70{font-size:13px;padding:7px}.room70 h3{font-size:15px}.room70 .wide{min-height:44px;font-size:13px}#floor70 button{max-width:33.33%;flex-basis:33.33%}}
+.bond71,.door71{width:100%;margin:10px 0 0;background:#312746;color:#e3c9ff;border:1px solid #6f588b}.bond71{display:flex;justify-content:space-between;align-items:center;text-align:left;font-size:13px;gap:8px;min-height:42px}
+.signal71,.line71{background:#332947;border-left:3px solid #daafff;border-radius:6px;padding:10px 12px;margin:10px 0}.signal71 b,.line71 small{color:#e5bcff}
+.dots71{display:flex;gap:4px;margin:8px 0}.dots71 span{flex:1;background:#514966;height:6px;border-radius:4px}.dots71 span:nth-child(3){margin-right:5px}.dots71 .lit71{background:#d6ff63}
+.faces71,.line71{display:flex;align-items:center}.line71{gap:12px}.faces71 .face+.face{margin-left:-10px}.pair71 .face,.line71 .face{width:42px;height:42px;flex-shrink:0}.pair71 span:nth-child(2){flex:1}
+@media(max-width:480px){.pair71 .face{width:32px;height:32px}.pair71{padding:9px;gap:7px}.bond71{min-height:44px}}
 </style><main><button id="mini51" hidden onclick="top51()"></button><header><h1>PITCH <em>SHIFT</em></h1><small class="desktop">/ Agence média</small><button class="right" id="music" aria-pressed="false" onclick="toggleMusic()" title="Dernier métro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5v12a4 3.3 0 1 0 2 3V9l9-2v7a4 3.3 0 1 0 2 3V2Z"/></svg>Musique</button><button onclick="sound()" id="audio" aria-pressed="false" title="Bruitages">Effets</button><button class="openRules" onclick="help()" aria-label="Codex">Codex</button></header><section id="guide66" aria-label="Premières missions" aria-live="polite"></section>
 <div class="scene"><div style="position:relative"><canvas role="img" id="city" width="544" height="106"></canvas><button id="sign52" onclick="studio52()" title="Identité de l’agence"></button><div class="caption mono" id="locationTag"></div><button hidden id="signal43" onclick="open43()" aria-label="Au bureau · Nouvelle scène"></button><div id="musicStrip" hidden><span role="status" id="trackTitle"></span><input aria-label="Volume de la musique" id="musicVolume" type="range" min="1" max="100" step="1" value="38" oninput="volumeChange()"></div></div><div id="floor70" hidden></div><div class="stats" id="stats"></div></div>
 <button id="agenda" onclick="agenda()"></button><div id="progress32"></div><div class="layout"><section><div id="labZone39"></div><nav id="tabs" aria-label="Navigation du jeu"></nav><div id="coach39"></div><div id="board"></div></section><aside id="side"></aside></div>
@@ -812,7 +817,7 @@ document.addEventListener('visibilitychange',()=>{
  else if(!trackNode)playTrack()
 })
 function tone(f){note51(f)}
-function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V7.0'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
+function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V7.1'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
 const euro=n=>n.toLocaleString('fr-FR')+' €',plus=n=>(n>0?'+':'')+euro(n),job=i=>s.accounts.find(a=>a.slots.includes(i)),fatigue=(i,bonus=0)=>Math.floor((100-s.energy[i]-bonus)/35),power=(i,bonus=0)=>i<0?[0,0,0]:permanent(i).map(v=>Math.max(1,v-fatigue(i,bonus))),face=(i,b='')=>worn54(i)?night54(i,b):base54(i,b),base54=(i,b='')=>i>=23&&i<100?portrait37(i,b):tile(i===103?8:i>=100?15+i-100:i>=14?18+i-14:i>=8?i+1:i,b,i),tile=(i,b,id)=>'<div class="face '+(i>=18?"new33 ":i>=9?"extra ":"")+b+'" style="background-position:'+i%3*50+'% '+Math.floor(i%9/3)*50+'%">'+portraitMarks(id)+'</div>';
 function specialties(i){
  if(i>=100)return i<103?[i-100]:[]
@@ -2038,7 +2043,7 @@ function clientQuote([id,,,line,name,ink]){
 function status(i,compact=true){return '<b style="color:'+({R:'#8cd9ff',SR:'#cfabff',SSR:'#ffdb75',UR:'#8dffec',LG:'#ffdc80'})[grade(i)]+'">'+grade(i)+'</b> · Niv. '+(s.level[i]+1)+(compact?'<small style="color:'+energyColor(i)+'">Énergie '+s.energy[i]+' %</small>':'')}
 function card(a,j){
 let id=a.id,m=after57(()=>metrics(a));
-return '<article>'+header(id)+alert59(id)+status60(a,m)+(delegated58(a)?'<small class="green">Gestion déléguée</small>':'')+hint50(a)+flag46(a)+badge39(id)+(m.adjust52?'<small class="'+(m.adjust52>0?'green':'warn')+'">Performance · '+plus(m.adjust52)+'</small>':'')+(boost(id)?'<small class="green">'+retail()[0]+' · +'+boost(id)+' % média · '+(m.active?plus(m.extra)+' de commission':'Campagne inactive')+'</small>':'')+graph(m.v,brands[id][2])+'<div class="row">'+a.slots.map((i,k)=>btn((i>=0?face(i):'<b class="green">＋</b>')+'<span><small>'+(k?'Renfort':'Lead')+'</small>'+(i<0?'Affecter':names[i]+' <small>'+status(i,false)+'</small><small style="color:'+energyColor(i)+'">Énergie '+s.energy[i]+' %</small>')+'</span>','assign('+j+','+k+')','slot '+(i>=0?'full':''))).join('')+'</div><footer><div><small>Marge '+(full57()?'prévue ':'')+'• '+m.q+'% du brief</small><b class="money '+(m.margin<0?'warn':'green')+'">'+plus(m.margin)+'</b></div>'+btn('Contrat','detail('+j+')','right')+btn(!avail(id)?'Hors vague':a.live?'● En ligne':'▶ Activer','toggle('+j+')',m.active?'green':'',!avail(id)||a.slots[0]<0)+'</footer>'+summary40(a,j)+after57(()=>soloNote(a,j)+growthBar(a,j))+'</article>'}
+return '<article>'+header(id)+alert59(id)+status60(a,m)+(delegated58(a)?'<small class="green">Gestion déléguée</small>':'')+hint50(a)+flag46(a)+badge39(id)+(m.adjust52?'<small class="'+(m.adjust52>0?'green':'warn')+'">Performance · '+plus(m.adjust52)+'</small>':'')+(boost(id)?'<small class="green">'+retail()[0]+' · +'+boost(id)+' % média · '+(m.active?plus(m.extra)+' de commission':'Campagne inactive')+'</small>':'')+graph(m.v,brands[id][2])+'<div class="row">'+a.slots.map((i,k)=>btn((i>=0?face(i):'<b class="green">＋</b>')+'<span><small>'+(k?'Renfort':'Lead')+'</small>'+(i<0?'Affecter':names[i]+' <small>'+status(i,false)+'</small><small style="color:'+energyColor(i)+'">Énergie '+s.energy[i]+' %</small>')+'</span>','assign('+j+','+k+')','slot '+(i>=0?'full':''))).join('')+'</div><footer><div><small>Marge '+(full57()?'prévue ':'')+'• '+m.q+'% du brief</small><b class="money '+(m.margin<0?'warn':'green')+'">'+plus(m.margin)+'</b></div>'+btn('Contrat','detail('+j+')','right')+btn(!avail(id)?'Hors vague':a.live?'● En ligne':'▶ Activer','toggle('+j+')',m.active?'green':'',!avail(id)||a.slots[0]<0)+'</footer>'+account71(a)+summary40(a,j)+after57(()=>soloNote(a,j)+growthBar(a,j))+'</article>'}
 function toggle(j){let a=s.accounts[j];a.live=!a.live;draw()}
 function after57(fn){return full57()?forecast57(batch57().energy,fn):fn()}
 function assign(j,k,free=false){
@@ -2052,7 +2057,7 @@ function assign(j,k,free=false){
  if(scope())pool.sort((x,y)=>coverage(y)-coverage(x)||Number(!!job(x))-Number(!!job(y))||s.energy[y]-s.energy[x])
 
 let a=s.accounts[j];show('<small>'+brands[a.id][0]+' / '+(k?'Renfort':'Lead')+'</small><h2>Qui prend le compte ?</h2><p>Chaque consultant travaille sur un seul compte. Un changement libère son ancien poste.</p>'+(guide39()&&j===0&&k===1&&a.slots[0]===0&&!job(1)?'<div class="note"><b class="green">Choisis Sami</b> · Le pourcentage à droite indique la part des besoins couverte après ton choix. Lou reste responsable.</div>':'')+(scope()?btn(free?'Voir toute l’équipe':'Masquer les autres comptes','assign('+j+','+k+','+!free+')','wide')+'<small>Tri par couverture '+(energy?'après repos':'du brief')+'</small>':'')+pool.map(i=>{
-let slots=a.slots.map(x=>x===i?-1:x);slots[k]=i;let m=forecast57(energy,()=>metrics({...a,slots}));const solo=forecast57(energy,()=>metrics({...a,slots:[i,-1]})).q===100;return btn(face(i)+'<div>'+names[i]+' · '+status(i)+'<small>'+(job(i)?brands[job(i).id][0]:'Disponible')+' · '+euro(salary(i))+'/sem.</small>'+forecast57(energy,()=>powered37(i,a.id)).join(' / ')+hint37(i,a.id)+(scope()&&combo40(...slots)?'<small class="green">'+combo40(...slots)+'</small>':'')+(solo?'<small class="green">100 % en solo</small>':'')+'</div><div class="right end green">'+m.q+' %<small>'+plus(m.margin)+'</small></div>','place('+j+','+k+','+i+')',guide39()&&((!j&&k&&i===1&&!job(i)&&a.slots[0]===0)||(j&&!k&&!job(i)))?'option point39':'option')}).join('')+'<footer>'+btn('Retour','closeM()')+btn('Libérer le poste','place('+j+','+k+',-1)','right')+'</footer>')}
+let slots=a.slots.map(x=>x===i?-1:x);slots[k]=i;let m=forecast57(energy,()=>metrics({...a,slots}));const solo=forecast57(energy,()=>metrics({...a,slots:[i,-1]})).q===100;return btn(face(i)+'<div>'+names[i]+' · '+status(i)+'<small>'+(job(i)?brands[job(i).id][0]:'Disponible')+' · '+euro(salary(i))+'/sem.</small>'+forecast57(energy,()=>powered37(i,a.id)).join(' / ')+hint37(i,a.id)+row71(...slots)+(scope()&&combo40(...slots)?'<small class="green">'+combo40(...slots)+'</small>':'')+(solo?'<small class="green">100 % en solo</small>':'')+'</div><div class="right end green">'+m.q+' %<small>'+plus(m.margin)+'</small></div>','place('+j+','+k+','+i+')',guide39()&&((!j&&k&&i===1&&!job(i)&&a.slots[0]===0)||(j&&!k&&!job(i)))?'option point39':'option')}).join('')+'<footer>'+btn('Retour','closeM()')+btn('Libérer le poste','place('+j+','+k+',-1)','right')+'</footer>')}
 function place(j,k,i){if(!s.accounts[j]||![0,1].includes(k)||i!==-1&&!s.team.includes(i))return;s.accounts.forEach(a=>a.slots=a.slots.map(x=>x===i?-1:x));s.accounts[j].slots[k]=i;if(guide39()&&after57(()=>metrics(s.accounts[j])).q===100)riff([523,659,784]);s.log=brands[s.accounts[j].id][0]+' • '+after57(()=>metrics(s.accounts[j])).q+' % du brief couvert.';tone(520);closeM();focusGuide66()}
 function terms(id){return (mode52()===1?'<p>'+styles52[1][3]+' '+styles52[1][4]+'</p>':'')+'<p>'+(coordination(id)?'Coordination hebdo · '+euro(coordination(id))+'<br>':'')+'Forfait hebdo avec lead <b>'+euro(fees[id])+'</b><br>Commission de '+rates[id]+' % sur '+euro(Math.round(budget(id)*(1+boost(id)/100)))+(boost(id)?' (bonus inclus)':'')+' de média par vague active, pondérée par le carré du taux de couverture du brief (80 % du brief donne 64 % de commission).<br>Semaines actives chaque mois <b>'+[...bursts[id]].map((x,i)=>x=='1'?i+1:'–').join(' · ')+'</b></p>'}
 function detail(j){let a=s.accounts[j],m=after57(()=>metrics(a));show(header(a.id)+status60(a,m,true)+minutes64(a)+terms(a.id)+'<div class="note">Forfait '+euro(m.base)+' + commission '+euro(m.commission)+' − salaires '+euro(m.rev-m.margin-coordination(a.id))+(coordination(a.id)?' − coordination '+euro(coordination(a.id)):'')+'<h2>'+plus(m.margin)+' cette semaine</h2></div>'+comparePay(a)+'<p>Une campagne en pause pendant une vague rapporte seulement le forfait et pénalise le bilan. Hors vague, le forfait reste acquis et l’équipe récupère.</p>'+btn('Retour','closeM()'))}
@@ -2249,7 +2254,7 @@ function title67(){
  const existing=!s.founding52||s.intro67!=null
  show('<canvas id="pan68" aria-hidden="true"></canvas><div class="home68"><div class="genre68">Gestion d’agence média</div><h1 aria-label="Pitch Shift">'+logo68()+'</h1><div class="menu68">'+
  (existing?btn('<span>Continuer<small class="save68"></small></span>','resume()'):'')+
- btn('Nouvelle partie',existing?'again67()':'start67()')+btn('Paramètres','options67()')+'</div><footer><span>PARIS　/　11ᵉ</span><span>V7.0</span></footer></div>',true)
+ btn('Nouvelle partie',existing?'again67()':'start67()')+btn('Paramètres','options67()')+'</div><footer><span>PARIS　/　11ᵉ</span><span>V7.1</span></footer></div>',true)
  modal.className='title67'
  if(existing)modal.querySelector('.save68').textContent=s.founding52?'Prologue en cours':clean52(s.agency52?.name)+' · '+areaName()+' · S'+s.season+' · Sem. '+Math.min(16,s.week+1)
  const menu=modal.querySelector('.menu68'),choices=[...menu.children]
@@ -2868,7 +2873,7 @@ prepare65();award65();planSeason();prepare61();planRival();planIncidents();manag
 $('stats').innerHTML='<div><small>Trésorerie</small><b>'+euro(s.cash)+'</b></div><div><small>Résultat prévu</small><b class="'+(forecast<0?'warn':'green')+'">'+plus(forecast)+'</b></div><div><button class="rankOpen" onclick="pyramid()" title="Voir le classement '+rankArea()+'"><small>Rang · '+areaName()+'</small><b>#'+rank()+' ▴</b></button></div><div><small>S'+s.season+' · Mois '+Math.min(4,1+Math.floor(s.week/4))+' · Sem. '+(s.week%4+1)+' / 4</small><div class="steps">'+[0,1,2,3].map(i=>'<span class="'+(i<=s.week%4?'lit':'')+'"></span>').join('')+'</div></div>'+btn('Lancer la semaine  ▶'+summary57(pauses),'runWeek()','cta');
 $('progress32').innerHTML=legacyMarket()?legacyNotice():scope()?'<div class="goal32"><b>'+mission()+'</b><button onclick="tab=2;draw()">Pitchs ›</button></div>'+status50()+bar58():compass69()
 $('tabs').innerHTML=nav51()
-$('board').innerHTML=tab==0?(current56()!=null?door56():'')+(s.accounts.length>1?btn('Optimiser les affectations · '+s.team.filter(i=>!job(i)).length+' libres','previewStaff()','wide planBtn33'):'')+s.accounts.map(card).join('')+btn('＋   Voir les appels d’offres','tab=2;draw()','wide'):tab==1?box53()+door62()+(enabled58()?btn('Formation collective','school58()','wide planBtn33'):'')+notice42('formation')+autoPanel(pauses)+'<small>'+s.team.length+' consultants · '+s.team.filter(i=>!job(i)).length+' libres · '+euro(pay())+' / sem.</small><br>'+team51():tab==2?door56()+menu59()+btn('Marché de la partie · 11 sur 23 ↗','marketInfo37()','wide')+(active36()?btn('Agences rivales · '+areaName()+' ↗','league36()','wide planBtn33'):'')+(pitchOrder().filter(id=>!own(id)).map(id=>'<article>'+header(id)+(grand55(id)&&!s.offers.includes(id)?'<small class="green">◆ Grand appel d’offres · 4 étapes</small>':'')+shortTerms(id)+'<small>Besoins média / créa / data • '+brands[id][2].join(' / ')+'</small>'+btn(s.offers.includes(id)?'Signer • '+euro(cost(id)):s.tried.includes(id)?'Prochaine tentative la semaine prochaine':'Affronter '+rivals[id]+'  →',s.offers.includes(id)?'sign('+id+')':'pitch('+id+')','wide',s.offers.includes(id)?s.cash<cost(id):s.tried.includes(id))+'</article>').join('')||'<p>Tous les comptes sont signés.</p>'):market();
+$('board').innerHTML=tab==0?(current56()!=null?door56():'')+(s.accounts.length>1?btn('Optimiser les affectations · '+s.team.filter(i=>!job(i)).length+' libres','previewStaff()','wide planBtn33'):'')+s.accounts.map(card).join('')+btn('＋   Voir les appels d’offres','tab=2;draw()','wide'):tab==1?box53()+door71()+door62()+(enabled58()?btn('Formation collective','school58()','wide planBtn33'):'')+notice42('formation')+autoPanel(pauses)+'<small>'+s.team.length+' consultants · '+s.team.filter(i=>!job(i)).length+' libres · '+euro(pay())+' / sem.</small><br>'+team51():tab==2?door56()+menu59()+btn('Marché de la partie · 11 sur 23 ↗','marketInfo37()','wide')+(active36()?btn('Agences rivales · '+areaName()+' ↗','league36()','wide planBtn33'):'')+(pitchOrder().filter(id=>!own(id)).map(id=>'<article>'+header(id)+(grand55(id)&&!s.offers.includes(id)?'<small class="green">◆ Grand appel d’offres · 4 étapes</small>':'')+shortTerms(id)+'<small>Besoins média / créa / data • '+brands[id][2].join(' / ')+'</small>'+btn(s.offers.includes(id)?'Signer • '+euro(cost(id)):s.tried.includes(id)?'Prochaine tentative la semaine prochaine':'Affronter '+rivals[id]+'  →',s.offers.includes(id)?'sign('+id+')':'pitch('+id+')','wide',s.offers.includes(id)?s.cash<cost(id):s.tried.includes(id))+'</article>').join('')||'<p>Tous les comptes sont signés.</p>'):market();
 $('side').innerHTML=signature52(true)+door70()+'<div class="row"><span class="tag">Worklist</span><small class="right">'+mission()+'</small></div><button id="backerLink" onclick="investor(true)">Le pari de Marius ↗</button>'+(s.chapter===3?btn('★ Circuit mondial · '+earned50().length+'/9','cabinet50()','wide entry45'):'')+btn('Les coulisses · Duos, films et souvenirs','gallery41()','wide')+btn('Studio Paid Social · Entraînement','academy38()','wide planBtn33')+(active36()?news61()||btn('Agences rivales ↗','league36()','wide'):'')+((s.chapter===3||s.champion35)?btn('Le mot de Marius ★','champion35(true)','wide'):'')+btn('Palmarès · '+target65(),'collection65()','wide door65')+'<div class="note">'+s.log+'</div><div class="row"><b>Bilan dans '+(4-s.week%4)+' sem.</b>'+btn(s.relaxed?'Sans chrono':'Chrono ✓','s.relaxed=!s.relaxed;draw()','right')+'</div><div class="roster">'+s.team.map(i=>btn(face(i)+'<small>'+names[i]+'</small>'+bar(s.energy[i],energyColor(i)),'tab=1;draw();profile('+i+')')).join('')+'</div><details><summary>Résultat prévu　'+plus(forecast)+'</summary>'+[['Forfaits',sum(m=>m.base)],['Commissions',pauses.energy?forecast57(pauses.energy,()=>sum(m=>m.commission)):sum(m=>m.commission)+pauses.cost+pauses.gain],...(s.autoRest&&scope()?[['Repos auto',-pauses.cost]]:[]),...(current56()!=null?[['Groupe après coordination',pauses.group??plan56().net]]:[]),['Salaires',-pay()],['Bureaux',-450],...(overhead()>450?[['Coordination',450-overhead()]]:[])].map(([l,n])=>'<div class="row">'+l+'<b class="right">'+plus(n)+'</b></div>').join('')+'</details>'
 $('labZone39').innerHTML=labBar39()+link42();coach39();signal43();paint51();bind66($('board'));bind66($('guide66'));bind66($('progress32'))
 }
@@ -3653,7 +3658,7 @@ function advance58(ack=false){
   const before=s.week
   runWeek(false,true)
   if(before===s.week)return
-  rows.push(line63(s.digest63[0])+answer46()+echo43()+earned44()+receipt63)
+  rows.push(line63(s.digest63[0])+answer46()+echo43()+note71()+earned44()+receipt63)
   reason=s.issue34?'Imprévu':s.approach?'Offre concurrente':s.phase==='brief'?'Bilan client':s.phase!=='desk'?'Fin de saison':warnings58()[0]?.[0]||last63()[0]?.[0]
   if(reason)break
  }
@@ -3713,6 +3718,7 @@ function runWeek(skip57=false,fast58=false,confirmed69=false){
  const before63=active36()?snapshot63():null
  if(pauses.energy)s.energy=pauses.energy
  else for(const i of pauses.ids)s.energy[i]+=restGain(i)
+ const savings71=new Map(s.accounts.map(a=>[a,gain71(level71(...a.slots))]))
  let profit=net()-pauses.cost,report='',ride=s.accounts.map(a=>{let m=metrics(a);return [a.id,m.rev,a.slots[0],clientComment(a,m)]});s.history.push(profit);s.committed39=[...tech39()];
 const pool56=plan56(),receipt56=settle56(pool56,ride)+track59(pool56)
 for(let a of s.accounts){let m=metrics(a);
@@ -3720,7 +3726,7 @@ if(scope()&&m.active&&combo40(...a.slots)){
  const raw=metrics(a,[],brands[a.id],extra39(a.id),-1)
  report+='<small class="green">'+brands[a.id][0]+' · '+combo40(...a.slots)+(m.rev>raw.rev?' · '+plus(m.rev-raw.rev):'')+'</small>'
 }
-wave65(a,m);week53(a,m);week44(a,m);week45(a,m);check46(a,m);check50(a,m)
+wave65(a,m);week53(a,m);wave71(a,m);week45(a,m);check46(a,m);check50(a,m)
 if(m.active&&m.q>=95&&(a.tier38||0)===(a.unlock38||0))a.steps38=Math.min(2,(a.steps38||0)+1)
 if(m.adjust60)report+='<small>'+brands[a.id][0]+' · '+(m.adjust60>0?'Partenaire':'Partage')+' · '+plus(m.adjust60)+'</small>'
 if(avail(a.id)){a.n++;a.sum+=m.active?m.q:0}
@@ -3733,7 +3739,7 @@ if(active36()&&!chats63().some(e=>e.kind==='duo'&&e.season===s.season)){
 }
 let busy=s.team.filter(i=>job(i)&&metrics(job(i)).active);
 const mentored40=new Set(s.accounts.filter(a=>tutor40(...a.slots)).map(a=>a.slots[1]))
-for(let i of s.team){s.energy[i]=Math.max(0,Math.min(100,s.energy[i]+(busy.includes(i)?(has39(job(i).id,1)?-12:-16)+(has70(1)?2:0)+perk40(...job(i).slots,i):pool56.due.some(r=>r.i===i)?-12:(promo()==='bridge'?60:30)+(has70(0)?5:0))));if(busy.includes(i)&&s.level[i]<4&&(s.xp[i]+=job(i).slots[0]===i?has39(job(i).id,5)?2:1:mentored40.has(i)?2:1)>=4){s.level[i]++;s.xp[i]-=4;report+='<small class="green">'+names[i]+' passe niveau '+(s.level[i]+1)+' · '+euro(salary(i))+' / sem. dès la prochaine semaine</small>'}}
+for(let i of s.team){s.energy[i]=Math.max(0,Math.min(100,s.energy[i]+(busy.includes(i)?(has39(job(i).id,1)?-12:-16)+(has70(1)?2:0)+perk40(...job(i).slots,i)+savings71.get(job(i)):pool56.due.some(r=>r.i===i)?-12:(promo()==='bridge'?60:30)+(has70(0)?5:0))));if(busy.includes(i)&&s.level[i]<4&&(s.xp[i]+=job(i).slots[0]===i?has39(job(i).id,5)?2:1:mentored40.has(i)?2:1)>=4){s.level[i]++;s.xp[i]-=4;report+='<small class="green">'+names[i]+' passe niveau '+(s.level[i]+1)+' · '+euro(salary(i))+' / sem. dès la prochaine semaine</small>'}}
 if(!s.chapter&&s.season===1&&s.week<4&&!s.milestone69){
  const strong=s.accounts.filter(a=>{const m=metrics(a);return m.active&&m.q>=90})
  if(strong.length>=2){
@@ -3748,7 +3754,7 @@ if(!fast58)collect(profit,report,ride,bonus,pauses,receipt56)}
 function collect(profit,report,ride,bonus,pauses,receipt56=''){
 let week=s.week,month=week%4===0,total=s.history.slice(-4).reduce((a,b)=>a+b,0),cars=ride.filter(a=>a[1]>0),gross=cars.reduce((n,a)=>n+a[1],0)
 let lines=['« La V12_finale est validée ! »','« Qui a renommé les UTM ? »','« On a enfin les accès au BM ! »','« Le client a répondu. Juste “OK”. »','« C’était pour hier, apparemment. »','« Le pixel remonte deux fois. Joie. »','« Personne ne touche au fichier ! »','« On a survécu à la worklist. »']
-show('<div class="settle"><div class="row"><span class="tag">Semaine '+week+' / 16</span><small class="right">'+(month?'Clôture du mois '+week/4:'Encaissements')+'</small></div><div id="driver" aria-live="polite"></div><canvas width="270" height="100" id="street"></canvas><div class="count"><small id="source"></small><h2 id="amount"></h2></div><div id="receipt" hidden><div class="row"><span>Honoraires '+euro(gross)+'</span><span class="right">Charges '+euro(gross-profit)+'</span></div>'+(pauses.cost?'<details class="pause57"><summary>Repos auto · '+pauses.ids.length+' profils · '+euro(pauses.cost)+'</summary>'+pauses.ids.map(i=>names[i]).join(', ')+'<br>Inclus dans les charges · effet net '+plus(pauses.gain)+'</details>':'')+(bonus?'<div class="green">'+retail(week)[0]+' · dont '+plus(bonus)+' de commission bonus</div>':'')+(month?'<div class="note">Exploitation du mois <b>'+plus(total)+'</b><small>Hors primes et investissements</small></div>':'')+receipt56+(cars.length?'<details><summary>Échos clients · '+cars.length+'</summary>'+cars.map(clientQuote).join('')+'</details>':'')+answer46()+echo43()+earned44()+'<details><summary>Marges et niveaux</summary>'+report+'</details></div><div class="row"><button id="fast38" aria-label="Vitesse des encaissements">×'+(s.speed38||1)+'</button><button id="go" style="flex:1">Passer ››</button></div>'+fast57()+'</div>',true)
+show('<div class="settle"><div class="row"><span class="tag">Semaine '+week+' / 16</span><small class="right">'+(month?'Clôture du mois '+week/4:'Encaissements')+'</small></div><div id="driver" aria-live="polite"></div><canvas width="270" height="100" id="street"></canvas><div class="count"><small id="source"></small><h2 id="amount"></h2></div><div id="receipt" hidden><div class="row"><span>Honoraires '+euro(gross)+'</span><span class="right">Charges '+euro(gross-profit)+'</span></div>'+(pauses.cost?'<details class="pause57"><summary>Repos auto · '+pauses.ids.length+' profils · '+euro(pauses.cost)+'</summary>'+pauses.ids.map(i=>names[i]).join(', ')+'<br>Inclus dans les charges · effet net '+plus(pauses.gain)+'</details>':'')+(bonus?'<div class="green">'+retail(week)[0]+' · dont '+plus(bonus)+' de commission bonus</div>':'')+(month?'<div class="note">Exploitation du mois <b>'+plus(total)+'</b><small>Hors primes et investissements</small></div>':'')+receipt56+(cars.length?'<details><summary>Échos clients · '+cars.length+'</summary>'+cars.map(clientQuote).join('')+'</details>':'')+answer46()+echo43()+note71()+earned44()+'<details><summary>Marges et niveaux</summary>'+report+'</details></div><div class="row"><button id="fast38" aria-label="Vitesse des encaissements">×'+(s.speed38||1)+'</button><button id="go" style="flex:1">Passer ››</button></div>'+fast57()+'</div>',true)
 let canvas=$('street'),c=canvas.getContext('2d'),start=performance.now(),interval=2250,len=1150+cars.length*interval,prev=-1,stop=false
 const rect=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(Math.floor(x),Math.floor(y),w,h)},ink='#1b1630',gold='#ffd773'
 function frame(now){
@@ -4701,7 +4707,7 @@ function studio40(j,l,h){
  const progress=now.m.q>before.q?' · '+before.q+' → '+now.m.q+' %':''
  show('<div class="row">'+brandBadge(id,true)+'<h3>'+brands[id][0]+'</h3>'+btn('Fermer','closeM()','right')+'</div><div class="cast40">'+input(l,'Lead')+btn('⇄','studio40('+j+','+h+','+l+')','flip40',h<0).replace('<button ','<button aria-label="Inverser les rôles" ')+input(h,'Renfort')+'</div>'+
  '<div class="effect40">'+(msg?'<b class="green">'+msg+progress+'</b><br>':'')+passive40(l)[0]+' · '+passive40(l)[1]+'<br>'+(h>=0&&k>=0?'✓ Synergie active':'Renfort '+skills[profiles40[l][0]]+' → +1 '+skills[badges40[l][0]])+'</div>'+
- graph(now.m.v,brands[id][2])+
+ row71(l,h)+graph(now.m.v,brands[id][2])+
  '<div class="compare38">'+row('Brief','Actuel','Essai')+row('Couverture',cur.m.q+' %',now.m.q+' %')+row('Marge / sem.',plus(cur.margin),plus(now.margin))+'</div>'+
  btn(changed?'Affecter '+names[l]+(h<0?' en solo':' et '+names[h]):'Équipe actuelle','apply40('+j+','+l+','+h+')','wide cta',!changed)+
  '<small>Meilleure couverture, puis marge · équipe du compte et personnes libres</small>'+choice(solo.x,-1,'Solo')+(pair?choice(pair.x,pair.y,'Duo'):'')+
@@ -5261,6 +5267,76 @@ function pick53(i,k){
  d.pick=k;save();chord51('tab');thread53(i)
 }
 
+// The album owns the first three successful waves. Keep its dated card intact.
+const level71=(i,j)=>i<0||j<0||i===j?0:Math.min(6,(s.duos44?.[key44(i,j)]?.n||0)+(s.extra71?.[key44(i,j)]||0))
+const tier71=n=>n>=6?3:n>=3?2:n>=1?1:0
+const titles71=['Première mission','En rodage','Complices','Inséparables']
+const gain71=n=>Math.max(0,tier71(n)-1)
+const label71=n=>titles71[tier71(n)]+' · '+(n<3?n+'/3':n<6?n+'/6':'★')+(gain71(n)?' · −'+gain71(n)+' fatigue chacun':'')
+function wave71(a,m){
+ const [i,j]=a.slots
+ if(!m.active||m.q<95||i<0||j<0||i===j)return
+ const k=key44(i,j),n=level71(i,j)
+ if(n>=6)return
+ const stamp=s.season*20+s.week+1
+ if(s.last71?.[k]===stamp)return
+ ;(s.last71??={})[k]=stamp
+ if(n<3)week44(a,m)
+ else (s.extra71??={})[k]=n-2
+}
+function note71(){
+ const list=pairs44().filter(d=>s.last71?.[key44(d.i,d.j)]===s.season*20+s.week)
+ return list.map(({i,j})=>{
+  const n=level71(i,j)
+  if(![1,3,6].includes(n))return ''
+  return '<div class="signal71"><small>'+names[i]+' × '+names[j]+'</small><b>'+titles71[tier71(n)]+'</b> · '+(n===1?'Encore 2 semaines à 95 % pour économiser de l’énergie.':'Dès la prochaine campagne ensemble, chaque membre économise '+gain71(n)+' pt'+(n===6?'s':'')+' d’énergie par semaine.')+'</div>'
+ }).join('')
+}
+function row71(i,j,detail=false){
+ if(i<0||j<0||i===j)return ''
+ const n=level71(i,j)
+ if(!detail)return '<small class="green">'+label71(n)+'</small>'
+ const dots=Array.from({length:6},(_,k)=>'<span class="'+(k<n?'lit71':'')+'"></span>').join('')
+ return '<div class="dots71" aria-label="'+n+' sur 6">'+dots+'</div><small>'+label71(n)+'</small>'
+}
+function account71(a){
+ const [i,j]=a.slots
+ if(i<0||j<0)return ''
+ const n=level71(i,j)
+ return btn('<span>Affinité · '+label71(n)+'</span><b>›</b>','pair71('+i+','+j+')','bond71')
+}
+function door71(){
+ const count=pairs44().filter(d=>s.team.includes(d.i)&&s.team.includes(d.j)).length
+ return btn('Affinités · '+(count?count+' duo'+(count>1?'s':''):'Former un duo')+' ›','links71()','wide door71')
+}
+const rules71='Une semaine de campagne active à 95 % du brief ou plus fait progresser le duo. Le lien reste acquis si tu changes de client, inverses les rôles ou sépares les deux consultants.'
+function links71(){
+ const pairs=pairs44().filter(d=>s.team.includes(d.i)&&s.team.includes(d.j))
+ for(const {slots:[i,j]} of s.accounts)if(i>=0&&j>=0&&!level71(i,j))pairs.push({i,j})
+ pairs.sort((a,b)=>level71(b.i,b.j)-level71(a.i,a.j))
+ show('<div class="row"><small>Équipe · Affinités</small>'+btn('Fermer','closeM()','right')+'</div><h2>Les binômes de l’agence</h2><p>'+rules71+'</p><div class="note">3 semaines · Carte duo et −1 fatigue chacun<br>6 semaines · −2 fatigue chacun au total</div>'+
+ (pairs.length?pairs.map(({i,j})=>btn('<span class="faces71">'+face(i)+face(j)+'</span><span>'+names[i]+' × '+names[j]+row71(i,j,true)+'</span><b class="right">›</b>','pair71('+i+','+j+')','option pair71')).join(''):'<p>Dans Comptes, choisis un responsable et un renfort pour une même campagne.</p>')+
+ btn('Voir les comptes','go39(0)','wide')+btn('Album des duos','album44()','wide'))
+}
+const lines71=[
+ ['Tu as vu le retour du client ?','Oui. J’avais déjà ouvert la bonne version.'],
+ ['On a deux minutes pour le présenter.','Prends la première. Je garde la chute.'],
+ ['Tu as changé le ciblage ?','Juste à temps. Regarde la courbe depuis midi.'],
+ ['On garde cette prise ?','Oui. Même le fou rire à la fin.'],
+ ['Tu veux les résultats des deux montages ?','Attends, laisse-moi deviner lequel a gagné.'],
+ ['Tu as pensé à retirer nos visites de test ?','Dès que je t’ai vu rafraîchir la page.']
+]
+function pair71(i,j){
+ const n=level71(i,j),a=job(i),together=a&&a===job(j),m=together?metrics(a):null
+ const d=s.duos44?.[key44(i,j)],goal=n<3?3:6
+ const x=badges40[i][0],y=badges40[j][0]
+ const dialog=lines71[[[0,1,2],[1,3,4],[2,4,5]][x][y]]
+ const status=!together?'Séparés cette semaine. La progression est conservée.':brands[a.id][0]+' · '+(!m.active?'Campagne inactive':m.q+' % de couverture'+(n===6?'':m.q>=95?' · Cette semaine peut compter.':' · Vise 95 % pour progresser.'))
+ show('<div class="row">'+btn('‹ Affinités','links71()')+btn('Fermer','closeM()','right')+'</div><h2>'+names[i]+' × '+names[j]+'</h2>'+row71(i,j,true)+'<p>'+status+'</p><div class="note">'+(n<6?'Encore '+(goal-n)+' semaine'+(goal-n>1?'s':'')+' à 95 % pour atteindre le niveau « '+titles71[tier71(goal)]+' ».':'Niveau maximal atteint.')+' Le bonus s’applique uniquement quand le duo travaille ensemble sur une campagne active.</div>'+
+ (n>=6?dialog.map((line,k)=>'<div class="line71">'+face(k?j:i)+'<div><small>'+names[k?j:i]+'</small>'+line+'</div></div>').join(''):'')+
+ (n>=3&&d?card44(d):'<p>'+rules71+'</p>'))
+}
+
 function week44(a,m){
  const [i,j]=a.slots
  if(!m.active||m.q<95||!(i>=0&&j>=0)||i===j)return
@@ -5335,7 +5411,7 @@ function album44(page=0){
  show('<div class="row"><small>Les coulisses</small>'+btn('Retour','gallery41()','right')+'</div><h2>Duos cultes · '+list.length+'</h2>'+
  (list.length?card44(list[page]):'')+
  (list.length>1?'<div class="row">'+btn('‹ Préc.','album44('+((page+list.length-1)%list.length)+')')+'<small>'+(page+1)+' / '+list.length+'</small>'+btn('Suiv. ›','album44('+((page+1)%list.length)+')','right')+'</div>':'')+
- '<p>Trois semaines de campagne ensemble à 95 % du brief ou plus. Tu peux inverser les rôles et changer de client. Ces souvenirs ne donnent aucun bonus.</p>'+
+ '<p>Trois semaines de campagne ensemble à 95 % du brief ou plus. Tu peux inverser les rôles et changer de client. À partir de la quatrième campagne ensemble, les deux consultants économisent 1 point d’énergie par semaine active, puis 2 après six réussites.</p>'+
  (draft.length?'<small>En cours</small>'+draft.map(d=>'<div class="row track44">'+face(d.i)+face(d.j)+'<b>'+names[d.i]+' × '+names[d.j]+'</b><small class="right">'+d.n+' / 3</small></div>').join(''):''))
 }
 
