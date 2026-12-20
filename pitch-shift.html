@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V6.8 — Jeu de gestion d’agence média</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V6.9 — Jeu de gestion d’agence média</title>
 <meta property="og:title" content="Pitch Shift — Jeu de gestion d’agence média">
 <meta property="og:description" content="Visez le Top 10 des agences indépendantes de Paris, puis le podium français et la première place mondiale.">
 <meta property="og:type" content="website">
@@ -665,6 +665,8 @@ dialog.title67[open]{display:block;position:fixed;inset:0;width:100%;height:100d
  .menu68{gap:8px}
  .menu68 button{padding-block:6px;min-height:40px}
 }
+.goal69{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border:1px solid #736093;background:#2c2543;border-radius:12px;margin:12px 0}.goal69 small{color:#d6ff63;margin-bottom:4px}.goal69 button{flex:none}
+@media(max-width:600px){.goal69{display:grid;font-size:14px}.goal69 button{min-height:44px}}
 </style><main><button id="mini51" hidden onclick="top51()"></button><header><h1>PITCH <em>SHIFT</em></h1><small class="desktop">/ Agence média</small><button class="right" id="music" aria-pressed="false" onclick="toggleMusic()" title="Dernier métro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5v12a4 3.3 0 1 0 2 3V9l9-2v7a4 3.3 0 1 0 2 3V2Z"/></svg>Musique</button><button onclick="sound()" id="audio" aria-pressed="false" title="Bruitages">Effets</button><button class="openRules" onclick="help()" aria-label="Codex">Codex</button></header><section id="guide66" aria-label="Premières missions" aria-live="polite"></section>
 <div class="scene"><div style="position:relative"><canvas role="img" id="city" width="544" height="106"></canvas><button id="sign52" onclick="studio52()" title="Identité de l’agence"></button><div class="caption mono" id="locationTag"></div><button hidden id="signal43" onclick="open43()" aria-label="Au bureau · Nouvelle scène"></button><div id="musicStrip" hidden><span role="status" id="trackTitle"></span><input aria-label="Volume de la musique" id="musicVolume" type="range" min="1" max="100" step="1" value="38" oninput="volumeChange()"></div></div><div class="stats" id="stats"></div></div>
 <button id="agenda" onclick="agenda()"></button><div id="progress32"></div><div class="layout"><section><div id="labZone39"></div><nav id="tabs" aria-label="Navigation du jeu"></nav><div id="coach39"></div><div id="board"></div></section><aside id="side"></aside></div>
@@ -797,7 +799,7 @@ document.addEventListener('visibilitychange',()=>{
  else if(!trackNode)playTrack()
 })
 function tone(f){note51(f)}
-function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V6.8'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
+function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V6.9'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
 const euro=n=>n.toLocaleString('fr-FR')+' €',plus=n=>(n>0?'+':'')+euro(n),job=i=>s.accounts.find(a=>a.slots.includes(i)),fatigue=(i,bonus=0)=>Math.floor((100-s.energy[i]-bonus)/35),power=(i,bonus=0)=>i<0?[0,0,0]:permanent(i).map(v=>Math.max(1,v-fatigue(i,bonus))),face=(i,b='')=>worn54(i)?night54(i,b):base54(i,b),base54=(i,b='')=>i>=23&&i<100?portrait37(i,b):tile(i===103?8:i>=100?15+i-100:i>=14?18+i-14:i>=8?i+1:i,b,i),tile=(i,b,id)=>'<div class="face '+(i>=18?"new33 ":i>=9?"extra ":"")+b+'" style="background-position:'+i%3*50+'% '+Math.floor(i%9/3)*50+'%">'+portraitMarks(id)+'</div>';
 function specialties(i){
  if(i>=100)return i<103?[i-100]:[]
@@ -925,7 +927,7 @@ const canPitch=id=>brandMarket(id)<=(legacyMarket()?0:scope())
 const pitchOrder=()=>brands.map((_,id)=>id).filter(canPitch).sort((a,b)=>brandMarket(b)-brandMarket(a))
 const signGain=id=>!s.chapter?5:brandMarket(id)===scope()?8:2
 function committeeGain(){
- if(!s.chapter)return 14+Math.min(5,s.accounts.length*2)
+ if(!s.chapter)return 14+Math.min(5,s.accounts.length*2)+[2,0,-1][mode65()]
  const active=s.accounts.filter(a=>a.n)
  const q=active.length?active.reduce((n,a)=>n+a.sum/a.n,0)/active.length:0
  const national=scope()===1
@@ -1888,6 +1890,7 @@ function bind66(root){
 }
 $('board').parentElement.addEventListener('click',route66)
 $('guide66').addEventListener('click',route66)
+$('progress32').addEventListener('click',route66)
 modal.addEventListener('click',route66)
 function activeModal66(){
  return modal.open&&(!CSS.supports('selector(:modal)')||modal.matches(':modal'))
@@ -2233,7 +2236,7 @@ function title67(){
  const existing=!s.founding52||s.intro67!=null
  show('<canvas id="pan68" aria-hidden="true"></canvas><div class="home68"><div class="genre68">Gestion d’agence média</div><h1 aria-label="Pitch Shift">'+logo68()+'</h1><div class="menu68">'+
  (existing?btn('<span>Continuer<small class="save68"></small></span>','resume()'):'')+
- btn('Nouvelle partie',existing?'again67()':'start67()')+btn('Paramètres','options67()')+'</div><footer><span>PARIS　/　11ᵉ</span><span>V6.8</span></footer></div>',true)
+ btn('Nouvelle partie',existing?'again67()':'start67()')+btn('Paramètres','options67()')+'</div><footer><span>PARIS　/　11ᵉ</span><span>V6.9</span></footer></div>',true)
  modal.className='title67'
  if(existing)modal.querySelector('.save68').textContent=s.founding52?'Prologue en cours':clean52(s.agency52?.name)+' · '+areaName()+' · S'+s.season+' · Sem. '+Math.min(16,s.week+1)
  const menu=modal.querySelector('.menu68'),choices=[...menu.children]
@@ -2714,11 +2717,11 @@ function pyramid(auto=false,replay=false,demo=false){
 function draw(){
 prepare65();award65();planSeason();prepare61();planRival();planIncidents();manage58();if(active36()&&used62()&&!chats63().some(e=>e.kind==='promotion'&&e.season===s.season))appointment63(s.appointment62.i,s.appointment62.k);agendaBar();save();paint();const pauses=restPlan(),forecast=net()+pauses.gain;$('locationTag').textContent='0'+(scope()+1)+' / 03　'+stageLabel();$('city').setAttribute('aria-label',offices[scope()]+' · '+s.team.length+' membres');
 $('stats').innerHTML='<div><small>Trésorerie</small><b>'+euro(s.cash)+'</b></div><div><small>Résultat prévu</small><b class="'+(forecast<0?'warn':'green')+'">'+plus(forecast)+'</b></div><div><button class="rankOpen" onclick="pyramid()" title="Voir le classement '+rankArea()+'"><small>Rang · '+areaName()+'</small><b>#'+rank()+' ▴</b></button></div><div><small>S'+s.season+' · Mois '+Math.min(4,1+Math.floor(s.week/4))+' · Sem. '+(s.week%4+1)+' / 4</small><div class="steps">'+[0,1,2,3].map(i=>'<span class="'+(i<=s.week%4?'lit':'')+'"></span>').join('')+'</div></div>'+btn('Lancer la semaine  ▶'+summary57(pauses),'runWeek()','cta');
-$('progress32').innerHTML=legacyMarket()?legacyNotice():scope()?'<div class="goal32"><b>'+mission()+'</b><button onclick="tab=2;draw()">Pitchs ›</button></div>'+status50()+bar58():''
+$('progress32').innerHTML=legacyMarket()?legacyNotice():scope()?'<div class="goal32"><b>'+mission()+'</b><button onclick="tab=2;draw()">Pitchs ›</button></div>'+status50()+bar58():compass69()
 $('tabs').innerHTML=nav51()
 $('board').innerHTML=tab==0?(current56()!=null?door56():'')+(s.accounts.length>1?btn('Optimiser les affectations · '+s.team.filter(i=>!job(i)).length+' libres','previewStaff()','wide planBtn33'):'')+s.accounts.map(card).join('')+btn('＋   Voir les appels d’offres','tab=2;draw()','wide'):tab==1?box53()+door62()+(enabled58()?btn('Formation collective','school58()','wide planBtn33'):'')+notice42('formation')+autoPanel(pauses)+'<small>'+s.team.length+' consultants · '+s.team.filter(i=>!job(i)).length+' libres · '+euro(pay())+' / sem.</small><br>'+team51():tab==2?door56()+menu59()+btn('Marché de la partie · 11 sur 23 ↗','marketInfo37()','wide')+(active36()?btn('Agences rivales · '+areaName()+' ↗','league36()','wide planBtn33'):'')+(pitchOrder().filter(id=>!own(id)).map(id=>'<article>'+header(id)+(grand55(id)&&!s.offers.includes(id)?'<small class="green">◆ Grand appel d’offres · 4 étapes</small>':'')+shortTerms(id)+'<small>Besoins média / créa / data • '+brands[id][2].join(' / ')+'</small>'+btn(s.offers.includes(id)?'Signer • '+euro(cost(id)):s.tried.includes(id)?'Prochaine tentative la semaine prochaine':'Affronter '+rivals[id]+'  →',s.offers.includes(id)?'sign('+id+')':'pitch('+id+')','wide',s.offers.includes(id)?s.cash<cost(id):s.tried.includes(id))+'</article>').join('')||'<p>Tous les comptes sont signés.</p>'):market();
 $('side').innerHTML=signature52(true)+'<div class="row"><span class="tag">Worklist</span><small class="right">'+mission()+'</small></div><button id="backerLink" onclick="investor(true)">Le pari de Marius ↗</button>'+(s.chapter===3?btn('★ Circuit mondial · '+earned50().length+'/9','cabinet50()','wide entry45'):'')+btn('Les coulisses · Duos, films et souvenirs','gallery41()','wide')+btn('Studio Paid Social · Entraînement','academy38()','wide planBtn33')+(active36()?news61()||btn('Agences rivales ↗','league36()','wide'):'')+((s.chapter===3||s.champion35)?btn('Le mot de Marius ★','champion35(true)','wide'):'')+btn('Palmarès · '+target65(),'collection65()','wide door65')+'<div class="note">'+s.log+'</div><div class="row"><b>Bilan dans '+(4-s.week%4)+' sem.</b>'+btn(s.relaxed?'Sans chrono':'Chrono ✓','s.relaxed=!s.relaxed;draw()','right')+'</div><div class="roster">'+s.team.map(i=>btn(face(i)+'<small>'+names[i]+'</small>'+bar(s.energy[i],energyColor(i)),'tab=1;draw();profile('+i+')')).join('')+'</div><details><summary>Résultat prévu　'+plus(forecast)+'</summary>'+[['Forfaits',sum(m=>m.base)],['Commissions',pauses.energy?forecast57(pauses.energy,()=>sum(m=>m.commission)):sum(m=>m.commission)+pauses.cost+pauses.gain],...(s.autoRest&&scope()?[['Repos auto',-pauses.cost]]:[]),...(current56()!=null?[['Groupe après coordination',pauses.group??plan56().net]]:[]),['Salaires',-pay()],['Bureaux',-450],...(overhead()>450?[['Coordination',450-overhead()]]:[])].map(([l,n])=>'<div class="row">'+l+'<b class="right">'+plus(n)+'</b></div>').join('')+'</details>'
-$('labZone39').innerHTML=labBar39()+link42();coach39();signal43();paint51();bind66($('board'));bind66($('guide66'))
+$('labZone39').innerHTML=labBar39()+link42();coach39();signal43();paint51();bind66($('board'));bind66($('guide66'));bind66($('progress32'))
 }
 const mobile51=matchMedia('(max-width:900px)')
 const paths51=[
@@ -3062,7 +3065,7 @@ function newCase(id,skill,preferBrand,avoid64=[]){
  })
  let fresh=eligible.filter(q=>!seen.includes(q))
  if(!fresh.length)fresh=seen.filter(q=>eligible.includes(q)).slice(0,1)
- if(stage&&fresh.length>1){
+ if(fresh.length>1){
   fresh=prefer49(fresh,q=>!avoid64.some(x=>topic49(x)===topic49(q)))
   fresh=variety49(fresh,seen)
  }
@@ -3532,11 +3535,29 @@ function total58(commit=false){
 }
 
 let receipt63=''
-function runWeek(skip57=false,fast58=false){
+function compass69(){
+ if(scope()||s.founding52||s.phase!=='desk'||tab!==0)return ''
+ const missing=s.accounts.findIndex(a=>a.slots[0]<0)
+ const next=s.cash+net()+restPlan().gain
+ const count=Math.max(0,portfolio()-signed()),gap=Math.max(0,rank()-objective())
+ const low=s.team.some(i=>job(i)&&s.energy[i]<66)
+ if(missing<0&&next>0&&guide39()&&!s.mute39)return ''
+ const m=s.accounts[missing]
+ const action=m?['Affecter un responsable','assign('+missing+',0)']:next<=0?['Voir les charges','budget69()']:count?['Voir les pitchs','navigate51(2)']:low?['Gérer la fatigue','navigate51(1)']:['Voir le classement','pyramid()']
+ const why=m?brands[m.id][0]+' ne facture rien sans responsable.':next<=0?'Après cette semaine, il resterait '+euro(next)+'.':count?'Il te manque '+count+' contrat'+(count>1?'s':'')+'. Chaque signature te fait gagner jusqu’à 5 places.':low?'Un consultant affecté a moins de 66 % d’énergie. Vérifie sa charge avant le prochain bilan.':gap?'Encore '+gap+' place'+(gap>1?'s':'')+' à gagner. Un bilan réussi rapporte jusqu’à '+(committeeGain()+(promo(s.week+4-s.week%4)==='press'?3:0))+' places avec ces contrats.':'Objectif atteint pour le moment. Termine la saison avec une trésorerie positive.'
+ return '<div class="goal69"><div><small>Paris · '+signed()+'/3 comptes · Rang '+rank()+' · Bilan S'+(s.week+4-s.week%4)+'</small><b>'+why+'</b></div>'+btn(action[0],action[1])+'</div>'
+}
+function budget69(){
+ show('<small>Paris · Semaine '+(s.week+1)+'</small><h2>Où passe ton argent ?</h2>'+s.accounts.map(a=>'<p>'+brands[a.id][0]+' · '+euro(metrics(a).rev)+(a.slots[0]<0?' · Responsable manquant':!a.live?' · En pause':'')+'</p>').join('')+'<p>Salaires · '+euro(pay())+'<br>Bureaux et coordination · '+euro(overhead())+'</p><p>Résultat prévu · '+plus(net())+'</p>'+btn('Revoir les comptes','tab=0;closeM()','wide cta')+btn('Voir l’équipe','go39(1)','wide'))
+}
+function runWeek(skip57=false,fast58=false,confirmed69=false){
  if(!modal.open&&pending651())return recover651()
  if(s.phase!=='desk')return
  if(s.issue34)return issueDialog();if(s.approach)return offerDialog()
  const pauses=skip57===true?{ids:[],cost:0,gain:0}:restPlan()
+ if(!scope()&&!confirmed69&&s.cash+net()+pauses.gain<0){
+  return show('<h2>Cette semaine mettrait fin à la partie</h2><p>Trésorerie prévue · '+euro(s.cash+net()+pauses.gain)+'. Vérifie les responsables de compte, les campagnes en pause et les salaires.</p>'+btn('Revoir mon budget','budget69()','wide cta')+btn('Lancer quand même','runWeek(false,false,true)','wide warn'))
+ }
  if(pauses.energy&&pauses.cost&&s.cash+net()+pauses.gain<=0&&s.cash+net()>0){
   return show('<h2>Trésorerie en danger</h2><p>Le repos intégral ferait tomber la trésorerie à '+euro(s.cash+net()+pauses.gain)+'. Sans repos, il resterait '+euro(s.cash+net())+'.</p>'+btn('Revoir l’équipe','tab=1;closeM()','wide')+btn('Lancer sans repos cette semaine','runWeek(true)','wide cta'),true)
  }
@@ -3564,6 +3585,14 @@ if(active36()&&!chats63().some(e=>e.kind==='duo'&&e.season===s.season)){
 let busy=s.team.filter(i=>job(i)&&metrics(job(i)).active);
 const mentored40=new Set(s.accounts.filter(a=>tutor40(...a.slots)).map(a=>a.slots[1]))
 for(let i of s.team){s.energy[i]=Math.max(0,Math.min(100,s.energy[i]+(busy.includes(i)?(has39(job(i).id,1)?-12:-16)+perk40(...job(i).slots,i):pool56.due.some(r=>r.i===i)?-12:promo()==='bridge'?60:30)));if(busy.includes(i)&&s.level[i]<4&&(s.xp[i]+=job(i).slots[0]===i?has39(job(i).id,5)?2:1:mentored40.has(i)?2:1)>=4){s.level[i]++;s.xp[i]-=4;report+='<small class="green">'+names[i]+' passe niveau '+(s.level[i]+1)+' · '+euro(salary(i))+' / sem. dès la prochaine semaine</small>'}}
+if(!s.chapter&&s.season===1&&s.week<4&&!s.milestone69){
+ const strong=s.accounts.filter(a=>{const m=metrics(a);return m.active&&m.q>=90})
+ if(strong.length>=2){
+  s.milestone69=true
+  s.team.forEach(i=>s.energy[i]=Math.min(100,s.energy[i]+8))
+  report+='<p class="green">Double réussite · Deux campagnes à 90 % ou plus. Toute l’équipe récupère 8 points d’énergie.</p>'
+ }
+}
 let bonus=sum(m=>m.extra);s.cash+=profit;s.week++;s.tried=[];s.log='Semaine terminée • '+plus(profit)+'. '+(s.team.some(i=>s.energy[i]<66)?'Fatigue en hausse. Prévois du repos dans Équipe.':'Un pitch à tenter ?');
 s.phase=s.cash<0?'end':s.week%4==0?'brief':'desk';rivalApproach();triggerIncident();tab=0;receipt63=receipt56;if(before63)digest63(before63);draw();chord51(profit>=0?'income':'loss');
 if(!fast58)collect(profit,report,ride,bonus,pauses,receipt56)}
@@ -4351,7 +4380,7 @@ function task39(){
  if(s.week===3)return run(2,'Prépare ton premier bilan','Après cette semaine, les trois membres du comité vont te poser des questions. Vise 70 points de confiance pour remonter au classement. Tu pourras jouer sans chrono.')
  const tired=s.team.filter(i=>job(i)&&s.energy[i]<66)
  if(tired.length&&tab!==1)return [1,'Sous 66 % d’énergie, un consultant perd en efficacité. Compare le coût du repos et le résultat prévu avant de payer.','Voir les énergies','navigate51(1)',1,'navigate51(1)','Ménage ton équipe',3]
- return run(1,s.accounts.length===1?'Finance le prochain contrat':'Fais tourner tes comptes', (s.accounts.length===1?(id!=null?'Garde '+euro(cost(id))+' pour la signature. ':'Tu peux retenter un pitch la semaine prochaine. '):'Un responsable par client assure le forfait. Les renforts améliorent les campagnes. ')+'Résultat prévu cette semaine · <strong>'+plus(net())+'</strong>.')
+ return run(1,s.accounts.length===1?'Finance le prochain contrat':'Fais tourner tes comptes', (s.accounts.length===1?(id!=null?'Garde '+euro(cost(id))+' pour la signature. ':'Tu peux retenter un pitch la semaine prochaine. '):'Un responsable par client assure le forfait. '+(!s.milestone69?'Atteins 90 % sur deux campagnes actives la même semaine avant le premier bilan pour gagner 8 points d’énergie par personne. ':''))+'Résultat prévu cette semaine · <strong>'+plus(net())+'</strong>.')
 }
 function contract66(id){
  if(!s.offers.includes(id)||own(id))return
