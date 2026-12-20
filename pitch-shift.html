@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V6.5 — Jeu de gestion d’agence média</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V6.5.1 — Jeu de gestion d’agence média</title>
 <meta property="og:title" content="Pitch Shift — Jeu de gestion d’agence média">
 <meta property="og:description" content="Visez le Top 10 des agences indépendantes de Paris, puis le podium français et la première place mondiale.">
 <meta property="og:type" content="website">
@@ -670,7 +670,7 @@ document.addEventListener('visibilitychange',()=>{
  else if(!trackNode)playTrack()
 })
 function tone(f){note51(f)}
-function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V6.5'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
+function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V6.5.1'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
 const euro=n=>n.toLocaleString('fr-FR')+' €',plus=n=>(n>0?'+':'')+euro(n),job=i=>s.accounts.find(a=>a.slots.includes(i)),fatigue=(i,bonus=0)=>Math.floor((100-s.energy[i]-bonus)/35),power=(i,bonus=0)=>i<0?[0,0,0]:permanent(i).map(v=>Math.max(1,v-fatigue(i,bonus))),face=(i,b='')=>worn54(i)?night54(i,b):base54(i,b),base54=(i,b='')=>i>=23&&i<100?portrait37(i,b):tile(i===103?8:i>=100?15+i-100:i>=14?18+i-14:i>=8?i+1:i,b,i),tile=(i,b,id)=>'<div class="face '+(i>=18?"new33 ":i>=9?"extra ":"")+b+'" style="background-position:'+i%3*50+'% '+Math.floor(i%9/3)*50+'%">'+portraitMarks(id)+'</div>';
 function specialties(i){
  if(i>=100)return i<103?[i-100]:[]
@@ -1742,7 +1742,22 @@ return {v,q,active,base,extra,commission,rev,margin,adjust52,adjust60}}
 const sum=f=>s.accounts.reduce((t,a)=>t+f(metrics(a)),0),pay=()=>s.team.reduce((t,i)=>t+salary(i),0),net=()=>sum(m=>m.rev)-pay()-overhead()+plan56().net;
 function graph(v,n){return '<div class="grid">'+skills.map((k,j)=>'<div>'+skillMark(j)+k+' <b>'+v[j]+(n?' / '+n[j]:'')+'</b>'+bar(v[j]*100/(n?n[j]:10),colors[j])+'</div>').join('')+'</div>'}
 function show(html,hold=false){modal.className='';locked=hold;modal.innerHTML=html;if(!modal.open)modal.showModal();modal.scrollTop=0}
-modal.oncancel=e=>{if(locked)e.preventDefault()};
+// Escape and Android Back must refresh the board just like the in-game return button.
+modal.oncancel=e=>{
+ e.preventDefault()
+ if(!locked)closeM()
+}
+function pending651(){
+ return s.phase!=='desk'||s.founding52||s.issue34||s.approach||s.rankPending||s.investorPending
+}
+// close events are queued. A new dialog may already own the current step.
+function recover651(){
+ if(modal.open||!pending651())return
+ clearInterval(clock);clearTimeout(feedbackTimer)
+ resume()
+}
+modal.addEventListener('close',recover651)
+addEventListener('pageshow',recover651)
 function closeM(){modal.close();locked=false;draw()}
 const emblems38=[
 ['M10 19H31V22Q43 19 39 28Q37 33 30 33Q26 39 15 36Q10 34 10 19M31 26L30 30Q38 27 35 25Z M14 16Q21 13 17 7Q25 12 20 16Z M24 16L28 9L29 16Z','M21 21L15 29H20L18 35L26 26H21Z'],
@@ -2166,7 +2181,7 @@ function pyramid(auto=false,replay=false,demo=false){
  }
  let id,finished=false,last=before
  const animate=(auto||replay)&&(!reduce||replay)
- nextButton.disabled=animate&&auto
+ // The rank has already been saved. Leaving must not depend on animation frames.
  const points=Array.from({length:Math.abs(delta)+1},(_,i)=>point(before-i*direction))
  const timeline=[0]
  for(let i=1;i<points.length;i++){
@@ -2186,7 +2201,7 @@ function pyramid(auto=false,replay=false,demo=false){
  if(r!==last&&p!==1){tone(310+Math.min(i,26)*25);last=r}
  drawFrame(r,p===1?0:part,t,p!==1,p)
  if(p===1){
- finished=true;nextButton.disabled=false;again.textContent=event?'↻ Revoir':'Démo'
+ finished=true;again.textContent=event?'↻ Revoir':'Démo'
  let goal=top===6?'Défends ta place de nº 1':'Prochain palier · Top '+levels[top+1][1]
  if(top===5)goal='Prochain palier · Nº 1'
  dest.innerHTML=promoted?'<span class="rankBadge">'+(now===1?'Nº 1 !':'Top '+levels[top][1]+' !')+'</span>　'+goal:goal
@@ -3020,6 +3035,7 @@ function total58(commit=false){
 
 let receipt63=''
 function runWeek(skip57=false,fast58=false){
+ if(!modal.open&&pending651())return recover651()
  if(s.phase!=='desk')return
  if(s.issue34)return issueDialog();if(s.approach)return offerDialog()
  const pauses=skip57===true?{ids:[],cost:0,gain:0}:restPlan()
@@ -3060,7 +3076,7 @@ show('<div class="settle"><div class="row"><span class="tag">Semaine '+week+' / 
 let canvas=$('street'),c=canvas.getContext('2d'),start=performance.now(),interval=2250,len=1150+cars.length*interval,prev=-1,stop=false
 const rect=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(Math.floor(x),Math.floor(y),w,h)},ink='#1b1630',gold='#ffd773'
 function frame(now){
-if(!canvas.isConnected||stop)return
+if(!canvas.isConnected||!modal.open||stop)return
 let time=Math.min(len,Math.max(0,now-start)*(s.speed38||1)),u=time/interval,j=Math.floor(u),p=u-j,done=time>=len,phase=j<cars.length?j:cars.length,val=0
 let g=c.createLinearGradient(0,0,0,74);g.addColorStop(0,month?'#272555':'#785ca7');g.addColorStop(1,month?'#bd6a9c':'#ffaf80');rect(0,0,270,100,g)
 for(let x=0;x<270;x+=22){let y=21+x*7%25;rect(x,y,21,60,'#4e406b');rect(x+4,y-5,3,7,ink);for(let k=0;k<3;k++)for(let r=0;r<4;r++)rect(x+3+k*6,y+3+r*8,3,4,(k+x+r)%3?'#ac7494':gold)}
@@ -3111,6 +3127,7 @@ function price(i){if(founderStep(i))return 3;return ({R:2,SR:3,SSR:4,UR:5,LG:5})
 function hit(i,k){return powered37(i,s.meet.id,0,false)[k]+(s.accounts.find(a=>a.id===s.meet.id).slots.includes(i)?(has39(s.meet.id,8)?4:2):0)}
 function review(){
 clearInterval(clock);save();let m=s.meet,k=m.sel,o=m.crowd[k],a=cases[o.q]
+if(m.arm41&&!availableCombo651(m))m.arm41=false
 let html='<div class="row">'+brandBadge(m.id,true)+'<small>'+brands[m.id][0]+' • '+m.step+'/3</small><b class="right green" id="confidence"></b><b id="timer"></b></div><i><u id="trust"></u></i><div class="jury">'+m.crowd.map((v,j)=>btn(portrait(rep34(m.id,j,m))+'<b>'+specialist(m.id,j,m)[0]+'</b><small>'+(v.done?'Terminé':v.guard?'◆ '+v.guard+' · '+skills[j]:'Répondre')+'</small><i><u id="rage'+j+'"></u></i>','selectClient('+j+')',j===k?'chosen':'',v.done||o.guard<=0&&j!==k).replace('<button ','<button style="--c:'+colors[j]+'" ')).join('')+'</div><div class="bubble" style="border-color:'+colors[k]+'"><small style="color:'+colors[k]+'">'+specialist(m.id,k,m)[0]+' · '+specialist(m.id,k,m)[1]+(meta38(o.q)?' · '+platform49(o.q):'')+'</small>'+a[1]+'</div>'
 if(o.guard>0)html+='<div class="row"><b style="color:'+colors[k]+'">'+skillMark(k)+skills[k]+' • Défense '+o.guard+'</b><b id="focus" class="right"></b></div><i><u id="charge"></u></i><div class="hand">'+order38(m,k).map(i=>btn(face(i)+'<span>'+names[i]+'</span><b>−'+(hit(i,k)+bonus41(m,i))+'</b><small>⚡'+price(i)+'</small>','speak('+i+')','speaker'+(bonus41(m,i)?' hot41':'')+(specialties(i).includes(k)?' specialist':'')).replace('<button ','<button style="--match:'+colors[k]+'" data-i="'+i+'" ')).join('')+'</div><small id="hint"></small>'+(scope()&&s.team.length>4?btn(m.all38?'Voir la sélection':'Toute l’équipe · '+s.team.length,'switch38()','wide toggle38'):'')
 else html+='<div class="green mono">DÉFENSE BRISÉE　•　Ta recommandation ?</div>'+options(o.q,'answer')
@@ -3128,6 +3145,7 @@ $('hint').textContent=tip41(m)||(ready?(s.week===4&&s.season===1&&!s.mute39?'Tou
 }}
 function tick(){
 let m=s.meet,now=performance.now(),dt=Math.min(.3,(now-lastTick)/1000);lastTick=now
+if(!modal.open){clearInterval(clock);recover651();return}
 if(document.hidden)return
 m.focus=Math.min(8,m.focus+dt*(s.relaxed?5:1.05))
 if(!s.relaxed){
@@ -4020,6 +4038,9 @@ const charge41=m=>m.chain41?.length||0
 function eligible41(m,i){
  return !!scope()&&!m.used41&&charge41(m)>0&&!m.chain41.includes(i)&&badges40[i].includes(m.sel)
 }
+function availableCombo651(m){
+ return s.team.some(i=>i!==m.last&&eligible41(m,i))
+}
 function bonus41(m,i){
  return m.arm41&&eligible41(m,i)?(charge41(m)===1?1:m.sel===0?4:2):0
 }
@@ -4030,19 +4051,20 @@ function effect41(m,n,k){
 function bar41(m){
  if(!scope()||m.crowd[m.sel].guard<=0)return ''
  const n=charge41(m),armed=m.arm41
+ if(n&&!m.used41&&!availableCombo651(m))return '<div class="meter41"><span>'+(n===1?'Combo':'Ultime')+' en réserve · '+(m.last>=0&&eligible41(m,m.last)?'Fais parler un autre consultant avant de relancer '+names[m.last]+'.':'Aucun autre spécialiste '+skills[m.sel]+' disponible pour cette objection.')+'</span></div>'
  const label=m.used41?'✓ Technique utilisée':!n?'◇ ◇ Brise avec la bonne couleur':n===1?'◆ ◇ Combo':'◆ ◆ Ultime'
  const detail=effect41(m,n,m.sel)
  return '<div class="meter41">'+btn(label+(n&&!m.used41?(armed?' · Annuler':' ›'):''),'arm41()',armed?'armed41':'',m.used41||!n)+(n&&!m.used41?'<span>'+detail+'</span>':'')+'</div>'
 }
 function arm41(){
  const m=s.meet
- if(!scope()||m.used41||!charge41(m)||s.phase!=='review'||m.crowd[m.sel].guard<=0)return
+ if(!scope()||m.used41||!charge41(m)||!availableCombo651(m)||s.phase!=='review'||m.crowd[m.sel].guard<=0)return
  m.arm41=!m.arm41
  if(m.arm41)m.all38=false
  tone(m.arm41?784:330);review()
 }
 function tip41(m){
- if(!scope()||m.used41)return ''
+ if(!scope()||m.used41||!availableCombo651(m))return ''
  if(m.arm41)return 'Carte dorée uniquement · coût ⚡ habituel'
  if(charge41(m)===1&&m.step===2)return 'Dernière objection · active le combo maintenant'
  if(charge41(m)===1)return 'Combo maintenant ou 2ᵉ bris par un autre spécialiste pour l’ultime'
