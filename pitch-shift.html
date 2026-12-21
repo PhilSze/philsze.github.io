@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V7.4 — Jeu de gestion d’agence média</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V7.5 — Jeu de gestion d’agence média</title>
 <meta property="og:title" content="Pitch Shift — Jeu de gestion d’agence média">
 <meta property="og:description" content="Visez le Top 10 des agences indépendantes de Paris, puis le podium français et la première place mondiale.">
 <meta property="og:type" content="website">
@@ -719,9 +719,306 @@ dialog.moment74{padding:0;width:min(594px,94vw);background:#201c34;border:1px so
 .foot74 button{padding:8px;font-size:12px}
 @media(max-width:520px){#lobby74:not([hidden]){gap:7px;padding:9px}.copy74 strong{font-size:12px}.cast74 .face{width:30px;height:30px}.talk74 .face{width:43px;height:43px}.talk74 p{font-size:16px}.top74,.foot74,.talk74{padding:13px}.top74 h2{font-size:20px}.foot74 span{font-size:11px}#actions74{padding:0 13px}.talk74{min-height:145px}}
 @media(max-height:560px){#shot74{max-height:27vh;object-fit:cover;object-position:50% 62%}.talk74{min-height:0;padding:8px 14px}.top74,.foot74{padding:6px 14px}}
-</style><main><button id="mini51" hidden onclick="top51()"></button><header><h1>PITCH <em>SHIFT</em></h1><small class="desktop">/ Agence média</small><button class="right" id="music" aria-pressed="false" onclick="toggleMusic()" title="Dernier métro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5v12a4 3.3 0 1 0 2 3V9l9-2v7a4 3.3 0 1 0 2 3V2Z"/></svg>Musique</button><button onclick="sound()" id="audio" aria-pressed="false" title="Bruitages">Effets</button><button class="openRules" onclick="help()" aria-label="Codex">Codex</button></header><section id="guide66" aria-label="Premières missions" aria-live="polite"></section>
-<div class="scene"><div style="position:relative"><canvas role="img" id="city" width="544" height="106"></canvas><button id="sign52" onclick="studio52()" title="Identité de l’agence"></button><div class="caption mono" id="locationTag"></div><button hidden id="signal43" onclick="open43()" aria-label="Au bureau · Nouvelle scène"></button><div id="musicStrip" hidden><span role="status" id="trackTitle"></span><input aria-label="Volume de la musique" id="musicVolume" type="range" min="1" max="100" step="1" value="38" oninput="volumeChange()"></div></div><button hidden id="lobby74" onclick="open74()"></button><div id="floor70" hidden></div><div class="stats" id="stats"></div></div>
-<button id="agenda" onclick="agenda()"></button><div id="progress32"></div><div class="layout"><section><div id="labZone39"></div><nav id="tabs" aria-label="Navigation du jeu"></nav><div id="coach39"></div><div id="board"></div></section><aside id="side"></aside></div>
+/* Sunset at the studio */
+body{--paper75:#fff1df;--edge75:#5f5076;--mute:#d1c5e1;--peach75:#ffba8d;--line:#53466a;background:radial-gradient(ellipse at 18% 0%,#51315670,transparent 58%),radial-gradient(ellipse at 88% 8%,#402e6a80,transparent 55%),#141122;background-attachment:fixed}
+main{max-width:1180px;padding-top:12px}
+main>header{gap:8px;margin-bottom:12px}
+main>header h1{font-size:30px;text-shadow:0 3px #643d63;transform:skew(-4deg);letter-spacing:-1.6px}
+main>header h1 em{color:#dcff78}
+.by75{color:#e2bad7;letter-spacing:1px;text-transform:uppercase;font:bold 12px monospace;border-left:1px solid #866588;padding-left:13px;margin-left:6px}
+main>header button{min-height:39px;background:#302945;border-color:#615077}
+#mixBtn75{display:grid;place-items:center;padding:7px 10px}
+main button:not(.cta):enabled:hover{border-color:#ffcb9c}
+main button:focus-visible,dialog button:focus-visible{outline:3px solid #ffbf8f;outline-offset:2px}
+.hud75{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(295px,1fr);gap:16px;align-items:stretch}
+.scene,.week75,#board>article,#guide66:not(:empty),.team75,.agenda75{background:#28203d;border:1px solid var(--edge75);box-shadow:0 4px 0 #100d20,0 8px 18px #12091d3d,inset 0 1px #ffffff12;border-radius:14px}
+.scene{display:flex;flex-direction:column;justify-content:space-between}
+#city{object-fit:cover;object-position:center;height:clamp(128px,12vw,154px)}
+#locationTag{left:10px;top:10px;padding:5px 9px;color:#ffe5c7;font-size:12px}
+#sign52{left:10px;top:auto;bottom:9px}
+#stats{flex:1;background:linear-gradient(100deg,#322542,#251e38);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:7px 0}
+#stats .value75{background:none;border:0;text-align:left;display:flex;align-items:center;gap:12px;padding:4px 15px;border-radius:0;min-height:52px}
+#stats .value75+.value75{border-left:1px solid #594461}
+#stats .value75:hover{background:#ffcb8810}
+#stats .value75 small{font-size:11px;color:#dccee4;letter-spacing:.5px}
+#stats .value75 b{font-size:22px;line-height:1.26;white-space:nowrap;letter-spacing:-.3px}
+.px75{width:26px;height:26px;flex:none;filter:drop-shadow(0 2px 0 #120d26)}
+.week75{background:radial-gradient(ellipse at top right,#71426770,transparent 72%),linear-gradient(140deg,#3b2b4c,#271e3e);padding:16px 19px 19px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0}
+.date75{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap-reverse;gap:4px}
+.date75 b{order:-1;font-size:20px;letter-spacing:-.5px}
+.date75 b span{font-size:16px;color:#d9b8d7}
+.date75 small{color:#ffd4b8;font-size:11px;letter-spacing:.25px}
+.days75{display:flex;gap:3px;margin-top:8px}
+.days75 i{flex:1;height:7px;margin:0;background:#655273;border-radius:1px}
+.days75 i:nth-child(4n):not(:last-child){margin-right:5px}
+.days75 i.done75{background:#ef916f}
+.days75 i.today75{background:#ffda8b;box-shadow:0 0 7px #ff967bb0}
+#agenda{background:#2119319e;padding:9px 12px;gap:10px;margin:0;line-height:1.3;color:#ffeed9;border-color:#76547a;font-size:14px;min-height:54px}
+#agenda small{color:#ffbf91;font-size:10px;letter-spacing:1px}
+#run75 .cta{width:100%;display:block;min-height:45px;padding:12px;letter-spacing:.1px}
+#run75 .cta span{font:700 14px Arial;margin-left:4px}
+#run75 .cta small{color:#40375f;font-size:11px}
+#run75 .cta .warn{color:#933034}
+main .cta:enabled,dialog:not(.opening67) .cta:enabled{background:linear-gradient(#e3ff91,#caf46d);border-color:#e4ffb6;box-shadow:0 3px 0 #829c4b,0 5px 0 #160f26}
+main .cta:enabled:active,dialog .cta:enabled:active{transform:translateY(2px);box-shadow:0 1px #8ca451}
+#tabs{gap:5px;border-color:#695477;background:#231b36;box-shadow:0 3px #110d21}
+#tabs button,#tabs .agency51{display:flex;gap:9px;font-size:15px;color:#e0d4f0;border:1px solid transparent;padding:8px 5px}
+#tabs button.on{background:linear-gradient(#614264,#473351);color:#fff3dc;box-shadow:inset 0 -3px #ffa677;border-color:#cc8d88}
+#tabs button:enabled:hover{background-color:#43314f}
+#tabs button .px75{width:24px;height:24px}
+@media(min-width:901px){
+ #tabs{margin:16px 0 0;position:sticky;z-index:9;top:4px;padding:5px}
+ .layout{grid-template-columns:minmax(0,2.1fr) minmax(295px,1fr);gap:16px;margin-top:15px}
+ #rail75{min-width:0}
+ #board article,#left75,#labZone39,#guide66,#progress32,#side{scroll-margin-top:74px}
+ #guide66:not(:empty){margin:0 0 16px;padding:15px}
+ #guide66 .goal66{font-size:12px}
+ #guide66 .row{flex-wrap:wrap;gap:8px}
+ #guide66 .instructions66{min-width:155px;font-size:14px;line-height:1.4}
+ #guide66 .face{width:53px;height:53px;align-self:start;margin-top:4px}
+ #guide66 h3{line-height:1.2}
+ #guide66 .cta{width:100%;max-width:none;padding:11px 6px;font-size:15px}
+ #guide66 .bye39{font-size:12px}
+ #guide66 .route66 span{font-size:11px}
+ #guide66 .route66{gap:3px}
+ #guide66 .row:first-child{justify-content:space-between}
+ #guide66 .row:first-child b{max-width:63%}
+ #guide66 .row:first-child b,#guide66 .row:first-child button{line-height:1.35}
+}
+#guide66:not(:empty){border-color:#a67583;background:linear-gradient(140deg,#4c304b,#2c223f 76%)}
+#guide66 .face,.coachbox39 .face{border-radius:8px;box-shadow:0 0 0 2px #e7a885}
+#side{padding:0;border:0;box-shadow:none;background:transparent;margin:0}
+#side .agenda75,#side .team75{padding:14px 16px;margin:0 0 14px}
+.agenda75 .row,.team75>.row{color:var(--paper75);gap:9px}
+.team75 .roster{justify-content:flex-start;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.team75 .roster button{min-width:42px}
+.plain75{padding:8px 0;color:#ffd2a7;background:none;border:0;font-size:14px}
+.chrono75{float:right;padding:7px 10px;font-size:12px;margin:3px 0}
+.log75{line-height:1.4;margin:13px 0;background:#3a2b48;padding:12px 14px;border-radius:4px 10px 10px 4px;border-left:3px solid #f3b285;color:#fce6e2;font-size:14px}
+#ledger75 details{padding:0 10px}#ledger75 summary{padding:8px 0}
+#ledger75 .row,dialog:has(.delta75) details .row{padding:6px 0}
+.delta75{background:#171324;border-radius:10px;padding:16px;margin:14px 0;font-size:20px}
+.head75{display:flex;align-items:center;gap:14px;margin:3px 0 11px}
+.head75 h2{color:#fff3df;font-size:22px;font-weight:850;letter-spacing:-.65px}
+.head75 span{font:bold 12px monospace;color:#e7bddb}
+#board>article{background:linear-gradient(130deg,#342744,#241e38 65%);padding:16px 19px;margin-bottom:16px}
+#board>article:is(.account75,.pitch75,.member51){border-left:4px solid var(--brand75,var(--job51))}
+#board>article h3{font-size:20px}
+#board>article .grid{margin:14px 0;gap:15px}
+#board>article .grid i{background:#18142a;border-radius:3px;height:8px;box-shadow:0 1px #ffffff12}
+#board .slot{border-radius:9px;min-height:68px;padding:10px;background:#1f182f;font-size:15px}
+#board .slot:not(.full){border:1.5px dashed #bb97bb;color:#f6cbac;justify-content:center}
+#board .slot .green{color:#ffcc90;font-size:19px}
+#board .slot.full{border-color:#685473}
+#board .slot small{letter-spacing:.25px}
+#board article>footer{border-top:1px solid #554366;padding-top:10px;margin-top:12px}
+#board article .money{font:bold 21px Arial}
+.top75{justify-content:space-between;margin-bottom:9px}
+.top75>div{min-width:0}
+.score75{text-align:right;color:var(--brand75);flex:none}
+.score75 b{font:bold 22px/1.1 Arial}
+.score75 small{font-size:11px;color:var(--paper75)}
+#board button:not(.cta):enabled:hover,dialog .option:enabled:hover{background-color:#4b3657}
+#board .point39{outline:2px solid #cdff7d;outline-offset:1px}
+#board .needs75{display:flex;align-items:center;gap:15px;font-size:13px;margin:10px 0}
+.needs75 span,.skill75{display:flex;align-items:center;gap:4px}
+.result75{flex:none;margin-left:auto}
+.result75 b{font-size:16px}
+.result75 small{font-size:11px}
+.result75 span{font-size:12px}
+#board .home75 h3{color:#ffcca3;font-size:15px;margin-top:22px}
+.home75 .wide:not(.brand52,.door70){text-align:left;padding:13px 14px}
+#board>article.banner{background:radial-gradient(ellipse at right top,#754261,transparent 68%),linear-gradient(120deg,#382c54,#28213d)}
+.deck75{float:right;width:155px;height:105px;position:relative;margin:4px 0 10px 18px}
+.deck75 span{position:absolute;display:grid;place-items:center;width:61px;height:84px;border-radius:7px;top:10px;left:45px;background:linear-gradient(135deg,#815981,#3a2a57);border:2px solid #edad97;box-shadow:0 4px 0 #221531,inset 0 0 0 4px #402959}
+.deck75 span:first-child{transform:translate(-36px,6px) rotate(-17deg)}
+.deck75 span:last-child{transform:translate(36px,6px) rotate(17deg)}
+.deck75 span:nth-child(2){z-index:1;top:2px;background:linear-gradient(135deg,#864f84,#37376b);border-color:#ffdf95}
+.deck75 span:nth-child(2) svg{width:35px;height:35px}
+#toast75{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:54;pointer-events:none;background:#221a35;color:#f1ffb5;border:1px solid #b5d77f;box-shadow:0 4px 20px #0006;padding:11px 17px;border-radius:10px;font-size:14px;font-weight:bold;text-align:center;width:max-content;max-width:94vw}
+dialog:not([class]),dialog[class=""]{background:linear-gradient(145deg,#392841,#221e36 55%);border:1px solid #947291;box-shadow:0 5px #0e0a1e,0 26px 90px #130a1f96}
+dialog .option{background:#352944;border-color:#685475}
+@media(prefers-reduced-motion:no-preference){
+ #tabs .on svg{animation:hop75 .28s ease-out}
+ #toast75{animation:appear .18s ease-out}
+ .banner:hover .deck75 span:nth-child(2){transform:translateY(-5px);transition:.25s}
+ @keyframes hop75{50%{transform:translateY(-3px)}}
+}
+#tabs button.agency51{display:flex}
+#run75 .cta span{display:inline-block;width:0;height:0;vertical-align:middle;border:solid transparent;border-width:7px 0 7px 10px;border-left-color:#242034;font-size:0}
+#run75 .point39{outline:2px solid #fff3e0;outline-offset:3px}
+#side .rooms75{display:block}
+#stats .value75{min-width:0}
+#stats .value75:focus-visible{outline-offset:-3px}
+#toast75{white-space:normal}
+#progress32 .goal69,#progress32 .goal32{margin:0 0 14px;flex-wrap:wrap}
+#progress32 .goal69 div{min-width:135px}
+#progress32 .goal69 button{white-space:normal}
+#guide66 button{white-space:normal}
+#board .skill75,dialog .skill75{margin:4px 0}
+#board .pitch75>button:last-child{padding:12px;background:#493354;color:#ffd9aa;border-color:#956886}
+#board .pitch75>button:last-child:enabled:hover{background:#694663}
+#board .actions51 button:enabled{color:#ffe7c0}
+#board article.banner>div.row{flex-wrap:wrap}
+#board .home75 .brand52{margin-top:14px}
+#board .home75 .px75{width:32px;height:32px}
+#board .slot span{min-width:0}
+#board .slot span small{white-space:normal}
+#board>article .grid>div{min-width:0}
+#board .score75 small{text-transform:none}
+@media(min-width:901px) and (max-width:1050px){
+ #stats .value75{padding:3px 8px;gap:7px}
+ #stats .value75 b{font-size:18px}
+ #stats .value75 .px75{width:20px}
+ .week75{padding:12px 13px 15px}
+ #guide66 .route66 span{font-size:10px}
+ #guide66 .goal66{font-size:11px}
+}
+@media(max-width:900px){
+ .hud75{display:block}
+ #city{height:clamp(99px,23vw,154px);object-position:55%}
+ #locationTag{font-size:10px;left:6px;top:6px;letter-spacing:0;padding:4px 6px}
+ #sign52{bottom:5px;left:5px;max-width:44%}
+ #musicStrip:not([hidden]){bottom:5px;right:5px;max-width:48%}
+ #stats .value75{padding:3px 8px;gap:8px;justify-content:center;min-height:44px}
+ #stats .value75 small{font-size:10px;letter-spacing:0}
+ #stats .value75 b{font-size:19px}
+ #stats{padding:5px 0;grid-template-columns:1.04fr 1.07fr .89fr}
+ .week75{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:9px 14px;margin-top:10px;padding:12px}
+ #week75{grid-column:1}
+ #agenda{grid-row:2;grid-column:1/-1;min-height:38px;padding:6px 8px;gap:6px;font-size:13px}
+ #agenda .px75{width:21px;height:21px}
+ #agenda small{display:inline-block;padding-right:6px}
+ #run75{grid-area:1/2}
+ #run75 .cta{font-size:15px;padding:8px 4px;min-height:41px}
+ .date75 b{font-size:17px}
+ .date75 b span{font-size:13px}
+ .days75{gap:2px;margin-top:5px}
+ .days75 i{height:5px}
+ .days75 i:nth-child(4n):not(:last-child){margin-right:2px}
+ #tabs{gap:3px}
+ #tabs button,#tabs button.agency51{gap:4px;min-height:52px;font-size:clamp(11px,3.2vw,14px);padding:4px 0}
+ #tabs button .px75{width:22px;height:22px}
+ #toast75{bottom:calc(78px + env(safe-area-inset-bottom))}
+ .layout{display:flex;flex-direction:column;gap:0}
+ #rail75{display:contents}
+ #left75{order:2;scroll-margin-top:52px}
+ #side{order:3;width:100%;margin-top:14px}
+ #guide66:not(:empty){padding:10px 12px;margin:0 0 12px}
+ #guide66 .cta{padding:9px 12px;min-height:42px}
+ #guide66 .row{gap:6px}
+ #guide66 .route66{margin:6px 0}
+ #guide66 .row:first-child{justify-content:space-between}
+ #guide66 .row:first-child .bye39{font-size:12px}
+ #guide66 .instructions66{line-height:1.35}
+ #guide66 .goal66{font-size:11px}
+ main>header h1{font-size:24px}
+ .by75{display:none}
+}
+@media(max-width:580px){
+ main{padding:8px 10px calc(88px + env(safe-area-inset-bottom))}
+ main>header{gap:5px;margin-bottom:8px}
+ main>header h1{font-size:clamp(19px,5.8vw,25px)}
+ main>header button{min-height:35px;font-size:12px;padding:7px}
+ #mixBtn75{padding:6px}
+ #music{font-size:0;gap:0;padding:8px}
+ #music svg{width:16px}
+ #stats .value75 .px75{display:none}
+ #stats .value75{padding:2px 3px;text-align:center}
+ #stats .value75 b{font-size:clamp(14px,4.2vw,19px);letter-spacing:-.4px}
+ .week75{gap:7px 8px;padding:8px 9px;grid-template-columns:1fr 1.2fr}
+ .date75{display:block}
+ .date75 b,.date75 small{display:block}
+ .date75 small{letter-spacing:0;font-size:10px}
+ #run75 .cta{font-size:14px}
+ #guide66 .row:first-child b{max-width:65%}
+ #guide66 .row:last-child .face{display:block;width:34px;height:34px;margin:2px 4px 0 0;align-self:start}
+ #guide66 .instructions66{flex:1;min-width:calc(100% - 48px);font-size:13px}
+ #guide66 h3{font-size:16px}
+ #guide66 .cta{font-size:14px;min-height:38px}
+ #guide66 .route66 span{font-size:10px}
+ .head75 h2{font-size:19px}
+ .head75{gap:8px;margin:2px 0 8px}
+ #board>article{padding:12px 11px}
+ #board>article .grid{gap:7px;margin:11px 0}
+ #board>article .grid>div{font-size:11px}
+ .top75{gap:6px;margin-bottom:6px}
+ .top75>.row{gap:7px}
+ .top75 small{font-size:10px;letter-spacing:0}
+ .score75 b,#board>article h3{font-size:17px}
+ #board .slot{padding:6px 4px;gap:5px}
+ #board .slot span{font-size:13px}
+ #board .slot small{font-size:9px;letter-spacing:0}
+ #board .slot .face{width:33px;height:33px}
+ #board .needs75{gap:7px;font-size:12px}
+ .deck75{width:95px;height:76px;margin:0 0 5px 5px}
+ .deck75 span{width:42px;height:57px;left:27px}
+ .deck75 span:first-child{transform:translate(-21px,1px) rotate(-17deg)}
+ .deck75 span:last-child{transform:translate(21px,1px) rotate(17deg)}
+ .deck75 span:nth-child(2) svg{width:22px;height:22px}
+ dialog:has(.result75){padding:13px}
+ dialog .option:has(.result75){padding:9px 8px;gap:7px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;font-size:13px}
+ dialog .option:has(.result75) .face{width:33px;height:33px}
+ dialog .option:has(.result75) small{letter-spacing:0;font-size:10px}
+ .result75 b{font-size:13px}
+ .skill75{gap:2px;font-size:11px}
+}
+@media(max-width:365px){
+ #music{display:none}
+ #run75 .cta span{display:none}
+ #run75 .cta{font-size:13px}
+ #board .slot .face{width:26px;height:26px}
+ #board .slot small{font-size:8px}
+ #board>article .grid>div{font-size:10px}
+ #guide66 .route66 span{font-size:9px}
+}
+dialog .option:has(.result75){display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+.risk75{grid-column:1/-1;color:#ffd2af;background:#592f47;border-radius:6px;padding:6px;font-size:13px;font-weight:600}
+#guide66:not(:empty)~#side .log75{display:none}
+main[data-view="4"] #side .rooms75{display:none}
+#ledger75 details[open] summary{color:#ffdd96}
+dialog:has(.delta75) details summary{color:#ffdda0;font-size:16px}
+dialog:has(.result75) .result75 span{display:block;font-size:13px;white-space:nowrap;margin-top:3px}
+#stats .value75 b{font-variant-numeric:tabular-nums}
+@media(min-width:901px){
+ .week75{max-height:100%}
+ #board .slot .face{width:48px;height:48px}
+}
+@media(max-width:900px){
+ #guide66:not(:empty){position:relative}
+ #guide66 .goal66{display:none}
+ #guide66 .row:first-child{position:absolute;right:10px;top:7px}
+ #guide66 .route66{margin:0 100px 9px 0}
+ #guide66 .route66 span{font-size:0;line-height:0}
+ #guide66 .route66 span:before{display:block;height:4px}
+ #guide66 .row:last-child{padding-top:5px}
+ #guide66 .row:last-child .instructions66{font-size:14px}
+ #guide66 .row:first-child .bye39{font-size:12px;padding:6px}
+ #guide66 .route66{padding-top:6px}
+ dialog:has(.result75) .result75 span{font-size:11px}
+}
+@media(max-width:420px){
+ #board>article .grid i{height:5px}
+ #board>article.account75 .row:has(.slot){gap:6px}
+ #board .score75{display:flex;flex-direction:column;justify-content:center;max-width:96px}
+ #run75 .cta small{font-size:9px;white-space:normal}
+ #stats .value75 b{font-size:clamp(13px,3.8vw,16px)}
+}
+@media(max-width:900px){
+ main[data-view="0"]:has(#guide66:not(:empty)) #board .head75{display:none}
+ main[data-view="0"]:has(#guide66:not(:empty)) .account75{display:flex;flex-direction:column}
+ main[data-view="0"]:has(#guide66:not(:empty)) .account75 .top75{order:-2}
+ main[data-view="0"]:has(#guide66:not(:empty)) .account75 .row:has(>.slot){order:-1;margin:4px 0 11px}
+ main[data-view="0"]:has(#guide66:not(:empty)) #board>article .grid{margin-bottom:2px}
+ #tabs button.on{box-shadow:inset 0 3px #ffa677}
+ .layout #board button,.layout #side button{scroll-margin-bottom:76px}
+}
+</style><main><button id="mini51" hidden onclick="top51()"></button><header><h1>PITCH <em>SHIFT</em></h1><span class="by75">Agence média</span><button class="right" id="music" aria-label="Musique" aria-pressed="false" onclick="toggleMusic()" title="Dernier métro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5v12a4 3.3 0 1 0 2 3V9l9-2v7a4 3.3 0 1 0 2 3V2Z"/></svg>Musique</button><button onclick="sound()" id="audio" aria-pressed="false" title="Bruitages">Effets</button><button id="mixBtn75" onclick="mix75()" title="Son et dialogues" aria-label="Son et dialogues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true"><path d="M5 3v10m0 4v4M12 3v4m0 4v10M19 3v9m0 4v5M2 15h6M9 9h6M16 14h6"/></svg></button><button class="openRules" onclick="help()" aria-label="Codex">Codex</button></header><div id="toast75" role="status" hidden></div>
+<div class="hud75"><div class="scene"><div style="position:relative"><canvas role="img" id="city" width="544" height="106"></canvas><button id="sign52" onclick="studio52()" title="Identité de l’agence"></button><div class="caption mono" id="locationTag"></div><button hidden id="signal43" onclick="open43()" aria-label="Au bureau · Nouvelle scène"></button><div id="musicStrip" hidden><span role="status" id="trackTitle"></span><input aria-label="Volume de la musique" id="musicVolume" type="range" min="1" max="100" step="1" value="38" oninput="volumeChange()"></div></div><button hidden id="lobby74" onclick="open74()"></button><div id="floor70" hidden></div><div class="stats" id="stats"></div></div>
+<section class="week75"><div id="week75"></div><button id="agenda" onclick="agenda()"></button><div id="run75"></div></section></div>
+<nav id="tabs" aria-label="Navigation du jeu"></nav>
+<div class="layout"><section id="left75"><div id="labZone39"></div><div id="coach39"></div><div id="board"></div></section>
+<div id="rail75"><section id="guide66" aria-label="Premières missions" aria-live="polite"></section><div id="progress32"></div><aside id="side"></aside></div></div>
 <footer><small id="save"></small> <small>F8 · Rétablir les clics</small><button class="right" onclick="resetAsk()">Recommencer</button></footer></main>
 <dialog id="modal"></dialog>
 <script>
@@ -749,6 +1046,109 @@ if(!s.seenCases){
 let soundtrack, trackLoading, trackNode, musicGain, musicOn=false, musicOffset=0, startedAt=0, audioEpoch=0
 const musicButton=$('music'), volume=$('musicVolume')
 try{const level=localStorage.getItem('pitchShift_musicVolume');if(level!==null&&Number(level)>0&&Number(level)<=100)volume.value=level}catch{}
+// Short, action-specific motifs. The music has its own gain and stays untouched.
+let fxLevel75=75,fxBus75=null
+try{
+ const raw=localStorage.getItem('pitchShift_effectVolume')
+ if(raw!==null&&Number.isFinite(+raw))fxLevel75=Math.min(100,Math.max(0,+raw))
+}catch{}
+function effectScale75(){return beepOn&&!document.hidden?Math.pow(fxLevel75/75,1.65):0}
+function updateBus75(){
+ if(!fxBus75)return
+ const c=fxBus75.context
+ if(c.state==='closed')return
+ fxBus75.gain.setTargetAtTime(effectScale75(),c.currentTime,.007)
+}
+document.addEventListener('visibilitychange',updateBus75)
+function effects75(c){
+ if(!fxBus75||fxBus75.context!==c){
+  fxBus75=c.createGain()
+  fxBus75.gain.value=effectScale75()
+  fxBus75.connect(c.destination)
+ }
+ return fxBus75
+}
+function fxChange75(input){
+ fxLevel75=Number(input.value)
+ try{localStorage.setItem('pitchShift_effectVolume',input.value)}catch{}
+ updateBus75()
+ $('fxRead75').textContent=fxLevel75+' %'
+}
+function mix75(title=false){
+ const range=(fx)=>'<label style="justify-content:space-between"><span>'+(fx?'Effets':'Musique')+'</span><input aria-label="Volume '+(fx?'des effets':'de la musique')+'" type="range" min="'+(fx?0:1)+'" max="100" step="1" value="'+(fx?fxLevel75:volume.value)+'" style="flex:1;min-width:52px;min-height:32px" '+(fx?'oninput="fxChange75(this)" onchange="cue75(\'place\')"':'oninput="volume.value=this.value;volumeChange();this.nextElementSibling.textContent=this.value+\' %\'"')+'><output style="min-width:52px;text-align:right"'+(fx?' id="fxRead75"':'')+'>'+(fx?fxLevel75:volume.value)+' %</output></label>'
+ show('<small>Pitch Shift · Paramètres</small><h2>Son et dialogues</h2><div class="settings67">'+
+ '<label><input id="music66" type="checkbox" onchange="toggleMusic()" '+(musicOn?'checked':'')+'> Musique · Dernier métro</label>'+range(false)+
+ '<label><input type="checkbox" onchange="sound()" '+(beepOn?'checked':'')+'> Effets sonores et ambiances</label>'+range(true)+
+ '<label><input type="checkbox" onchange="auto67(this.checked)" '+(!paused67?'checked':'')+'> Enchaîner les dialogues automatiquement</label></div>'+
+ btn(title?'Retour au titre':'Retour au bureau',title?'title67()':'closeM()','wide cta'),title)
+}
+const timing75=new Map()
+let cursor75=0
+function cue75(kind,index=0){
+ if(!effectScale75())return
+ try{
+  const c=context(),at=c.currentTime,output=effects75(c)
+  // Never consume the simulation's random stream. Rapid repeated actions share one cue.
+  const key=['tab','card','paper'].includes(kind)?'nav':kind
+  if(at-(timing75.get(key)??-1)<(key==='nav'?.085:.06))return
+  timing75.set(key,at)
+  const detune=[1,.992,1.006,.995,1.011][cursor75++%5]
+  function layer(start,end,delay,len,amp,wave='sine',attack=.004){
+   const o=c.createOscillator(),v=c.createGain(),t=at+delay
+   o.type=wave
+   o.frequency.setValueAtTime(start*detune,t)
+   o.frequency.exponentialRampToValueAtTime(end*detune,t+len)
+   v.gain.setValueAtTime(.00001,t)
+   v.gain.linearRampToValueAtTime(amp,t+attack)
+   v.gain.exponentialRampToValueAtTime(.00001,t+len)
+   o.connect(v);v.connect(output);o.start(t);o.stop(t+len+.01)
+  }
+  function pluck(f,d,a=.035,len=.27){
+   layer(f*1.012,f,d,len,a,'triangle')
+   layer(f*2.01,f*2,d+.002,len*.58,a*.28)
+  }
+  function tap(f=215,a=.049){
+   layer(f*1.54,f,0,.057,a,'sine',.002)
+   layer(f*5.2,f*2.7,.002,.025,a*.25,'triangle',.002)
+  }
+  if(kind==='tab'){
+   const f=[392,494,587,659,784][index]||494
+   tap(f/2,.031);pluck(f,.012,.026,.13)
+  }else if(kind==='card'||kind==='paper'){
+   tap(kind==='card'?205:258,.03)
+   layer(600,930,.018,.056,.011,'triangle')
+  }else if(kind==='place'||kind==='perfect'||kind==='release'){
+   tap()
+   if(kind==='release')layer(370,196,.016,.155,.03)
+   else{
+    pluck(523,.017);pluck(784,.064,.029)
+    if(kind==='perfect'){pluck(1047,.129);pluck(1319,.194,.022,.42)}
+   }
+  }else if(kind==='start'||kind==='halt'){
+   const up=kind==='start'
+   tap(168);pluck(up?392:440,.006);pluck(up?659:294,.068)
+  }else if(kind==='bid'){
+   tap(148);pluck(330,.02);pluck(494,.087);pluck(622,.157,.025,.42)
+  }else if(kind==='hire'||kind==='rare'||kind==='reveal'){
+   const rare=kind==='rare'
+   layer(147,196,0,.44,.047)
+   const melody=rare?[392,494,587,784,988,1175]:kind==='hire'?[392,523,659,784]:[440,660,880]
+   melody.forEach((f,i)=>pluck(f,.071*i,.04,i===melody.length-1?.63:.31))
+   if(rare)layer(1568,1568,.45,.65,.012)
+  }else if(kind==='rest'){
+   layer(196,220,0,.47,.03,'sine',.043)
+   ;[330,494,659].forEach((f,i)=>pluck(f,i*.083,.028,.47))
+  }else if(kind==='loss'){
+   layer(294,247,0,.31,.043,'triangle',.015)
+   layer(220,196,.105,.48,.042,'sine',.018)
+  }else if(kind==='level'||kind==='deal'||kind==='income'||kind==='open'){
+   const f=cues51[kind]
+   layer(f[0]*.5,f[0]*.5,0,.46,.033,'sine',.012)
+   f.forEach((note,i)=>pluck(note,i*.068,.037,i===f.length-1?.51:.29))
+  }
+ }catch{} // Audio is optional. A blocked audio device must never interrupt a game action.
+}
+
 let audioStarted66=false
 function preferences66(){
  try{
@@ -778,7 +1178,7 @@ function context(){
  return ctx
 }
 function sound(){
- beepOn=!beepOn;remember66("effects",beepOn)
+ beepOn=!beepOn;remember66("effects",beepOn);updateBus75()
  $('audio').setAttribute('aria-pressed',String(beepOn))
  if(beepOn){try{let c=context();if(c.state!=='running')c.resume().catch(()=>{})}catch{}chord51('open')}
 }
@@ -851,7 +1251,7 @@ document.addEventListener('visibilitychange',()=>{
  else if(!trackNode)playTrack()
 })
 function tone(f){note51(f)}
-function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V7.4'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
+function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V7.5'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
 const euro=n=>n.toLocaleString('fr-FR')+' €',plus=n=>(n>0?'+':'')+euro(n),job=i=>s.accounts.find(a=>a.slots.includes(i)),fatigue=(i,bonus=0)=>Math.floor((100-s.energy[i]-bonus)/35),power=(i,bonus=0)=>i<0?[0,0,0]:permanent(i).map(v=>Math.max(1,v-fatigue(i,bonus))),face=(i,b='')=>worn54(i)?night54(i,b):base54(i,b),base54=(i,b='')=>i>=23&&i<100?portrait37(i,b):tile(i===103?8:i>=100?15+i-100:i>=14?18+i-14:i>=8?i+1:i,b,i),tile=(i,b,id)=>'<div class="face '+(i>=18?"new33 ":i>=9?"extra ":"")+b+'" style="background-position:'+i%3*50+'% '+Math.floor(i%9/3)*50+'%">'+portraitMarks(id)+'</div>';
 function specialties(i){
  if(i>=100)return i<103?[i-100]:[]
@@ -2185,11 +2585,13 @@ function clientQuote([id,,,line,name,ink]){
 function status(i,compact=true){return '<b style="color:'+({R:'#8cd9ff',SR:'#cfabff',SSR:'#ffdb75',UR:'#8dffec',LG:'#ffdc80'})[grade(i)]+'">'+grade(i)+'</b> · Niv. '+(s.level[i]+1)+(compact?'<small style="color:'+energyColor(i)+'">Énergie '+s.energy[i]+' %</small>':'')}
 function card(a,j){
 let id=a.id,m=after57(()=>metrics(a));
-return '<article>'+header(id)+alert59(id)+status60(a,m)+(delegated58(a)?'<small class="green">Gestion déléguée</small>':'')+hint50(a)+flag46(a)+badge39(id)+(m.adjust52?'<small class="'+(m.adjust52>0?'green':'warn')+'">Performance · '+plus(m.adjust52)+'</small>':'')+(boost(id)?'<small class="green">'+retail()[0]+' · +'+boost(id)+' % média · '+(m.active?plus(m.extra)+' de commission':'Campagne inactive')+'</small>':'')+graph(m.v,brands[id][2])+'<div class="row">'+a.slots.map((i,k)=>btn((i>=0?face(i):'<b class="green">＋</b>')+'<span><small>'+(k?'Renfort':'Lead')+'</small>'+(i<0?'Affecter':names[i]+' <small>'+status(i,false)+'</small><small style="color:'+energyColor(i)+'">Énergie '+s.energy[i]+' %</small>')+'</span>','assign('+j+','+k+')','slot '+(i>=0?'full':''))).join('')+'</div><footer><div><small>Marge '+(full57()?'prévue ':'')+'• '+m.q+'% du brief</small><b class="money '+(m.margin<0?'warn':'green')+'">'+plus(m.margin)+'</b></div>'+btn('Contrat','detail('+j+')','right')+btn(!avail(id)?'Hors vague':a.live?'● En ligne':'▶ Activer','toggle('+j+')',m.active?'green':'',!avail(id)||a.slots[0]<0)+'</footer>'+account71(a)+summary40(a,j)+after57(()=>soloNote(a,j)+growthBar(a,j))+'</article>'}
-function toggle(j){let a=s.accounts[j];a.live=!a.live;draw()}
+return '<article class="account75" style="--brand75:'+brands[id][5]+'"><div class="row top75">'+header(id)+coverage75(m,id)+'</div>'+alert59(id)+status60(a,m)+(delegated58(a)?'<small class="green">Gestion déléguée</small>':'')+hint50(a)+flag46(a)+badge39(id)+(m.adjust52?'<small class="'+(m.adjust52>0?'green':'warn')+'">Performance · '+plus(m.adjust52)+'</small>':'')+(boost(id)?'<small class="green">'+retail()[0]+' · +'+boost(id)+' % média · '+(m.active?plus(m.extra)+' de commission':'Campagne inactive')+'</small>':'')+graph(m.v,brands[id][2])+'<div class="row">'+a.slots.map((i,k)=>btn((i>=0?face(i):'<b class="green">＋</b>')+'<span><small>'+(k?'Renfort':'Lead')+'</small>'+(i<0?'Affecter':names[i]+' <small>'+status(i,false)+'</small><small style="color:'+energyColor(i)+'">Énergie '+s.energy[i]+' %</small>')+'</span>','assign('+j+','+k+')','slot '+(i>=0?'full':''))).join('')+'</div><footer><div><small>Marge '+(full57()?'prévue':'')+'</small><b class="money '+(m.margin<0?'warn':'green')+'">'+plus(m.margin)+'</b></div>'+btn('Contrat','detail('+j+')','right')+btn(!avail(id)?'Hors vague':a.live?'● En ligne':'▶ Activer','toggle('+j+')',m.active?'green':'',!avail(id)||a.slots[0]<0)+'</footer>'+account71(a)+summary40(a,j)+after57(()=>soloNote(a,j)+growthBar(a,j))+'</article>'}
+function toggle(j){let a=s.accounts[j];a.live=!a.live;cue75(a.live?'start':'halt');draw()}
 function after57(fn){return full57()?forecast57(batch57().energy,fn):fn()}
 function assign(j,k,free=false){
+ cue75('card')
  const energy=full57()?batch57().energy:null
+ const base75=forecast75(s.accounts)
  const pool=s.team.filter(i=>!free||!job(i)||job(i)===s.accounts[j])
  const coverage=i=>{
   const slots=s.accounts[j].slots.map(x=>x===i?-1:x)
@@ -2198,15 +2600,15 @@ function assign(j,k,free=false){
  }
  if(scope())pool.sort((x,y)=>coverage(y)-coverage(x)||Number(!!job(x))-Number(!!job(y))||s.energy[y]-s.energy[x])
 
-let a=s.accounts[j];show('<small>'+brands[a.id][0]+' / '+(k?'Renfort':'Lead')+'</small><h2>Qui prend le compte ?</h2><p>Chaque consultant travaille sur un seul compte. Un changement libère son ancien poste.</p>'+(guide39()&&j===0&&k===1&&a.slots[0]===0&&!job(1)?'<div class="note"><b class="green">Choisis Sami</b> · Le pourcentage à droite indique la part des besoins couverte après ton choix. Lou reste responsable.</div>':'')+(scope()?btn(free?'Voir toute l’équipe':'Masquer les autres comptes','assign('+j+','+k+','+!free+')','wide')+'<small>Tri par couverture '+(energy?'après repos':'du brief')+'</small>':'')+pool.map(i=>{
-let slots=a.slots.map(x=>x===i?-1:x);slots[k]=i;let m=forecast57(energy,()=>metrics({...a,slots}));const solo=forecast57(energy,()=>metrics({...a,slots:[i,-1]})).q===100;return btn(face(i)+'<div>'+names[i]+' · '+status(i)+'<small>'+(job(i)?brands[job(i).id][0]:'Disponible')+' · '+euro(salary(i))+'/sem.</small>'+forecast57(energy,()=>powered37(i,a.id)).join(' / ')+hint37(i,a.id)+row71(...slots)+(scope()&&combo40(...slots)?'<small class="green">'+combo40(...slots)+'</small>':'')+(solo?'<small class="green">100 % en solo</small>':'')+'</div><div class="right end green">'+m.q+' %<small>'+plus(m.margin)+'</small></div>','place('+j+','+k+','+i+')',guide39()&&((!j&&k&&i===1&&!job(i)&&a.slots[0]===0)||(j&&!k&&!job(i)))?'option point39':'option')}).join('')+'<footer>'+btn('Retour','closeM()')+btn('Libérer le poste','place('+j+','+k+',-1)','right')+'</footer>')}
-function place(j,k,i){if(!s.accounts[j]||![0,1].includes(k)||i!==-1&&!s.team.includes(i))return;s.accounts.forEach(a=>a.slots=a.slots.map(x=>x===i?-1:x));s.accounts[j].slots[k]=i;if(guide39()&&after57(()=>metrics(s.accounts[j])).q===100)riff([523,659,784]);s.log=brands[s.accounts[j].id][0]+' • '+after57(()=>metrics(s.accounts[j])).q+' % du brief couvert.';tone(520);closeM();focusGuide66()}
+let a=s.accounts[j];show('<small>'+brands[a.id][0]+' / '+(k?'Renfort':'Lead')+'</small><h2>Qui prend le compte ?</h2><p>Le pourcentage indique la couverture du brief. « Marge » concerne le compte. « Agence » indique le gain ou la perte sur la semaine, salaires et autres comptes inclus.</p>'+(guide39()&&j===0&&k===1&&a.slots[0]===0&&!job(1)?'<div class="note"><b class="green">Choisis Sami</b> · Son salaire est déjà payé. Lou reste responsable.</div>':'')+(scope()?btn(free?'Voir toute l’équipe':'Masquer les autres comptes','assign('+j+','+k+','+!free+')','wide')+'<small>Tri par couverture '+(energy?'après repos':'du brief')+'</small>':'')+pool.map(i=>{
+let slots=a.slots.map(x=>x===i?-1:x);slots[k]=i;let m=forecast57(energy,()=>metrics({...a,slots}));const solo=forecast57(energy,()=>metrics({...a,slots:[i,-1]})).q===100;return btn(face(i)+'<div>'+names[i]+' · '+status(i)+'<small>'+(job(i)?brands[job(i).id][0]:'Disponible')+' · '+euro(salary(i))+'/sem.</small>'+'<span class="skill75">'+forecast57(energy,()=>powered37(i,a.id)).map((v,k)=>skillMark(k)+v).join(' ')+'</span>'+hint37(i,a.id)+row71(...slots)+(scope()&&combo40(...slots)?'<small class="green">'+combo40(...slots)+'</small>':'')+(solo?'<small class="green">100 % en solo</small>':'')+'</div>'+check75(j,k,i,m,energy,base75),'place('+j+','+k+','+i+')',guide39()&&((!j&&k&&i===1&&!job(i)&&a.slots[0]===0)||(j&&!k&&!job(i)))?'option point39':'option')}).join('')+'<footer>'+btn('Retour','closeM()')+btn('Libérer le poste','place('+j+','+k+',-1)','right')+'</footer>')}
+function place(j,k,i){if(!s.accounts[j]||![0,1].includes(k)||i!==-1&&!s.team.includes(i))return;const prior=after57(()=>metrics(s.accounts[j])).q;s.accounts.forEach(a=>a.slots=a.slots.map(x=>x===i?-1:x));s.accounts[j].slots[k]=i;const q75=after57(()=>metrics(s.accounts[j])).q;s.log=brands[s.accounts[j].id][0]+' • '+q75+' % du brief couvert.';cue75(i<0?'release':q75===100?'perfect':'place');closeM();focusGuide66();toast75(j,k,i,prior)}
 function terms(id){return (mode52()===1?'<p>'+styles52[1][3]+' '+styles52[1][4]+'</p>':'')+'<p>'+(coordination(id)?'Coordination hebdo · '+euro(coordination(id))+'<br>':'')+'Forfait hebdo avec lead <b>'+euro(fees[id])+'</b><br>Commission de '+rates[id]+' % sur '+euro(Math.round(budget(id)*(1+boost(id)/100)))+(boost(id)?' (bonus inclus)':'')+' de média par vague active, pondérée par le carré du taux de couverture du brief (80 % du brief donne 64 % de commission).<br>Semaines actives chaque mois <b>'+[...bursts[id]].map((x,i)=>x=='1'?i+1:'–').join(' · ')+'</b></p>'}
 function detail(j){let a=s.accounts[j],m=after57(()=>metrics(a));show(header(a.id)+status60(a,m,true)+minutes64(a)+terms(a.id)+'<div class="note">Forfait '+euro(m.base)+' + commission '+euro(m.commission)+' − salaires '+euro(m.rev-m.margin-coordination(a.id))+(coordination(a.id)?' − coordination '+euro(coordination(a.id)):'')+'<h2>'+plus(m.margin)+' cette semaine</h2></div>'+comparePay(a)+'<p>Une campagne en pause pendant une vague rapporte seulement le forfait et pénalise le bilan. Hors vague, le forfait reste acquis et l’équipe récupère.</p>'+btn('Retour','closeM()'))}
 function person(i,hire=false){return '<article><div class="row">'+face(i,'big')+'<div><small>'+status(i,false)+'</small><h2>'+names[i]+'</h2>'+roles[i]+'</div></div>'+energyPanel(i)+'<p>« '+lines[i]+' »</p>'+hint37(i)+traits40(i)+tag62(i)+graph(mission62(i))+payslip(i)+'<small>'+(job(i)?brands[job(i).id][0]:hire?'Candidature':'Disponible')+'</small><footer>'+(hire?btn('Recruter • '+euro(hireCost(i)),'hire('+i+')','green',s.cash<hireCost(i)||away(i)>0):btn(restGain(i)?'Repos +'+restGain(i)+' • '+euro(restCost(i)):'Repos · Énergie max','rest('+i+')','',s.energy[i]>=100||s.cash<restCost(i))+btn(s.level[i]>=4?'Niveau max':'Former · '+euro(trainCost(i))+'<small>Salaire '+plus(nextPay(i))+' / sem.</small>','train('+i+')','',s.level[i]>=4||s.cash<trainCost(i))+'</footer><small>'+ (s.level[i]<4?'Expérience '+s.xp[i]+' / 4':'')+'</small>')+(!hire?(i<3?career(i):btn('Licencier…','confirmExit('+i+')','exit33')):'')+'</article>'}
 function rest(i){if(s.energy[i]>=100||s.cash<restCost(i))return;s.cash-=restCost(i);s.energy[i]+=restGain(i);chord51('rest');draw()}
 function train(i){if(s.level[i]>=4||s.cash<trainCost(i))return;s.cash-=trainCost(i);if(discount42('formation'))delete s.voucher42;s.level[i]++;s.log=names[i]+' · Nouveau salaire de '+euro(salary(i))+' / sem.';chord51('level');draw()}
-function hire(i){if(away(i)||!s.pool.includes(i)||s.cash<hireCost(i))return;s.cash-=hireCost(i);if(discount42('recrutement'))delete s.voucher42;s.pool=s.pool.filter(x=>x!=i);s.team.push(i);s.log=names[i]+' rejoint l’agence.';tone(640);draw();welcome(i)}
+function hire(i){if(away(i)||!s.pool.includes(i)||s.cash<hireCost(i))return;s.cash-=hireCost(i);if(discount42('recrutement'))delete s.voucher42;s.pool=s.pool.filter(x=>x!=i);s.team.push(i);s.log=names[i]+' rejoint l’agence.';draw();welcome(i)}
 tier.push('R','R','SR','SSR','SSR','UR')
 roles.push('Social Ads','UGC','E-commerce','Conseil média','Économétrie','Création virale')
 lines.push('Je l’ai lancé. On attend juste les droits.','Je filme ça dans l’ascenseur.','Le panier marche. Le bouton Payer, moins.','Le CPM a baissé. On va fêter ça en comité.','Je te fais la version courte. Quarante slides.','J’ai coupé les quinze premières secondes. Il en reste une.')
@@ -2310,9 +2712,9 @@ if(rare.length>=common.length)return rare
 return rare.flatMap(i=>Array(2*common.length).fill(i)).concat(common.flatMap(i=>Array(common.length-rare.length).fill(i)))}
 function market(){
 let n=left().length,h=odds(),total=talents.filter((_,i)=>unlocked(i)).length
-return banner48()+notice42('recrutement')+'<article class="banner"><small>Chasse de talents • '+(total-n)+' / '+total+'</small><h2>'+(n?'Prochaine recrue':total<35?'Vivier complet à cette étape':'Collection complète')+'</h2><p>Le tirage ajoute des candidatures. Ouvre un profil pour le tester gratuitement, puis décide si tu paies son embauche.</p>'+(n?'<div class="row">'+btn('1 profil · 750 €','scout(1)','cta',s.cash<750)+btn('3 profils · 2 100 €','scout(3)','',s.cash<2100||n<3)+'</div>'+(s.cash<750?'<small>Il manque '+euro(750-s.cash)+' pour un tirage.</small>':n<3?'<small>Moins de trois profils disponibles.</small>':s.cash<2100?'<small>Il manque '+euro(2100-s.cash)+' pour trois profils.</small>':'')+'<details><summary>Chances du prochain tirage</summary>'+Object.keys(shades).map(t=>'<b style="color:'+shades[t]+'">'+t+' '+(100*h.filter(i=>tier[i]===t).length/h.length).toFixed(1)+'% </b>').join('')+'<p>Sans doublons. Après 4 tirages sans SSR ou UR, le suivant garantit un de ces rangs si disponible. Embauche en supplément.</p></details>':'')+'</article><small>Candidatures • '+s.pool.length+'</small>'+s.pool.map(i=>'<div class="person">'+face(i)+'<div><b style="color:'+(i>=35?'#ffdc80':shades[tier[i]])+'">'+tier[i]+' · '+names[i]+'</b><small>'+roles[i]+'</small>'+hint37(i)+'</div>'+btn(away(i)?'Dans '+away(i)+' sem.':'Voir →','candidate('+i+')','right',away(i)>0)+'</div>').join('')
+return banner48()+notice42('recrutement')+'<article class="banner">'+banner75()+'<small>Chasse de talents • '+(total-n)+' / '+total+'</small><h2>'+(n?'Prochaine recrue':total<35?'Vivier complet à cette étape':'Collection complète')+'</h2><p>Le tirage ajoute des candidatures. Ouvre un profil pour le tester gratuitement, puis décide si tu paies son embauche.</p>'+(n?'<div class="row">'+btn('1 profil · 750 €','scout(1)','cta',s.cash<750)+btn('3 profils · 2 100 €','scout(3)','',s.cash<2100||n<3)+'</div>'+(s.cash<750?'<small>Il manque '+euro(750-s.cash)+' pour un tirage.</small>':n<3?'<small>Moins de trois profils disponibles.</small>':s.cash<2100?'<small>Il manque '+euro(2100-s.cash)+' pour trois profils.</small>':'')+'<details><summary>Chances du prochain tirage</summary>'+Object.keys(shades).map(t=>'<b style="color:'+shades[t]+'">'+t+' '+(100*h.filter(i=>tier[i]===t).length/h.length).toFixed(1)+'% </b>').join('')+'<p>Sans doublons. Après 4 tirages sans SSR ou UR, le suivant garantit un de ces rangs si disponible. Embauche en supplément.</p></details>':'')+'</article><small>Candidatures • '+s.pool.length+'</small>'+s.pool.map(i=>'<div class="person">'+face(i)+'<div><b style="color:'+(i>=35?'#ffdc80':shades[tier[i]])+'">'+tier[i]+' · '+names[i]+'</b><small>'+roles[i]+'</small>'+hint37(i)+'</div>'+btn(away(i)?'Dans '+away(i)+' sem.':'Voir →','candidate('+i+')','right',away(i)>0)+'</div>').join('')
 }
-function candidate(i){show(person(i,true)+(s.cash<hireCost(i)?'<p class="warn">Il manque '+euro(hireCost(i)-s.cash)+' pour cette embauche.</p>':'')+(away(i)?'':btn('Essayer sur un compte →','trial38('+i+')','wide planBtn33'))+btn('Retour','closeM()'))}
+function candidate(i){cue75('card');show(person(i,true)+(s.cash<hireCost(i)?'<p class="warn">Il manque '+euro(hireCost(i)-s.cash)+' pour cette embauche.</p>':'')+(away(i)?'':btn('Essayer sur un compte →','trial38('+i+')','wide planBtn33'))+btn('Retour','closeM()'))}
 function scout(n=1){
 if(activeModal66()||s.phase!=='desk')return
 let price=n===3?2100:750;if(left().length<n||s.cash<price)return
@@ -2326,11 +2728,11 @@ clearTimeout(revealTimer)
 let i=batch[j],t=tier[i],rare=weights[t]<=3,col=shades[t],a=power(i)
 show('<div class="summon '+t+'" style="--shine:'+col+'"><div class="rays"></div><small>Recrutement • '+(j+1)+' / '+batch.length+'</small><div class="flip"><div class="back">PS<span>✦</span></div><div class="front">'+face(i)+'<div class="foil"></div><div class="legend"><strong>'+t+'</strong><h2>'+names[i]+'</h2>'+roles[i]+'</div></div></div><div class="revealInfo"><b>'+skills.map((k,x)=>'<span style="color:'+colors[x]+'">'+k+' '+a[x]+'</span>').join('　')+'</b><p>« '+lines[i]+' »</p></div><button id="nextCard">Passer l’animation</button></div>',true)
 modal.className='cinema';let el=$('nextCard'),done=false
-function finish(){if(done||!el.isConnected||!modal.open)return;done=true;clearTimeout(revealTimer);modal.classList.add('openCard');el.textContent=j+1<batch.length?'Carte suivante →':'Voir les candidatures';riff(rare?[523,659,784,1047,1319]:[440,660,880])}
+function finish(){if(done||!el.isConnected||!modal.open)return;done=true;clearTimeout(revealTimer);modal.classList.add('openCard');el.textContent=j+1<batch.length?'Carte suivante →':'Voir les candidatures';cue75(rare?'rare':'reveal')}
 el.onclick=()=>{if(!el.isConnected||!modal.open)return;if(!done)return finish();if(j+1<batch.length)reveal(batch,j+1);else closeM()}
-riff([220,277,330],140);revealTimer=setTimeout(finish,reduce?0:rare?1480:1050)
+if(!reduce)cue75('bid');revealTimer=setTimeout(finish,reduce?0:rare?1480:1050)
 }
-function welcome(i){show('<div class="signed">'+face(i,'big')+'<h2>'+names[i]+' rejoint l’agence</h2><strong>SIGNÉ !</strong><p>'+roles[i]+' • '+euro(salary(i))+' / sem.</p>'+btn('Au bureau','tab=0;closeM()','cta')+'</div>');riff([392,523,659,784])}
+function welcome(i){show('<div class="signed">'+face(i,'big')+'<h2>'+names[i]+' rejoint l’agence</h2><strong>SIGNÉ !</strong><p>'+roles[i]+' • '+euro(salary(i))+' / sem.</p>'+btn('Au bureau','tab=0;closeM()','cta')+'</div>');cue75('hire')}
 const levels=[
  [76,100,'Collectifs'],[51,75,'Studios'],[21,50,'Indépendantes'],[11,20,'Challengers'],[4,10,'Nationales'],[2,3,'Podium'],[1,1,'Leader']
 ]
@@ -2396,7 +2798,7 @@ function title67(){
  const existing=!s.founding52||s.intro67!=null
  show('<canvas id="pan68" aria-hidden="true"></canvas><div class="home68"><div class="genre68">Gestion d’agence média</div><h1 aria-label="Pitch Shift">'+logo68()+'</h1><div class="menu68">'+
  (existing?btn('<span>Continuer<small class="save68"></small></span>','resume()'):'')+
- btn('Nouvelle partie',existing?'again67()':'start67()')+btn('Paramètres','options67()')+'</div><footer><span>PARIS　/　11ᵉ</span><span>V7.4</span></footer></div>',true)
+ btn('Nouvelle partie',existing?'again67()':'start67()')+btn('Paramètres','options67()')+'</div><footer><span>PARIS　/　11ᵉ</span><span>V7.5</span></footer></div>',true)
  modal.className='title67'
  if(existing)modal.querySelector('.save68').textContent=s.founding52?'Prologue en cours':clean52(s.agency52?.name)+' · '+areaName()+' · S'+s.season+' · Sem. '+Math.min(16,s.week+1)
  const menu=modal.querySelector('.menu68'),choices=[...menu.children]
@@ -2533,9 +2935,7 @@ function panorama68(cv){
 function again67(){
  show('<small>Nouvelle partie</small><h2>Remplacer la partie en cours ?</h2><p>Tu garderas tes distinctions. Ta progression actuelle sera effacée.</p>'+btn('Garder ma partie','title67()','wide cta')+btn('Recommencer','resetGame()','wide warn'),true)
 }
-function options67(){
- show('<small>Pitch Shift · Paramètres</small><h2>Son et dialogues</h2><div class="settings67"><label><input id="music66" type="checkbox" onchange="toggleMusic()" '+(musicOn?'checked':'')+'> Musique · Dernier métro</label><label>Volume <input type="range" min="1" max="100" value="'+volume.value+'" oninput="volume.value=this.value;volumeChange()"></label><label><input type="checkbox" onchange="sound()" '+(beepOn?'checked':'')+'> Effets sonores</label><label><input type="checkbox" onchange="auto67(this.checked)" '+(!paused67?'checked':'')+'> Enchaîner les dialogues automatiquement</label></div>'+btn('Retour au titre','title67()','wide cta'),true)
-}
+function options67(){mix75(true)}
 function auto67(on){
  paused67=!on
  try{localStorage.setItem('pitchShift_dialogues',on?'auto':'manual')}catch{}
@@ -3010,13 +3410,100 @@ function partyChoice70(k){
  modal.className='office70';art70()
 }
 
+// A small shared pixel atlas. Paths use a 16 px grid.
+const art75=[
+ ['#ffb676','#cf6255','M1 4h6V2h5v2h3v10H1Z','M1 8h14v5H1ZM7 2v2h3V2Z','M2 5h12v1H2ZM7 8h2v3H7Z'],
+ ['#72e9d8','#318eb6','M3 2h5v5H3zM1 9h9v5H1zM10 4h4v4h-4zM11 9h4v4h-4Z','M1 12h9v2H1ZM11 11h4v2h-4ZM3 6h5v1H3Z','M4 3h3v1H4ZM2 9h6v1H2Z'],
+ ['#ff8698','#bb4b79','M3 1h2v1h9v7H5v6H3Z','M5 7h9v2H5ZM3 9h2v6H3Z','M3 1h2v11H3ZM6 3h6v1H6Z'],
+ ['#ffda78','#e19551','M7 1h2v3h2v2h4v2h-2v2h-2v4H9v-2H7v2H4v-4H3V8H1V6h4V4h2Z','M3 8h3v2h4V8h3v2h-2v4H9v-2H7v2H4v-4H3Z','M7 4h2v2H7ZM5 6h2v1H5Z'],
+ ['#c5a5ff','#7556bf','M2 3h3V1h6v2h1v4h3v8H1V5h1Z','M9 3h3v4h3v8H9ZM2 12h6v3H2Z','M3 5h2v2H3ZM6 5h2v2H6ZM3 8h2v2H3ZM6 8h2v2H6ZM11 9h2v2h-2Z'],
+ ['#ffcc64','#dd8243','M5 1h6v1h2v2h2v8h-2v2h-2v1H5v-1H3v-2H1V4h2V2h2Z','M3 12h8v-2h2V4h2v8h-2v2h-2v1H5v-1H3Z','M4 3h7v1H5v2H3V4h1ZM7 5h2v6H7Z'],
+ ['#a7f596','#44ae96','M1 10h3v4H1ZM6 7h3v7H6ZM11 4h3v10h-3Z','M1 13h13v2H1Z','M1 10h3v1H1ZM6 7h3v1H6ZM11 4h3v1h-3Z'],
+ ['#ffd375','#d97854','M1 2h14v5h-2v2h-3v3h2v2H4v-2h2V9H3V7H1Z','M9 4h2v4H9ZM5 8h6v2H5ZM4 13h8v2H4Z','M3 3h1v3H3ZM12 3h1v3h-1ZM6 3h2v4H6Z'],
+ ['#ff9479','#b15b83','M1 3h14v11H1Z','M1 6h14v8H1Z','M4 1h2v4H4ZM10 1h2v4h-2ZM3 8h3v3H3ZM8 8h5v1H8Z']
+]
+function pixel75(k){
+ const [a,b,x,y,z]=art75[k]
+ return '<svg class="px75" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="'+a+'" d="'+x+'"/><path fill="'+b+'" d="'+y+'"/><path fill="#fff3ca" d="'+z+'"/></svg>'
+}
+function hud75(pauses,forecast){
+ const w=Math.min(16,s.week+1)
+ const stat=(n,label,value,fn,cl='')=>btn(pixel75(n)+'<span><small>'+label+' ›</small><b class="'+cl+'">'+value+'</b></span>',fn,'value75')
+ $('stats').innerHTML=stat(5,'Trésorerie',euro(s.cash),'finance75()')+stat(6,'Prévision',plus(forecast),'finance75()',forecast<0?'warn':'green')+stat(7,'Rang · '+areaName(),'#'+rank(),'pyramid()')
+ $('week75').innerHTML='<div class="date75"><small>Saison '+s.season+' · Mois '+Math.ceil(w/4)+'</small><b>Semaine '+w+' <span>/ 16</span></b></div><div class="days75">'+Array.from({length:16},(_,i)=>'<i class="'+(i<w-1?'done75':i===w-1?'today75':'')+'"></i>').join('')+'</div>'
+ $('agenda').innerHTML=pixel75(8)+'<span><small>Calendrier ›</small>'+weekSummary(w)+'</span>'
+ $('run75').innerHTML=btn('Lancer la semaine <span aria-hidden="true">▶</span>'+summary57(pauses),'runWeek()','cta')
+}
+function finance75(){
+ const forecast=net()+restPlan().gain
+ show('<small>Finances · Semaine '+Math.min(s.week+1,16)+'</small><h2>Trésorerie prévue</h2><div class="delta75">'+euro(s.cash)+' → <b class="'+(s.cash+forecast<0?'warn':'green')+'">'+euro(s.cash+forecast)+'</b></div>'+$('ledger75').innerHTML+btn('Voir les comptes','go39(0)','wide')+btn('Fermer','closeM()','wide cta'))
+}
+function agency75(){
+ return '<article class="home75"><div class="row">'+pixel75(4)+'<h2>Mon agence</h2></div>'+signature52(true)+door70()+'<h3>Ambitions</h3>'+btn('Le pari de Marius','investor(true)','wide')+btn('Palmarès · '+target65(),'collection65()','wide door65')+
+ (s.chapter===3?btn('★ Circuit mondial · '+earned50().length+'/9','cabinet50()','wide entry45'):'')+
+ (active36()?news61()||btn('Agences rivales ↗','league36()','wide'):'')+
+ ((s.chapter===3||s.champion35)?btn('Le mot de Marius ★','champion35(true)','wide'):'')+
+ '<h3>Vie de l’agence</h3>'+door74()+btn('Les coulisses · Duos, films et souvenirs','gallery41()','wide')+
+ btn('Studio Paid Social · Entraînement','academy38()','wide')+
+ '<h3>Préférences</h3>'+btn('Son et dialogues','mix75()','wide')+btn(s.mute39||s.skip39?'Réactiver les aides':'Masquer les aides','tips39('+(!!s.mute39||!!s.skip39)+')','wide')+'</article>'
+}
+function sidebar75(){
+ const low=s.team.filter(i=>s.energy[i]<66).length,free=s.team.filter(i=>!job(i)).length
+ const next=4-s.week%4
+ return '<div class="agenda75"><div class="row">'+pixel75(2)+'<b>'+mission()+'</b></div>'+btn('Bilan '+(next===1?'cette semaine':'dans '+next+' sem.')+' ›','agenda('+(Math.min(16,s.week+next))+')','plain75')+btn(s.relaxed?'Sans chrono':'Chrono ✓','s.relaxed=!s.relaxed;draw()','chrono75')+'</div>'+
+ '<div class="team75"><div class="row">'+pixel75(1)+'<b>Équipe</b>'+btn(free+' dispo. ›','tab=1;apply51(\'free\');focusTeam75()','right plain75')+'</div>'+
+ '<div class="roster">'+s.team.slice(0,6).map(i=>btn(face(i)+'<small>'+names[i]+'</small>'+bar(s.energy[i],energyColor(i)),'tab=1;draw();profile('+i+')')).join('')+'</div>'+
+ (low?btn('Énergie sous 66 % · '+low+' ›','tab=1;apply51(\'low\');focusTeam75()','plain75 warn'):'')+
+ (s.team.length>6?btn('Voir les '+s.team.length+' membres ›','navigate51(1)','plain75'):'')+'</div>'
+}
+function focusTeam75(){$('view51')?.scrollIntoView({block:'center'})}
+function summary75(){
+ const all=pitchOrder().filter(id=>!own(id))
+ const n=s.accounts.filter(a=>a.slots[0]<0).length
+ const title=['Mes comptes','Mes consultants','Appels d’offres','Recrutement'][tab]
+ if(!title)return ''
+ const label=[n?n+' sans lead':s.accounts.length+' signé'+(s.accounts.length>1?'s':''),s.team.length+' membres',all.filter(id=>s.offers.includes(id)).length+' à signer',s.pool.length+' en attente'][tab]
+ return '<div class="head75"><h2>'+title+'</h2><span class="'+(tab===0&&n?'warn':'')+'">'+label+'</span></div>'
+}
+function coverage75(m,id){
+ const gap=brands[id][2].map((x,i)=>x-m.v[i])
+ const i=gap.indexOf(Math.max(...gap))
+ return '<div class="score75"><b>'+m.q+' %</b><small>'+(m.q===100?'Brief couvert':skills[i]+' · −'+gap[i])+'</small></div>'
+}
+function forecast75(accounts){
+ return accounts.reduce((n,a)=>n+metrics(a).rev,0)+plan56(accounts).net-pay()-overhead()+restPlan(accounts).gain
+}
+function check75(j,k,i,m,energy,baseline){
+ const a=s.accounts[j],other=job(i)
+ const now=forecast57(energy,()=>metrics(a))
+ const next=s.accounts.map((account,index)=>{
+  const slots=account.slots.map(x=>x===i?-1:x)
+  if(j===index)slots[k]=i
+  return {...account,slots}
+ })
+ const change=forecast75(next)-baseline
+ const left=other&&other.slots[0]===i&&(other!==a||k!==0)
+ return '<div class="end result75"><b class="'+(m.q>=now.q?'green':'warn')+'">'+now.q+' → '+m.q+' %</b><small>Marge '+plus(m.margin)+'</small><span class="'+(change<0?'warn':change>0?'green':'')+'">Agence '+(change?plus(change):'±0 €')+'</span></div>'+
+ (left?'<span class="risk75">'+brands[other.id][0]+' perd son responsable et son forfait.</span>':'')
+}
+function banner75(){
+ return '<div class="deck75" aria-hidden="true">'+[0,1,2].map(i=>'<span>'+pixel75(i===1?3:7)+'</span>').join('')+'</div>'
+}
+function toast75(j,k,i,prior){
+ const a=s.accounts[j],m=after57(()=>metrics(a)),el=$('toast75')
+ clearTimeout(toast75.timer)
+ el.textContent=(i<0?'Poste libéré':names[i])+' · '+brands[a.id][0]+'　'+prior+' → '+m.q+' %'
+ el.hidden=false
+ toast75.timer=setTimeout(()=>el.hidden=true,2700)
+}
+
 function draw(){
 prepare65();award65();planSeason();prepare61();planRival();planIncidents();manage58();if(active36()&&used62()&&!chats63().some(e=>e.kind==='promotion'&&e.season===s.season))appointment63(s.appointment62.i,s.appointment62.k);agendaBar();save();paint();floor70();lobby74();const pauses=restPlan(),forecast=net()+pauses.gain;$('locationTag').textContent='0'+(scope()+1)+' / 03　'+stageLabel();$('city').setAttribute('aria-label',offices[scope()]+' · '+s.team.length+' membres');
-$('stats').innerHTML='<div><small>Trésorerie</small><b>'+euro(s.cash)+'</b></div><div><small>Résultat prévu</small><b class="'+(forecast<0?'warn':'green')+'">'+plus(forecast)+'</b></div><div><button class="rankOpen" onclick="pyramid()" title="Voir le classement '+rankArea()+'"><small>Rang · '+areaName()+'</small><b>#'+rank()+' ▴</b></button></div><div><small>S'+s.season+' · Mois '+Math.min(4,1+Math.floor(s.week/4))+' · Sem. '+(s.week%4+1)+' / 4</small><div class="steps">'+[0,1,2,3].map(i=>'<span class="'+(i<=s.week%4?'lit':'')+'"></span>').join('')+'</div></div>'+btn('Lancer la semaine  ▶'+summary57(pauses),'runWeek()','cta');
+hud75(pauses,forecast);document.querySelector('main').dataset.view=tab
 $('progress32').innerHTML=legacyMarket()?legacyNotice():scope()?'<div class="goal32"><b>'+mission()+'</b><button onclick="tab=2;draw()">Pitchs ›</button></div>'+status50()+bar58():compass69()
 $('tabs').innerHTML=nav51()
-$('board').innerHTML=tab==0?(current56()!=null?door56():'')+(s.accounts.length>1?btn('Optimiser les affectations · '+s.team.filter(i=>!job(i)).length+' libres','previewStaff()','wide planBtn33'):'')+s.accounts.map(card).join('')+btn('＋   Voir les appels d’offres','tab=2;draw()','wide'):tab==1?door74()+box53()+door71()+door62()+(enabled58()?btn('Formation collective','school58()','wide planBtn33'):'')+notice42('formation')+autoPanel(pauses)+'<small>'+s.team.length+' consultants · '+s.team.filter(i=>!job(i)).length+' libres · '+euro(pay())+' / sem.</small><br>'+team51():tab==2?door56()+menu59()+btn('Marché de la partie · 11 sur 23 ↗','marketInfo37()','wide')+(active36()?btn('Agences rivales · '+areaName()+' ↗','league36()','wide planBtn33'):'')+(pitchOrder().filter(id=>!own(id)).map(id=>'<article>'+header(id)+(grand55(id)&&!s.offers.includes(id)?'<small class="green">◆ Grand appel d’offres · 4 étapes</small>':'')+shortTerms(id)+'<small>Besoins média / créa / data • '+brands[id][2].join(' / ')+'</small>'+btn(s.offers.includes(id)?'Signer • '+euro(cost(id)):s.tried.includes(id)?'Prochaine tentative la semaine prochaine':'Affronter '+rivals[id]+'  →',s.offers.includes(id)?'sign('+id+')':'pitch('+id+')','wide',s.offers.includes(id)?s.cash<cost(id):s.tried.includes(id))+'</article>').join('')||'<p>Tous les comptes sont signés.</p>'):market();
-$('side').innerHTML=signature52(true)+track72()+door70()+'<div class="row"><span class="tag">Worklist</span><small class="right">'+mission()+'</small></div><button id="backerLink" onclick="investor(true)">Le pari de Marius ↗</button>'+(s.chapter===3?btn('★ Circuit mondial · '+earned50().length+'/9','cabinet50()','wide entry45'):'')+btn('Les coulisses · Duos, films et souvenirs','gallery41()','wide')+btn('Studio Paid Social · Entraînement','academy38()','wide planBtn33')+(active36()?news61()||btn('Agences rivales ↗','league36()','wide'):'')+((s.chapter===3||s.champion35)?btn('Le mot de Marius ★','champion35(true)','wide'):'')+btn('Palmarès · '+target65(),'collection65()','wide door65')+'<div class="note">'+s.log+'</div><div class="row"><b>Bilan dans '+(4-s.week%4)+' sem.</b>'+btn(s.relaxed?'Sans chrono':'Chrono ✓','s.relaxed=!s.relaxed;draw()','right')+'</div><div class="roster">'+s.team.map(i=>btn(face(i)+'<small>'+names[i]+'</small>'+bar(s.energy[i],energyColor(i)),'tab=1;draw();profile('+i+')')).join('')+'</div><details><summary>Résultat prévu　'+plus(forecast)+'</summary>'+[['Forfaits',sum(m=>m.base)],['Commissions',pauses.energy?forecast57(pauses.energy,()=>sum(m=>m.commission)):sum(m=>m.commission)+pauses.cost+pauses.gain],...(s.autoRest&&scope()?[['Repos auto',-pauses.cost]]:[]),...(current56()!=null?[['Groupe après coordination',pauses.group??plan56().net]]:[]),['Salaires',-pay()],['Bureaux',-450],...(overhead()>450?[['Coordination',450-overhead()]]:[])].map(([l,n])=>'<div class="row">'+l+'<b class="right">'+plus(n)+'</b></div>').join('')+'</details>'
+$('board').innerHTML=summary75()+(tab==0?(current56()!=null?door56():'')+(s.accounts.length>1?btn('Optimiser les affectations · '+s.team.filter(i=>!job(i)).length+' libres','previewStaff()','wide planBtn33'):'')+s.accounts.map(card).join('')+btn('＋   Voir les appels d’offres','tab=2;draw()','wide'):tab==1?door74()+box53()+door71()+door62()+(enabled58()?btn('Formation collective','school58()','wide planBtn33'):'')+notice42('formation')+autoPanel(pauses)+'<small>'+s.team.length+' consultants · '+s.team.filter(i=>!job(i)).length+' libres · '+euro(pay())+' / sem.</small><br>'+team51():tab==2?door56()+menu59()+btn('Marché de la partie · 11 sur 23 ↗','marketInfo37()','wide')+(active36()?btn('Agences rivales · '+areaName()+' ↗','league36()','wide planBtn33'):'')+(pitchOrder().filter(id=>!own(id)).map(id=>'<article class="pitch75" style="--brand75:'+brands[id][5]+'">'+header(id)+(grand55(id)&&!s.offers.includes(id)?'<small class="green">◆ Grand appel d’offres · 4 étapes</small>':'')+shortTerms(id)+'<div class="needs75">'+brands[id][2].map((v,k)=>'<span>'+skillMark(k)+skills[k]+' <b>'+v+'</b></span>').join('')+'</div>'+btn(s.offers.includes(id)?'Signer • '+euro(cost(id)):s.tried.includes(id)?'Prochaine tentative la semaine prochaine':'Affronter '+rivals[id]+'  →',s.offers.includes(id)?'sign('+id+')':'pitch('+id+')','wide',s.offers.includes(id)?s.cash<cost(id):s.tried.includes(id))+'</article>').join('')||'<p>Tous les comptes sont signés.</p>'):tab===3?market():agency75());
+$('side').innerHTML=track72()+sidebar75()+'<div class="log75">'+s.log+'</div><div id="ledger75">'+'<details><summary>Résultat prévu　'+plus(forecast)+'</summary>'+[['Forfaits',sum(m=>m.base)],['Commissions',pauses.energy?forecast57(pauses.energy,()=>sum(m=>m.commission)):sum(m=>m.commission)+pauses.cost+pauses.gain],...(s.autoRest&&scope()?[['Repos auto',-pauses.cost]]:[]),...(current56()!=null?[['Groupe après coordination',pauses.group??plan56().net]]:[]),['Salaires',-pay()],['Bureaux',-450],...(overhead()>450?[['Coordination',450-overhead()]]:[])].map(([l,n])=>'<div class="row">'+l+'<b class="right">'+plus(n)+'</b></div>').join('')+'</details></div>'+btn('Aménager les bureaux','office70()','wide rooms75')
 $('labZone39').innerHTML=labBar39()+link42();coach39();signal43();paint51();bind66($('board'));bind66($('guide66'));bind66($('progress32'))
 }
 const mobile51=matchMedia('(max-width:900px)')
@@ -3028,13 +3515,13 @@ const paths51=[
  'M3 21h18 M5 21V4h10v17 M15 10h5v11 M8 8h4 M8 12h4 M8 16h4']
 const icon51=n=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths51[n]+'"/></svg>'
 function nav51(){
- return ['Comptes','Équipe','Pitchs','Recruter','Agence'].map((l,i)=>btn(icon51(i)+'<span>'+l+'</span>'+(i===1&&list53().some(unread53)?'<sup aria-label="Message disponible">●</sup>':i===3&&available48()?'<sup aria-label="Invitation disponible">★</sup>':''),'navigate51('+i+')',i===4?'agency51':'')).join('')
+ return ['Comptes','Équipe','Pitchs','Recruter','Agence'].map((l,i)=>btn(pixel75(i)+'<span>'+l+'</span>'+(i===1&&list53().some(unread53)?'<sup aria-label="Message disponible">●</sup>':i===3&&available48()?'<sup aria-label="Invitation disponible">★</sup>':''),'navigate51('+i+')',i===4?'agency51':'')).join('')
 }
 let current51=-1
 function scroll51(){
  const phone=mobile51.matches,el=$('mini51')
  el.hidden=!phone||$('stats').getBoundingClientRect().bottom>0
- const active=phone&&$('side').getBoundingClientRect().top<=Math.min(110,innerHeight/4)?4:tab
+ const active=tab
  if(active===current51)return
  current51=active
  Array.from($('tabs').children).forEach((b,i)=>{
@@ -3052,13 +3539,12 @@ function renewBoard66(){
  $('board').replaceWith(board)
 }
 function navigate51(i){
- if(i===4){$('side').scrollIntoView({block:'start'});chord51('tab');return}
  if(current51===i&&mobile51.matches){top51();return}
  tab=i;renewBoard66();draw()
- if(scrollY>80||mobile51.matches)$('labZone39').scrollIntoView({block:'start'})
+ if(scrollY>80||mobile51.matches)$('left75').scrollIntoView({block:'start'})
  scroll51()
 
- chord51('tab')
+ cue75('tab',i)
 }
 let filter51='all',order51=[],sortedWeek51=-1
 function low57(){apply51('low')}
@@ -3110,7 +3596,7 @@ function note51(f,delay=0,duration=.145,level=.047){
  if(!beepOn||document.hidden)return
  try{
   const c=context(),at=c.currentTime+delay
-  const g=c.createGain();g.connect(c.destination)
+  const g=c.createGain();g.connect(effects75(c))
   g.gain.setValueAtTime(.0001,at)
   g.gain.exponentialRampToValueAtTime(level,at+.008)
   g.gain.exponentialRampToValueAtTime(.0001,at+duration)
@@ -3121,11 +3607,7 @@ function note51(f,delay=0,duration=.145,level=.047){
   }
  }catch{}
 }
-function chord51(type){
- if(!beepOn)return
- const tap=type==='tab'
- cues51[type].forEach((f,i)=>note51(f,i*(tap?.04:.075),tap?.075:.21,tap?.022:.052))
-}
+function chord51(type){cue75(type)}
 
 function shortTerms(id){return alert59(id)+(scope()&&!legacyMarket()?'<div class="terms32">Signature '+euro(cost(id))+' · +'+signGain(id)+' places<br>'+[...bursts[id]].filter(x=>x==='1').length+' vagues / mois · '+(brandMarket(id)===scope()?'Compte pour l’objectif':'Ancien marché')+'<br>Frais de pitch '+euro(Math.round(cost(id)/4))+' · Rival '+need[id]+' pts'+(coordination(id)?'<br>Coordination · '+euro(coordination(id))+' / sem.':'')+'</div>':'')+'<p>'+euro(fees[id])+' fixe + jusqu’à '+euro(Math.round((brands[id][3]-fees[id])*(1+boost(id)/100)))+' / sem. active</p><details><summary>Calendrier et commission</summary>'+terms(id)+'</details>'}
 const cases=[
@@ -3365,6 +3847,7 @@ function close55(k,confirmLoss=false){
 
 function pitch(id,lead=0,support=1){
 if(!canPitch(id)||own(id))return
+cue75('paper')
 let a={id,slots:[s.team[lead],s.team[support]]},m=metrics(a),base=Math.round(m.q*.62+(s.chapter&&!legacyMarket()?Math.max(55,s.rep):s.rep)*.12),fee=Math.round(cost(id)/4);
 show('<span class="tag">Compétition • '+rivals[id]+'</span><h2>'+brandBadge(id,true)+brands[id][0]+'</h2>'+alert59(id)+challenge36(id)+(grand55(id)?intro55(id,base):'<p>Choisis ton duo pour la soutenance. Il garde ses comptes mais perd 12 points d’énergie. Le rival marque '+need[id]+' points. Une bonne recommandation ajoute 22 points.</p>')+(guide39()?'<div class="note">'+(base>=need[id]?'Ton duo atteint déjà le score du rival.':base+22>=need[id]?'Tu peux gagner avec la bonne stratégie. Essaie « Changer » pour augmenter le score de départ.':'Même avec une bonne réponse, il manque '+(need[id]-base-22)+' points. Change un membre du duo.')+'</div>':'')+(scope()?btn('Proposer le meilleur duo','duo57('+id+')','wide planBtn33'):'')+[lead,support].map((n,k)=>'<div class="person">'+face(s.team[n])+'<div><small>'+(k?'Expert':'Responsable')+'</small><h3>'+names[s.team[n]]+'</h3><small>Énergie '+s.energy[s.team[n]]+' %</small></div>'+btn('Changer ↻','pitch('+id+','+(k?lead:next(n,support))+','+(k?next(n,lead):support)+')','right')+'</div>').join('')+[lead,support].map(j=>hint37(s.team[j],id)).join('')+graph(m.v,brands[id][2])+'<div class="note">Dossier et réputation <b>'+base+' pts</b> • maximum '+(base+22)+'<br>Frais de pitch non remboursables '+euro(fee)+'<br>Signature en cas de victoire '+euro(cost(id))+'</div>'+btn('Retour','closeM()')+btn('Préparer la réplique →','prep73('+id+','+lead+','+support+','+base+','+fee+')','wide cta',s.cash<fee||base+22<need[id]));
 function next(n,other){let x=(n+1)%s.team.length;return x===other?(x+1)%s.team.length:x}}
@@ -3372,7 +3855,7 @@ function fight(id,l,h,b,f,type){
  if(![0,1].includes(type))return
  if(s.phase!=='desk'||s.cash<f||own(id)||!canPitch(id)||s.offers.includes(id)||s.tried.includes(id)||l===h||b+22<need[id])return
  const spent=[l,h].map(n=>Math.min(12,s.energy[s.team[n]]))
- s.cash-=f;s.tried.push(id);for(let n of [l,h])s.energy[s.team[n]]=Math.max(0,s.energy[s.team[n]]-12);s.phase='bid';if(grand55(id))return begin55(id,l,h,b,spent,type);s.bid={id,b,plan:plan73(id,l,h,type),q:newCase(id,null,true)};save();bidQuestion()}
+ s.cash-=f;cue75('bid');s.tried.push(id);for(let n of [l,h])s.energy[s.team[n]]=Math.max(0,s.energy[s.team[n]]-12);s.phase='bid';if(grand55(id))return begin55(id,l,h,b,spent,type);s.bid={id,b,plan:plan73(id,l,h,type),q:newCase(id,null,true)};save();bidQuestion()}
 function chooseOne(list){return list[Math.floor(Math.random()*list.length)]}
 // Shared prompts that depend on a particular business model.
 const limitedCases=new Map([[2,[0,2,4]],[5,[2,4]],[54,[0,2,4]]])
@@ -3877,6 +4360,7 @@ function advance58(ack=false){
   reason=s.issue34?'Imprévu':s.approach?'Offre concurrente':due72()?seasons72[arc72().id].title:s.phase==='brief'?'Bilan client':s.phase!=='desk'?'Fin de saison':warnings58()[0]?.[0]||last63()[0]?.[0]
   if(reason)break
  }
+ chord51(s.history.slice(-rows.length).reduce((a,b)=>a+b,0)>=0?'income':'loss')
  show('<small>Avance rapide · '+rows.length+' sem.</small><h2>'+reason+'</h2>'+rows.join('')+'<div class="note">Trésorerie · '+euro(s.cash)+'</div>'+btn(blocked58()?'Continuer →':'Voir les décisions →',blocked58()?'resume()':'desk58()','wide cta'),true)
 }
 function school58(){
@@ -3965,7 +4449,7 @@ if(!s.chapter&&s.season===1&&s.week<4&&!s.milestone69){
  }
 }
 let bonus=sum(m=>m.extra);s.cash+=profit;s.week++;record74(profit);s.tried=[];s.log='Semaine terminée • '+plus(profit)+'. '+(s.team.some(i=>s.energy[i]<66)?'Fatigue en hausse. Prévois du repos dans Équipe.':'Un pitch à tenter ?');
-s.phase=s.cash<0?'end':s.week%4==0?'brief':'desk';rivalApproach();triggerIncident();tab=0;receipt63=receipt56;if(before63)digest63(before63);draw();chord51(profit>=0?'income':'loss');
+s.phase=s.cash<0?'end':s.week%4==0?'brief':'desk';rivalApproach();triggerIncident();tab=0;receipt63=receipt56;if(before63)digest63(before63);draw();
 if(!fast58)collect(profit,report,ride,bonus,pauses,receipt56)}
 function collect(profit,report,ride,bonus,pauses,receipt56=''){
 let week=s.week,month=week%4===0,total=s.history.slice(-4).reduce((a,b)=>a+b,0),cars=ride.filter(a=>a[1]>0),gross=cars.reduce((n,a)=>n+a[1],0)
@@ -3992,13 +4476,13 @@ for(let w of [x+6,x+33]){rect(w,y+12,10,10,ink);rect(w+3,y+15,4,4,'#f4efd8')}
 for(let a=0;a<8;a++){let d=(v-.32-a*.045)*1.8;if(d<0||d>1)continue;let X=55+146*d+a*3,Y=55-Math.sin(d*Math.PI)*(33+a*2);rect(X,Y,7,7,'#c17e32');rect(X+1,Y-1,5,6,gold);rect(X+3,Y,1,3,'white')}
 })
 if(j>=cars.length)val-=Math.round(Math.min(1,(time-interval*cars.length)/840)*(gross-profit))
-if(phase!==prev){prev=phase;$('driver').innerHTML=phase<cars.length?clientQuote(cars[phase]):'';riff(phase===cars.length?[247,196]:[587,784,988],65)}
+if(phase!==prev){prev=phase;$('driver').innerHTML=phase<cars.length?clientQuote(cars[phase]):'';if(!done)cue75(phase===cars.length?'halt':'card')}
 $('source').textContent=done?(profit<0?'Déficit':'Résultat net'):j<cars.length?(cars[j][4]||brands[cars[j][0]][0])+' • '+plus(cars[j][1]):'Salaires et bureaux'
 $('amount').textContent=plus(val);$('amount').className=val<0?'warn':'green'
 if(done){
 $('fast38').hidden=true;stop=true;let go=$('go');go.textContent=s.issue34?'Imprévu →':s.approach?'Offre concurrente →':due72()?'Histoire de saison →':s.phase==='brief'?'Au bilan client →':s.phase==='end'?'Fin de saison →':'Continuer →';go.classList.add('cta');go.onclick=()=>{resume();if(!modal.open)focusGuide66()};$('receipt').hidden=false
 rect(6,6,181,18,'#211932');c.fillStyle='#ffedcd';c.font='bold 8px sans-serif';c.fillText(lines[(week-1)%lines.length],10,18)
-riff(profit<0?[294,220,147]:month?[392,494,587,784,988,1175]:[523,659,784])
+chord51(profit<0?'loss':month?'level':'income')
 }else requestAnimationFrame(frame)
 }
 $('fast38').onclick=()=>{
@@ -4741,7 +5225,7 @@ function task39(){
  const m=metrics(a)
  if(!s.week&&m.q<100&&a.slots[1]<0&&a.slots[0]===0&&!job(1)){
   const duo=metrics({...a,slots:[0,1]})
-  return [0,'Lou couvre '+m.q+' % des besoins de '+brands[a.id][0]+'. En Créa, elle apporte '+m.v[1]+' points sur '+brands[a.id][2][1]+'. Choisis <strong>Sami</strong> pour passer à '+duo.q+' % et gagner '+euro(duo.rev-m.rev)+' de plus cette semaine.','Choisir un renfort','assign(0,1)',0,'assign(0,1)','Complète ta première équipe',0]
+  return [0,'Il manque de la Créa chez '+brands[a.id][0]+'. Avec <strong>Sami</strong>, passe de '+m.q+' à '+duo.q+' % du brief. Gain pour l’agence · <strong>'+plus(duo.rev-m.rev)+'</strong>.','Choisir un renfort','assign(0,1)',0,'assign(0,1)','Complète ta première équipe',0]
  }
  if(!s.week)return run(1,brands[a.id][0]+' · '+m.q+' % du brief couvert','Le brief regroupe les besoins en Média, Créa et Data. Plus tu les couvres, plus la campagne rapporte. Après les salaires et les bureaux, le résultat prévu est de <strong>'+plus(net())+'</strong>.')
  const id=s.offers.find(x=>!own(x)&&canPitch(x))
@@ -4761,9 +5245,9 @@ function contract66(id){
 function firstMonth66(){
  const el=$('guide66')
  el.innerHTML=''
- if(!guide39()||s.mute39||s.intro67!=null||s.founding52||s.phase!=='desk'||tab===3)return false
+ if(!guide39()||s.mute39||s.intro67!=null||s.founding52||s.phase!=='desk'||tab>=3)return false
  const [i,txt,title,fn,at,mark,heading,step]=task39()
- const target=Array.from(document.querySelectorAll('#stats button,#board button')).find(b=>b.getAttribute('onclick')===mark)
+ const target=Array.from(document.querySelectorAll('#run75 button,#board button')).find(b=>b.getAttribute('onclick')===mark)
  if(target)target.classList.add('point39')
  const steps=['Équipe','Revenus','Pitch','Bilan']
  el.innerHTML='<div class="row"><b class="goal66">Paris · Top 10 · '+signed()+'/3 comptes · Semaine '+(s.week+1)+'/16</b>'+btn('Passer le guide','skip39()','right bye39')+'</div><div class="route66">'+steps.map((l,n)=>'<span class="'+(n<step?'past66':n===step?'now66':'')+'">'+(n<step?'✓ ':n+1+' ')+l+'</span>').join('')+'</div><div class="row">'+face(i)+'<div class="instructions66"><h3>'+heading+'</h3>'+txt+'</div>'+btn(title+' →',fn,'cta')+'</div>'
@@ -4773,7 +5257,7 @@ function focusGuide66(){
  if($('guide66').childElementCount)$('guide66').scrollIntoView({block:'nearest',behavior:'instant'})
 }
 function focusRun39(){
- const el=document.querySelector('#stats .cta')
+ const el=document.querySelector('#run75 .cta')
  el.scrollIntoView({block:'center'});el.focus()
 }
 function go39(n){tab=n;closeM();$('labZone39').scrollIntoView({block:'start'});tone(494)}
@@ -4784,7 +5268,7 @@ function coach39(){
  document.querySelectorAll('main .point39').forEach(el=>el.classList.remove('point39'))
  const zone=$('coach39')
  zone.innerHTML=''
- if(firstMonth66()||s.phase!=='desk'||s.mute39)return
+ if(firstMonth66()||tab===4||s.phase!=='desk'||s.mute39)return
  let item,key='tab'+tab
  const tips=[
  [0,'Les vagues suivent le calendrier. Hors vague, le lead facture le forfait et l’équipe récupère.','Calendrier','agenda()'],
@@ -5203,7 +5687,7 @@ function score74(p,id){
  if(!beepOn||document.hidden)return null
  try{
   const c=context(),out=c.createGain(),now=c.currentTime
-  out.connect(c.destination);out.gain.setValueAtTime(.0001,now);out.gain.linearRampToValueAtTime(.8,now+.12)
+  out.connect(effects75(c));out.gain.setValueAtTime(.0001,now);out.gain.linearRampToValueAtTime(.8,now+.12)
   const src=c.createBufferSource(),buf=c.createBuffer(1,c.sampleRate*2,c.sampleRate),data=buf.getChannelData(0)
   for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1
   const filter=c.createBiquadFilter(),v=c.createGain()
