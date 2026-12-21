@@ -3202,9 +3202,27 @@ const plans73=[
  ['La même paire, le même film dans douze pays.','Adapter la démonstration aux pointures locales','Préparer les questions sur les retours',1],
  ['Nous mettons Rome en tête de chaque annonce.','Comparer les nuitées disponibles par ville','Simuler une annulation de dernière minute',2]
 ]
+const alternatePlans73={
+ 'Spotifaille':['Nous doublons les écoutes dès la première semaine.','Mesurer le passage de l’essai au Premium','Simuler la fin de la période gratuite'],
+ 'Séphoraire':['Notre égérie remplira vos ateliers.','Montrer le résultat de l’atelier en lumière naturelle','Jouer une réservation en boutique'],
+ 'Décathlong':['Notre campagne remplit tous les cours du samedi.','Comparer les inscriptions aux séances suivies','Simuler une première séance en club'],
+ 'LVMDR':['On révèle toute la collection en avant-première.','Cibler les boutiques qui ont encore des pièces','Présenter la liste d’attente privée'],
+ 'Air Frousse':['Nous réservons tous les écrans de l’aéroport.','Cibler les vols directs encore disponibles','Simuler une réservation aller-retour'],
+ 'FlixBûche':['Nous affichons le tarif le plus bas dans chaque gare.','Repérer les lignes de nuit à moitié vides','Jouer une réservation de dernière minute'],
+ 'Burger Queen':['Notre film va donner faim à toute la ville.','Adapter le menu au quartier livré','Simuler une commande à domicile'],
+ 'Crédulité Agricole':['Nous doublons les rendez-vous en agence.','Comparer les rendez-vous honorés aux contrats signés','Jouer un entretien avec un conseiller'],
+ 'Streamax':['Nous achetons la première place sur tous les écrans.','Cibler les spectateurs du pilote sans abonnement','Défendre le choix de la bande-annonce'],
+ 'Cramazon':['Notre compte à rebours va vider vos entrepôts.','Décliner les visuels selon les stocks disponibles','Préparer les questions sur les retours'],
+ 'Banon':['Nos coupons vont envahir le rayon frais.','Relier les coupons aux ventes en caisse','Simuler une rupture de stock en magasin'],
+ 'Glacéo':['Notre spot fera fondre la France entière.','Croiser les ventes de glaces avec la météo locale','Défendre un lancement sous la pluie']
+}
+function activePlan73(id){
+ const copy=alternatePlans73[brands[id][0]]
+ return copy?[...copy,plans73[id][3]]:plans73[id]
+}
 function prep73(id,l,h,b,f){
  if(s.phase!=='desk'||own(id)||s.offers.includes(id)||s.tried.includes(id))return
- const [claim,proof,rehearse,k]=plans73[id],duo=[s.team[l],s.team[h]]
+ const [claim,proof,rehearse,k]=activePlan73(id),duo=[s.team[l],s.team[h]]
  const expert=duo.find(i=>specialties(i).includes(k)),floor=expert==null?4:6
  const grand=grand55(id),gap=Math.max(0,need[id]-b)
  const option=(i,title,detail)=>btn('<b>'+title+'</b><span>'+detail+'</span>','fight('+[id,l,h,b,f,i].join(',')+')','wide plan73')
@@ -3217,13 +3235,13 @@ function prep73(id,l,h,b,f){
  '<p>Ton choix engage '+euro(f)+' et jusqu’à 12 points d’énergie par personne. Maximum +22 points.</p>'+btn('Revoir le duo','pitch('+[id,l,h].join(',')+')','wide'))
 }
 function plan73(id,l,h,type){
- const k=plans73[id][3],duo=[s.team[l],s.team[h]]
+ const k=activePlan73(id)[3],duo=[s.team[l],s.team[h]]
  return {type,duo,floor:type===0?(duo.some(i=>specialties(i).includes(k))?6:4):0,used:0}
 }
 function bench73(){
  const {id,plan}=s.bid
  if(!plan)return ''
- return '<div class="bench73">'+plan.duo.map(i=>face(i)).join('')+'<div><small>'+plan.duo.map(i=>names[i]).join(' × ')+'</small>'+plans73[id][1+plan.type]+'<b>'+(plan.type?'Jury · 2 réponses au choix':plan.used?'Dossier · +'+plan.used+' déjà comptés':'Garantie · '+plan.floor+' pts en cas d’erreur')+'</b></div></div>'
+ return '<div class="bench73">'+plan.duo.map(i=>face(i)).join('')+'<div><small>'+plan.duo.map(i=>names[i]).join(' × ')+'</small>'+activePlan73(id)[1+plan.type]+'<b>'+(plan.type?'Jury · 2 réponses au choix':plan.used?'Dossier · +'+plan.used+' déjà comptés':'Garantie · '+plan.floor+' pts en cas d’erreur')+'</b></div></div>'
 }
 function grade73(ok,maximum){
  const plan=s.bid.plan
