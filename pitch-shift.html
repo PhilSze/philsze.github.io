@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V7.3 — Jeu de gestion d’agence média</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V7.4 — Jeu de gestion d’agence média</title>
 <meta property="og:title" content="Pitch Shift — Jeu de gestion d’agence média">
 <meta property="og:description" content="Visez le Top 10 des agences indépendantes de Paris, puis le podium français et la première place mondiale.">
 <meta property="og:type" content="website">
@@ -696,8 +696,31 @@ dialog.office70{width:min(94vw,800px)}.officeBar70{position:sticky;top:0;z-index
 .bench73{display:flex;align-items:center;font-size:14px}.bench73 .face{flex:none}.bench73 .face+.face{margin:0 10px 0 -12px}
 .bench73 b,.plan73 span{display:block;color:#ffdc92;margin-top:5px;font:14px/1.35 Arial}
 .plan73{text-align:left;padding:14px;margin:4px 0;white-space:normal}.plan73 span{color:#e2d9fa}.plan73:hover span,.plan73:focus span{color:inherit}
+#lobby74:not([hidden]),.item74{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(110deg,#3b2b4d,#24213b);color:#fff3dc;padding:10px 16px;border:0;border-top:1px solid #735880;border-radius:0}
+#lobby74:hover,.item74:hover{background:#473457}
+#lobby74 b,.copy74 strong,.talk74 b{color:#ffd394}
+#lobby74 b{white-space:nowrap;margin-left:auto}
+.copy74,.talk74 div{min-width:0}
+.copy74 span,.copy74 strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy74 span{font:14px/1.6 Arial;color:#ede2fb}
+.cast74{display:flex;flex:none}.cast74 .face+.face{margin-left:-7px}
+.item74{border-radius:10px;margin:6px 0}
+dialog.moment74{padding:0;width:min(594px,94vw);background:#201c34;border:1px solid #8e6e9a;overflow-x:hidden}
+.top74,.foot74,.talk74{display:flex;align-items:center;gap:12px;padding:14px 20px}
+.top74 h2{margin:4px 0 0;font-size:23px}
+#shot74{display:block;width:100%;height:auto;image-rendering:pixelated}
+.rail74{height:3px;background:#574362}.rail74 i{display:block;background:#ffbc83;height:3px;transform-origin:left}
+.talk74{align-items:flex-start;min-height:120px;padding-top:20px}
+.talk74 .face{width:60px;height:60px;flex:none}
+.talk74 p{font:17px/1.45 Arial;margin:5px 0}
+#actions74{display:flex;gap:8px;padding:0 20px}
+#actions74 button{flex:1;margin:0;min-height:46px;white-space:normal}
+.foot74{justify-content:space-between;font-size:12px;color:#c7bad6}
+.foot74 button{padding:8px;font-size:12px}
+@media(max-width:520px){#lobby74:not([hidden]){gap:7px;padding:9px}.copy74 strong{font-size:12px}.cast74 .face{width:30px;height:30px}.talk74 .face{width:43px;height:43px}.talk74 p{font-size:16px}.top74,.foot74,.talk74{padding:13px}.top74 h2{font-size:20px}.foot74 span{font-size:11px}#actions74{padding:0 13px}.talk74{min-height:145px}}
+@media(max-height:560px){#shot74{max-height:27vh;object-fit:cover;object-position:50% 62%}.talk74{min-height:0;padding:8px 14px}.top74,.foot74{padding:6px 14px}}
 </style><main><button id="mini51" hidden onclick="top51()"></button><header><h1>PITCH <em>SHIFT</em></h1><small class="desktop">/ Agence média</small><button class="right" id="music" aria-pressed="false" onclick="toggleMusic()" title="Dernier métro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5v12a4 3.3 0 1 0 2 3V9l9-2v7a4 3.3 0 1 0 2 3V2Z"/></svg>Musique</button><button onclick="sound()" id="audio" aria-pressed="false" title="Bruitages">Effets</button><button class="openRules" onclick="help()" aria-label="Codex">Codex</button></header><section id="guide66" aria-label="Premières missions" aria-live="polite"></section>
-<div class="scene"><div style="position:relative"><canvas role="img" id="city" width="544" height="106"></canvas><button id="sign52" onclick="studio52()" title="Identité de l’agence"></button><div class="caption mono" id="locationTag"></div><button hidden id="signal43" onclick="open43()" aria-label="Au bureau · Nouvelle scène"></button><div id="musicStrip" hidden><span role="status" id="trackTitle"></span><input aria-label="Volume de la musique" id="musicVolume" type="range" min="1" max="100" step="1" value="38" oninput="volumeChange()"></div></div><div id="floor70" hidden></div><div class="stats" id="stats"></div></div>
+<div class="scene"><div style="position:relative"><canvas role="img" id="city" width="544" height="106"></canvas><button id="sign52" onclick="studio52()" title="Identité de l’agence"></button><div class="caption mono" id="locationTag"></div><button hidden id="signal43" onclick="open43()" aria-label="Au bureau · Nouvelle scène"></button><div id="musicStrip" hidden><span role="status" id="trackTitle"></span><input aria-label="Volume de la musique" id="musicVolume" type="range" min="1" max="100" step="1" value="38" oninput="volumeChange()"></div></div><button hidden id="lobby74" onclick="open74()"></button><div id="floor70" hidden></div><div class="stats" id="stats"></div></div>
 <button id="agenda" onclick="agenda()"></button><div id="progress32"></div><div class="layout"><section><div id="labZone39"></div><nav id="tabs" aria-label="Navigation du jeu"></nav><div id="coach39"></div><div id="board"></div></section><aside id="side"></aside></div>
 <footer><small id="save"></small> <small>F8 · Rétablir les clics</small><button class="right" onclick="resetAsk()">Recommencer</button></footer></main>
 <dialog id="modal"></dialog>
@@ -828,7 +851,7 @@ document.addEventListener('visibilitychange',()=>{
  else if(!trackNode)playTrack()
 })
 function tone(f){note51(f)}
-function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V7.3'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
+function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V7.4'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
 const euro=n=>n.toLocaleString('fr-FR')+' €',plus=n=>(n>0?'+':'')+euro(n),job=i=>s.accounts.find(a=>a.slots.includes(i)),fatigue=(i,bonus=0)=>Math.floor((100-s.energy[i]-bonus)/35),power=(i,bonus=0)=>i<0?[0,0,0]:permanent(i).map(v=>Math.max(1,v-fatigue(i,bonus))),face=(i,b='')=>worn54(i)?night54(i,b):base54(i,b),base54=(i,b='')=>i>=23&&i<100?portrait37(i,b):tile(i===103?8:i>=100?15+i-100:i>=14?18+i-14:i>=8?i+1:i,b,i),tile=(i,b,id)=>'<div class="face '+(i>=18?"new33 ":i>=9?"extra ":"")+b+'" style="background-position:'+i%3*50+'% '+Math.floor(i%9/3)*50+'%">'+portraitMarks(id)+'</div>';
 function specialties(i){
  if(i>=100)return i<103?[i-100]:[]
@@ -2032,6 +2055,7 @@ function activeModal66(){
  return modal.open&&(!CSS.supports('selector(:modal)')||modal.matches(':modal'))
 }
 function show(html,hold=false){
+ stop74()
  if(modal.open&&!activeModal66())modal.close()
  modal.className='';locked=hold;modal.innerHTML=html;bind66(modal)
  if(!modal.open)modal.showModal()
@@ -2075,7 +2099,7 @@ addEventListener('keydown',e=>{
  if(modal.contains(focus))focus.focus({preventScroll:true})
  modal.scrollTop=top
 })
-function closeM(){modal.close();locked=false;draw()}
+function closeM(){stop74();modal.close();locked=false;draw()}
 const emblems38=[
 ['M10 19H31V22Q43 19 39 28Q37 33 30 33Q26 39 15 36Q10 34 10 19M31 26L30 30Q38 27 35 25Z M14 16Q21 13 17 7Q25 12 20 16Z M24 16L28 9L29 16Z','M21 21L15 29H20L18 35L26 26H21Z'],
 ['M6 22H10L14 12L19 28L24 6L29 27L33 13L37 22H42V27H35L34 25L29 39L24 22L20 41L14 25L13 27H6Z','M35 6L37 10L41 11L37 13L35 17L33 13L29 11L33 10Z'],
@@ -2372,7 +2396,7 @@ function title67(){
  const existing=!s.founding52||s.intro67!=null
  show('<canvas id="pan68" aria-hidden="true"></canvas><div class="home68"><div class="genre68">Gestion d’agence média</div><h1 aria-label="Pitch Shift">'+logo68()+'</h1><div class="menu68">'+
  (existing?btn('<span>Continuer<small class="save68"></small></span>','resume()'):'')+
- btn('Nouvelle partie',existing?'again67()':'start67()')+btn('Paramètres','options67()')+'</div><footer><span>PARIS　/　11ᵉ</span><span>V7.3</span></footer></div>',true)
+ btn('Nouvelle partie',existing?'again67()':'start67()')+btn('Paramètres','options67()')+'</div><footer><span>PARIS　/　11ᵉ</span><span>V7.4</span></footer></div>',true)
  modal.className='title67'
  if(existing)modal.querySelector('.save68').textContent=s.founding52?'Prologue en cours':clean52(s.agency52?.name)+' · '+areaName()+' · S'+s.season+' · Sem. '+Math.min(16,s.week+1)
  const menu=modal.querySelector('.menu68'),choices=[...menu.children]
@@ -2987,11 +3011,11 @@ function partyChoice70(k){
 }
 
 function draw(){
-prepare65();award65();planSeason();prepare61();planRival();planIncidents();manage58();if(active36()&&used62()&&!chats63().some(e=>e.kind==='promotion'&&e.season===s.season))appointment63(s.appointment62.i,s.appointment62.k);agendaBar();save();paint();floor70();const pauses=restPlan(),forecast=net()+pauses.gain;$('locationTag').textContent='0'+(scope()+1)+' / 03　'+stageLabel();$('city').setAttribute('aria-label',offices[scope()]+' · '+s.team.length+' membres');
+prepare65();award65();planSeason();prepare61();planRival();planIncidents();manage58();if(active36()&&used62()&&!chats63().some(e=>e.kind==='promotion'&&e.season===s.season))appointment63(s.appointment62.i,s.appointment62.k);agendaBar();save();paint();floor70();lobby74();const pauses=restPlan(),forecast=net()+pauses.gain;$('locationTag').textContent='0'+(scope()+1)+' / 03　'+stageLabel();$('city').setAttribute('aria-label',offices[scope()]+' · '+s.team.length+' membres');
 $('stats').innerHTML='<div><small>Trésorerie</small><b>'+euro(s.cash)+'</b></div><div><small>Résultat prévu</small><b class="'+(forecast<0?'warn':'green')+'">'+plus(forecast)+'</b></div><div><button class="rankOpen" onclick="pyramid()" title="Voir le classement '+rankArea()+'"><small>Rang · '+areaName()+'</small><b>#'+rank()+' ▴</b></button></div><div><small>S'+s.season+' · Mois '+Math.min(4,1+Math.floor(s.week/4))+' · Sem. '+(s.week%4+1)+' / 4</small><div class="steps">'+[0,1,2,3].map(i=>'<span class="'+(i<=s.week%4?'lit':'')+'"></span>').join('')+'</div></div>'+btn('Lancer la semaine  ▶'+summary57(pauses),'runWeek()','cta');
 $('progress32').innerHTML=legacyMarket()?legacyNotice():scope()?'<div class="goal32"><b>'+mission()+'</b><button onclick="tab=2;draw()">Pitchs ›</button></div>'+status50()+bar58():compass69()
 $('tabs').innerHTML=nav51()
-$('board').innerHTML=tab==0?(current56()!=null?door56():'')+(s.accounts.length>1?btn('Optimiser les affectations · '+s.team.filter(i=>!job(i)).length+' libres','previewStaff()','wide planBtn33'):'')+s.accounts.map(card).join('')+btn('＋   Voir les appels d’offres','tab=2;draw()','wide'):tab==1?box53()+door71()+door62()+(enabled58()?btn('Formation collective','school58()','wide planBtn33'):'')+notice42('formation')+autoPanel(pauses)+'<small>'+s.team.length+' consultants · '+s.team.filter(i=>!job(i)).length+' libres · '+euro(pay())+' / sem.</small><br>'+team51():tab==2?door56()+menu59()+btn('Marché de la partie · 11 sur 23 ↗','marketInfo37()','wide')+(active36()?btn('Agences rivales · '+areaName()+' ↗','league36()','wide planBtn33'):'')+(pitchOrder().filter(id=>!own(id)).map(id=>'<article>'+header(id)+(grand55(id)&&!s.offers.includes(id)?'<small class="green">◆ Grand appel d’offres · 4 étapes</small>':'')+shortTerms(id)+'<small>Besoins média / créa / data • '+brands[id][2].join(' / ')+'</small>'+btn(s.offers.includes(id)?'Signer • '+euro(cost(id)):s.tried.includes(id)?'Prochaine tentative la semaine prochaine':'Affronter '+rivals[id]+'  →',s.offers.includes(id)?'sign('+id+')':'pitch('+id+')','wide',s.offers.includes(id)?s.cash<cost(id):s.tried.includes(id))+'</article>').join('')||'<p>Tous les comptes sont signés.</p>'):market();
+$('board').innerHTML=tab==0?(current56()!=null?door56():'')+(s.accounts.length>1?btn('Optimiser les affectations · '+s.team.filter(i=>!job(i)).length+' libres','previewStaff()','wide planBtn33'):'')+s.accounts.map(card).join('')+btn('＋   Voir les appels d’offres','tab=2;draw()','wide'):tab==1?door74()+box53()+door71()+door62()+(enabled58()?btn('Formation collective','school58()','wide planBtn33'):'')+notice42('formation')+autoPanel(pauses)+'<small>'+s.team.length+' consultants · '+s.team.filter(i=>!job(i)).length+' libres · '+euro(pay())+' / sem.</small><br>'+team51():tab==2?door56()+menu59()+btn('Marché de la partie · 11 sur 23 ↗','marketInfo37()','wide')+(active36()?btn('Agences rivales · '+areaName()+' ↗','league36()','wide planBtn33'):'')+(pitchOrder().filter(id=>!own(id)).map(id=>'<article>'+header(id)+(grand55(id)&&!s.offers.includes(id)?'<small class="green">◆ Grand appel d’offres · 4 étapes</small>':'')+shortTerms(id)+'<small>Besoins média / créa / data • '+brands[id][2].join(' / ')+'</small>'+btn(s.offers.includes(id)?'Signer • '+euro(cost(id)):s.tried.includes(id)?'Prochaine tentative la semaine prochaine':'Affronter '+rivals[id]+'  →',s.offers.includes(id)?'sign('+id+')':'pitch('+id+')','wide',s.offers.includes(id)?s.cash<cost(id):s.tried.includes(id))+'</article>').join('')||'<p>Tous les comptes sont signés.</p>'):market();
 $('side').innerHTML=signature52(true)+track72()+door70()+'<div class="row"><span class="tag">Worklist</span><small class="right">'+mission()+'</small></div><button id="backerLink" onclick="investor(true)">Le pari de Marius ↗</button>'+(s.chapter===3?btn('★ Circuit mondial · '+earned50().length+'/9','cabinet50()','wide entry45'):'')+btn('Les coulisses · Duos, films et souvenirs','gallery41()','wide')+btn('Studio Paid Social · Entraînement','academy38()','wide planBtn33')+(active36()?news61()||btn('Agences rivales ↗','league36()','wide'):'')+((s.chapter===3||s.champion35)?btn('Le mot de Marius ★','champion35(true)','wide'):'')+btn('Palmarès · '+target65(),'collection65()','wide door65')+'<div class="note">'+s.log+'</div><div class="row"><b>Bilan dans '+(4-s.week%4)+' sem.</b>'+btn(s.relaxed?'Sans chrono':'Chrono ✓','s.relaxed=!s.relaxed;draw()','right')+'</div><div class="roster">'+s.team.map(i=>btn(face(i)+'<small>'+names[i]+'</small>'+bar(s.energy[i],energyColor(i)),'tab=1;draw();profile('+i+')')).join('')+'</div><details><summary>Résultat prévu　'+plus(forecast)+'</summary>'+[['Forfaits',sum(m=>m.base)],['Commissions',pauses.energy?forecast57(pauses.energy,()=>sum(m=>m.commission)):sum(m=>m.commission)+pauses.cost+pauses.gain],...(s.autoRest&&scope()?[['Repos auto',-pauses.cost]]:[]),...(current56()!=null?[['Groupe après coordination',pauses.group??plan56().net]]:[]),['Salaires',-pay()],['Bureaux',-450],...(overhead()>450?[['Coordination',450-overhead()]]:[])].map(([l,n])=>'<div class="row">'+l+'<b class="right">'+plus(n)+'</b></div>').join('')+'</details>'
 $('labZone39').innerHTML=labBar39()+link42();coach39();signal43();paint51();bind66($('board'));bind66($('guide66'));bind66($('progress32'))
 }
@@ -3940,7 +3964,7 @@ if(!s.chapter&&s.season===1&&s.week<4&&!s.milestone69){
   report+='<p class="green">Double réussite · Deux campagnes à 90 % ou plus. Toute l’équipe récupère 8 points d’énergie.</p>'
  }
 }
-let bonus=sum(m=>m.extra);s.cash+=profit;s.week++;s.tried=[];s.log='Semaine terminée • '+plus(profit)+'. '+(s.team.some(i=>s.energy[i]<66)?'Fatigue en hausse. Prévois du repos dans Équipe.':'Un pitch à tenter ?');
+let bonus=sum(m=>m.extra);s.cash+=profit;s.week++;record74(profit);s.tried=[];s.log='Semaine terminée • '+plus(profit)+'. '+(s.team.some(i=>s.energy[i]<66)?'Fatigue en hausse. Prévois du repos dans Équipe.':'Un pitch à tenter ?');
 s.phase=s.cash<0?'end':s.week%4==0?'brief':'desk';rivalApproach();triggerIncident();tab=0;receipt63=receipt56;if(before63)digest63(before63);draw();chord51(profit>=0?'income':'loss');
 if(!fast58)collect(profit,report,ride,bonus,pauses,receipt56)}
 function collect(profit,report,ride,bonus,pauses,receipt56=''){
@@ -5021,8 +5045,268 @@ const films41=[
  ['Monde','Les vœux de MC Brief','Milo envoie un message à l’agence nº 1.','« Bonne année à l’agence numéro un ! Du reach, du cash, du love… Et cette année, je vous souhaite un brief qui ne change pas. »',5]
 ]
 function earned41(i){return s.films41?.includes(i)||s.chapter>i||i===2&&s.champion35}
+// Entre deux briefs. Store only story IDs, cast and decisions, never rendered markup.
+const scripts74={
+ ink:['Dans la marge',0,'09 h 17','Ton premier croquis pour {b}, c’est sur une serviette en papier ?','Sur la seule partie qui n’avait pas de sauce.','Je reconnais le logo. C’est quoi, les deux trucs à côté ?',['Deux chats','Notre duo'],['Alors le client a déjà deux mascottes.','Tu vois, là ? C’est toi qui essaies de sauver la présentation.']],
+ paper:['Le coin du cahier',1,'17 h 28','{d}','J’en ai dessiné un nouveau à chaque réunion depuis.','Si je tourne les pages très vite… ça bouge !',['Scanner le carnet','Continuer au crayon'],['D’accord. Mais on garde les taches de café.','À toi de faire la dernière page. Je te prête mon stylo porte-bonheur.']],
+ credits:['Le générique',2,'21 h 59','{f}','On n’a toujours pas de titre.','Et si on l’appelait « Ça devait prendre cinq minutes » ?',['Valider le titre','Signer à deux'],['Comme la réunion qui a tout commencé.','Ton nom à gauche, le mien à droite. Comme sur la serviette.']],
+ first:['La face B',0,'08 h 47','J’ai enregistré notre première présentation pour {b}. Écoute à 2 min 12.','C’est moi qui dis « je te laisse la main » ?','Trois fois. Et moi qui réponds « avec plaisir » à chaque fois.', ['En faire un jingle','Garder la prise brute'],['Je coupe juste avant mon fou rire. Non, attends. Je le garde.','Je mets une date dessus. Un jour, ça vaudra de l’or.']],
+ close:['Micro ouvert',1,'18 h 26','Tu te souviens de notre première présentation ?','{a}','Le client veut une signature sonore pour {b}. Tu vois où je veux en venir ?', ['Envoyer la démo','La garder pour l’équipe'],['D’accord. Mais si ça passe à la radio, c’est toi qui expliques à ma mère.','Alors à partir de lundi, elle remplace la sonnerie de la salle de réunion.']],
+ last:['Sur la même fréquence',2,'22 h 14','{c}','On a fait du chemin depuis nos trois « je te laisse la main ».','Tu sais ce que j’ai remarqué ce soir ? On ne se le dit même plus.', ['Lever les deux tasses','Relancer la première prise'],['À nous deux. Et à tous les silences qu’on sait enfin remplir.','Tu entends ? Avant même que tu parles, je ris déjà.']],
+ tired:['Le dernier métro',2,'23 h 08','Tu viens de chercher tes lunettes dans le tableau de bord.','J’ai tapé « lunettes » dans le filtre. Ça ne marche pas.','On ferme. Je t’accompagne jusqu’au métro.', ['Prendre le chemin des quais','Courir pour la dernière rame'],['On peut marcher sans parler boulot ? Même pas un tout petit CPM ?','Si on la rate, on dira que c’était un test de mobilité.']],
+ coffee:['Double espresso',0,'09 h 06','La machine sait faire des cœurs dans la mousse.','Tu as passé combien de temps à régler ça ?','Deux cafés. Enfin… huit. Je sens les couleurs.', ['Commander un déca','Dessiner le logo'],['Il y a un bouton pour ça ? Ah. C’est celui que j’appelle « annuler ».','Il manque un pixel. Ça tombe bien, j’ai du cacao.']],
+ rain:['La pluie sur le toit',2,'20 h 32','J’avais réservé le toit pour regarder les étoiles.','On voit très bien le panneau de la pharmacie.','C’est vrai. Et il nous donne la température.', ['Rester sous le store','Redescendre au sec'],['Écoute la pluie. On dirait le début du morceau que tu passes au bureau.','Attends, je prends une photo. Notre première soirée à quatre degrés.']],
+ money:['Le cadre vide',1,'19 h 12','On a fini la semaine dans le vert. Pourquoi tu encadres un ticket de caisse ?','C’est le repas qu’on avait partagé le jour du pitch.','Un sandwich et deux fourchettes. J’avais oublié.', ['Accrocher le ticket','Recommander le même menu'],['Juste à côté des trophées. C’est lui qui a tout lancé.','Ce soir, grand luxe. Un sandwich chacun.']],
+ rough:['La marge',2,'21 h 03','J’ai refait les comptes sur le dos du menu. Toujours dans le rouge.','Tu as mis les frites dans les charges fixes ?','J’avais besoin d’un chiffre qui ne bouge pas.', ['Fermer le tableur','Regarder le menu'],['Demain, je t’aide à reprendre chaque ligne. Ce soir on mange chaud.','Ils ont augmenté les frites. Je te laisse lui annoncer. Au tableur.']],
+ studio:['La bonne prise',1,'17 h 52','Il me manque un son pour le film de {b}. Un truc sec, très net.','Comme ça ?','Tu viens de fermer ton ordinateur sur un biscuit ?', ['Garder le son','Refaire une prise'],['On a notre fin. Et de la chapelure pour trois semaines.','Un instant. Je dois aller chercher un autre biscuit.']],
+ data:['Un visiteur fidèle',2,'20 h 11','Une personne ouvre le rapport de {b} chaque matin à 7 h 02. Même le dimanche.','C’est beau, autant de régularité.','C’est le moniteur de l’accueil, non ?', ['Éteindre le moniteur','Passer la météo'],['Ça va faire un vide dans ma courbe de rétention.','Enfin un rapport qui explique pourquoi tout le monde arrive trempé.']],
+ rest:['Une minute de silence',0,'11 h 11','Je lance un défi. Une minute entière sans prononcer un mot de boulot.','Facile. Tu veux un café ?','Avec plaisir. Tu peux me faire un petit retour sur…', ['Relancer le chrono','Accorder un joker'],['Quatre secondes. C’est déjà deux fois mieux qu’hier.','…sur le café. J’allais dire le café.']],
+ photo:['Hors champ',1,'18 h 44','La photo d’équipe est parfaite. Il manque juste une personne.','Laquelle ?','Toi. C’est toujours toi qui prends la photo.', ['Mettre le retardateur','Photographier le reflet'],['Dix secondes, ça laisse le temps de… Ah. On a surtout mes deux chaussures.','Garde-la. On voit même le nom de l’agence à l’envers.']],
+ night:['Le point lumineux',2,'22 h 37','À chaque fois que je ferme mon ordi, la lumière d’en face s’éteint.','Tu penses qu’ils attendent qu’on parte ?','Je crois surtout qu’on regarde notre reflet.', ['Faire un signe','Éteindre la lampe'],['Sympa, l’équipe d’en face. Un peu mimétique.','Bon. On est officiellement les derniers du quartier.']],
+ music:['Piste cachée',0,'10 h 15','Qui a rajouté vingt minutes de silence à la playlist ?','Moi. Pour quand tu dis « stop, je dois réfléchir ».','Et là, je viens de passer dix minutes à réparer les enceintes.', ['Lancer le refrain','Profiter du silence'],['Ah, ça marche ! Ne touche plus à rien.','Tu entends ? Même le clavier de la compta joue en rythme.']]
+}
+const album74=()=>s.moments74||[]
+const stamp74=()=>s.season*16+s.week
+function record74(profit){
+ if(s.cash<0||s.team.length<2||album74()[0]?.stamp===stamp74())return
+ const book=s.moments74??=[],recent=book.slice(0,7)
+ const active=s.accounts.filter(a=>a.slots[0]>=0&&a.live&&avail(a.id))
+ const insert=(id,i,j,b,extra={})=>{
+  book.unshift({id,i,j,b,area:scope(),week:s.week,season:s.season,stamp:stamp74(),...extra})
+  book.length=Math.min(36,book.length)
+ }
+ for(const a of active){
+  const [i,j]=a.slots
+  if(j<0)continue
+  const key=key44(i,j),level=level71(i,j)
+  if(s.last71?.[key]!==s.season*20+s.week)continue
+  const history=book.filter(e=>e.key===key)
+  const alt=history.length?['ink','paper','credits'].includes(history[0].id):recent.some(e=>['first','last','close'].includes(e.id))
+  const id=(alt?{1:'ink',3:'paper',6:'credits'}:{1:'first',3:'close',6:'last'})[level]
+  if(!id)continue
+  if(!history.length&&recent.some(e=>e.id===id))continue
+  const prior=history.at(-1)
+  insert(id,prior?.i??i,prior?.j??j,brands[a.id][0],{key,level})
+  return
+ }
+ if(book.length&&stamp74()-book[0].stamp<3)return
+ const i=s.team.reduce((a,b)=>s.energy[b]<s.energy[a]?b:a)
+ const others=s.team.filter(n=>n!==i),j=others[stamp74()%others.length]
+ const options=[s.energy[i]<=30&&'tired',profit<0&&'rough',has70(0)&&'coffee',has70(5)&&'rain',has70(2)&&active.length&&'studio',has70(3)&&active.length&&'data',profit>0&&active.length&&'money',has70(1)&&'rest','photo','music','night','rest']
+ const id=options.find(k=>k&&!recent.some(e=>e.id===k))
+ if(id)insert(id,i,j,active.length?brands[active[0].id][0]:'l’agence')
+}
+function words74(e,line){
+ const prior=id=>e.memory?.[id]??album74().find(x=>x.key===e.key&&x.id===id&&x.stamp<e.stamp)?.choice
+ const a=['Le jingle ? Je l’ai encore en tête.','La prise brute ? Tu l’as toujours ?'][prior('first')]||'Les trois « je te laisse la main » ? Comment oublier ?'
+ const c=['On vient de passer à la radio. Ta mère a appelé.','Ils ont remis notre sonnerie dans la grande salle.'][prior('close')]||'J’ai retrouvé un enregistrement de nous dans un vieux dossier.'
+ const d=['Tu dessines encore les deux chats de la serviette ?','Tu nous dessines encore dans les marges ?'][prior('ink')]||'Tu as gardé les croquis de notre premier pitch ?'
+ const f=['J’ai monté les scans. On a un vrai court métrage !','Ton stylo a tenu jusqu’au générique !'][prior('paper')]||'Notre petit carnet de dessins est devenu un film.'
+ return line.replace('{b}',e.b).replace('{a}',a).replace('{c}',c).replace('{d}',d).replace('{f}',f)
+}
+function unread74(){
+ return album74().filter(e=>!e.done).reverse()
+}
+function lobby74(){
+ const el=$('lobby74'),all=unread74(),e=all[0]
+ el.hidden=!e||s.phase!=='desk'
+ if(el.hidden)return
+ el.innerHTML='<span class="cast74">'+face(e.i)+face(e.j)+'</span><span class="copy74"><strong>Entre deux briefs · '+scripts74[e.id][0]+'</strong><span>« '+words74(e,scripts74[e.id][3])+' »</span></span><b>'+(all.length>1?all.length+' · ':'')+'Lire ›</b>'
+}
+function door74(){
+ const all=album74(),n=all.filter(e=>!e.done).length
+ return all.length?btn('Entre deux briefs · '+(n?n+' à lire':all.length+' souvenirs')+' ›','shelf74()','wide shelf74'):''
+}
+function shelf74(){
+ show('<div class="row"><small>Vie d’agence</small>'+btn('Fermer','closeM()','right')+'</div><h2>Entre deux briefs</h2><p>Les 36 derniers instants de ton équipe. Les choix changent leurs échanges, sans coût ni pénalité.</p>'+[...unread74(),...album74().filter(e=>e.done)].map(e=>btn('<span class="cast74">'+face(e.i)+face(e.j)+'</span><span><small>Saison '+e.season+' · Sem. '+e.week+' · '+(e.done?'Revoir':e.step?'Reprendre':'À lire')+'</small><b>'+scripts74[e.id][0]+'</b><br>'+names[e.i]+' × '+names[e.j]+'</span>','open74('+e.stamp+')','wide row item74')).join(''))
+}
+// Three lighting palettes. All coordinates are native pixels.
+function set74(c,e,t,speaker,stage){
+ const p=scripts74[e.id][1],night=p===2,dark='#18152f',ink='#302244',gold='#ffd789',cyan='#68efd6'
+ const r=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(Math.floor(x),Math.floor(y),w,h)}
+ function disc(x,y,n,k){for(let j=-n;j<=n;j++){const w=Math.round(Math.sqrt(n*n-j*j));r(x-w,y+j,2*w+1,1,k)}}
+ const sky=c.createLinearGradient(0,0,0,76)
+ ;[['#437aba','#84d2e6','#ffe9b0'],['#534485','#f87d83','#ffc96e'],['#191938','#44397e','#c65387']][p].forEach((a,i)=>sky.addColorStop(i/2,a))
+ r(0,0,288,112,sky)
+ if(night)for(let i=0;i<60;i++)r(i*97%288,i*i*7%40,1,1,(i+t)%13<2?'#ffffff':'#af91c4')
+ const x=p===0?94:185,y=[23,40,19][p]
+ disc(x,y,18,'#ffecab1a');disc(x,y,13,'#fff0c233');disc(x,y,10,night?'#ffeada':'#fff3b1')
+ if(night)disc(x+4,y-3,8,'#2b285d')
+ for(let z=0;z<2;z++)for(let n=0;n<27;n++){
+  const a=n*13-z*5,b=36+z*13+(n*73+z*17)%19,w=10+n%6,col=z?['#406387','#693960','#242344'][p]:['#779fbb','#a75a78','#49396a'][p]
+  r(a,b,w,80-b,col);r(a+2,b-3,w-6,3,col);r(a+4,b-6,1,4,col)
+  for(let j=0;j<4;j++)for(let i=0;i<2;i++)r(a+2+i*4,b+3+j*5,2,2,(n+i+j*5)%4===0?gold:'#fbd1ec36')
+ }
+ if(e.area){
+  for(let i=0;i<3;i++){
+   const h=[40,55,34][i],a=125+12*i
+   r(a,70-h,10,h,ink);r(a+2,68-h,6,2,ink)
+   for(let b=74-h;b<65;b+=4)r(a+2,b,6,1,(b+t)%23===2?gold:'#987293')
+  }
+  if(e.area===2){let u=t*2%350-32;r(u-24,12,24,1,'#fff6de60');r(u,11,11,2,'#fff6de');r(u+1,9,2,2,gold)}
+ }else{
+ for(let i=0;i<44;i++){
+  const w=Math.floor(i*i/164)
+  r(141-w,16+i,1+Math.floor(i/14),1,ink);r(141+w,16+i,1+Math.floor(i/14),1,ink)
+  if(i%5===0)r(141-w,16+i,2*w+1,1,ink)
+ }
+ r(140,12,2,5,ink);r(134,41,17,3,ink);r(130,52,25,3,ink);r(140,11,2,1,t%18<8?gold:'#ee656b')
+ }
+ // Elevated train behind the windows.
+ r(0,67,288,4,ink)
+ for(let i=0;i<4;i++){const a=t*3%460-i*32-34;r(a,60,30,7,'#d67581');r(a,60,30,1,'#ffd7af');for(let j=0;j<5;j++)r(a+j*5+2,62,3,3,gold)}
+ if(night)for(let n=0;n<77;n++){let a=(n*43-Math.floor(t*1.5)%288+288)%288,b=(n*61+5*t)%72;r(a,b,1,3,'#c4cdff59');r(a-1,b+3,1,2,'#c4cdff42')}
+ for(let a of [0,42,118,166,242,284]){r(a,0,4,78,dark);r(a+4,0,1,78,'#eda37a');r(a+5,0,6,78,'#fff4d818')}
+ r(0,0,288,5,dark);r(0,71,288,41,ink);r(0,73,288,2,'#c76768');r(0,89,288,23,dark)
+ for(let a of [70,215]){
+  r(a,0,2,16,dark)
+  for(let j=0;j<6;j++)r(a-3-j,14+j,8+j*2,1,ink)
+  r(a-8,20,18,2,gold)
+  for(let j=0;j<50;j++)r(a-8-Math.floor(j/3),22+j,18+Math.floor(j/3)*2,1,'#fff1a50e')
+ }
+ // Shelves, espresso machine and a trailing plant.
+ r(0,28,45,4,dark);r(0,33,45,60,ink);r(0,37,42,1,'#926078')
+ for(let n=0;n<6;n++){const h=10+n*7%11;r(6+n*5,28-h,4,h,[cyan,'#956da7',gold,'#f47365'][n%4]);r(6+n*5,30-h,4,1,dark)}
+ r(6,47,33,30,dark);r(8,48,29,9,'#a35865');r(10,49,26,2,'#fcab84');r(12,58,21,15,'#60354f');r(18,57,9,4,dark);r(29,53,4,2,cyan);r(17,66,9,7,'#ffdfb4');r(0,77,49,3,'#db796f');r(0,80,48,32,'#462945')
+ for(let i=0;i<7;i++){const a=i%2?1:-1;for(let j=0;j<16;j++)r(262+a*j,81-i*5-j,5,7,i%2?'#4baba2':'#277880')}
+ r(254,79,21,21,'#b74f65');r(252,78,25,5,'#ffa176');r(256,84,3,13,'#e77870')
+ function actor(i,x,flip){
+  const active=i===speaker,bob=active&&t%10<4?1:0
+  r(x-17,75,35,26,dark)
+  c.save();c.translate(x+(flip?20:-20),48-bob);c.scale(flip?-2:2,2)
+  sprite(c,i,0,0,t+i*5)
+  if(active&&t%6<3)r(10,12,2,2,'#752f44')
+  c.restore()
+  if(active){let y=39+(t%10<5?1:0);r(x-9,y,18,9,'#fff6dd');r(x-6,y+9,4,2,'#fff6dd');for(let n=0;n<3;n++)r(x-5+n*4,y+3,2,2,(t>>1)%3===n?'#fa6d58':dark)}
+ }
+ actor(e.i,92,false);actor(e.j,195,true)
+ r(43,90,201,21,'#58304d');r(39,87,209,8,'#c46864');r(39,87,209,2,'#ffc386');r(39,95,209,3,dark)
+ for(let a of [109,179]){
+  r(a-6,81,10,10,a===109?cyan:gold);r(a-5,81,8,2,'#692d41');r(a+4,83,3,5,'#f9c693')
+  for(let j=0;j<4;j++)r(a+Math.round(Math.sin(t*.5+j)),78-3*j-t%3,2,2,'#ffeded93')
+ }
+ if(['ink','paper','credits','rough','money'].includes(e.id)){
+  r(127,76,34,17,dark);r(128,75,32,16,'#fcdda9');r(143,75,2,16,'#c38867')
+  for(let a of [132,148]){
+   r(a,80,8,6,ink);r(a,78,2,3,ink);r(a+6,78,2,3,ink);r(a+2,82,1,1,gold);r(a+5,82,1,1,gold)
+  }
+  for(let i=0;i<11;i++)r(155+i,88-i,3,2,i<2?ink:'#ff835d')
+ }else{
+ r(125,75,37,17,dark);r(127,77,33,9,'#67405c');r(128,78,31,7,'#251935')
+ for(let a of [134,151]){disc(a,81,3,'#ed906f');r(a-1,80,3,3,dark);r(a+t%3-1,80,1,1,gold)}
+ for(let i=0;i<7;i++)r(128+4*i,88,3,2,i===stage?cyan:'#be7883')
+ }
+ r(39,101,209,10,'#3b253f')
+ for(let i=0;i<8;i++)r(60+i*24,101,2,10,ink)
+}
+function score74(p,id){
+ if(!beepOn||document.hidden)return null
+ try{
+  const c=context(),out=c.createGain(),now=c.currentTime
+  out.connect(c.destination);out.gain.setValueAtTime(.0001,now);out.gain.linearRampToValueAtTime(.8,now+.12)
+  const src=c.createBufferSource(),buf=c.createBuffer(1,c.sampleRate*2,c.sampleRate),data=buf.getChannelData(0)
+  for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1
+  const filter=c.createBiquadFilter(),v=c.createGain()
+  filter.type='lowpass';filter.frequency.value=[480,320,1700][p];v.gain.value=[.015,.014,.028][p]
+  src.buffer=buf;src.loop=true;src.connect(filter).connect(v).connect(out);src.start()
+  function tone(f,d,l,a,w='sine',end=f){
+   const o=c.createOscillator(),g=c.createGain(),at=c.currentTime+d
+   o.type=w;o.frequency.setValueAtTime(f,at);o.frequency.exponentialRampToValueAtTime(end,at+l)
+   g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(a,at+.008);g.gain.exponentialRampToValueAtTime(.0001,at+l)
+   o.connect(g).connect(out);o.start(at);o.stop(at+l+.01)
+  }
+  const motif=[[523,659,784,988],[440,554,659,830],[329,494,587,740]][p]
+  function cue(n,i){
+   if(n===0&&id==='coffee'){
+    tone(86,.12,.95,.038,'triangle',138)
+    for(let k=0;k<6;k++)tone(590+30*k,.28+k*.095,.093,.017,'sine',940+k*60)
+   }
+   if(n===0&&p===2)for(let k=0;k<7;k++)tone(1050+(k*731)%410,.26+k*.47,.075,.007,'sine',750)
+   if(n===0&&!musicOn)motif.forEach((f,j)=>tone(f/2,j*.09,1.1,.032))
+   if(n===0&&['ink','paper','credits','rough','money'].includes(id)){
+    for(let k=0;k<4;k++)tone(780+k*80,k*.065,.075,.016,'triangle',290)
+   }else if(n===0){tone(246,0,.07,.07,'triangle',64);tone(165,.065,.09,.04,'triangle',66)}
+   if(n===4&&id==='photo'){tone(700,0,.085,.053,'sawtooth',85);tone(300,.09,.04,.034,'triangle',50)}
+   if(n===4&&['first','last','close','music'].includes(id)){
+    ;[523,659,784,659,988].forEach((f,j)=>tone(f,[0,.115,.23,.46,.58][j],.48,.041,'triangle'));return
+   }
+   if(n===4){motif.forEach((f,j)=>tone(f,j*.088,.55,.038));return}
+   const f=motif[i%3]
+   tone(f,.1,.15,.035,'triangle',f*1.08);tone(f*1.25,.18,.12,.026)
+   if(n===2&&['coffee','last','rest','money'].includes(id)){tone(1440,.32,.38,.023);tone(2080,.327,.16,.012)}
+  }
+  return {cue,stop(){out.gain.setTargetAtTime(.0001,c.currentTime,.018);src.stop(c.currentTime+.12);setTimeout(()=>out.disconnect(),180)}}
+ }catch{return null}
+}
+let cleanup74=null
+function stop74(){cleanup74?.();cleanup74=null}
+modal.addEventListener('close',()=>{if(!modal.open)stop74()})
+function open74(stamp){
+ let e=stamp==null?unread74()[0]:album74().find(x=>x.stamp===stamp)
+ if(e?.key&&!e.done){
+  const first=unread74().find(x=>x.key===e.key)
+  if(first&&first!==e)return open74(first.stamp)
+ }
+ if(!e||!ready70())return
+ const d=scripts74[e.id],replay=e.done
+ let n=replay?0:e.step||0,frame,tick=-1,elapsed=0,prev=performance.now(),amb=null
+ show('<div class="top74"><div><small>Saison '+e.season+' · Sem. '+e.week+'　/　'+d[2]+'</small><h2>'+d[0]+'</h2></div>'+btn('Fermer','closeM()','right')+'</div><canvas id="shot74" width="288" height="112" aria-hidden="true"></canvas><div class="rail74"><i></i></div><div class="talk74" aria-live="polite"></div><div id="actions74"></div><div class="foot74">'+btn('Souvenirs','shelf74()')+'<span></span><button id="auto74"></button></div>')
+ modal.className='moment74'
+ const canvas=$('shot74'),c=canvas.getContext('2d'),talk=modal.querySelector('.talk74'),actions=$('actions74'),meter=modal.querySelector('.rail74 i'),auto=$('auto74')
+ const alive=()=>modal.open&&canvas.isConnected
+ const speaker=()=>n===0||n===2?e.i:e.j
+ const waiting=()=>n>=2
+ function label(){auto.textContent=paused67?'Auto':'Pause';auto.setAttribute('aria-pressed',String(!paused67))}
+ auto.onclick=()=>{auto67(paused67);label()}
+ function ambience(){amb?.stop();amb=null;if(!document.hidden&&alive())amb=score74(d[1],e.id);prev=performance.now()}
+ function render(){
+  const i=speaker(),line=n===4?d[7][e.choice]:d[3+Math.min(n,2)]
+  elapsed=0;tick=-1
+  if(!replay){
+   if(e.key&&!e.memory)e.memory=Object.fromEntries(album74().filter(x=>x.key===e.key&&x.done&&x.stamp<e.stamp).reverse().map(x=>[x.id,x.choice]))
+   e.step=n;if(n===4)e.done=true;save();lobby74()}
+  talk.innerHTML=face(i)+'<div><b style="color:'+colors[badges40[i][0]]+'">'+names[i]+'</b><p>'+words74(e,line)+'</p></div>'
+  
+  actions.replaceChildren()
+  function action(text,k,primary=false){
+   const button=document.createElement('button');button.textContent=text;button.className=primary?'wide cta':'wide'
+   const from=n
+   button.onclick=()=>{
+    if(!alive()||n!==from)return
+    if(n===4)return stamp==null?closeM():shelf74()
+    if(n===2&&!replay)e.choice=k
+    n=n===2?4:n+1;render()
+   }
+   actions.append(button)
+  }
+  if(n<2)action('Suite ›',0,true)
+  else if(n===2)d[6].forEach((a,k)=>{if(!replay||k===e.choice)action(a,k)})
+  else action(stamp==null?'Retour au bureau':'Tous les souvenirs',0,true)
+  modal.querySelector('.foot74 span').textContent=e.level?titles71[tier71(e.level)]:'Entre deux briefs'
+  meter.style.transform='scaleX(0)'
+  label();auto.hidden=waiting();amb?.cue(n,i)
+  if(document.activeElement!==auto||waiting())actions.firstChild.focus({preventScroll:true})
+  set74(c,e,reduce?14:Math.floor(performance.now()/125),i,n)
+ }
+ function loop(now){
+  if(!alive())return
+  const t=Math.floor(now/125)
+  if(!reduce&&t!==tick){tick=t;set74(c,e,t,speaker(),n)}
+  if(!waiting()&&!paused67&&!document.hidden&&!modal.matches(':active')){
+   elapsed+=Math.max(0,Math.min(120,now-prev))
+   const ratio=elapsed/Math.max(4100,talk.textContent.length*65)
+   meter.style.transform='scaleX('+ratio+')'
+   if(ratio>=1){n++;render()}
+  }
+  prev=now;frame=requestAnimationFrame(loop)
+ }
+ cleanup74=()=>{cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',ambience);amb?.stop()}
+ document.addEventListener('visibilitychange',ambience)
+ ambience();render();frame=requestAnimationFrame(loop)
+}
+
 function gallery41(){
- show('<small>Pitch Shift · Archives</small><h2>Les coulisses</h2>'+btn('✦ Paris de nuit · '+names.filter((_,i)=>earned54(i)).length+'/38','collection54()','key54 wide')+box53()+btn('★ Duos cultes · '+pairs44().filter(d=>d.n===3).length,'album44()','wide green')+(archive45().length?btn('★ Cannes · Palmarès','shelf45()','wide entry45'):'')+archive72()+archive43()+'<small>Films de chapitre</small>'+films41.map(([area,title,sub,_,actor],i)=>btn(face(actor)+'<span><small>'+area+'</small>'+title+'<small>'+(earned41(i)?'▶ Revoir · 7 s':'Termine le chapitre')+'</small></span>','cinema41('+i+',true)','row wide shelf41',!earned41(i))).join('')+btn('Retour','closeM()','wide'))
+ show('<small>Pitch Shift · Archives</small><h2>Les coulisses</h2>'+door74()+btn('✦ Paris de nuit · '+names.filter((_,i)=>earned54(i)).length+'/38','collection54()','key54 wide')+box53()+btn('★ Duos cultes · '+pairs44().filter(d=>d.n===3).length,'album44()','wide green')+(archive45().length?btn('★ Cannes · Palmarès','shelf45()','wide entry45'):'')+archive72()+archive43()+'<small>Films de chapitre</small>'+films41.map(([area,title,sub,_,actor],i)=>btn(face(actor)+'<span><small>'+area+'</small>'+title+'<small>'+(earned41(i)?'▶ Revoir · 7 s':'Termine le chapitre')+'</small></span>','cinema41('+i+',true)','row wide shelf41',!earned41(i))).join('')+btn('Retour','closeM()','wide'))
 }
 function cinema41(i,replay=false){
  if(!earned41(i))return
