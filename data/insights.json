@@ -1,5 +1,5 @@
 {
-  "edition": "2026-12-15",
+  "edition": "2026-12-21",
   "sources": [
     {
       "name": "Jon Loomer",
@@ -129,6 +129,128 @@
   ],
   "entries": [
     {
+      "id": "linkedin-capi-crm-retention",
+      "date": "2026-12-19",
+      "category": "measurement",
+      "kind": "expert",
+      "platform": "LinkedIn",
+      "source": "Kirill Vdov / AdChanges",
+      "url": "https://adchanges.com/changes/2026-12-ads-data-retention-two-years/",
+      "fr": {
+        "title": "LinkedIn conserve les données de la Conversions API pendant deux ans",
+        "summary": "AdChanges relève une mise à jour de la documentation LinkedIn. La régie indique supprimer les données de la Conversions API au bout de deux ans et conserver les résultats agrégés. Pour CRM Sync, la période est de deux ans glissants, avec suppression sous 30 jours en cas de déconnexion ou d’échec de la connexion.",
+        "takeaway": "Vérifier avec les équipes CRM et data la durée de conservation indiquée pour chaque flux. Pour le reporting média, conserver les fenêtres d’attribution paramétrées dans Campaign Manager. Elles restent distinctes de la durée de conservation."
+      },
+      "en": {
+        "title": "LinkedIn retains Conversions API data for two years",
+        "summary": "AdChanges spotted an update to LinkedIn’s documentation. LinkedIn says it deletes Conversions API data after two years and keeps aggregate reports. CRM Sync uses a rolling two-year window and purges data within 30 days if the connection fails or is removed.",
+        "takeaway": "Review the retention periods documented for each data feed with the CRM and data teams. Keep the campaign’s configured attribution windows in performance reports. The two-year period applies to data retention."
+      }
+    },
+    {
+      "id": "linkedin-unlisted-event-ads",
+      "date": "2026-12-17",
+      "category": "platforms",
+      "kind": "expert",
+      "platform": "LinkedIn",
+      "source": "Kirill Vdov / AdChanges",
+      "url": "https://adchanges.com/changes/2026-12-event-ads-unlisted-events/",
+      "fr": {
+        "title": "LinkedIn teste la sponsorisation d’événements non répertoriés",
+        "summary": "AdChanges signale un test confirmé par l’aide LinkedIn. Sur les comptes éligibles, un événement « Unlisted » peut être sponsorisé une fois publié sur la page associée au compte publicitaire. Le déploiement est progressif.",
+        "takeaway": "Pour un webinaire ciblant une liste d’entreprises (ABM), vérifier avant le lancement que l’événement apparaît dans la bibliothèque sous « Direct Sponsored ». Si l’accès doit être restreint, prévoir aussi une validation des inscriptions."
+      },
+      "en": {
+        "title": "LinkedIn tests Event Ads for unlisted events",
+        "summary": "AdChanges reports a test confirmed in LinkedIn’s help centre. Eligible advertisers can promote an unlisted event once it is published on the Page linked to their ad account. LinkedIn is rolling out access gradually.",
+        "takeaway": "Before planning a webinar for a target account list, check that the event appears under Direct Sponsored in the content library. If attendance must be restricted, add a separate registration approval step."
+      }
+    },
+    {
+      "id": "meta-muse-creative",
+      "date": "2026-12-16",
+      "category": "creative",
+      "kind": "platform",
+      "platform": "Meta",
+      "source": "Meta Newsroom",
+      "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+      "fr": {
+        "title": "Meta prévoit d’intégrer Muse à ses outils de création publicitaire",
+        "summary": "Meta annonce que Muse Image 2 alimentera la génération d’images dans Advantage+ creative et Muse Video 2 la création vidéo dans Ads Creative Studio. L’annonce ne précise pas de date de disponibilité pour les comptes publicitaires français.",
+        "takeaway": "Si l’option est disponible, décliner uniquement les deux premières secondes d’une vidéo. Garder la suite du montage, le son et l’offre identiques. Comparer le taux de vues à 3 secondes sur impressions, puis vérifier si le gain se retrouve sur les vues complètes."
+      },
+      "en": {
+        "title": "Meta plans to bring Muse to its ad creative tools",
+        "summary": "Meta says Muse Image 2 will power image generation in Advantage+ creative and Muse Video 2 will power video generation in Ads Creative Studio. The announcement gives no launch date for French ad accounts.",
+        "takeaway": "Where available, vary only the opening two seconds of a video. Keep the remaining footage, soundtrack and offer identical. Compare three-second views per impression, then check whether the difference holds for completed views."
+      },
+      "tool": {
+        "fr": "media-lab.html#kpi",
+        "en": "media-lab-en.html#kpi"
+      }
+    },
+    {
+      "id": "tiktok-content-suite-yellow",
+      "date": "2026-12-16",
+      "category": "creative",
+      "kind": "platform",
+      "platform": "TikTok",
+      "source": "TikTok for Business",
+      "url": "https://ads.tiktok.com/business/en/inspiration/yellow-content-suite",
+      "fr": {
+        "title": "Sur TikTok, les vidéos de créateurs retiennent-elles mieux l’attention ?",
+        "summary": "En Israël, l’enseigne yellow a sponsorisé des vidéos organiques repérées via Content Suite. Dans son étude de cas, TikTok rapporte un taux de vue à 15 secondes supérieur de 54 % à celui des publicités habituelles de l’enseigne. La sélection des meilleures vidéos limite la portée du résultat.",
+        "takeaway": "Pour un test en France, fixer les critères de sélection en amont et comparer des vidéos de même durée, avec la même offre et la même optimisation. Sur une même base d’impressions, mesurer l’écart à 2 secondes, puis à 15 secondes. Le gain initial se maintient-il ?"
+      },
+      "en": {
+        "title": "Do creator videos hold attention longer on TikTok?",
+        "summary": "In an Israeli case study, TikTok reports a 54% higher 15-second view-through rate for organic videos that retailer yellow selected through Content Suite and promoted alongside its regular ads. Selecting the strongest videos limits how far the result can be generalised.",
+        "takeaway": "For a French test, define selection criteria upfront and match videos on length, offer and optimisation goal. Use impressions as the denominator for both view rates. Compare the gap at two seconds with the gap at 15 seconds. Does the initial advantage hold?"
+      }
+    },
+    {
+      "id": "meta-automatic-events",
+      "date": "2026-12-15",
+      "category": "measurement",
+      "kind": "expert",
+      "platform": "Meta",
+      "source": "Jon Loomer",
+      "url": "https://www.jonloomer.com/should-you-turn-off-meta-automatic-events/",
+      "fr": {
+        "title": "Comment éviter de compter deux fois une inscription sur Meta ?",
+        "summary": "Dans Events Manager, Jon Loomer a vu Meta proposer de déclencher CompleteRegistration au clic sur un bouton. Son site envoyait déjà cet événement sur la page de confirmation. Sur son compte, il disposait de sept jours pour refuser la suggestion avant son activation automatique.",
+        "takeaway": "Dans Automatic Events, examiner les suggestions en attente. Tester un formulaire avec une erreur, puis une inscription réussie. Vérifier que le premier essai ne remonte aucune inscription et que le second en compte une seule après déduplication."
+      },
+      "en": {
+        "title": "Could one sign-up count twice in Meta?",
+        "summary": "Jon Loomer saw Events Manager suggest firing CompleteRegistration on a button click. His site already sent the event on the confirmation page. On his account, he had seven days to reject the suggestion before automatic activation.",
+        "takeaway": "Review pending suggestions under Automatic Events. Submit a form with a validation error, then complete a successful sign-up. Check that the first attempt records no registrations and the second records exactly one after deduplication."
+      }
+    },
+    {
+      "id": "snapchat-partage-lift",
+      "date": "2026-12-15",
+      "category": "strategy",
+      "kind": "platform",
+      "platform": "Snapchat",
+      "source": "Snapchat for Business",
+      "url": "https://forbusiness.snapchat.com/blog/2027-advertising-predictions?lang=en-US",
+      "fr": {
+        "title": "Quelle raison aurait-on de partager cette publicité ?",
+        "summary": "Dans ses prévisions pour 2027, Mary Ann Belliveau, présidente de Snap pour les Amériques, invite les marques à intégrer les échanges entre proches au brief créatif. Elle propose de mesurer les ventes additionnelles par un test de lift.",
+        "takeaway": "Comparer une démonstration produit à une version qui invite à demander l’avis d’un proche. Ce test départage les deux messages. Pour estimer les achats supplémentaires générés par la campagne, prévoir aussi un groupe témoin non exposé."
+      },
+      "en": {
+        "title": "Why would someone share this ad with a friend?",
+        "summary": "In her outlook for 2027, Snap’s President of the Americas, Mary Ann Belliveau, encourages brands to consider conversations between friends when briefing creative teams. She suggests using lift tests to measure incremental sales.",
+        "takeaway": "Test a product demo against a version that asks viewers to get a friend’s opinion. To estimate additional purchases driven by the campaign, plan an unexposed control group from the start. The creative comparison answers a separate question about which message works best."
+      },
+      "tool": {
+        "fr": "media-lab.html#conversion-lift",
+        "en": "media-lab-en.html#conversion-lift"
+      }
+    },
+    {
       "id": "meta-value-rules-placements",
       "date": "2026-12-14",
       "category": "platforms",
@@ -149,6 +271,29 @@
       "tool": {
         "fr": "media-lab.html#kpi",
         "en": "media-lab-en.html#kpi"
+      }
+    },
+    {
+      "id": "pinterest-q5",
+      "date": "2026-12-14",
+      "category": "strategy",
+      "kind": "platform",
+      "platform": "Pinterest",
+      "source": "Pinterest Business",
+      "url": "https://business.pinterest.com/fr/blog/q5-advertising-on-pinterest/",
+      "fr": {
+        "title": "Faut-il maintenir la diffusion entre Noël et le Nouvel An ?",
+        "summary": "Pour le Q5, la période entre Noël et le Nouvel An, Pinterest rapporte un eCPM moyen fin 2025 inférieur de 32 % à la moyenne d’octobre 2025 à janvier 2026. La publication ne précise pas de résultat propre à la France.",
+        "takeaway": "Simuler le budget du 26 au 31 décembre avec le CPM français du compte, puis avec une hypothèse de baisse. Prévoir une création tournée vers les projets de janvier. Avant de renforcer la diffusion, vérifier le coût par visite qualifiée à offre comparable."
+      },
+      "en": {
+        "title": "Should Pinterest campaigns stay live between Christmas and New Year?",
+        "summary": "Pinterest reports that its average eCPM during Q5, the period between Christmas and New Year, was 32% lower in late 2025 than the October 2025 to January 2026 average. The publication gives no France-specific result.",
+        "takeaway": "Model spend for 26–31 December using the account’s French CPM, then run a lower-CPM scenario. Prepare creative around January plans. Check cost per qualified visit across comparable offers before increasing spend."
+      },
+      "tool": {
+        "fr": "media-lab.html#planning",
+        "en": "media-lab-en.html#planning"
       }
     },
     {
