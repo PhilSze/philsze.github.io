@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V8.2 — Jeu de gestion d’agence média</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V8.3 — Jeu de gestion d’agence média</title>
 <meta property="og:title" content="Pitch Shift — Jeu de gestion d’agence média">
 <meta property="og:description" content="Visez le Top 10 des agences indépendantes de Paris, puis le podium français et la première place mondiale.">
 <meta property="og:type" content="website">
@@ -2266,6 +2266,129 @@ dialog.tour77{width:min(96vw,682px);--edge77:#587780;--gold77:#ffe4a0;--dark77:#
 #tour78 strong{display:flex;align-items:center;gap:4px;flex:none}
 #tour78 strong em{font:bold 12px Arial,sans-serif}
 @media(max-width:415px){#tour78 strong em{display:none}}
+/* V8.3 · Ligne directe */
+.postIcon83{width:26px;flex:none;filter:drop-shadow(0 2px #150f25)}
+#board button.entry83,.drawer77 button.entry83{
+ display:flex;align-items:center;text-align:left;gap:10px;width:100%;margin:0 0 10px;padding:8px 13px;min-height:48px;
+ font:14px/1.26 Arial,sans-serif;color:#fff4dc;border:1px solid #845675;background:linear-gradient(112deg,#4c2744,#271f39);box-shadow:inset 0 1px #ffffff18,0 3px #100e20;border-radius:9px
+}
+.drawer77 button.entry83{margin:12px 0}
+#board button.waiting83,.drawer77 button.waiting83{border-color:#e48780;background:linear-gradient(101deg,#733d51,#382442)}
+#board button.entry83:enabled:hover,.drawer77 button.entry83:enabled:hover{border-color:#ffda8b;background:#633451}
+.entry83 b{font-size:15px}
+.entry83 span{display:flex;align-items:center;gap:6px;margin-left:auto;color:#ffdca2;font-weight:700;font-size:13px}
+.entry83 i,.line77 .row83 i{display:inline-block;width:8px;height:8px;flex:none;background:#fff2a1;box-shadow:0 0 0 2px #d26964,0 0 11px #ff956580;border-radius:50%}
+.entry83 strong,.line77 strong{font:22px/1 Arial;color:#ffdc91}
+.entry83:focus-visible,dialog.line77 :is(summary,button):focus-visible{outline:2px solid #efffa9;outline-offset:2px}
+dialog.line77{
+ --gold77:#ffdfaa;--shade77:#613553;--dark77:#24192f;--edge77:#885777;
+ width:min(94vw,462px);background:repeating-linear-gradient(130deg,#ffffff02 0 4px,transparent 4px 9px),linear-gradient(165deg,#542940,#2d1f39 46%,#171328 94%);border-color:#ab687e
+}
+.line77 .cap77{padding:10px 14px;background:#301c32}
+.line77 .cap77 h2{color:#ffdcad;font-size:19px}
+.line77 .page77{padding:14px}
+.line77 .top83{display:flex;align-items:center;justify-content:space-between;font:bold 13px/1.3 monospace;color:#e6c6d9;padding:0 2px 6px}
+.line77 .top83 span{color:#ffd58b}
+.line77 button.row83,.line77 .parcel83{
+ display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:74px;border-radius:10px;margin:6px 0 0;padding:10px 12px;
+ border:1px solid #754662;box-shadow:inset 3px 0 var(--wire83),0 3px #150f23;background:linear-gradient(103deg,#382440,#221a31)
+}
+.line77 canvas{display:block;image-rendering:pixelated}
+.line77 .row83 canvas{width:48px;height:48px;border-radius:7px;box-shadow:0 2px #120e23}
+.line77 .row83>span:first-of-type,.line77 .parcel83 span{min-width:0;flex:1}
+.line77 .row83 b,.line77 .parcel83 b{display:block;font:bold 16px/1.35 Arial;color:#fff1d2}
+.line77 .row83 em{color:var(--wire83);font-size:14px;font-style:normal}
+.line77 .row83 small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:0;text-transform:none;font:14px/1.4 Arial;margin:4px 0 0;color:#e6d9e7}
+.star83{color:#ffdb85}
+.profile83{position:relative;overflow:hidden;border-radius:8px;box-shadow:0 0 0 1px #a36a74,0 4px #160f25}
+#sky83{width:100%;height:auto}
+.profile83 div{position:absolute;inset:0 4% 0 41%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px}
+.line77 .profile83 small{color:var(--wire83);font:bold 14px/1.35 monospace;text-transform:uppercase;letter-spacing:.6px}
+.profile83 b{font:25px/1.25 Enseignes,monospace;text-shadow:0 3px #7f405c;text-transform:uppercase}
+.profile83 span{font:14px/1.25 Arial;color:#f6dce5}
+.bond83{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:11px 1px;color:#edcfda;font:13px/1.38 Arial}
+.bond83 b{color:var(--wire83)}
+.bond83 b:before{content:'♥';margin-right:5px}
+#thread83{display:flex;flex-direction:column;gap:9px}
+.line77 .page77 .old83{background:none;border:0;margin:0;padding:0}
+.line77 .old83 summary{padding:7px 6px;border:1px dashed #765775;border-radius:6px;text-align:center;font:bold 13px/1.4 Arial;color:#ffdfbd}
+.old83[open] .bubble83,.old83 .time83{margin-block:8px}
+.live83{display:flex;flex-direction:column;gap:9px}
+.live83:empty{display:none}
+.time83{text-align:center;text-transform:uppercase;letter-spacing:1px;font:bold 11px/1.2 monospace;color:#dfbccc}
+.bubble83{
+ width:fit-content;max-width:92%;background:#fff0d6;color:#352139;padding:10px 13px;font:15px/1.38 Arial;border-radius:3px 13px 13px 13px;
+ box-shadow:0 3px #ab6965,inset 0 0 0 1px #fff5eb;overflow-wrap:anywhere;text-wrap:pretty
+}
+.sr83{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.bubble83.me83{margin-left:auto;background:#a0e9ce;box-shadow:0 3px #307475,inset 0 0 0 1px #ceffdc;border-radius:13px 3px 13px 13px;color:#193242;font-weight:700}
+.ask83{background:#ffddac;box-shadow:0 3px #bf6565}
+.options83{margin-top:5px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.line77 .options83 .reply83{margin:0;padding:10px 7px;min-height:51px;border-radius:8px;border-color:#76c2b4;color:#ceffe5;font:bold 14px/1.26 Arial;background:linear-gradient(#2c5055,#233945);box-shadow:0 3px #121023,inset 0 2px #ffffff15;text-wrap:balance}
+.line77 .options83 .reply83:enabled:hover{background:#3a605a;border-color:#e6ffba}
+.after83{text-align:center;color:#e6bfd5;font:13px/1.38 Arial;padding:5px 12px 1px}
+.line77 .parcel83{background:linear-gradient(103deg,#693a4a,#40253a);border-color:#ba725e;box-shadow:0 3px #120e24;min-height:66px}
+.line77 .parcel83 small{font:bold 12px/1.3 monospace;color:#ffda91;text-transform:uppercase}
+.parcel83 canvas{width:40px;height:40px;filter:drop-shadow(0 3px #241937)}
+.paper83{margin:3px 4px 18px;padding:15px 20px 14px;text-align:center;background:repeating-linear-gradient(#fff5d841 0 2px,transparent 2px 5px),#ffe6c1;border:3px solid #fff4d5;outline:1px dashed #d47c66;outline-offset:-8px;color:#422339;box-shadow:0 4px #c77060,0 7px #110c24;border-radius:5px}
+.print83{display:flex;align-items:center;justify-content:space-between;gap:8px;font:bold 14px/1.3 monospace;text-transform:uppercase}
+.display83{margin:12px auto;width:128px;height:114px;display:grid;place-items:center;position:relative}
+.display83:before{content:'';position:absolute;inset:0;border-radius:50%;background:var(--wire83);box-shadow:inset 0 -7px #81354435;opacity:.76}
+.display83 canvas{width:96px;height:96px;filter:drop-shadow(0 6px #51244142)}
+.paper83>b{font:22px/1.25 Enseignes,monospace;text-transform:uppercase;color:#562944}
+.line77 .page77 .paper83 p{font:bold 16px/1.33 Arial;overflow-wrap:anywhere;margin:11px auto 6px;color:#602946}
+.paper83 em{display:block;font:italic 17px/1.28 Georgia,serif;color:#562942}
+.autograph83{display:flex;align-items:center;justify-content:center;gap:7px;font:italic bold 21px Georgia;margin:13px 0}
+.stamp83{border-top:1px dashed #b86f5b;padding-top:8px;font:bold 12px/1.3 monospace;color:#89504c}
+.line77 .page77 button.wide{min-height:48px;margin:0}
+@media(min-width:901px){
+ .entry83{grid-column:1/-1}
+}
+@media(max-width:440px){
+ .profile83 b{font-size:clamp(16px,5.2vw,22px)}
+ .profile83 span,.line77 .profile83 small{font-size:13px}
+ .line77 .page77{padding:11px}
+ .line77 .cap77 h2{font-size:16px}
+ .line77 .cap77{padding:9px 10px;gap:7px}
+ .line77 .row83 canvas{width:42px;height:42px}
+ .line77 button.row83{padding:9px;gap:9px;min-height:65px}
+ .line77 .row83 b{font-size:15px}
+ .line77 .row83 small{font-size:13px}
+ .line77 .profile83 div{gap:2px}
+ .bond83{font-size:12px}
+}
+@media(max-width:359px){
+ .line77 .cap77 h2{font-size:14px}
+ .line77 .page77{padding:9px}
+ .line77 .postIcon83{width:20px}
+ .line77 .row83 canvas{width:36px;height:36px}
+ .line77 .profile83 span,.line77 .profile83 small{font-size:11px}
+ .line77 .bond83{font-size:11px}
+ .bubble83{padding:9px 10px;font-size:14px}
+ #board button.entry83,.drawer77 button.entry83{padding:7px;gap:6px}
+ .entry83 b{font-size:13px}
+ .entry83 span{font-size:11px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .line77 .typing83{animation:arrive83 .96s both;transform-origin:top left;position:relative}
+ .line77 .typing83 .dots83{display:block;position:absolute;inset:0 auto auto 0;color:#6b3951;background:#ffd8b1;padding:8px 14px;letter-spacing:3px;border-radius:4px 12px 12px;font-size:19px;animation:dots83 .66s both}
+ @keyframes dots83{0%,55%{opacity:.9;transform:translateY(0)}25%,79%{opacity:1;transform:translateY(-2px)}99%{opacity:.88}100%{opacity:0;visibility:hidden}}
+ @keyframes arrive83{0%,68%{color:transparent;background:transparent;box-shadow:none}69%{opacity:0;transform:translateY(5px) scale(.96)}100%{opacity:1;transform:none}}
+ .line77 .live83:has(.typing83) .me83{animation:deliver83 .22s both ease-out;transform-origin:top right}
+
+ .line77 .paper83{animation:unfold83 .38s both ease-out}
+ .line77 .display83 canvas{animation:hover83 3.5s ease-in-out infinite}
+ .line77 .profile83{animation:deliver83 .23s both ease-out}
+ @keyframes deliver83{from{opacity:0;transform:translateY(5px) scale(.96)}to{opacity:1;transform:none}}
+ @keyframes unfold83{from{opacity:0;transform:translateY(14px) rotate(-3deg)}to{opacity:1;transform:none}}
+ @keyframes hover83{50%{transform:translateY(-4px)}}
+}
+.line77 button.react83{width:100%;margin:1px 0 0;background:#332744;border:1px solid #9979a3;color:#ffdd9b;min-height:44px;font:bold 14px Arial}
+.dots83{display:none}
+@media (prefers-reduced-motion:no-preference){
+ .line77 .live83:has(.typing83)~.parcel83,.line77 .live83:has(.typing83)~.react83{animation:parcel83 .98s both}
+ @keyframes parcel83{0%,74%{visibility:hidden;opacity:0;transform:translateY(4px)}75%,100%{visibility:visible}100%{opacity:1;transform:none}}
+}
 </style><main><button id="mini51" hidden onclick="top51()"></button><header><h1>PITCH <em>SHIFT</em></h1><span class="by75">Agence média</span><button class="right" id="music" aria-label="Musique" aria-pressed="false" onclick="toggleMusic()" title="Musique"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5v12a4 3.3 0 1 0 2 3V9l9-2v7a4 3.3 0 1 0 2 3V2Z"/></svg>Musique</button><button onclick="sound()" id="audio" aria-pressed="false" title="Bruitages">Effets</button><button id="mixBtn75" onclick="mix75()" title="Son et dialogues" aria-label="Son et dialogues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true"><path d="M5 3v10m0 4v4M12 3v4m0 4v10M19 3v9m0 4v5M2 15h6M9 9h6M16 14h6"/></svg></button><button class="openRules" onclick="help()" aria-label="Codex">Codex</button></header><div id="toast75" role="status" hidden></div>
 <div class="hud75"><div class="scene"><div style="position:relative"><canvas role="img" id="city" width="544" height="106"></canvas><button id="sign52" onclick="studio52()" title="Identité de l’agence"></button><div class="caption mono" id="locationTag"></div><button hidden id="signal43" onclick="open43()" aria-label="Au bureau · Nouvelle scène"></button><div id="musicStrip" hidden><button id="trackTitle" onclick="jukebox79()" aria-label="Ouvrir le jukebox"></button><input aria-label="Volume de la musique" id="musicVolume" type="range" min="1" max="100" step="1" value="38" oninput="volumeChange()"></div><button id="night79" aria-label="Quatre heures passées · Vinyle rare · Ouvrir le jukebox" hidden onclick="jukebox79()"><span aria-hidden="true">☾</span> Quatre heures passées <small>Vinyle rare</small> ›</button></div><button id="tour78" onclick="tour78()" aria-label="Suivre l’équipe dans les bureaux">Suivre l’équipe　↗</button><button hidden id="lobby74" onclick="open74()"></button><div class="stats" id="stats"></div></div>
 <section class="week75"><div id="week75"></div><button id="agenda" onclick="agenda()"></button><div id="run75"></div></section></div>
@@ -2373,6 +2496,19 @@ function cue75(kind,index=0){
    if(index===2)layer(f*.41,f/2,.024,.20,.022,'triangle')
    if(index===3){pluck(784,.053,.015,.1);pluck(988,.10,.011,.16)}
    if(index===4)layer(392,392,.048,.32,.017)
+  }else if(kind==='phone83'){
+   tap(245,.035);pluck(440,.026,.032,.17);pluck(659,.087,.024,.20)
+  }else if(kind==='read83'){
+   const f=[494,587,523,659,440,554,392][index%7]
+   layer(f/2,f*.98,0,.063,.029)
+   pluck(f,.037,.028,.23);pluck(f*1.5,.117,.020,.31)
+  }else if(kind==='send83'){
+   tap(230,.031);layer(305,730,.022,.103,.042,'sine',.018)
+   layer(552,1104,.04,.074,.009)
+  }else if(kind==='star83'){
+   const base=[294,349,330,392,262][index%5]
+   tap(185,.034);[1,1.5,2,2.5].forEach((q,i)=>pluck(base*q,.034+i*.074,.032,i===3?.64:.3))
+   layer(base/2,base/2,.095,.47,.029,'sine',.044)
   }else if(kind==='souvenir81'){
    const tune=[[330,494,659,740,988],[392,494,587,784,1175],[440,659,880,988,1319]][index]
    tap(175,.033)
@@ -3302,7 +3438,7 @@ function refreshBox79(){
 }
 
 function tone(f){note51(f)}
-function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V8.2'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
+function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V8.3'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
 const euro=n=>n.toLocaleString('fr-FR')+' €',plus=n=>(n>0?'+':'')+euro(n),job=i=>s.accounts.find(a=>a.slots.includes(i)),fatigue=(i,bonus=0)=>Math.floor((100-s.energy[i]-bonus)/35),power=(i,bonus=0)=>i<0?[0,0,0]:permanent(i).map(v=>Math.max(1,v-fatigue(i,bonus))),face=(i,b='')=>worn54(i)?night54(i,b):base54(i,b),base54=(i,b='')=>i>=23&&i<100?portrait37(i,b):tile(i===103?8:i>=100?15+i-100:i>=14?18+i-14:i>=8?i+1:i,b,i),tile=(i,b,id)=>'<div class="face '+(i>=18?"new33 ":i>=9?"extra ":"")+b+'" style="background-position:'+i%3*50+'% '+Math.floor(i%9/3)*50+'%">'+portraitMarks(id)+'</div>';
 function specialties(i){
  if(i>=100)return i<103?[i-100]:[]
@@ -3694,6 +3830,8 @@ function story82(zone,a,b,request){
   if(r.kind==='hire')line=recent82('hire')?['note','Il y a un plan des bureaux ?','Oui. Les croix, c’est les prises qui marchent.']:['mugs','C’est ma tasse ?','Oui. J’ai écrit ton prénom en dessous.','Je regarderai après avoir bu.']
   if(r.kind==='pair')line=level>=3?['five','On se remet sur '+brand+' ?','J’ai déjà ouvert notre fichier.']:recent82('pair')?['note','Tu fais la première slide ?','Je fais la dernière. On se rejoint au milieu.']:['plane','Tu as le brief '+(/^[aeiouyàéèîô]/i.test(brand)?'d’':'de ')+brand+' ?','Oui. Je te le fais suivre.']
   if(r.kind==='win')line=recent82('win')?['photo','Une photo pour se souvenir du bilan ?','Attends, j’enlève ma tête de réunion.']:['five',brand+' a dit oui !','Tu peux arrêter de serrer le stylo.','Ah. Il était bleu.']
+  if(r.kind==='gift')line=giftStory83(r.id)
+  if(r.kind==='dispatch')line=news83(r.id)
   if(r.kind==='loss')line=['mugs','Je me repasse le bilan en boucle.','Je sais. Viens, on va faire un tour.']
   if(r.kind==='rest'&&s.energy[who]>=66)line=['star','J’ai dormi comme une pierre.','Oui. On a arrosé ta plante à ta place.']
   if(r.kind==='train')line=['note','Tu veux que je te montre ce que j’ai appris ?','Attends, je prends ma plus belle feuille.']
@@ -3749,6 +3887,7 @@ function remember82(meet){
   const keys=Object.keys(d.arcs)
   if(keys.length>24)delete d.arcs[keys.sort((x,y)=>d.arcs[x].stamp-d.arcs[y].stamp)[0]]
  }
+ if((code==='gift'||code==='dispatch')&&story.reason)wire83(story.reason.id,true)[code==='gift'?'sawGift':'sawNews']=true
  if(story.reason&&story.reason===s.reason82)delete s.reason82
  save()
 }
@@ -4193,6 +4332,552 @@ function resident82(c,t,x){
  if(t%51<29)prop82(c,'z',x+3,64-Math.floor(t%51/7))
 }
 
+// V8.3 · Ligne directe. Indexed by key38 (brand), not the interchangeable market slot.
+// First reply, immediate response, then the consequence on the next live campaign.
+const directory83=[
+ ['Nina','Barista du matin','Mug du comptoir','Je rate tous mes cœurs en mousse. Celui-là a des oreilles. Je sers ?',
+  ['C’est un chat. Sers !','J’ajoute les moustaches.','Une dame a commandé « le chat de la dernière fois ». J’ai dû m’entraîner.'],
+  ['Deux oreilles ou trois ?','Trois. Le troisième bouge.','Le monstre à trois oreilles est sur l’ardoise. Les habitués l’ont appelé Serge.']],
+ ['Joël','Chasseur de sons','Casque de cabine','Pour tester un casque, tu mets quoi en premier ?',
+  ['Un gros solo de basse.','Je ferme les fenêtres.','Le voisin est venu pour la basse. Il joue de la batterie. On répète jeudi.'],
+  ['Du silence.','Je tends l’oreille.','Dans le silence, on entend la bouilloire du studio en fa dièse.']],
+ ['Garance','Nez de la maison','Flacon d’essai','Il me manque une note de tête. Une odeur de chez toi ?',
+  ['La pluie sur les pavés.','Je sors deux minutes.','J’ai capturé ta rue sous la pluie. Ma blouse sèche encore.'],
+  ['Une page de livre.','Je file chez le bouquiniste.','Le libraire reconnaît le papier rien qu’au nez. Je lui ai proposé un stage.']],
+ ['Rémi','Cycliste du dimanche','Sonnette de vélo','On hésite sur le son de la sonnette. Tu votes pour quoi ?',
+  ['Un petit « dring ».','Le classique. En laiton.','Un autre vélo m’a répondu au feu. On a joué quatre mesures.'],
+  ['Un coucou suisse.','J’en ai justement un au grenier.','Le coucou fait lever la tête aux touristes. On m’a demandé l’heure six fois.']],
+ ['Suzie','Styliste nocturne','Veste du défilé','Une poche secrète dans la veste. Tu y glisses quoi ?',
+  ['Un mot doux.','Cousu à la main, alors.','La mannequin a trouvé le mot. Premier sourire en huit défilés.'],
+  ['Une autre poche.','Tu lis dans mes patrons.','On en est à quatre poches emboîtées. Il va falloir un plan.']],
+ ['Marcel','Chef de bord','Billet poinçonné','À gauche, la mer. À droite, un champ de vaches. J’annonce quoi ?',
+  ['La mer !','J’allume le micro.','Tout le wagon est passé à gauche. Même le contrôleur a pris une photo.'],
+  ['Les vaches, évidemment.','Je les compte.','On a baptisé la dernière Marguerite. Les enfants la guettent au retour.']],
+ ['Lila','Reine du drive','Cornet de frites','Il reste une frite au fond du sac. C’est à qui ?',
+  ['À la personne au volant.','Enfin une règle claire.','Le chauffeur est venu chercher sa frite à pied. Il avait peur de la perdre.'],
+  ['On la coupe en deux.','Je sors la règle.','Les deux moitiés pesaient pareil. Le chef a encadré le ticket de pesée.']],
+ ['Esther','Analyste à rayures','Tirelire de poche','Mon premier tableur avait un nom. Tu veux baptiser le nouveau ?',
+  ['Gilbert.','Il a une tête de Gilbert.','Gilbert a refusé de s’ouvrir lundi. Je le comprends.'],
+  ['Budget final FINAL.','J’ajoute « vraiment ».','Budget final FINAL vraiment a eu un petit. Il s’appelle Copie de.']],
+ ['Salim','Globe-trotteur','Téléphone à clapet','J’ai quatre horloges sur mon bureau. Une idée pour la cinquième ?',
+  ['L’heure du goûter.','Je la bloque sur quatre heures.','Ton horloge marche très bien. On a pris trois goûters.'],
+  ['L’heure de la Lune.','Je vais demander au réseau.','La Lune ne répond pas. J’ai laissé un message après le bip.']],
+ ['Alix','Sprinteuse du studio','Basket du prototype','Pour les photos, le lacet se défait tout seul. Une idée ?',
+  ['Le double nœud.','Je m’y colle.','Le nœud tient. La chaussure est toujours sur le pied du photographe.'],
+  ['Laisse-le vivre.','Il a déjà son agent.','Le lacet a eu droit à son propre gros plan. Deux secondes de gloire.']],
+ ['Basile','Concierge de nuit','Clé de la suite','Un canard en plastique a été oublié dans la suite. Procédure ?',
+  ['Objets trouvés.','Je lui fais une fiche.','Il est reparti avec sa famille. Ils avaient gardé sa petite valise.'],
+  ['Surclassement.','Je prépare le peignoir.','Le canard a vue sur mer. Sa première demande ? Une baignoire.']],
+ ['Paloma','Programmatrice','Cassette démo','Je lance une playlist pour les gens qui ratent leur métro. Premier titre ?',
+  ['Terminus, mon amour.','Ça commence au piano.','Un auditeur a laissé passer deux rames pour entendre la fin.'],
+  ['Encore deux minutes.','Deux minutes pile, promis.','La chanson est finie. Le panneau affiche encore deux minutes.']],
+ ['Sofia','Maquilleuse plateau','Palette de poche','Il manque un nom au nouveau blush. Il est rose, mais très gêné.',
+  ['Micro resté ouvert.','Je rougis déjà.','On a présenté le blush en visio. Tu ne devineras jamais ce qui est resté ouvert.'],
+  ['Répondre à tous.','Aïe. C’est exactement la teinte.','La direction a validé le nom. Par mail. En répondant à tout le monde.']],
+ ['Gaspard','Coach du matin','Sifflet du coach','À sept heures, il n’y a que moi au cours. Et un pigeon. Je lance ?',
+  ['Échauffement des ailes.','Il a de l’avance.','Mon élève a ramené tout le square. On manque de tapis.'],
+  ['Commence par le yoga.','On tente la posture du pigeon.','Il m’a corrigé la posture. Avec beaucoup de tact.']],
+ ['Fanny','Première d’atelier','Sac miniature','Un apprenti a cousu un sac minuscule. Qu’est-ce qu’on en fait ?',
+  ['Un écrin pour une bague.','Je cherche du velours.','La bague rentre. La personne qui l’a essayée a dit oui.'],
+  ['Un sac pour le sac.','Je préviens la collection.','Le grand sac a son petit sac. Ce dernier réclame un porte-monnaie.']],
+ ['Hana','Cheffe de cabine','Avion miniature','Les enfants veulent savoir ce qu’il y a au-dessus des nuages. Je dis quoi ?',
+  ['Un ciel tout bleu.','J’ouvre le store.','On a dessiné le bleu du ciel. Aucun crayon n’était assez bleu.'],
+  ['La réserve de coton.','Je leur montre les stocks.','Un enfant a demandé un nuage à emporter. Il est reparti avec mon oreiller.']],
+ ['Yves','Conducteur de nuit','Car de poche','Tout le car dort. Je dois annoncer une pause. Comment tu ferais ?',
+  ['En chuchotant.','Je baisse le micro.','Tout le monde a commandé son café en chuchotant. Même le serveur.'],
+  ['Avec une berceuse.','Je connais le premier couplet.','Personne n’a bougé. On m’a demandé le deuxième couplet au réveil.']],
+ ['Samira','Cheffe de cuisine','Burger royal','Le cornichon dépasse toujours à gauche sur la photo. On le rentre ?',
+  ['C’est son meilleur profil.','D’accord. Il reste.','Le cornichon a maintenant une loge. À gauche du plateau.'],
+  ['Un deuxième à droite.','La symétrie, enfin.','Deux cornichons, ça fait des oreilles. On a ajouté une tête en ketchup.']],
+ ['Edgar','Directeur d’agence','Tampon encreur','Mon ficus touche le plafond. S’il reste ici, il va lui falloir un poste.',
+  ['Conseiller croissance.','Je lui ouvre un agenda.','Trois rendez-vous ce matin. Les clients apprécient son écoute.'],
+  ['Responsable de branche.','J’imprime sa carte.','Le ficus a fait deux boutures. Je convoque les ressources humaines.']],
+ ['Tess','Monteuse en série','Clap de tournage','Le générique fait six minutes. On cache quoi tout au bout ?',
+  ['Le bêtisier.','J’ai déjà les chutes.','Le bêtisier est si long qu’il aura son propre générique.'],
+  ['La recette du gâteau.','Celle de la scène du train ?','Les fans ont refait le gâteau. La moitié des photos sont floues de chocolat.']],
+ ['Moussa','As des expéditions','Petit colis','Le carton est quinze fois trop grand pour cette commande. Je complète avec quoi ?',
+  ['Du papier bulle.','Une dernière bulle et j’envoie.','Il manque la moitié des bulles. Je plaide coupable.'],
+  ['Un carton plus petit.','Je vois le principe.','Le client a chronométré le déballage. Il veut battre son record.']],
+ ['Pia','Goûteuse en chef','Pot de yaourt','Au labo, on débat. L’opercule du yaourt, tu le lèches ?',
+  ['Toujours.','Je note ça très sérieusement.','Le labo a inventé un deuxième opercule. On teste demain.'],
+  ['Je racle à la cuillère.','Une école exigeante.','On a dessiné une cuillère qui épouse les coins. Les pots sont ronds.']],
+ ['Anton','Artisan glacier','Cornet givré','Je sors un parfum qui change de couleur. Une idée de nom ?',
+  ['Caméléon.','Je teste sur la terrasse.','Sur la nappe à carreaux, la glace a disparu. Le cornet est toujours là.'],
+  ['Surprise du chef.','Même moi, je ne sais pas.','La surprise était bleue. J’ai une réunion dans cinq minutes et la langue assortie.']]
+]
+// A season later the client remembers the exact branch. Sharing the news unlocks a scene.
+const reunion83=[
+ ['Le chat en mousse a sa carte de fidélité. Dix chats, une soucoupe offerte.','Serge a sa carte de fidélité. Je poinçonne les oreilles.','On y va maintenant ? J’ai pris une soucoupe.'],
+ ['Le voisin et moi, on joue ce soir. On s’appelle Les Basses-Cours.','La bouilloire en fa dièse est sur un disque. Piste 3, juste avant le solo.','Enfin de la musique de bureau.'],
+ ['Notre parfum de pluie est en boutique. Il part surtout quand il fait beau.','Le libraire a créé sa première eau de poche. On la vend entre deux romans.','Tu crois qu’on peut le mettre en pièce jointe ?'],
+ ['Au feu rouge, on est neuf sonnettes maintenant. Un vrai orchestre.','Le coucou du vélo a appris à donner l’heure. Même en retard.','J’ai envie de me remettre au vélo.'],
+ ['On a retrouvé un mot dans la poche. « Moi aussi ».','La cinquième poche est prête. On a réussi à y glisser un grain de riz.','On a bien fait de garder cette veste.'],
+ ['Le conducteur ralentit à la vue de la mer. Ça laisse le temps de faire coucou.','Marguerite a eu un veau. Les enfants veulent le baptiser TGV.','J’ai regardé. Il reste deux places côté fenêtre.'],
+ ['Une frite de plus par cornet pour les conducteurs. La règle a pris !','On a reçu le prix du partage équitable. Une demi-médaille chacun.','Moi, j’ai retenu « frite ».'],
+ ['Gilbert le tableur prend enfin ses lundis. Il ouvre le mardi.','Le fichier final en est à la version 83. Il a sa propre clé USB.','Tu crois que ça marche aussi sur nos fichiers ?'],
+ ['La cinquième horloge a disparu. On l’a retrouvée près des biscuits.','La Lune a rappelé. De nuit, évidemment.','Passe-moi le téléphone, je veux vérifier un truc.'],
+ ['Le photographe a gardé les baskets. Le double nœud tient toujours.','Le lacet a décroché un contrat en solo. La chaussure le prend bien.','Ça va faire une sacrée pub.'],
+ ['Une carte postale pour nous deux. Signée du canard et de sa famille.','Le canard a réservé la même suite. Il vient avec douze petits.','Tu peux me transférer la photo ?'],
+ ['« Terminus, mon amour » passe dans les gares. Juste avant le dernier métro.','« Encore deux minutes » a une version longue. Elle dure toute la ligne 13.','Je vais peut-être rentrer à pied.'],
+ ['Le blush Micro resté ouvert est de retour. La présentation est sous-titrée.','Répondre à tous est en rupture. On vient de lancer Copie cachée.','Ça me rappelle une visio. Je préfère oublier.'],
+ ['Le pigeon enseigne le vol en groupe. Le square affiche complet.','Le pigeon donne son propre cours de yoga. Il est payé en graines.','On peut payer en miettes ?'],
+ ['On nous a invités au mariage. Le petit sac apporte les alliances.','Le mini-sac a eu son porte-monnaie. On cherche de la petite monnaie.','J’ai une toute petite larme.'],
+ ['Les enfants nous ont envoyé leurs dessins. Le ciel est bleu sur chacun.','On a brodé des nuages sur tous les oreillers. Tu as lancé une collection.','Je prends un billet côté hublot.'],
+ ['Le café de nuit a créé une salle silencieuse. Les petites cuillères sont en bois.','Un passager a écrit la suite de la berceuse. Quatorze couplets.','On a trouvé notre prochaine sortie d’équipe.'],
+ ['Le cornichon a tourné une autre pub. Toujours de profil.','Le burger à oreilles est au menu des enfants. Il écoute les commandes.','La prochaine réunion, on la fait là-bas.'],
+ ['Le ficus a son premier client. Un pépiniériste.','Les boutures ont ouvert deux agences. Le ficus reste au siège.','On va se faire doubler par une plante.'],
+ ['Le bêtisier est en lice pour un prix. Catégorie documentaire.','Le gâteau a sa série. Les gens regardent la première saison au four.','Tu me promets de ne pas raconter la fin ?'],
+ ['On a enregistré le son des bulles. Il annonce les colis à l’accueil.','Le record est tombé. Douze cartons ouverts en neuf secondes.','Moi je garde toujours le carton.'],
+ ['Le double opercule est en rayon. On a dû dessiner le mode d’emploi.','On teste un yaourt carré. Enfin une utilité pour notre cuillère !','Ça valait le coup de finir le pot.'],
+ ['Le Caméléon est de retour. Je le sers dans des bols transparents, par prudence.','La surprise du chef a changé de couleur. Cette fois, la langue est verte.','J’en veux deux. Pour comparer.']
+]
+
+const person83=id=>directory83[key38(id)]
+// A save imported mid-season has known verdict counts but no invented conversations.
+// Keep narrative state apart from accounts: forecasts and the management engine clone those.
+function wire83(id,write=false){
+ const old=s.wires83?.[id]
+ if(old)return old
+ const d={waves:0,bright:0,log:[],read:false}
+ // On older saves, accept only documented wins. A visit might have been a loss.
+ const a=s.accounts.find(x=>x.id===id)
+ if(a?.rel60?.wins>0||a?.notes64?.some(n=>n.score>=70)||
+   (s.meet?.id===id&&s.meet.score>=70&&s.visits34?.[id]>0&&s.lastRank?.reason==='Bilan · '+brands[id][0]&&s.phase==='desk'))d.win=true
+ if(write)(s.wires83??={})[id]=d
+ return d
+}
+function line83(d,body,week=s.week,me=false){
+ d.log.push({body,week,season:s.season,me})
+ if(d.log.length>12)d.log.shift()
+ d.read=me
+}
+const stage83=d=>d.gift?(d.reunion&&d.shared==null?3:2):d.echo&&(d.win||d.bright>=3)?1:d.pick==null?0:-1
+function bond83(a){
+ const d=wire83(a.id),n=s.visits34?.[a.id]||0
+ if(d.gift)return 'Complices'
+ if(d.echo||n>=2||d.waves>=7)return 'Habitués'
+ if(d.pick!=null||d.waves>=2||n)return 'En confiance'
+ return 'Premier contact'
+}
+function campaign83(a,m){
+ if(!m.active)return
+ const id=a.id,d=wire83(id,true),who=a.slots[0],w=s.week+1
+ const same=d.season===s.season,swap=d.lead!=null&&who!==d.lead
+ const last=d.last
+ d.waves++
+ if(m.q>=90)d.bright++
+ // Only a completed live campaign advances a reply, even during fast-forward.
+ let text
+ if(d.gift&&s.season>d.gift.season&&!d.reunion){
+  d.reunion=s.season;d.reunionWeek=w;d.read=false
+ }else if(d.pick!=null&&!d.echo){
+  text=person83(id)[4+d.pick][2];d.echo=true
+ }else if(d.waves===1){
+  text=(m.q>=90?'Un grand merci à ':'Merci à ')+names[who]+(a.slots[1]>=0?' et '+names[a.slots[1]]:'')+' pour cette première campagne ensemble.'
+  if((s.visits34?.[id]||0)>0||s.season>1||s.week>3)text='Tu peux passer le bonjour à '+names[who]+' de ma part ?'
+ }else if(!same){
+  text=d.gift?(s.pin83===id?'Je vois notre souvenir sur le bureau, derrière toi ! Ça me fait plaisir.':'Tu te rappelles ? « '+person83(id)[4+d.pick][0]+' » On cite encore ta réponse ici.'): 
+   ['On rempile ! Mon carnet est neuf, ton numéro est déjà dedans.','Je rouvre le dossier et je retombe sur nos premiers échanges. Ça fait drôle.','Mon premier appel de la saison, c’est pour vous.'][(s.season+key38(id))%3]
+ }else if(last<65&&m.q>=90){
+  text='De '+last+' à '+m.q+' % du brief. Dis à '+names[who]+' que ça se voit, le travail de fond.'
+ }else if(swap&&d.handoff!==s.season){
+  text=names[who]+' reprend le relais ? '+names[d.lead]+' a laissé de belles notes en marge du brief.'
+  d.handoff=s.season
+ }else if(d.bright===3&&m.q>=90){
+  text='Trois campagnes à 90 % ou plus. On commence à se comprendre à demi-mot.'
+ }else if(m.q<65&&d.help!==s.season){
+  const gap=brands[id][2].map((x,i)=>x-m.v[i]),k=gap.indexOf(Math.max(...gap))
+  text='On reprend ça ensemble ? Il nous manque surtout du renfort en '+skills[k]+'.'
+  d.help=s.season
+ }
+ d.last=m.q;d.season=s.season;d.lead=who
+ if(text&&!d.log.some(row=>row.body===text))line83(d,text,w)
+}
+function verdict83(m,won){
+ const a=s.accounts.find(x=>x.id===m.id)
+ if(!a)return
+ const d=wire83(m.id,true),r=a.rel60,n=(s.visits34?.[m.id]||0)
+ if(d.verdict===clock82())return
+ d.verdict=clock82()
+ const win=['J’ai retenu ma respiration pendant le vote. J’ai soufflé dans le couloir.','Le comité a dit oui. J’avais préparé onze réponses. On m’a juste demandé le PDF.','On a fini en avance. Personne ne savait quoi faire des sept minutes.','En sortant, on m’a demandé qui s’occupait de nous. J’ai donné ton nom.']
+ const loss=['On se rappelle demain ? Je veux qu’on trouve ensemble où ça a coincé.','J’ai gardé les questions du comité. On les reprend à tête reposée.','On a encore du travail. Je reste avec vous pour la suite.']
+ let text=won?(d.failed?'Tu te souviens de la dernière fois ? Cette fois, ils ont applaudi.':win[(key38(m.id)+n-1)%win.length]):loss[(key38(m.id)+n-1)%loss.length]
+ if(active36()&&r?.bid)text='Les achats consultent une autre agence. On peut encore défendre le budget ensemble.'
+ else if(active36()&&r?.share)text='On partage la commission ce mois-ci. Je te garde la main sur le dossier.'
+ else if(active36()&&won&&r?.partner&&!d.partner){text='Partenaires ! J’ai fait sauter le bouchon. C’était du jus de pomme.';d.partner=true}
+ if(won)d.win=true
+ d.failed=!won
+ line83(d,text)
+}
+function dedication83(d){return d.to>=0?names[d.to]:d.gift.agency}
+function question83(a){
+ const d=wire83(a.id),p=person83(a.id),lead=a.slots[0]
+ if(stage83(d)===3)return [reunion83[key38(a.id)][d.pick], 'Je le dis à l’équipe !','Ça reste entre nous.']
+ if(stage83(d)===0)return [p[3],p[4][0],p[5][0]]
+ if(stage83(d)===1)return ['J’ai un petit souvenir pour vous. Je le dédicace à qui ?','À toute l’équipe',lead<0?'À moi !':'À '+names[lead]]
+}
+function post83(j,from,step,answer){
+ const a=s.accounts[j]
+ if(!a||!ready70()||!modal.open||!modal.querySelector('#thread83[data-id="'+a.id+'"]')||![0,1].includes(answer))return
+ const id=a.id,d=wire83(id,true),p=person83(id),q=question83(a)
+ if(!q||step!==stage83(d))return
+ line83(d,q[0]);line83(d,q[answer+1],s.week,true)
+ if(step===0){
+  d.pick=answer;line83(d,p[4+answer][1])
+ }else if(step===3){
+  d.shared=!answer
+  line83(d,answer?'Promis, je garde ça pour nous.':'Tu me raconteras leur réaction ?')
+  if(d.shared)suggest83(a,'dispatch')
+ }else{
+  d.to=answer?(a.slots[0]<0?-2:a.slots[0]):-1
+  d.gift={season:s.season,week:s.week,agency:clean52(s.agency52?.name)}
+  line83(d,answer?(d.to===-2?'Alors je te le confie. Garde-le bien !':'J’ai écrit « Merci '+names[d.to]+' » en tout petit. Avec un cœur.'):'J’ai mis le nom de l’agence. Comme ça, même les prochains en feront partie.')
+  if(!s.placed83){s.pin83=id;s.placed83=true}
+  suggest83(a,'gift')
+ }
+ cue75('send83',id)
+ thread83(j,from,true)
+}
+function giftStory83(id){
+ const p=person83(id),d=wire83(id)
+ if(id===0&&d.pick!=null)return ['mugs',p[0]+' a envoyé un mug !',d.pick?'Celui de Serge ?':'Avec le chat ?',d.pick?'Oui. Trois oreilles, une anse.':'Oui. Ne bois pas les moustaches.']
+ return [['photo','Un cadeau de '+p[0]+' !','On fait une photo pour dire merci ?','Attends, je range le bureau.'],['star','Tu as vu ce que '+p[0]+' a envoyé ?','Oui. Je garde aussi le petit mot.'],['note','Il y a un mot de '+p[0]+'.','Tu l’as lu ?','Trois fois.']][key38(id)%3]
+}
+function news83(id){
+ const d=wire83(id),news=reunion83[key38(id)]
+ return ['note',person83(id)[0]+' vient de nous écrire.',news[d.pick],news[2]]
+}
+function suggest83(a,kind){
+ const people=[...a.slots,...s.team].filter(i=>crew78.has(i)),lead=people[0],other=people.find(i=>i!==lead)
+ if(other!=null)hint82(kind,lead,other,a.id)
+}
+function watch83(j,from){
+ const a=s.accounts[j],d=a&&wire83(a.id)
+ if(!ready70()||!d?.gift||crew78.size<2||!modal.querySelector('#thread83'))return
+ const kind=d.shared?'dispatch':'gift'
+ if(meet82?.story.reason?.id!==a.id||meet82?.story.code!==kind){
+  leave82(true);suggest83(a,kind)
+  want82={zone:-1,kind:'auto'}
+ }
+ tour78()
+ const b=modal.querySelector('.dismiss77')
+ if(b)b.onclick=()=>thread83(j,from)
+}
+
+const unlocked83=()=>ready81()&&s.phase==='desk'
+const fresh83=a=>!wire83(a.id).read
+const postIcon83='<svg class="postIcon83" viewBox="0 0 20 18" shape-rendering="crispEdges" aria-hidden="true"><path fill="#140f27" d="M1 0h18v2h1v12h-2v1h-9v2H6v1H3v-4H0V2h1z"/><path fill="#ff907e" d="M1 2h18v11H8v2H6v1H5v-3H1z"/><path fill="#ffddb2" d="M2 1h16v9H8v2H6v-2H2z"/><path fill="#653254" d="M4 5h2v2H4zM9 5h2v2H9zM14 5h2v2h-2z"/></svg>'
+function door83(j=-1,finance=false){
+ if(!unlocked83())return ''
+ const direct=j>=0,a=direct?s.accounts[j]:null
+ const pending=direct?+fresh83(a):s.accounts.filter(fresh83).length
+ const text=direct?person83(a.id)[0]+' · Ligne directe':'Ligne directe'
+ const right=direct?bond83(a):pending?pending+' contact'+(pending>1?'s':''):'Mes contacts'
+ return '<button class="entry83'+(pending?' waiting83':'')+'" onclick="'+(direct?'thread83('+j+','+(finance?2:1)+')':'lineIndex83()')+'">'+postIcon83+
+  '<b>'+text+'</b><span>'+(pending?'<i aria-label="Nouveau"></i>':'')+right+'</span><strong aria-hidden="true">›</strong></button>'
+}
+function label83(a){
+ const d=wire83(a.id),q=question83(a)
+ if(stage83(d)===3)return q[0]
+ if(!d.read&&d.log.length)return d.log.at(-1).body
+ return q?q[0]:d.log.at(-1)?.body||person83(a.id)[1]
+}
+function head83(title,html,back,id=0){
+ sheet77('line',title,html,back)
+ modal.querySelector('.cap77').firstElementChild.outerHTML=postIcon83
+ modal.style.setProperty('--wire83',brands[id][5])
+}
+function lineIndex83(focus=-1){
+ if(!ready70())return
+ cue75('phone83')
+ const rows=s.accounts.map((a,j)=>({a,j})).sort(({a},{a:b})=>Number(fresh83(b))-Number(fresh83(a)))
+ const n=rows.filter(({a})=>wire83(a.id).gift).length
+ const intro='<div class="top83"><b>Contacts</b><span>'+(n?n+' souvenir'+(n>1?'s':''):'Messages privés')+'</span></div>'
+ head83('Ligne directe',intro+rows.map(({a,j})=>{
+  const id=a.id,p=person83(id),d=wire83(id)
+  return '<button data-line83="'+j+'" class="row83" style="--wire83:'+brands[id][5]+'" onclick="thread83('+j+')">'+
+   '<canvas aria-hidden="true" width="36" height="36"></canvas><span><b>'+p[0]+' <em>· '+brands[id][0]+'</em></b>'+
+   '<small>'+escaped82(label83(a))+'</small></span>'+(fresh83(a)?'<i aria-label="Nouveau"></i>':d.gift?'<span class="star83" aria-label="Souvenir">★</span>':'')+'<strong aria-hidden="true">›</strong></button>'
+ }).join(''),null)
+ modal.querySelectorAll('.row83').forEach(el=>{
+  const id=s.accounts[+el.dataset.line83].id
+  mugshot83(el.querySelector('canvas'),id)
+  if(+el.dataset.line83===focus){el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'})}
+ })
+}
+function preview83(a,j,from){
+ const id=a.id,d=wire83(id)
+ if(!d.gift)return ''
+ return btn('<canvas width="16" height="16" aria-hidden="true"></canvas><span><small>'+(s.pin83===id?'★ Sur le bureau':'Souvenir')+'</small><b>'+person83(id)[2]+'</b></span><strong aria-hidden="true">›</strong>','relic83('+j+','+from+')','parcel83')
+}
+function thread83(j,from=0,sent=false){
+ const a=s.accounts[j]
+ if(!a||!ready70()||!ready81())return
+ const id=a.id,d=wire83(id,true),[name,role]=person83(id),q=question83(a)
+ const back=from?'detail('+j+','+(from===2)+')':'lineIndex83('+j+')'
+ if(!sent)cue75('read83',key38(id))
+ const profile='<div class="profile83"><canvas id="sky83" width="176" height="54" aria-hidden="true"></canvas><div><small>'+brands[id][0]+'</small><b>'+name+'</b><span>'+role+'</span></div></div>'
+ const fact='<div class="bond83"><b>'+bond83(a)+'</b><span>'+(a.rel60?.partner&&active36()?'★ Partenaire':d.waves?d.waves+' campagne'+(d.waves>1?'s':'')+' ensemble':(s.visits34?.[id]||0)?s.visits34[id]+' bilan'+(s.visits34[id]>1?'s':'')+' ensemble':'Nouveau fil')+'</span></div>'
+ const bubble=(x,k)=>{
+  const prior=d.log[k-1],badge=!prior||k===split||prior.week!==x.week||prior.season!==x.season
+  const stamp=badge?'<div class="time83">Saison '+x.season+' · '+(x.week?'Sem. '+x.week:'Rentrée')+'</div>':''
+  return stamp+'<div class="bubble83'+(x.me?' me83':'')+(sent&&k===d.log.length-1?' typing83':'')+'">'+(sent&&k===d.log.length-1?'<span class="dots83" aria-hidden="true">•••</span>':'')+'<span class="sr83">'+(x.me?'Toi':name)+' · </span>'+escaped82(x.body)+'</div>'
+ }
+ let split=Math.max(0,d.log.length-(q?1:3))
+ if(split&&d.log[split].me)split--
+ // Keep the delayed punchline on screen if a committee also met that day.
+ if(q&&d.echo&&split&&d.log[split-1].body===person83(id)[4+d.pick][2])split--
+ const past=split?'<details class="old83"><summary>Messages précédents</summary>'+d.log.slice(0,split).map((x,k)=>bubble(x,k)).join('')+'</details>':''
+ const recent=d.log.slice(split).map((x,k)=>bubble(x,k+split)).join('')
+ const stamp=stage83(d)===3&&d.log.at(-1)?.season!==d.reunion?'<div class="time83">Saison '+d.reunion+' · Sem. '+d.reunionWeek+'</div>':''
+ const actions=q?stamp+'<div class="bubble83 ask83">'+q[0]+'</div><div class="options83">'+q.slice(1).map((v,k)=>btn(v,'post83('+[j,from,stage83(d),k]+')','reply83')).join('')+'</div>':
+  d.gift?'':'<div class="after83">'+(!d.echo?'La suite après la prochaine campagne.':'Souvenir après un bilan gagné ou trois campagnes à 90 %.')+'</div>'
+ const scene=d.gift&&crew78.size>1&&(d.shared?!d.sawNews:!d.reunion&&!d.sawGift)
+ const reaction=scene?btn('Voir la réaction au bureau　›','watch83('+j+','+from+')','react83'):''
+ const body=profile+fact+'<div id="thread83" data-id="'+id+'">'+past+'<div class="live83" aria-live="polite">'+recent+'</div>'+actions+preview83(a,j,from)+reaction+'</div>'
+ d.read=true;save()
+ head83('Ligne directe',body,back,id)
+ const cv=modal.querySelector('.parcel83 canvas')
+ if(cv)trinket83(cv.getContext('2d'),id)
+ const sky=$('sky83'),start=performance.now()
+ let ref,prev=-100,lastSound=false
+ function frame(t){
+  if(!sky.isConnected||!modal.open)return
+  const elapsed=t-start
+  if(elapsed-prev>80){
+   prev=elapsed
+   studio83(sky,id,elapsed,sent)
+   if(sent&&elapsed>=(reduce?0:680)&&!lastSound){
+    lastSound=true
+    if(!document.hidden)cue75(d.gift&&d.shared==null?'star83':'read83',key38(id))
+   }
+  }
+  if(!reduce)ref=requestAnimationFrame(frame)
+ }
+ frame(start)
+ cleanup74=()=>cancelAnimationFrame(ref)
+}
+function relic83(j,from=0,quiet=false){
+ const a=s.accounts[j]
+ if(!a||!ready70())return
+ const id=a.id,d=wire83(id),[name,role,object]=person83(id)
+ if(!d.gift)return
+ const pinned=s.pin83===id
+ if(!quiet)cue75('star83',key38(id))
+ const card='<div class="paper83">'+
+  '<div class="print83"><b>'+brands[id][0]+'</b><span>№ '+String(key38(id)+1).padStart(2,'0')+'</span></div>'+
+  '<div class="display83"><canvas width="16" height="16" aria-hidden="true"></canvas></div><b>'+object+'</b><p>Pour '+(d.to===-2?'toi':escaped82(dedication83(d)))+'</p><em>« '+person83(id)[4+d.pick][2]+' »</em><div class="autograph83">'+brandBadge(id,true)+'<span>'+name+'</span></div>'+
+  '<div class="stamp83">Saison '+d.gift.season+(d.gift.week?' · Sem. '+d.gift.week:' · Rentrée')+'</div></div>'
+ const control=btn(pinned?'✓ Sur le bureau · Retirer':'Poser sur le bureau','pinGift83('+j+','+from+')','wide '+(pinned?'on83':'cta'))
+ head83('Souvenir',card+control,'thread83('+j+','+from+')',id)
+ trinket83(modal.querySelector('.display83 canvas').getContext('2d'),id)
+ if(quiet)modal.querySelector('.wide').focus({preventScroll:true})
+}
+function pinGift83(j,from){
+ const a=s.accounts[j]
+ if(!a||!ready70()||!wire83(a.id).gift||!modal.querySelector('.paper83'))return
+ if(s.pin83===a.id)delete s.pin83
+ else s.pin83=a.id
+ save();cue75('send83',a.id);relic83(j,from,true)
+}
+
+// 36-pixel portraits. Complexion, hair palette, cut and accessory for each contact.
+const look83=[
+ [1,1,1,5],[3,0,2,2],[0,2,3,3],[2,4,0,4],[1,3,4,0],[1,5,0,6],
+ [4,2,1,4],[2,0,3,1],[3,0,5,1],[4,1,4,5],[1,4,5,6],[2,3,2,2],
+ [3,2,4,3],[0,1,2,5],[1,5,1,1],[1,0,3,6],[2,5,5,4],[2,4,4,4],
+ [4,0,0,1],[0,3,1,2],[4,0,5,5],[1,1,3,1],[2,4,2,4]
+]
+const facePalette83=[
+ ['#ffe2cb','#f6af94','#c37472'],['#ffce99','#e79072','#b85b56'],['#e7a275','#c27358','#894353'],['#bf7758','#985047','#6e3443'],['#965147','#733645','#52243b']
+]
+const hairPalette83=[
+ ['#28203e','#42345b','#685177'],['#702d43','#b64342','#ff9161'],['#50213d','#81344b','#cd6672'],['#35234d','#733e7c','#db7caa'],['#975140','#e79a54','#ffe299'],['#565271','#a59bae','#ffe6d7']
+]
+function pencil83(c){
+ // Snap edges to the pixel grid, including the 5:4 enlargement in the header.
+ const {a:scale,e:x0,f:y0}=c.getTransform()
+ if(scale===1)return (x,y,w,h,paint)=>{c.fillStyle=paint;c.fillRect(x,y,w,h)}
+ return (x,y,w,h,paint)=>{
+  const left=Math.round(x*scale+x0),top=Math.round(y*scale+y0)
+  c.fillStyle=paint;c.fillRect((left-x0)/scale,(top-y0)/scale,(Math.round((x+w)*scale+x0)-left)/scale,(Math.round((y+h)*scale+y0)-top)/scale)
+ }
+}
+function drawContact83(c,key,hue,t=0,happy=false){
+ const r=pencil83(c),[skin,hair,cut,extra]=look83[key],[base,shade,rim]=facePalette83[skin]
+ const [dark,mid,light]=hairPalette83[hair],ink='#21142e',white='#fff4d6',gold='#ffd77d'
+ const box=(x,y,w,h,k,d=1)=>{r(x+d,y,w-d*2,h,k);r(x,y+d,w,h-d*2,k)}
+ c.save()
+ // Collars, jacket and apron.
+ box(3,30,30,12,ink,3);box(5,31,26,10,dark,2);r(6,33,24,7,mid)
+ r(8,32,20,7,hue);r(12,31,12,10,dark);r(15,26,7,8,ink);r(16,26,5,6,shade);r(17,32,3,2,base)
+ r(12,31,3,2,white);r(14,33,2,2,white);r(22,31,3,2,white);r(21,33,2,2,white)
+ if(key%3===0){r(10,32,2,7,dark);r(24,32,2,7,dark);r(10,35,16,5,dark);r(11,35,1,1,gold);r(24,35,1,1,gold)}
+ else {r(17,35,3,1,hue);r(18,36,1,4,hue);r(25,34,2,2,gold)}
+ c.translate(0,(happy?-1:t%4100>3260?1:0)/c.getTransform().a)
+ if(cut===1){box(8,0,14,10,ink,2);box(10,1,10,7,mid,2);r(12,2,6,1,light);r(10,5,13,2,hue)}
+ if(cut===4||cut===3){box(4,8,27,24,ink,3);box(5,10,25,20,dark,2);r(6,14,4,14,mid);r(26,12,4,18,mid)}
+ box(6,6,24,19,ink,4);box(8,12,21,15,ink,3);box(10,21,17,8,ink,2);r(14,28,10,2,ink)
+ for(const x of [6,27]){box(x,16,5,6,ink);r(x+1,17,3,4,shade);r(x+2,18,1,2,rim)}
+ box(9,10,19,15,shade,2);box(11,17,16,10,shade,2);r(14,26,10,2,shade)
+ box(12,11,16,13,base,2);r(14,21,12,5,base);r(17,26,6,1,base)
+ r(10,20,4,2,rim);r(11,20,3,1,shade);r(25,20,3,2,shade)
+ r(19,20,2,2,shade);r(20,20,1,1,white)
+ for(const x of [14,23]){
+  r(x-1,14,4,1,dark)
+  if(happy){r(x,17,3,1,ink);r(x-1,18,1,1,ink);r(x+3,18,1,1,ink)}
+  else if((t+key*90)%3740>3540)r(x-1,18,4,1,ink)
+  else{r(x-1,16,4,3,white);r(x,16,3,4,ink);r(x-1,16,4,1,ink);r(x,17,1,1,white);r(x+1,19,1,1,light)}
+  if(extra===1){box(x-3,15,8,6,ink);r(x-2,16,6,4,shade);r(x-1,17,4,3,base);r(x,17,3,3,ink);r(x-1,16,3,1,white);r(18,16,3,1,ink)}
+ }
+ r(18,24,4,1,ink);r(22,23,1,1,ink)
+ if(happy){r(17,23,6,2,ink);r(18,23,4,1,white);r(19,25,2,1,'#e97381')}
+ if(cut===5){r(10,21,2,3,dark);r(11,23,4,3,dark);r(13,25,4,3,dark);r(15,26,10,3,dark);r(24,24,3,3,dark);r(26,21,2,4,dark);r(16,22,7,1,dark);r(17,26,3,1,mid)}
+ // Different silhouettes, fringes and rim lights.
+ box(5,5,26,11,ink,3);box(9,3,17,7,ink,2)
+ box(6,6,24,9,dark,2);box(9,4,17,8,mid,2);r(7,8,22,3,mid);r(6,10,5,7,dark)
+ r(10,11,18,3,base);r(7,9,4,5,mid)
+ if(cut===0||cut===5){r(8,5,6,6,mid);r(11,10,10,2,dark);r(11,11,4,2,dark);r(10,6,3,1,light);r(15,5,8,1,light);r(26,8,2,1,light)}
+ else if(cut===2){
+  for(const [x,y] of [[5,7],[8,3],[14,2],[20,3],[24,5],[26,8],[11,7],[17,6]]){
+   box(x,y,7,7,ink);box(x+1,y+1,5,5,mid);r(x+2,y+1,3,1,light);r(x+2,y+5,3,1,dark)
+  }
+ }else{
+  r(10,10,8,3,dark);r(12,12,2,3,dark);r(15,10,7,2,dark);r(25,10,3,3,dark)
+  r(12,8,6,3,mid);r(11,6,8,1,light);r(12,7,3,1,light);r(20,6,2,1,light);r(26,8,2,1,light)
+  if(cut===3){r(10,9,15,4,dark);r(13,9,14,2,mid);r(18,12,2,1,base);r(23,11,1,2,base);r(6,17,2,9,light)}
+  if(cut===4){r(9,12,2,9,dark);r(8,24,2,4,light);r(28,14,2,11,light);r(5,25,2,6,mid)}
+ }
+ if(extra===2){r(4,9,3,12,ink);r(7,5,3,6,ink);r(10,3,16,3,ink);r(26,5,4,5,ink);r(30,10,2,9,ink);r(10,3,16,1,hue);box(2,14,7,10,ink,2);box(3,15,5,8,hue);r(4,16,2,5,white);r(30,15,2,6,hue)}
+ if(extra===3||extra===0||extra===5){r(7,21,2,3,gold);r(8,22,1,1,white);r(5,10,6,2,hue);r(7,9,2,4,white)}
+ if(extra===5&&cut!==1){r(6,9,24,2,hue);r(5,11,3,6,hue)}
+ if(extra===4||extra===6){
+  box(5,3,26,9,ink,3);box(6,4,24,7,hue,2);r(10,5,8,1,white)
+  r(10,9,24,3,ink);r(13,9,20,1,light)
+  if(extra===6){r(7,8,23,2,dark);r(18,4,5,4,gold);r(17,5,7,1,white);r(20,6,1,2,ink)}
+ }
+ c.restore()
+}
+function mugshot83(cv,id){
+ const c=cv.getContext('2d'),h=brands[id][5],k=key38(id),r=pencil83(c)
+ r(0,0,36,36,h);r(0,12,36,24,'#57295235');r(0,23,36,13,'#4421464d')
+ drawContact83(c,k,h)
+}
+function studio83(cv,id,t,sent){
+ const c=cv.getContext('2d'),k=key38(id),h=brands[id][5],r=pencil83(c)
+ const ink='#1e1634',wine='#512746',light='#ffbd85',glow='#fff4bb'
+ const sky=c.createLinearGradient(0,0,0,40)
+ const palette=[['#9161a0','#ff9174','#ffd792'],['#6279bb','#9ad6dc','#fbe6b2'],['#242052','#694276','#ef7793']][(k+s.season-1)%3]
+ palette.forEach((v,i)=>sky.addColorStop(i*.5,v))
+ r(0,0,176,54,sky)
+ for(let y=-6;y<=6;y++){const w=Math.round(Math.sqrt(42-y*y));r(53-w,13+y,2*w+1,1,glow)}
+ for(let j=0;j<14;j++){
+  const x=(207+29*j+9*k-Math.floor(t/700)%207)%207-16,y=(5+j*j*2)%16
+  r(x,y,10+j%5,1,'#ffefe366');r(x+2,y-1,5,1,'#ffefe366')
+ }
+ for(let i=0;i<24;i++){
+  const x=i*8-4,y=20+(i*i+6*k+3*i)%13
+  r(x,y,9,24,'#845475');r(x+1,y-2,3,2,'#845475')
+  for(let l=0;l<3;l++)r(x+2+l*2,y+3,1,6,'#ffca91')
+  const z=24+(i*7+k)%12
+  r(x+4,z,10,24,wine);r(x+4,z,10,1,light)
+  for(let l=0;l<8;l++)r(x+6+l%3*3,z+2+Math.floor(l/3)*4,1,2,(l+i)%4?'#b75f68':glow)
+ }
+ // Shop front, sliding light on the window, striped blind and warm pendant lamp.
+ r(0,0,5,46,ink);r(3,0,2,46,wine);r(41,0,3,46,ink);r(60,0,116,43,ink)
+ for(let x=3;x<60;x+=8){r(x,0,7,3,h);r(x+1,3,5,1,ink)}
+ r(11,0,1,10,ink);r(9,9,5,4,ink);r(7,12,9,2,wine);r(8,13,7,1,glow);r(10,14,3,2,glow)
+ for(let y=0;y<18;y++)r(9-y,16+y,5+y*2,1,'#ffefa636')
+ r(0,39,176,13,ink);r(0,40,60,2,light)
+ r(60,0,116,54,'#2f203c');r(61,1,115,52,'#20192f')
+ for(let j=0;j<7;j++)r(62+j*4,1,2,52,h+'0e')
+ r(63,3,1,48,h);r(172,4,1,46,wine)
+ for(const x of [68,168])for(const y of [5,48])r(x,y,2,1,h)
+ c.save();c.translate(10,2);c.scale(1.25,1.25);drawContact83(c,k,h,t,sent&&t>580&&t<2520);c.restore()
+ r(0,48,60,6,wine);r(0,47,60,2,ink);r(0,48,60,1,light);r(0,50,59,1,'#a65160')
+ c.save();c.translate(43,32);trinket83(c,id);c.restore()
+ const beat=Math.floor(t/270)%4
+ for(const [x,y,p] of [[46,28,0],[56,25,2],[7,32,1],[165,9,1]]){
+  if(beat===p){r(x-1,y,3,1,glow);r(x,y-2,1,5,glow)}else if(beat!==(p+2)%4)r(x,y,1,1,glow)
+ }
+ if(sent&&t>670&&t<2050){
+  const y=15-Math.min(7,Math.round((t-600)/150))
+  r(40,y,2,2,'#ff586a');r(43,y,2,2,'#ff586a');r(39,y+1,7,2,'#ff586a');r(40,y+3,5,1,'#ff586a');r(41,y+4,3,1,'#ff586a');r(42,y+5,1,1,'#ff586a')
+  r(40,y+1,1,1,glow)
+ }
+}
+// Keepsakes use one 16×16 sprite on the contact card, the dedication and the office desk.
+function trinket83(c,id){
+ const k=key38(id),r=pencil83(c),h=brands[id][5],b='#251835',p='#8a4155',y='#ffb04b',w='#fff2ca',g='#8ce1ca',v='#dc5f64',u='#595584'
+ const box=(x,a,l,t,e)=>{r(x+1,a,l-2,t,e);r(x,a+1,l,t-2,e)}
+ const tile=(x,a,l,t,e)=>{box(x,a,l,t,b);r(x+1,a+1,l-2,t-2,e);r(x+1,a+1,l-2,1,w)}
+ const dot=(x,a,d,e)=>{for(let i=-d;i<=d;i++){let span=Math.round(Math.sqrt(d*d-i*i));r(x-span,a+i,span*2+1,1,e)}}
+ r(2,14,12,1,b)
+ switch(k){
+ case 0:
+  tile(9,6,7,7,h);r(11,8,3,3,b);tile(1,5,11,10,h);r(2,6,9,1,w);r(3,7,7,1,p);r(2,8,1,5,w)
+  r(4,9,1,1,b);r(8,9,1,1,b);r(5,11,3,1,b);r(6,10,1,1,b)
+  if(s.wires83?.[id]?.pick!=null){
+   for(const x of (s.wires83[id].pick?[2,5,8]:[2,8])){r(x,4,2,2,b);r(x,3,1,1,b)}
+   if(!s.wires83[id].pick){r(2,10,2,1,p);r(9,10,2,1,p)}
+  }
+  for(const x of [4,7]){r(x,2,1,2,w);r(x+1,0,1,2,w)}break
+ case 1:
+  box(1,1,14,11,b);box(2,2,12,9,h);r(3,4,10,10,b);r(4,5,8,9,'#514264')
+  for(const x of [0,10]){tile(x,7,6,8,h);r(x+2,10,2,3,u)}break
+ case 2:
+  tile(5,0,6,4,y);r(6,4,4,3,b);r(7,4,2,2,w);tile(2,6,12,9,h);r(4,8,1,5,w);r(6,9,5,3,p);r(7,10,3,1,y);break
+ case 3:
+  tile(1,10,14,4,b);dot(7,8,6,b);dot(7,8,5,h);r(4,5,4,1,w);r(3,6,2,2,w);r(2,10,11,1,b);r(6,8,3,1,p);r(12,5,2,5,b);r(12,3,4,3,y);break
+ case 4:
+  tile(3,3,10,12,h);r(0,5,4,9,b);r(12,5,4,9,b);r(1,6,3,6,h);r(12,6,3,6,h);r(6,3,4,2,b);r(7,5,2,9,b);r(9,7,3,2,w);r(10,4,2,2,p);r(4,4,2,2,p);break
+ case 5:case 15:case 16:
+  if(k===15){r(7,1,2,13,b);r(6,3,4,9,b);r(7,2,2,11,w);for(let z=0;z<6;z++){r(1+z,9-z,1,2,h);r(14-z,9-z,1,2,h)}r(4,12,8,2,h)}
+  else if(k===5){tile(0,3,16,10,h);r(1,5,14,2,p);r(2,8,6,1,b);r(2,10,3,1,b);for(let z=4;z<13;z+=2)r(10,z,1,1,b);dot(13,9,1,b)}
+  else {tile(0,4,16,9,h);r(1,9,14,2,y);r(1,6,14,3,u);for(const x of [3,12]){dot(x,13,2,b);dot(x,13,1,w);r(x,6,1,3,h)}}break
+ case 6:
+  for(let l=0;l<6;l++){let x=l*2+2,z=l*l%5+1;r(x-1,z,3,10,b);r(x,z,2,9,y);r(x,z,1,7,w)}
+  tile(2,7,12,8,v);r(4,8,8,1,y);r(7,10,2,3,w);r(6,11,4,1,w);break
+ case 7:
+  box(2,5,13,8,b);box(3,6,11,6,h);r(3,4,3,4,h);r(1,8,4,3,w);r(5,8,1,1,b);r(7,6,4,1,p)
+  for(let x of [4,11])r(x,12,2,2,h)
+  dot(9,2,2,y);r(9,1,1,3,w);break
+ case 8:
+  tile(5,1,8,8,h);r(6,3,6,4,u);r(7,3,3,2,w);tile(3,8,10,7,h);for(let x=5;x<12;x+=2)for(let z=10;z<14;z+=2)r(x,z,1,1,b);r(11,0,1,2,b);break
+ case 9:
+  r(1,5,7,10,b);r(7,8,5,7,b);tile(1,10,15,5,h);r(2,6,5,5,h);r(2,6,5,1,w);r(2,12,13,2,w);r(3,9,3,2,u);r(6,8,3,1,w);r(8,9,3,1,w);break
+ case 10:
+  dot(5,5,5,b);dot(5,5,4,y);dot(5,5,2,b);r(3,2,4,1,w)
+  for(let i=0;i<7;i++){r(7+i,8+i,3,2,b);r(7+i,8+i,2,1,y)}r(13,9,2,4,y);r(10,9,2,2,y);break
+ case 11:
+  tile(0,3,16,11,h);r(1,5,14,5,w);r(3,6,10,3,p);dot(4,7,1,b);dot(11,7,1,b);r(4,11,8,2,u);r(6,12,4,1,b);break
+ case 12:
+  tile(2,1,12,9,h);r(4,3,8,5,'#c8dcf5');r(6,4,3,1,w);tile(1,8,14,7,p);for(let i=0;i<4;i++)r(2+3*i,10,2,3,[v,y,h,w][i]);break
+ case 13:
+  tile(1,5,14,5,h);dot(6,9,5,b);dot(6,9,4,h);dot(6,9,2,u);r(10,6,5,2,h);r(2,4,6,2,w);r(3,3,4,1,h);r(10,1,1,3,g);r(13,3,2,1,g);break
+ case 14:
+  tile(4,1,8,9,h);r(6,3,4,5,b);tile(1,6,14,9,p);r(2,7,12,3,h);r(7,9,3,3,b);r(8,10,1,1,y);r(3,11,1,2,v);break
+ case 17:
+  tile(0,7,16,8,y);r(1,8,14,1,g);r(2,10,12,2,p);r(3,10,9,1,v);r(4,11,4,1,y);box(1,4,14,4,y);r(3,3,10,2,y);for(let x of [4,8,10])r(x,x%3+4,2,1,w);break
+ case 18:
+  tile(5,1,6,9,h);r(6,3,1,5,w);tile(2,8,12,5,p);r(3,9,10,1,h);r(3,13,10,1,w);break
+ case 19:
+  tile(1,6,14,9,u);r(2,7,12,2,b);r(3,11,9,1,w)
+  for(let i=0;i<13;i++){const e=i%4<2?w:b;r(i+1,5-(i>>2),1,2,e);r(i+1,7,1,2,e)}break
+ case 20:
+  tile(1,3,14,12,h);r(2,5,12,2,y);r(2,7,12,1,p);r(7,4,3,6,p);r(3,10,5,3,w);r(4,11,3,1,b);r(11,11,2,2,p);break
+ case 21:
+  tile(3,5,10,10,h);tile(1,4,14,3,w);r(4,8,8,4,w);r(6,9,4,2,v);r(10,0,1,4,u);r(11,0,1,4,w);break
+ case 22:
+  for(let z=0;z<5;z++){r(3+z,6+z*2,10-2*z,2,b);r(4+z,6+z*2,8-2*z,2,y);r(5+z,6+z*2,1,1,w)}
+  dot(7,5,5,b);dot(7,5,4,h);dot(11,6,3,g);r(5,3,3,1,w);r(10,5,2,1,w);r(3,7,10,2,h);r(9,8,1,3,h);break
+ }
+}
+function desk83(c){
+ if(s.pin83==null||!s.wires83?.[s.pin83]?.gift)return
+ c.save();c.translate(251,70);c.scale(.75,.75);trinket83(c,s.pin83);c.restore()
+}
+
 let presence78=null
 function places78(){
  const desks=[],salon=[],rooms=rooms70.map(()=>[]),offsite=[],rest=[],labels={}
@@ -4395,7 +5080,7 @@ function floorView78(c,t,area,center=272,follow=null){
   if(x>=x1||end<=x0)continue
   c.save();c.beginPath();c.rect(x,0,end-x,106);c.clip()
   if(id===-1){
-   paint(c.canvas,area,[],true);rain79(c,t);accounts76(c,t,null,area);desks78(c,t,area)
+   paint(c.canvas,area,[],true);rain79(c,t);accounts76(c,t,null,area);desks78(c,t,area);desk83(c)
   }else if(id===-2){
    c.translate(x-175,0);team76(c,t,occupants78(-2),area)
   }else if(id===-3){
@@ -4453,6 +5138,7 @@ function desks78(c,t,area){
     const h=2+Math.floor((1+Math.sin(k*2+t*.32+j))*2)
     r(x+13+k*4,80-h,2,h,['#9ee3d6','#ffc588','#ed96c4','#d2f977'][k])
    }
+   if(j===0&&s.pin83!=null)return
    r(x-8,78,4,4,'#ffdda5');r(x-9,79,1,2,'#ffbf90')
    for(let h=0;h<3;h++)r(x-7+Math.round(Math.sin(t*.5+h)),76-h*2-t%2,1,1,'#fff4c8c0')
   }else{
@@ -6529,7 +7215,7 @@ function detail(j,fromFinance=false){
  const alert=a.slots[0]<0?'Nomme un responsable pour toucher le forfait.':avail(id)&&!a.live?'Vague manquée si la campagne reste en pause.':''
  const body=brand77(id,acting77(a,m),coverage75(m,id))+waves77(id)+line+
   (alert?'<div class="warning77">'+alert+'</div>':'')+
-  '<div class="lineup77">'+duo+'</div>'+status60(a,m)+page+(scope()?growthBar(a,j):'')+
+  '<div class="lineup77">'+duo+'</div>'+status60(a,m)+door83(j,fromFinance)+page+(scope()?growthBar(a,j):'')+
   fold77('Brief et coût de l’équipe',graph(m.v,brands[id][2])+comparePay(a))+
   fold77('Calcul de la commission',terms(id)+'<p>En pause pendant une vague, tu perds la commission et le bilan en pâtit. Hors vague, l’équipe récupère.</p>')+history
  sheet77('deal','Contrat client',body,fromFinance?'finance75()':null)
@@ -7011,7 +7697,7 @@ function title67(){
  const existing=!s.founding52||s.intro67!=null
  show('<canvas id="pan68" aria-hidden="true"></canvas><div class="home68"><button class="ost79" onclick="jukebox79(2)">'+discIcon79()+'Jukebox</button><div class="genre68">Gestion d’agence média</div><h1 aria-label="Pitch Shift">'+logo68()+'</h1><div class="menu68">'+
  (existing?btn('<span>Continuer<small class="save68"></small></span>','resume()'):'')+
- btn('Nouvelle partie',existing?'again67()':'start67()')+btn('Paramètres','options67()')+'</div><footer><span>PARIS　/　11ᵉ</span><span>V8.2</span></footer></div>',true)
+ btn('Nouvelle partie',existing?'again67()':'start67()')+btn('Paramètres','options67()')+'</div><footer><span>PARIS　/　11ᵉ</span><span>V8.3</span></footer></div>',true)
  modal.className='title67'
  if(existing)modal.querySelector('.save68').textContent=s.founding52?'Prologue en cours':clean52(s.agency52?.name)+' · '+areaName()+' · S'+s.season+' · Sem. '+Math.min(16,s.week+1)
  const menu=modal.querySelector('.menu68'),choices=[...menu.children]
@@ -8552,7 +9238,7 @@ prepare65();award65();planSeason();prepare61();planRival();planIncidents();manag
 radio79.forecast=forecast;hud75(pauses,forecast);scene76();refreshUI82()
 $('progress32').innerHTML=legacyMarket()?legacyNotice():scope()?'<div class="goal32"><b>'+mission()+'</b><button onclick="tab=2;draw()">Pitchs ›</button></div>'+status50()+bar58():compass69()
 $('tabs').innerHTML=nav51()
-$('board').innerHTML=summary75()+(tab==0?(current56()!=null?door56():'')+(s.accounts.length>1?btn('Optimiser les affectations · '+s.team.filter(i=>!job(i)).length+' libres','previewStaff()','wide planBtn33'):'')+s.accounts.map((a,j)=>card(a,j,pauses)).join('')+btn('＋   Voir les appels d’offres','tab=2;draw()','wide'):tab==1?'<div class="links76">'+door74()+box53()+door71()+door81()+door62()+'</div>'+(enabled58()?btn('Formation collective','school58()','wide planBtn33'):'')+notice42('formation')+autoPanel(pauses)+'<small>'+s.team.length+' consultants · '+s.team.filter(i=>!job(i)).length+' libres · '+euro(pay())+' / sem.</small><br>'+team51():tab==2?door56()+menu59()+btn('Marché de la partie · 11 sur 23 ›','marketInfo37()','wide')+(active36()?btn('Agences rivales · '+areaName()+' ›','league36()','wide planBtn33'):'')+(pitchOrder().filter(id=>!own(id)).map(id=>'<article class="pitch75" data-client="'+id+'" style="--brand75:'+brands[id][5]+'">'+ticket76(id)+(grand55(id)&&!s.offers.includes(id)?'<small class="green">◆ Grand appel d’offres · 4 étapes</small>':'')+shortTerms(id)+'<div class="needs75">'+brands[id][2].map((v,k)=>'<span>'+skillMark(k)+skills[k]+' <b>'+v+'</b></span>').join('')+'</div>'+btn(s.offers.includes(id)?'Signer • '+euro(cost(id)):s.tried.includes(id)?'Prochaine tentative la semaine prochaine':'Affronter '+rivals[id]+'  →',s.offers.includes(id)?'sign('+id+')':'pitch('+id+')','wide',s.offers.includes(id)?s.cash<cost(id):s.tried.includes(id))+'</article>').join('')||'<p>Tous les comptes sont signés.</p>'):tab===3?market():agency75())
+$('board').innerHTML=summary75()+(tab==0?door83()+(current56()!=null?door56():'')+(s.accounts.length>1?btn('Optimiser les affectations · '+s.team.filter(i=>!job(i)).length+' libres','previewStaff()','wide planBtn33'):'')+s.accounts.map((a,j)=>card(a,j,pauses)).join('')+btn('＋   Voir les appels d’offres','tab=2;draw()','wide'):tab==1?'<div class="links76">'+door74()+box53()+door71()+door81()+door62()+'</div>'+(enabled58()?btn('Formation collective','school58()','wide planBtn33'):'')+notice42('formation')+autoPanel(pauses)+'<small>'+s.team.length+' consultants · '+s.team.filter(i=>!job(i)).length+' libres · '+euro(pay())+' / sem.</small><br>'+team51():tab==2?door56()+menu59()+btn('Marché de la partie · 11 sur 23 ›','marketInfo37()','wide')+(active36()?btn('Agences rivales · '+areaName()+' ›','league36()','wide planBtn33'):'')+(pitchOrder().filter(id=>!own(id)).map(id=>'<article class="pitch75" data-client="'+id+'" style="--brand75:'+brands[id][5]+'">'+ticket76(id)+(grand55(id)&&!s.offers.includes(id)?'<small class="green">◆ Grand appel d’offres · 4 étapes</small>':'')+shortTerms(id)+'<div class="needs75">'+brands[id][2].map((v,k)=>'<span>'+skillMark(k)+skills[k]+' <b>'+v+'</b></span>').join('')+'</div>'+btn(s.offers.includes(id)?'Signer • '+euro(cost(id)):s.tried.includes(id)?'Prochaine tentative la semaine prochaine':'Affronter '+rivals[id]+'  →',s.offers.includes(id)?'sign('+id+')':'pitch('+id+')','wide',s.offers.includes(id)?s.cash<cost(id):s.tried.includes(id))+'</article>').join('')||'<p>Tous les comptes sont signés.</p>'):tab===3?market():agency75())
 $('side').innerHTML=track72()+sidebar75()+'<div class="log75">'+s.log+'</div><div id="ledger75">'+'<details><summary>Résultat prévu　'+plus(forecast)+'</summary>'+[['Forfaits',sum(m=>m.base)],['Commissions',pauses.energy?forecast57(pauses.energy,()=>sum(m=>m.commission)):sum(m=>m.commission)+pauses.cost+pauses.gain],...(s.autoRest&&scope()?[['Repos auto',-pauses.cost]]:[]),...(current56()!=null?[['Groupe après coordination',pauses.group??plan56().net]]:[]),['Salaires',-pay()],['Bureaux',-450],...(overhead()>450?[['Coordination',450-overhead()]]:[])].map(([l,n])=>'<div class="row">'+l+'<b class="right">'+plus(n)+'</b></div>').join('')+'</details></div>'
 $('labZone39').innerHTML=labBar39()+link42();coach39();signal43();paint51();bind66($('board'));bind66($('guide66'));bind66($('progress32'))
 }
@@ -9520,7 +10206,7 @@ if(scope()&&m.active&&combo40(...a.slots)){
  const raw=metrics(a,[],brands[a.id],extra39(a.id),-1)
  report+='<small class="green">'+brands[a.id][0]+' · '+combo40(...a.slots)+(m.rev>raw.rev?' · '+plus(m.rev-raw.rev):'')+'</small>'
 }
-wave65(a,m);week53(a,m);wave71(a,m);week81(a,m);week45(a,m);check46(a,m);check50(a,m)
+wave65(a,m);week53(a,m);wave71(a,m);week81(a,m);campaign83(a,m);week45(a,m);check46(a,m);check50(a,m)
 if(m.active&&m.q>=95&&(a.tier38||0)===(a.unlock38||0))a.steps38=Math.min(2,(a.steps38||0)+1)
 if(m.adjust60)report+='<small>'+brands[a.id][0]+' · '+(m.adjust60>0?'Partenaire':'Partage')+' · '+plus(m.adjust60)+'</small>'
 if(avail(a.id)){a.n++;a.sum+=m.active?m.q:0}
@@ -9832,6 +10518,7 @@ function settleReview(){
  s.visits34??={};s.visits34[m.id]=(s.visits34[m.id]||0)+1;s.wins+=+won;s.phase=s.week>=16||s.cash<0?'end':'desk'
  s.log=brands[m.id][0]+(won?' renouvelle son contrat ! +2 400 €':' demande des ajustements. Contrat conservé, aucune pénalité financière.')
  const account82=s.accounts.find(a=>a.id===m.id)
+ verdict83(m,won)
  if(account82)hint82(won?'win':'loss',...account82.slots,m.id)
  s.log+=news60
  if(referrals&&from>gain-referrals+1){
@@ -11287,6 +11974,11 @@ entries39.push(['Carnets, ambitions et duels du café','Dans Équipe, ouvre Carn
 groups39[1][1].push(sheet81)
 tipsCodex77.push('Ouvre Équipe puis Carnets pour découvrir ton prochain souvenir.')
 keysCodex77[sheet81]='consultants personnalités rivalités café duos amitié binôme affinités souvenirs carnet'
+const sheet83=entries39.length
+entries39.push(['Ligne directe','Après le premier bilan, ouvre Comptes puis Ligne directe. Une réponse change la suite de l’histoire à la prochaine campagne active. Après un bilan gagné ou trois campagnes à 90 % avec cette marque, demande une dédicace. La saison suivante, choisis si tu partages la suite avec le bureau. Tout est facultatif.'])
+groups39[0][1].push(sheet83)
+tipsCodex77.push('Retrouve tes contacts et leurs souvenirs dans Comptes puis Ligne directe.')
+keysCodex77[sheet83]='contacts clients messages ligne directe souvenirs cadeau relation dédicace bureau'
 const chapterCodex77=i=>groups39.findIndex(([,ids])=>ids.includes(i))
 const lockCodex77=i=>!scope()&&[0,7,16,17,18,20,24,25,26,27,28].includes(i)
 const inkCodex77=['#ffbe94','#75ebd0','#d3acff']
