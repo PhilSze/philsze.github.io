@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V8.1 — Jeu de gestion d’agence média</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V8.2 — Jeu de gestion d’agence média</title>
 <meta property="og:title" content="Pitch Shift — Jeu de gestion d’agence média">
 <meta property="og:description" content="Visez le Top 10 des agences indépendantes de Paris, puis le podium français et la première place mondiale.">
 <meta property="og:type" content="website">
@@ -2182,8 +2182,92 @@ dialog.notes77 button.gold81:enabled:hover{background:#ffde9a}
 .staff77 .almost81{color:#ffda8b}
 .roster81:has(.step81) .faces81 button{flex:0 0 calc((100% - 20px)/5);min-width:0;padding-inline:0}
 @media(max-width:379px){.roster81:has(.step81) .faces81 button{flex-basis:calc((100% - 10px)/3)}}
+/* V8.2 · Bruits de couloir */
+#tour78{display:none}
+main[data-view="0"] #tour78,main[data-view="1"] #tour78{
+ position:static;transform:none;width:100%;margin:0;display:flex;align-items:center;text-align:left;gap:10px;
+ background:repeating-linear-gradient(130deg,#ffffff03 0 3px,transparent 3px 8px),#221c36;
+ border:0;border-top:1px solid var(--edge75);border-radius:0;color:#ffdd97;min-height:50px;height:50px;
+ padding:5px 12px;box-shadow:none;line-height:1.15
+}
+#tour78 .words82{display:flex;align-items:center;gap:10px;flex:1}
+#tour78 .words82 b{font:700 13px/1.1 Arial,sans-serif;flex:none;color:#ffd691}
+#tour78 .words82>span{font-size:14px;color:#ffefdd;font-weight:500;line-height:1.2}
+#tour78 .face,.bubble82 .face{width:34px;height:34px;flex:none;border:1px solid #d39a82;border-radius:6px;box-shadow:0 2px #170e28}
+#tour78 .px75{width:28px;height:28px}
+#tour78 .face>*,.bubble82 .face>*{display:none}
+#tour78 strong{font:21px/1 monospace;color:#ffe1a6;margin-left:auto}
+main[data-view="1"] #tour78{background:#192d3c}
+main[data-view] #tour78:hover{background:#49314b}
+main[data-view] #tour78:focus-visible{outline:2px solid #ffdc84;outline-offset:-3px}
+dialog.tour77{width:min(96vw,682px);--edge77:#587780;--gold77:#ffe4a0;--dark77:#172236;background:radial-gradient(ellipse at 2% 0,#294551,transparent 65%),#15192f}
+.tour77 .cap77 h2{color:#ffe7b0}
+.tour77 .page77{padding:13px 15px 15px}
+.tour77 .movie82{position:relative;background:#141121;border:2px solid #121021;border-radius:8px;overflow:hidden}
+.tour77 .readout78{position:absolute;inset:0 0 auto;margin:0;padding:7px;gap:6px;pointer-events:none}
+.tour77 .readout78>*{background:#151525e8;padding:5px 7px;font:700 13px/1.12 monospace;border-radius:5px;border:1px solid #ffffff3b}
+.tour77 .readout78 b{color:#fff1b1}
+.tour77 .readout78 span{color:#8bf3dc}
+.bubble82{margin:10px 0 0;display:flex;align-items:center;gap:12px;padding:10px 12px;color:#fff4de;min-height:85px;border-radius:10px;border:1px solid #746072;background:linear-gradient(112deg,#35263f,#201b31);box-shadow:0 3px #100f21;text-align:left}
+.bubble82 .face{width:48px;height:48px}
+.bubble82 .words82 b{display:block;color:#ffcd83;font:bold 12px/1.25 monospace;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
+.bubble82 .words82 span{display:block;font:16px/1.25 Arial,sans-serif;text-wrap:pretty}
+.tour77 .control82{display:flex;align-items:stretch;gap:7px;margin:12px 0}
+.tour77 .control82 button{display:flex;align-items:center;justify-content:center;gap:7px;color:#ffda99;background:#3d293d;min-height:43px;padding:7px 13px;font-size:14px;border:1px solid #82546b}
+.tour77 #hold82{font:700 16px monospace;min-width:43px}
+.tour77 #throw82{flex:1}
+.tour77 #live82 span{width:8px;height:8px;border-radius:50%;background:#a18fa5}
+.tour77 #live82[aria-pressed=true]{color:#a7fcd9;background:#16383c;border-color:#65cdb0}
+.tour77 #live82[aria-pressed=true] span{background:#83f6c6;box-shadow:0 0 7px #65eeab82}
+.tour77 .control82 button:enabled:hover,.tour77 .follow78 button:enabled:hover{border-color:#ffdaa0;filter:brightness(1.13)}
+.tour77 .follow78 button{background:#222941;color:#e5e3fc}
+.tour77 .follow78 button[aria-pressed=true]{background:#284347;color:#e4ffab}
+#echoes82{margin-top:12px;padding:0 10px;background:#131629;border:1px solid #45415f;border-radius:7px}
+#echoes82 summary{font-size:14px;font-weight:bold;color:#dacfee;padding:11px 0}
+#echoes82 section{padding:9px 0;color:#ffeeda;border-top:1px dashed #5d486a}
+#echoes82 section p{font-size:14px;margin:4px 0}
+#echoes82 section b{color:#9df2d9;margin-right:6px}
+#echoes82 small{color:#ffc485}
+@media (max-width:560px){
+ .tour77 .page77{padding:9px}
+ .tour77 .cap77 h2{font-size:16px}
+ .tour77 .readout78{padding:4px}
+ .tour77 .readout78>*{font-size:11px;padding:4px 5px}
+ .bubble82{gap:9px;padding:7px 9px;min-height:78px}
+ .bubble82 .face{width:40px;height:40px}
+ .bubble82 .words82 span{font-size:15px}
+ .tour77 .control82 button{padding:6px 9px;font-size:13px}
+ main[data-view="0"] #tour78,main[data-view="1"] #tour78{padding:5px 8px;gap:7px;min-height:53px;height:53px}
+ #tour78 .words82{display:block}
+ #tour78 .words82 b{font-size:11px;margin-right:6px}
+ #tour78 .words82>span{font-size:13px}
+ #tour78 .face{width:30px;height:30px}
+}
+@media (max-width:365px){
+ .tour77 .cap77 h2{font-size:14px}
+ .tour77 .control82{gap:4px}
+ .tour77 .control82 button{font-size:12px;padding:6px;gap:4px}
+ .tour77 #hold82{min-width:38px}
+ .tour77 .page77{padding:7px}
+ .bubble82{min-height:85px}
+ .bubble82 .words82 span{font-size:14px}
+ #tour78 .words82>span{font-size:12px}
+ #tour78 .words82 b{font-size:11px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .bubble82 .face{animation:appear39 .2s ease-out}
+}
+#rail78{transform-origin:50% 95%;transition:transform .65s cubic-bezier(.35,.03,.24,1)}
+#rail78.closer82{transform:scale(1.34)}
+.tour77 .readout78{z-index:1}
+.tour77 #echoes82[hidden]{display:none}
+.bubble82{position:relative;overflow:hidden}
+.bubble82.going82:after{content:'';position:absolute;bottom:0;left:0;height:3px;width:var(--route82);background:#83f5d6;box-shadow:0 0 6px #b4fce866}
+#tour78 strong{display:flex;align-items:center;gap:4px;flex:none}
+#tour78 strong em{font:bold 12px Arial,sans-serif}
+@media(max-width:415px){#tour78 strong em{display:none}}
 </style><main><button id="mini51" hidden onclick="top51()"></button><header><h1>PITCH <em>SHIFT</em></h1><span class="by75">Agence média</span><button class="right" id="music" aria-label="Musique" aria-pressed="false" onclick="toggleMusic()" title="Musique"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5v12a4 3.3 0 1 0 2 3V9l9-2v7a4 3.3 0 1 0 2 3V2Z"/></svg>Musique</button><button onclick="sound()" id="audio" aria-pressed="false" title="Bruitages">Effets</button><button id="mixBtn75" onclick="mix75()" title="Son et dialogues" aria-label="Son et dialogues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true"><path d="M5 3v10m0 4v4M12 3v4m0 4v10M19 3v9m0 4v5M2 15h6M9 9h6M16 14h6"/></svg></button><button class="openRules" onclick="help()" aria-label="Codex">Codex</button></header><div id="toast75" role="status" hidden></div>
-<div class="hud75"><div class="scene"><div style="position:relative"><canvas role="img" id="city" width="544" height="106"></canvas><button id="sign52" onclick="studio52()" title="Identité de l’agence"></button><div class="caption mono" id="locationTag"></div><button id="tour78" onclick="tour78()" aria-label="Suivre l’équipe dans les bureaux">Suivre l’équipe　↗</button><button hidden id="signal43" onclick="open43()" aria-label="Au bureau · Nouvelle scène"></button><div id="musicStrip" hidden><button id="trackTitle" onclick="jukebox79()" aria-label="Ouvrir le jukebox"></button><input aria-label="Volume de la musique" id="musicVolume" type="range" min="1" max="100" step="1" value="38" oninput="volumeChange()"></div><button id="night79" aria-label="Quatre heures passées · Vinyle rare · Ouvrir le jukebox" hidden onclick="jukebox79()"><span aria-hidden="true">☾</span> Quatre heures passées <small>Vinyle rare</small> ›</button></div><button hidden id="lobby74" onclick="open74()"></button><div class="stats" id="stats"></div></div>
+<div class="hud75"><div class="scene"><div style="position:relative"><canvas role="img" id="city" width="544" height="106"></canvas><button id="sign52" onclick="studio52()" title="Identité de l’agence"></button><div class="caption mono" id="locationTag"></div><button hidden id="signal43" onclick="open43()" aria-label="Au bureau · Nouvelle scène"></button><div id="musicStrip" hidden><button id="trackTitle" onclick="jukebox79()" aria-label="Ouvrir le jukebox"></button><input aria-label="Volume de la musique" id="musicVolume" type="range" min="1" max="100" step="1" value="38" oninput="volumeChange()"></div><button id="night79" aria-label="Quatre heures passées · Vinyle rare · Ouvrir le jukebox" hidden onclick="jukebox79()"><span aria-hidden="true">☾</span> Quatre heures passées <small>Vinyle rare</small> ›</button></div><button id="tour78" onclick="tour78()" aria-label="Suivre l’équipe dans les bureaux">Suivre l’équipe　↗</button><button hidden id="lobby74" onclick="open74()"></button><div class="stats" id="stats"></div></div>
 <section class="week75"><div id="week75"></div><button id="agenda" onclick="agenda()"></button><div id="run75"></div></section></div>
 <nav id="tabs" aria-label="Navigation du jeu"></nav>
 <div class="layout"><section id="left75"><div id="labZone39"></div><div id="coach39"></div><div id="board"></div></section>
@@ -3218,7 +3302,7 @@ function refreshBox79(){
 }
 
 function tone(f){note51(f)}
-function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V8.1'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
+function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V8.2'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
 const euro=n=>n.toLocaleString('fr-FR')+' €',plus=n=>(n>0?'+':'')+euro(n),job=i=>s.accounts.find(a=>a.slots.includes(i)),fatigue=(i,bonus=0)=>Math.floor((100-s.energy[i]-bonus)/35),power=(i,bonus=0)=>i<0?[0,0,0]:permanent(i).map(v=>Math.max(1,v-fatigue(i,bonus))),face=(i,b='')=>worn54(i)?night54(i,b):base54(i,b),base54=(i,b='')=>i>=23&&i<100?portrait37(i,b):tile(i===103?8:i>=100?15+i-100:i>=14?18+i-14:i>=8?i+1:i,b,i),tile=(i,b,id)=>'<div class="face '+(i>=18?"new33 ":i>=9?"extra ":"")+b+'" style="background-position:'+i%3*50+'% '+Math.floor(i%9/3)*50+'%">'+portraitMarks(id)+'</div>';
 function specialties(i){
  if(i>=100)return i<103?[i-100]:[]
@@ -3412,6 +3496,703 @@ function accounts76(c,t,team,area){
  }
 }
 // Home stations remain stable when browsing.
+// V8.2 · Bruits de couloir. The two voices alternate. Cues are shared by the
+// animation, the sound effects and the caption, including in the quiet mode.
+const skits82={
+ '-1':[
+  ['plane','J’ai envoyé le brief.','Par mail ?','Ouvre la fenêtre.'],
+  ['note','Sur ton écran, il y a un mot.','« Regarde derrière toi ».','Coucou.'],
+  ['five','Tu vois le bouton « Valider » ?','Oui.','On appuie ensemble ?'],
+  ['cat','Il dort sur Échap.','Lui, il a compris.'],
+  ['note','On a reçu le dernier retour.','Ils ont mis « Parfait » ?','« Parfait, juste… »'],
+  ['pastry','C’est à qui, cette moitié ?','À toi. Depuis que tu la regardes.'],
+  ['plane','Ceci est ma lettre de démission.','C’est un avion.','Il revient à chaque fois.'],
+  ['music','Tu fredonnes le son du logiciel.','Je sais. J’attends le refrain.'],
+  ['bug','Ta souris a bougé toute seule.','Elle s’en va. Je la comprends.']
+ ],
+ '-2':[
+  ['cat','Y a quelqu’un à ma place.','Tu veux que je le réveille ?','Tu plaisantes ? Je reste debout.'],
+  ['pastry','J’ai gardé le dernier pour toi.','Il en manque un bout.','Le trajet était long.'],
+  ['music','Une oreillette chacun ?','Gauche pour toi.','On a chacun un chanteur différent.'],
+  ['note','Tu notes quoi ?','Les idées que tu as en dormant.'],
+  ['five','Le canapé a avalé mon badge.','Il vient de pointer à ta place.'],
+  ['mugs','C’est quoi, ton plan à cinq ans ?','Finir ce thé pendant qu’il est chaud.'],
+  ['star','On reste là deux minutes ?','J’avais déjà prévu trois.']
+ ],
+ '-3':[
+  ['plane','Imprime-moi ça en A4.','Le format Aile, ça te va ?'],
+  ['cat','Tu as lancé 40 copies ?','Non. Regarde qui s’est assis sur le 4.'],
+  ['note','L’imprimante réclame du cyan.','Tu imprimes quoi ?','Un carré noir.'],
+  ['photo','Pourquoi tu scans ton sandwich ?','Il fallait un justificatif de repas.'],
+  ['bug','Elle affiche « bourrage papier ».','Ça fait deux jours qu’elle mâche.'],
+  ['plane','On livre à la main ce soir ?','Je tente le fret aérien.']
+ ],
+ 0:[
+  ['mugs','Ton café. Sans sucre.','Tu t’en souviens ?','Je me souviens de la grimace.'],
+  ['pastry','On coupe en deux ?','Oui. Dans le sens du chocolat.'],
+  ['mugs','Le tien, c’est celui avec le cœur.','Et le tien ?','Un cœur aussi. J’apprends.'],
+  ['cat','Le lait a encore disparu.','Le suspect a des moustaches.'],
+  ['mugs','Ça fait ton troisième.','C’est le même. Je le réchauffe.'],
+  ['pastry','J’ai un croissant en trop.','Moi, j’ai une main de libre.'],
+  ['mugs','Ça veut dire quoi, « corsé » ?','Ma tasse a vibré quand j’ai lu ça.']
+ ],
+ 1:[
+  ['music','On joue le morceau de la pause ?','La version de onze minutes.'],
+  ['cat','J’entends la basse.','C’est le chat qui ronronne.'],
+  ['music','C’est toi qui chantes là ?','Non.','Le titre du fichier, c’est ton prénom.'],
+  ['note','On a une cabine de sieste ?','Je dessine le panneau.'],
+  ['music','On avait dit un seul morceau.','C’est toujours le même. Face B.'],
+  ['star','Tu sais ce qui me plaît ici ?','…','Exactement.']
+ ],
+ 2:[
+  ['photo','Fais une tête naturelle.','Moi, en réunion ?','Un peu plus en vie.'],
+  ['plane','On avait dit une créa qui décolle.','Tiens. Sans budget média.'],
+  ['photo','Petit sourire pour le trombinoscope !','Attends, je rentre mon badge.'],
+  ['cat','Il me manque une star pour le film.','Elle vient de se lécher la patte.'],
+  ['note','Tu préfères le blanc ou le blanc ?','Celui de gauche. Il a du vécu.'],
+  ['photo','Sur trois, on saute. Un, deux…','Tu as pris la photo sur « un ».','Je la garde.']
+ ],
+ 3:[
+  ['bug','Je crois que j’ai trouvé le bug.','Attrape-le, il repart !'],
+  ['note','C’est quoi ce pic à 10 h 03 ?','Moi qui teste le bouton.','Quarante-sept fois ?'],
+  ['bug','Le tableau bouge encore.','Ne fais aucun geste brusque.'],
+  ['five','Les deux fichiers donnent le même total.','Vite, une capture !'],
+  ['star','Tu vois cette courbe ?','Un chat de profil.','Maintenant je ne vois plus que ça.'],
+  ['bug','Il a un nom, celui-là ?','Oui. Il est dans la boîte depuis juin.']
+ ],
+ 4:[
+  ['cup','On le met où, le prochain ?','Sur la pile de « non » du début.'],
+  ['photo','Tu prends une photo du prix ?','Du reflet. On est tous les deux dedans.'],
+  ['cup','Tu répètes ton discours ?','Je remercie déjà la machine à café.'],
+  ['cat','On a gagné un lion ?','Presque. Il réclame des croquettes.'],
+  ['five','On se souviendra du premier ?','J’ai encore le ticket du taxi.'],
+  ['cup','Tu l’as rempli de bonbons ?','Il fallait bien s’en servir.']
+ ],
+ 5:[
+  ['star','Vite, un vœu !','J’ai demandé cinq minutes de plus.','On peut rester dix.'],
+  ['plane','Tu crois que ça va jusqu’où ?','Au moins jusqu’au bureau d’en face.'],
+  ['music','La ville chante un peu faux.','Attends le solo de klaxon.'],
+  ['star','Cette fenêtre, c’est notre bureau ?','Oui. Tu as laissé la lampe.'],
+  ['mugs','À quoi on trinque ?','À la fois où on a osé se lancer.'],
+  ['photo','Prends le ciel en photo.','J’ai mis un bout de nous aussi.']
+ ]
+}
+// Three little running jokes. Each sequel belongs to the same pair, even in a different room.
+const threads82=[
+ [
+  ['plane','Vol PS 001, prêt au départ.','La piste est dégagée.','Attention, il vire à gau…'],
+  ['plane','J’ai retrouvé notre avion.','Où ça ?','Aux objets trouvés. Avec une valise.'],
+  ['plane','Dernier vol pour notre avion ?','Non. Il forme les petits maintenant.']
+ ],
+ [
+  ['cat','Il nous suit depuis ce matin.','On l’appelle comment ?','Pixel.'],
+  ['cat','Pixel a une adresse mail, maintenant.','Il a répondu ?','« qqqqqqqqq ».'],
+  ['cat','On a reçu l’évaluation de Pixel.','Alors ?','Il nous garde tous les deux.']
+ ],
+ [
+  ['pastry','On cache un croissant pour demain ?','Derrière les dossiers urgents.'],
+  ['note','Tu as vérifié notre cachette ?','Il y avait juste ce mot.','« Merci. Marius. »'],
+  ['pastry','Deux croissants, ce matin.','Regarde le mot.','« Avec les intérêts. Marius. »']
+ ],
+ [
+  ['photo','On fait une photo par semaine ?','Ici. Avec exactement cette tête.'],
+  ['photo','J’ai superposé nos photos.','Et alors ?','La plante grandit plus vite que nous.'],
+  ['note','Le film de nos photos est prêt.','Tu lui as mis un titre ?','« La vie secrète du ficus ».']
+ ],
+ [
+  ['music','Tu peux refaire ce bruit de bouche ?','Poump ?','Parfait. J’ai ma grosse caisse.'],
+  ['music','Écoute, j’ai ajouté le bruit du badge.','Il manque un truc.','La porte qui grince ?'],
+  ['music','Notre morceau passe à l’accueil !','Tu crois que les gens vont aimer ?','Regarde le livreur qui danse.']
+ ],
+ [
+  ['note','Quelqu’un dessine sur mes post-it.','Un petit canard ?','Avec une cravate, oui.'],
+  ['note','Ton canard a un bureau, maintenant.','C’est toi qui dessines ?','Je plaide coin-coin.'],
+  ['cup','Ils ont élu notre canard.','Salarié du mois ?','Directeur de l’étang.']
+ ]
+]
+// Each member has a habit, a favourite stop and an answer from a colleague.
+const quirks82=[
+ [0,'music','Tu veux écouter ma maquette radio ?','Oui. Même le faux bulletin météo.'],
+ [2,'photo','Attends, refais ton éternuement.','Tu as trois secondes pour fuir.'],
+ [3,'note','Je comptais les bulles du café.','Et tu as trouvé une tendance ?'],
+ [-1,'note','J’ai nommé la plante « Feuille 1 ».','Touche pas aux racines du classeur.'],
+ [-2,'five','Tu me dis si je suis trop directe ?','Je cherche une façon indirecte de le dire.'],
+ [2,'photo','Bouge de deux pixels.','Comme ça ?','Un de trop.'],
+ [3,'pastry','Un cookie avec et un sans chocolat.','Je veux changer de groupe test.'],
+ [5,'mugs','Je t’écoute. J’ai retourné mon écran.','Attends, ça me fait tout drôle.'],
+ [-3,'bug','J’ai obtenu les droits !','Sur quoi ?','L’imprimante.'],
+ [2,'photo','J’ai filmé toute la montée en ascenseur.','On garde la scène du quatrième.'],
+ [0,'pastry','Tu sais ce que j’ai dans mon panier ?','Ce qui sent le beurre depuis dix minutes ?'],
+ [0,'mugs','J’ai négocié deux cafés pour le prix d’un.','On a une machine gratuite.'],
+ [3,'note','J’ai raccourci mon résumé.','Il tient sur quoi ?','Sur la table.'],
+ [2,'photo','Ne bouge plus. C’est fini.','Je n’ai même pas commencé !'],
+ [-3,'plane','Le papier, ça se négocie au mille ?','Tu comptes ouvrir une compagnie ?'],
+ [4,'star','J’ai mis un prix sur le trophée.','C’est un peu littéral, non ?'],
+ [-2,'note','J’ai retenu le prénom de chaque coursier.','Ils demandent tous de tes nouvelles.'],
+ [5,'plane','On essaye un trajet sans écran ?','Pose déjà le deuxième téléphone.'],
+ [2,'photo','En vertical, on doit se serrer.','Ou prendre du recul, Enzo.'],
+ [-1,'star','Ma plante prévoit de la pluie.','Tu viens de l’arroser.'],
+ [0,'mugs','C’est l’heure du petit déjeuner.','À Paris ?','Non, mais j’ai faim.'],
+ [2,'note','J’ai redessiné le panneau « Sortie ».','C’est pour ça qu’on est encore là ?'],
+ [3,'cat','Mon modèle prédit une sieste.','Il a quatre pattes, ton modèle ?'],
+ [5,'star','Le dernier bus passe dans deux minutes.','Alors pourquoi tu déplies une chaise ?'],
+ [0,'pastry','J’ai besoin d’un avis sur la cuisson.','Je me dévoue. Encore.'],
+ [0,'note','J’ai réservé la table près de la fenêtre.','Pour deux ?','Trois, avec ta plante.'],
+ [5,'photo','Là, la lumière est parfaite.','C’est mon écran à 100 %.'],
+ [-2,'five','Petit échauffement avant la réunion ?','Je m’occupe des poignets.'],
+ [1,'music','Je te passe juste le générique.','C’est comme ça qu’on a fini la saison hier.'],
+ [4,'cup','On devrait le mettre à hauteur des yeux.','Alors descends de la chaise.'],
+ [2,'star','Je voudrais un silence un peu plus chic.','Je peux couper la ventilation.'],
+ [1,'music','J’ai samplé le bruit de la porte.','C’est moi qui dis « pardon » au milieu ?'],
+ [3,'note','J’ai fait le compte des stylos disparus.','Ne regarde pas dans ma poche.'],
+ [5,'plane','Mon avion est à l’heure.','C’est le premier de la journée.'],
+ [3,'bug','J’adore quand mon modèle se trompe.','Tu dois passer une bonne journée.'],
+ [4,'five','J’ai obtenu la dernière place.','Tu avais promis deux places.','Regarde la poche de ton manteau.'],
+ [-2,'note','Il me manque une chute.','Tu as essayé cette chaise ?'],
+ [3,'star','Le point fixe, là, il bouge.','C’est le reflet de ta boucle d’oreille.']
+]
+const roomCue82=['mugs','music','photo','bug','cup','star']
+const gestures82={
+ plane:['courrier aérien','Un avion en papier passe de main en main.'],
+ mugs:['pause café','Deux tasses se touchent.'],
+ music:['un air en tête','Les deux collègues dansent en rythme.'],
+ photo:['sur le vif','Un petit appareil photo sort un tirage.'],
+ cat:['visite surprise','Un chat vient se faire gratter les oreilles.'],
+ note:['mot doux','Un mot plié change de main.'],
+ five:['tape là','Les collègues se tapent dans la main.'],
+ pastry:['à partager','Un croissant est partagé en deux.'],
+ star:['un vœu','Les deux collègues suivent une étoile filante.'],
+ cup:['place au podium','Une coupe scintille entre les deux collègues.'],
+ bug:['ça bouge','Une petite bête saute d’un écran à l’autre.']
+}
+const clock82=()=>16*(s.season-1)+s.week
+const history82=()=>s.life82?.log||[]
+const serial82=()=>s.life82?.serial||0
+const recent82=(code,n=10)=>history82().slice(0,n).some(e=>e.code===code)
+const arc82=(i,j)=>s.life82?.arcs?.[key44(i,j)]
+const due82=d=>d&&d.step<3&&serial82()>=d.next
+function hint82(kind,i,j=-1,id=-1){
+ if(i<0||!s.team.includes(i))return
+ const before=s.reason82
+ if(before&&before.day===clock82()&&before.kind===kind&&before.i===i&&before.j===j&&before.id===id)return
+ s.reason82={kind,i,j,id,day:clock82()}
+}
+function reason82(){
+ const r=s.reason82
+ if(!r||clock82()-r.day>1||!crew78.has(r.i)||r.j>=0&&!crew78.has(r.j))return null
+ if(r.kind==='pair'&&(!job(r.i)||job(r.i)!==job(r.j)||job(r.i).id!==r.id))return null
+ return r
+}
+function story82(zone,a,b,request){
+ const n=serial82(),ids=[a,b],k=key44(a,b),level=level71(a,b),scripts=skits82[zone]
+ const offer=(code,actor,lines,extra={})=>({code,actor,prop:lines[0],lines:lines.slice(1),...extra})
+ const r=reason82()
+ const local=request==='visit'||request==='prop'||zone>=0
+ if(!local&&r&&ids.includes(r.i)&&(r.j<0||ids.includes(r.j))){
+  const who=r.i,brand=brands[r.id]?.[0]
+  let line
+  if(r.kind==='hire')line=recent82('hire')?['note','Il y a un plan des bureaux ?','Oui. Les croix, c’est les prises qui marchent.']:['mugs','C’est ma tasse ?','Oui. J’ai écrit ton prénom en dessous.','Je regarderai après avoir bu.']
+  if(r.kind==='pair')line=level>=3?['five','On se remet sur '+brand+' ?','J’ai déjà ouvert notre fichier.']:recent82('pair')?['note','Tu fais la première slide ?','Je fais la dernière. On se rejoint au milieu.']:['plane','Tu as le brief '+(/^[aeiouyàéèîô]/i.test(brand)?'d’':'de ')+brand+' ?','Oui. Je te le fais suivre.']
+  if(r.kind==='win')line=recent82('win')?['photo','Une photo pour se souvenir du bilan ?','Attends, j’enlève ma tête de réunion.']:['five',brand+' a dit oui !','Tu peux arrêter de serrer le stylo.','Ah. Il était bleu.']
+  if(r.kind==='loss')line=['mugs','Je me repasse le bilan en boucle.','Je sais. Viens, on va faire un tour.']
+  if(r.kind==='rest'&&s.energy[who]>=66)line=['star','J’ai dormi comme une pierre.','Oui. On a arrosé ta plante à ta place.']
+  if(r.kind==='train')line=['note','Tu veux que je te montre ce que j’ai appris ?','Attends, je prends ma plus belle feuille.']
+  if(line)return offer(r.kind,who,line,{reason:r})
+ }
+ const d=arc82(a,b)
+ if(!local&&due82(d))return offer('arc'+d.id+d.step,d.first,threads82[d.id][d.step],{arc:d.id,step:d.step})
+ const match=lastMatch81()
+ if(zone===0&&match?.result&&match.ids.includes(a)&&match.ids.includes(b)&&s.life82?.coffee!=='cafe'+match.month){
+  const tie=match.result==='draw'||match.result==='together'
+  const first=match.ids[match.result==='right'?1:0]
+  return offer('cafe'+match.month,first,tie?['mugs','On avait dit quoi si on partageait ?','Deux cafés, un seul biscuit.']:['mugs','Le café de la victoire !','Je t’ai laissé la tasse qui ne fuit pas.'])
+ }
+ const sleepy=ids.find(i=>s.energy[i]<35)
+ if(!local&&sleepy!=null&&!recent82('sleep',6))return offer('sleep',sleepy,['mugs','Je viens de dire merci à la porte.','Je prends le relais cinq minutes.'])
+ if(!local&&level>=3&&n-(s.life82?.seen?.duo??-25)>14&&n%3!==0){
+  return offer('duo',a,level>=6?['five','Tu peux me passer le…','Tiens.','Je n’ai même pas fini ma phrase.']:['note','Tu arrives à lire mon écriture ?','Depuis notre troisième brief.'])
+ }
+ if(!local&&(!d||d.step===3&&n>=d.next)&&n%5===1){
+  const story=threads82.findIndex((v,j)=>!s.life82?.seen?.['arc'+j+'0']&&history82()[0]?.prop!==v[0][0])
+  if(story>=0)return offer('arc'+story+'0',a,threads82[story][0],{arc:story,step:0})
+ }
+ const available=i=>n-(s.life82?.seen?.['habit'+i]??-20)>15&&quirks82[i][1]!==history82()[0]?.prop
+ const who=ids.find(i=>quirks82[i][0]===zone&&available(i))
+ if(request!=='prop'&&n>0&&(who!=null||!local&&n%4===2)){
+  const id=who??ids.find(available)
+  if(id!=null)return offer('habit'+id,id,quirks82[id].slice(1))
+ }
+ let options=scripts.map((v,j)=>({v,code:'z'+zone+'/'+j})).filter(x=>request!=='prop'||x.v[0]===roomCue82[zone])
+ if(!options.length)options=scripts.map((v,j)=>({v,code:'z'+zone+'/'+j}))
+ const seen=x=>s.life82?.seen?.[x.code]||0
+ const oldest=Math.min(...options.map(seen))
+ const fresh=options.filter(x=>seen(x)===oldest)
+ const different=fresh.filter(x=>x.v[0]!==history82()[0]?.prop)
+ const pool=different.length?different:fresh
+ const pick=pool[n?((n*7+k)%pool.length):0]
+ return offer(pick.code,n%2?b:a,pick.v)
+}
+function remember82(meet){
+ if(meet.saved||!meet.ids.every(i=>s.team.includes(i)))return
+ meet.saved=true
+ const d=s.life82??={serial:0,log:[],arcs:{}}
+ const {ids,zone,story}=meet,{actor,lines,code,prop,arc,step}=story
+ d.serial++
+ if(!code.startsWith('cafe'))(d.seen??={})[code]=d.serial
+ else d.coffee=code
+ if(code==='arc10')d.pixel=true
+ d.log.unshift({code,ids,zone,actor,lines,prop,place:part78(zone).name,week:s.week+1,season:s.season})
+ d.log.length=Math.min(10,d.log.length)
+ if(arc!=null){
+  const k=key44(...ids)
+  d.arcs[k]={id:arc,step:step+1,first:actor,next:d.serial+(step===2?10:1),stamp:d.serial}
+  const keys=Object.keys(d.arcs)
+  if(keys.length>24)delete d.arcs[keys.sort((x,y)=>d.arcs[x].stamp-d.arcs[y].stamp)[0]]
+ }
+ if(story.reason&&story.reason===s.reason82)delete s.reason82
+ save()
+}
+
+// One appointment on the actual floor. Members use the existing paths, seats,
+// visitor views and tracking camera. A tab change never creates an extra sprite.
+let meet82=null,wait82=.7,want82=null,signature82='',quiet82=false
+const anchor82=id=>id===-1?272:id===-2?part78(id).x+96:part78(id).x+([114,102,108,97,125,124][id]||86)
+const keyPlace82=id=>id===-2?'Salon':id===-1?'Bureau':id===-3?'Reprographie':['Café','Détente','Studio','Data Lab','Vitrine','Rooftop'][id]
+function leave82(short=false){
+ if(!meet82)return
+ for(const i of meet82.ids){
+  const a=crew78.get(i)
+  if(!a)continue
+  delete a.meet82
+  a.prop=0
+  if(reduce){a.x=a.home;a.kind='sit';a.moving=false}
+  else if(a.kind!=='sit'){
+   startTrip78(a,a.home,true)
+   a.speed=Math.min(84,46+Math.abs(a.to-a.x)*.04)
+   a.length=Math.abs(a.to-a.x)/a.speed
+  }
+  a.due=elapsed78+10+i%6
+ }
+ meet82=null
+ wait82=short?.65:(tracker78||visit78?4.8:8)+(serial82()*7%4)
+ next78=elapsed78+1.4
+}
+function reset82(fresh,plan){
+ const key=JSON.stringify([s.season,s.week,s.accounts.map(a=>a.slots),plan.seats,plan.salon,plan.rooms,s.rooms70||[]])
+ if(fresh){
+  meet82=null;want82=null;wait82=.75;quiet82=false;throws82=0
+ }else if(signature82!==key){
+  leave82(true);want82=null;wait82=1
+ }
+ signature82=key
+}
+function invite82(zone,kind='visit'){
+ if(!part78(zone)||!ready70())return
+ if(meet82?.zone===zone){
+  if(kind==='prop'&&meet82.time<0)meet82.story=story82(zone,...meet82.ids,kind)
+  if(kind==='visit'||meet82.story.prop===roomCue82[zone]){
+   if(meet82.time<0)timing82(meet82)
+   want82=null
+   return
+  }
+ }
+ // Requests in a new room may redirect a walk. A conversation that has
+ // already begun gets its last line before the next request.
+ if(meet82&&meet82.zone!==zone&&meet82.time<0)leave82(true)
+ want82={zone,kind}
+ wait82=0
+}
+function roomFor82(){
+ if(visit78&&has70(visit78.i))return visit78.i
+ if(tab===1&&!tracker78)return -2
+ if(want82)return want82.zone
+ const n=serial82(),hint=reason82()
+ if(hint||!n)return -1
+ if(tracker78&&!tracker78.auto&&n%2===1){
+  const favourite=quirks82[tracker78.i][0]
+  if(part78(favourite))return favourite
+ }
+ const rooms=s.rooms70||[],cup=lastMatch81()
+ if((tracker78||has70(0)&&anchor82(0)<480)&&cup?.result&&has70(0)&&s.life82?.coffee!=='cafe'+cup.month&&cup.ids.every(i=>crew78.has(i))&&!recent82('duo',1))return 0
+ if(tracker78&&rooms.length&&n%3===2)return rooms[Math.floor(n/3)%rooms.length]
+ const close=has70(0)?0:-3
+ const pick=[-1,-2,close,-1,close,-2][n%6]
+ if(tracker78)return pick
+ const x=anchor82(pick)
+ return x>65&&x<479?pick:-1
+}
+function cast82(zone,kind){
+ const all=[...crew78.values()],n=serial82(),last=history82()[0],hint=reason82()
+ const cup=lastMatch81(),x=anchor82(zone)
+ const pin=tracker78&&!tracker78.auto?tracker78.i:-1
+ const visits=history82().slice(0,4)
+ let top=null,best=-Infinity
+ for(let l=0;l<all.length;l++)for(let r=l+1;r<all.length;r++){
+  const a=all[l],b=all[r],ids=[a.i,b.i]
+  if(pin>=0&&!ids.includes(pin))continue
+  const d=arc82(...ids),bonds=level71(...ids)
+  const dist=Math.abs(a.x-x)+Math.abs(b.x-x)
+  let score=-dist*.055+bonds*2+((a.i*17+b.i*13+n*19)%23)
+  if(!n&&ids.includes(0)&&ids.includes(1)&&zone===-1)score+=120
+  if(ids.some(i=>quirks82[i][0]===zone))score+=22
+  if(ids.some(i=>crew78.get(i).zone===zone))score+=18
+  if(last&&ids.every(i=>last.ids.includes(i)))score-=85
+  for(const entry of visits)for(const i of ids)if(entry.ids.includes(i))score-=10
+  if(due82(d))score+=94
+  if(zone===0&&cup?.result&&s.life82?.coffee!=='cafe'+cup.month&&cup.ids.every(i=>ids.includes(i)))score+=190
+  if(zone<0&&hint&&ids.includes(hint.i)&&(hint.j<0||ids.includes(hint.j))&&kind!=='prop')score+=300
+  if(score>best){best=score;top=ids}
+ }
+ return top
+}
+function timing82(m){
+ m.times=m.story.lines.map(line=>Math.max(2.35,Math.min(4.5,1.35+line.length*.054)))
+ m.duration=m.times.reduce((x,y)=>x+y,0)+.72
+}
+function begin82(){
+ const target=want82?.zone??roomFor82(),kind=want82?.kind||'auto'
+ want82=null
+ if(!part78(target)||crew78.size<2)return
+ const ids=cast82(target,kind)
+ if(!ids)return
+ const story=story82(target,...ids,kind)
+ const sorted=ids.map(i=>crew78.get(i)).sort((a,b)=>a.x-b.x||a.i-b.i)
+ const mid=anchor82(target),gap=story.prop==='five'?17:story.prop==='mugs'?20:26
+ const targets=[mid-gap,mid+gap]
+ const meet=meet82={ids:sorted.map(a=>a.i),zone:target,mid,gap,story,time:-1,index:-1,pulse:-1}
+ timing82(meet)
+ // An equal arrival time where paths overlap keeps the two walkers in order.
+ const dist=sorted.map((a,j)=>Math.abs(a.x-targets[j]))
+ const span=Math.max(...dist),seconds=span/Math.min(90,49+span*.046)
+ const crossing=sorted[0].x>=targets[1]||sorted[1].x<=targets[0]
+ sorted.forEach((a,j)=>{
+  a.meet82=meet;a.prop=0
+  if(reduce){a.kind='meet';a.x=targets[j];a.moving=false;a.dir=j?-1:1;return}
+  startTrip78(a,targets[j])
+  a.speed=Math.min(90,49+dist[j]*.046)
+  if(crossing)a.speed=Math.max(26,dist[j]/Math.max(.15,seconds))
+  a.length=dist[j]/a.speed
+ })
+ next78=elapsed78+1.8
+}
+function visible82(){
+ if(tracker78)return !!tracker78.canvas?.isConnected
+ if(visit78)return !visit78.party&&has70(visit78.i)
+ if(tab>1||modal.open)return false
+ const rect=$('city').getBoundingClientRect()
+ return rect.bottom>0&&rect.top<innerHeight
+}
+function seeing82(m){
+ if(!m)return false
+ if(visit78)return !visit78.party&&visit78.i===m.zone
+ if(tracker78)return tracker78.auto||m.ids.includes(tracker78.i)||Math.abs(tracker78.center-m.mid)<85
+ return tab===0?m.mid>15&&m.mid<529:tab===1&&m.zone===-2
+}
+function speaker82(m){
+ return m.index%2===0?m.story.actor:m.ids.find(i=>i!==m.story.actor)
+}
+function handle82(dt){
+ if(document.hidden||!ready70()||crew78.size<2||quiet82)return
+ const visible=visible82()
+ // An off-screen conversation can finish if a new room is waiting. A hidden
+ // page, another activity or a scrolled-away office never burns through dialogue.
+ if(!visible)return
+ if(tracker78?.plane){
+  const v=tracker78.plane
+  v.age+=dt
+  if(v.age>=2.96){tracker78.plane=null;wait82=Math.min(wait82,.6)}
+  else return
+ }
+ if(!meet82){
+  wait82-=dt
+  if(wait82<=0)begin82()
+ }
+ const m=meet82
+ if(!m)return
+ if(m.time<0){
+  if(!m.ids.every(i=>crew78.get(i)?.kind==='meet'))return
+  m.time=0
+  const v=visit78
+  if(v&&v.i===m.zone&&!reduce&&performance.now()-v.start>=2340)v.start=performance.now()
+ }
+ m.time+=dt
+ const index=m.time<m.times[0]?0:m.times.length===3&&m.time>=m.times[0]+m.times[1]?2:1
+ if(m.index!==index){
+  m.index=index
+  if(seeing82(m)&&!reduce)voice82(m,index)
+ }
+ const effect=m.time-m.times[0]+.34
+ if(effect>=0&&m.pulse<0){
+  m.pulse=0
+  if(seeing82(m)&&!reduce)foley82(m.story.prop)
+ }
+ if(m.time>=m.duration){
+  if(m.exposed)remember82(m)
+  leave82(!!want82)
+ }else if(seeing82(m))m.exposed=true
+}
+function focusLife82(){
+ if(!tracker78)return
+ tracker78.auto=true;quiet82=false
+ for(const el of modal.querySelectorAll('[data-person]'))el.setAttribute('aria-pressed','false')
+ if(!meet82)wait82=0
+ cue75('card')
+ trackFrame78()
+}
+let throws82=0
+function throw82(){
+ const v=tracker78
+ if(!v||v.plane||!ready70())return
+ quiet82=false
+ const i=meet82&&seeing82(meet82)&&meet82.index>=0?speaker82(meet82):v.i
+ const replies=[
+  'Hé ! Ça vient de l’autre côté de l’écran !',
+  'Accusé de réception. Je te le renvoie.',
+  'On vise la corbeille, pas ma frange.',
+  'Quelqu’un a coché « envoi prioritaire » ?',
+  'Je m’en sers comme marque-page.',
+  'Marius veut ton brevet de pilote.',
+  'Ah. Le budget vole de ses propres ailes.',
+  'Ça, je le compte dans le courrier entrant.'
+ ]
+ v.plane={i,age:0,line:replies[throws82++%replies.length]}
+ foley82('plane');trackFrame78()
+}
+function hold82(){
+ if(!tracker78)return
+ quiet82=!quiet82
+ cue75('card');refreshUI82()
+}
+
+// Slightly panned two-note voices and location props. The ambient toggle,
+// effects fader, mute and the rare record always take priority.
+function sound82(play,side=0){
+ const c=ctx
+ if(!ambience79||!effectScale75()||!audioStarted66||c?.state!=='running'||radio79.rare||radio79.current?.k==='nuit'||quiet82)return
+ try{
+  const out=c.createGain(),pan=c.createStereoPanner(),at=c.currentTime
+  pan.pan.value=side*.28
+  out.gain.value=tracker78||visit78?.canvas?.isConnected?1:.49
+  out.connect(pan);pan.connect(effects75(c))
+  function key(f,g,delay,len,amp,wave='sine',rise=.008){
+   const o=c.createOscillator(),v=c.createGain(),t=at+delay
+   o.type=wave;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(g,t+len)
+   v.gain.setValueAtTime(.00001,t);v.gain.linearRampToValueAtTime(amp,t+rise);v.gain.exponentialRampToValueAtTime(.00001,t+len)
+   o.connect(v);v.connect(out);o.start(t);o.stop(t+len+.01)
+  }
+  function noise(center,delay,len,amp,fall=.3){
+   const buf=c.createBuffer(1,Math.ceil(c.sampleRate*len),c.sampleRate),data=buf.getChannelData(0)
+   let seed=365
+   for(let j=0;j<data.length;j++){seed=seed*16807%2147483647;data[j]=seed/1073741824-1}
+   const src=c.createBufferSource(),bp=c.createBiquadFilter(),v=c.createGain(),t=at+delay
+   src.buffer=buf;bp.type='bandpass';bp.Q.value=1.5;bp.frequency.setValueAtTime(center,t);bp.frequency.exponentialRampToValueAtTime(center*.44,t+len)
+   v.gain.setValueAtTime(.00001,t);v.gain.linearRampToValueAtTime(amp,t+len*fall);v.gain.exponentialRampToValueAtTime(.00001,t+len)
+   src.connect(bp);bp.connect(v);v.connect(out);src.start(t)
+  }
+  play(key,noise);setTimeout(()=>{out.disconnect();pan.disconnect()},1650)
+ }catch{}
+}
+function voice82(m,index){
+ const i=speaker82(m),f=[392,294,494,330,440,349,523][i%7],question=m.story.lines[index].endsWith('?')
+ const ratio=question?1.26:index===0?1.12:.84
+ sound82((key)=>{
+  key(f*.93,f,0,.104,.019,'triangle')
+  key(f*ratio*.95,f*ratio,.082,.135,.014,'triangle')
+ },m.ids[0]===i?-1:1)
+}
+function foley82(prop){
+ sound82((key,noise)=>{
+  if(prop==='plane'){noise(2800,0,.55,.09,.43);key(715,450,.04,.47,.02,'sine',.115);noise(2500,.8,.14,.08)}
+  if(prop==='note'||prop==='pastry'){noise(3500,0,.135,.096,.06);noise(2400,.08,.23,.09,.08)}
+  if(prop==='mugs'){for(let f of [1060,1565,2420])key(f*1.01,f,.13,f===1060?.64:.3,.029*1060/f);key(360,190,.11,.08,.027)}
+  if(prop==='five'){noise(1370,.05,.12,.19,.04);key(461,117,.05,.092,.069);key(784,784,.135,.24,.021)}
+  if(prop==='cat'){key(620,880,0,.21,.03,'triangle',.109);key(880,490,.19,.41,.031,'triangle',.029)}
+  if(prop==='bug'){for(let j=0;j<3;j++)key(430+j*100,928+j*153,j*.2,.118,.023,'triangle')}
+  if(prop==='photo'){noise(2750,0,.095,.15,.06);key(450,119,0,.077,.035);noise(2150,.118,.16,.09,.1);key(1390,1320,.21,.17,.017)}
+  if(prop==='cup'||prop==='star'||prop==='music'){
+   const notes=prop==='music'?[330,494,659,587]:prop==='cup'?[494,659,831,988]:[784,988,1175,1568]
+   notes.forEach((f,j)=>{key(f,f,j*.123,.48,.026,'triangle');key(f*2,f*2,j*.123,.22,.006)})
+  }
+ })
+}
+
+// All positions below use the panorama's native pixel grid.
+const limit82=v=>Math.max(0,Math.min(v,1))
+const span82=(p,a,b,d=.28)=>Math.min(limit82((p-a)/d),limit82((b-p)/d))
+const icons82={
+ plane:['          ww','       wwwcw','   wwwwwccw ','wwwwwwwccww ','   ccccdww  ','    cdc kw  ','    dk   w  '],
+ heart:[' rr  rr ','rwwrrrrr','rwwrrrrr','rrrrrrrr',' rrrrrr ','  rrrr  ','   rr   '],
+ mug:[' wwwwwww  ','wbbbbbbbw ','wcccccccww','wccccccc w','wcccccccww',' ccccccc  ','  ddddd   '],
+ note:['yyyyyyyyyy','ywwwwwwwwy','ybbbbbwwwy','ywwwwwwwwy','ybbbwwwrry','ywwwwwrrry','yyyyyyrrry'],
+ star:['   w   ','   w   ','  ywy  ','wywwwyw','  ywy  ','   w   ','   w   '],
+ music:['  cccccc','  cmmmmm','  c    m','  c    m','  c  mmm','ccc  mmm','ccc     '],
+ pastry:['   bbbbbb   ','  byygyyyb  ',' byyygggyyb ','bgggbbbggggb','bggb    bggb',' bb      bb '],
+ cup:['  yyyyyyy  ','yywygyygyyy','y wyyyyyg y','y yyyyyyg y',' yygyyyggy ','   gyyyg   ','     y     ','    yg     ','  ggggggg  ','  bbyyybb  '],
+ photo:['  kk kkk  ','kkkkkkkkkk','kyyykkwwwk','kbbcmmcbbk','kbcmwwmcbb','kkcmwwmckk','kkkcmmckkk',' kkkkkkkk '],
+ card:['wwwwwwwwww','wmmmmmmmmw','wmmwwmwmmw','wcwcwwwccw','wccwwwcccw','wrrrrrrrrw','wbbbbbbbbw','wwwwwwwwww','wwwwwwwwww'],
+ bug:['k    k',' k  k ',' gyyg ','gkggkg','gggggg',' k  k '],
+ cat:[' k     k  ',' kokkkok  ',' koowoowk ','kowwwowok ','kwwwwwwwk ','kwkwwwkwk ','kowwrwwok ',' kwwwwwk  ','  koook   ',' koowwok k',' koowwok k',' koowwokkk',' kwwkwwk  '],
+ z:['yyyyy','   y ','  y  ',' y   ','yyyyy'],
+ bang:['yyy','yyy','yyy',' y ',' y ','   ',' y '],
+ dot:['kk kk kk','kk kk kk']
+}
+function prop82(c,key,x,y,flip=false,scale=1,tone=''){
+ const cols={k:'#211631',r:'#ff647c',w:'#fff5da',m:'#b489ff',o:'#ef8758',g:'#ffa648',y:'#ffdb65',c:tone||'#73eadb',d:'#749ab4',b:'#76364d'}
+ const pic=icons82[key]
+ c.save();c.translate(Math.round(x),Math.round(y));c.scale(flip?-scale:scale,scale)
+ for(let row=0;row<pic.length;row++)for(let j=0;j<pic[row].length;j++){
+  const color=cols[pic[row][j]]
+  if(color){c.fillStyle=color;c.fillRect(j-(pic[0].length>>1),row-(pic.length>>1),1,1)}
+ }
+ c.restore()
+}
+function marks82(c,x,y,code,p,light){
+ const r=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(Math.round(x),Math.round(y),w,h)}
+ const ink='#241735',paper=light?'#fff5ce':'#f1e7ff'
+ y+=reduce?0:Math.round(Math.sin(p*4))
+ r(x-10,y-6,21,13,ink);r(x-8,y-8,17,17,ink);r(x-4,y+7,5,4,ink);r(x-3,y+10,2,2,ink)
+ r(x-9,y-5,19,11,paper);r(x-7,y-7,15,14,paper);r(x-3,y+6,3,3,paper)
+ if(code==='dot')for(let j=0;j<3;j++)r(x-6+j*5,y-(reduce?1:Math.floor(p*6)%3===j?3:1),3,3,ink)
+ else prop82(c,code,x,y)
+}
+function pose82(a){
+ const m=a.meet82,prop=m.story.prop
+ const left=m.ids[0]===a.i,first=m.story.actor===a.i
+ const waiting=m.time<0,age=waiting?elapsed78-a.start:m.time
+ const speaking=!waiting&&speaker82(m)===a.i
+ const u=reduce?.64:age-m.times[0]+.34
+ const beat=Math.sin(age*10.4+(left?0:.4))
+ const dance=prop==='music'&&!waiting&&u>-.75
+ let arm=5,high=21,jump=0,lean=0
+ if(waiting){arm=9;high=11+Math.round(2*Math.sin(age*7))}
+ else if(prop==='five'||prop==='mugs'||prop==='cup'){
+  const highFive=prop==='five'
+  const f=span82(u,-.28,highFive?.88:1.55,highFive?.32:.45)
+  arm+=f*(m.gap-5-(prop==='mugs'?5:0))
+  high-=f*(highFive?14:7)
+  if(highFive)jump=f*2
+  if(prop==='mugs')high-=span82(u,1.58,2.7,.32)*6
+ }else if(dance){
+  arm+=4+beat*2;high-=9+Math.cos(age*10.4)*4;jump=Math.max(0,beat)*3;lean=beat*2
+ }else{
+  const f=span82(u,first?-.95:.12,first?1.12:2.1,.38)
+  arm+=f*6;high-=f*6
+  if(prop==='bug'&&!first)jump=Math.max(0,1-Math.abs(u-.76)*3)*5
+  else if(prop==='cat'&&u>0)lean=2
+  else if(prop==='photo'&&u>.15&&u<.72)jump=3
+ }
+ if(reduce){jump=0;lean=0}
+ else if(speaking)jump+=Math.max(0,Math.sin(age*7))*1.4
+ return {speaking,arm:Math.round(arm),high:Math.round(high),jump:Math.round(jump),lean:Math.round(lean),age,waiting}
+}
+function act82(c,a,x,feet,pose){
+ const m=a.meet82,dir=a.dir
+ const tone=m.story.prop==='mugs'?'#ffcd83':'#ffe6c0'
+ const top=feet-pose.jump
+ walk78(c,a.i,x+dir*pose.lean,top,dir,null,0,0,pose)
+ if(pose.waiting){if(!reduce&&pose.age>.4)marks82(c,x,top-45,'dot',pose.age,true);return}
+ const {time,story,index}=m
+ if(pose.speaking)marks82(c,x,top-46,'dot',time,true)
+ else if(index>=1){
+  const symbol=story.prop==='bug'||story.prop==='plane'?'bang':story.prop==='music'?'music':story.prop==='five'?'star':'heart'
+  if(reduce||time-m.times[0]>.25)prop82(c,symbol,x,top-39-(reduce?0:2*Math.sin(time*5)),dir===-1)
+ }
+ if(story.prop==='mugs'){
+  const cupX=x+dir*pose.arm,cupY=top-34+pose.high
+  prop82(c,'mug',cupX,cupY,dir>0,1,dir<0?tone:'#84dada')
+  c.fillStyle='#ffefdeac'
+  for(let n=0;n<3;n++)c.fillRect(cupX+(reduce?0:Math.round(Math.sin(time*5+n))),cupY-7-3*n,1,2)
+ }
+}
+function gesture82(c,x,floor,m){
+ const {story,time,times}=m,prop=story.prop,dir=(m.ids[0]===story.actor?1:-1)*(story.code==='pair'&&story.prop==='plane'?-1:1)
+ const u=reduce?.6:time-times[0]+.34,f=limit82(u/.9),arc=Math.sin(f*Math.PI)
+ const hand=m.gap-10,y=floor-16,from=x-hand*dir,to=x+hand*dir
+ const sparkle=(cx,cy,n=4)=>{
+  for(let j=0;j<n;j++){
+   const k=2*Math.PI*j/n,r=reduce?14:11+limit82(u)*11
+   prop82(c,'star',cx+Math.cos(k)*r,cy+Math.sin(k)*r)
+  }
+ }
+ if(prop==='plane'||prop==='note'){
+  const plane=prop==='plane'
+  const slide=plane?Math.sin(f*Math.PI*1.65)*10*arc:0
+  prop82(c,prop,from+(to-from)*f+dir*slide,y-arc*(plane?37:11),dir<0)
+  if(plane&&u>.05&&u<.87){
+   c.fillStyle='#fff7d5bb'
+   for(let j=1;j<=6;j++){
+    const q=Math.max(0,f-j*.032),v=Math.sin(q*Math.PI)
+    c.fillRect(Math.round(from+(to-from)*q+dir*Math.sin(q*Math.PI*1.65)*10*v)-dir*6,Math.round(y-37*v),2,1)
+   }
+  }
+  if(plane&&story.code==='arc02'&&u>.25&&u<1.6){
+   for(let j=0;j<2;j++)prop82(c,'plane',from+dir*(u-.25)*(26+j*10),y-6-12*j-Math.sin(u*4)*6,dir<0)
+  }
+ }else if(prop==='cat'){
+  const p=reduce?1:limit82((time+.2)/2.05),a=x+dir*43*(1-p)
+  const b=floor-6-(p<1?Math.round(Math.abs(Math.cos(time*10))*2):0)
+  prop82(c,'cat',a,b,dir<0,1.5)
+  if(u>.3)prop82(c,'heart',a,b-16-(reduce?0:2*Math.cos(time*4)))
+ }else if(prop==='pastry'){
+  if(u<.23)prop82(c,'pastry',from+dir*hand*limit82((u+.42)/.65),y)
+  else{
+   const p=limit82((u-.23)/.55)
+   for(const side of [-1,1]){
+    c.save();c.translate(Math.round(x+side*hand*p),Math.round(y-8*Math.sin(p*Math.PI)))
+    c.beginPath();c.rect(side<0?-7:0,-5,7,10);c.clip();prop82(c,'pastry',0,0);c.restore()
+   }
+   if(u<.9)sparkle(x,y,3)
+  }
+ }else if(prop==='bug'){
+  const bounce=reduce?0:Math.abs(Math.sin(u*6))*6
+  prop82(c,'bug',from+(to-from)*f,y-bounce-arc*29,dir<0,1.5)
+ }else if(prop==='photo'){
+  if(u<.4)prop82(c,'photo',from,y-2,dir<0,1.5)
+  if(u>=0&&u<.46)sparkle(from,y-3,6)
+  if(u>.22)prop82(c,'card',x,y-11*limit82((u-.22)*1.8),false,1.5)
+ }else if(prop==='star'){
+  const p=reduce?.6:limit82((u+1.5)/3.2)
+  const xx=Math.round(x-64+p*128),yy=Math.round(y-62+p*20)
+  for(let j=1;j<15;j++){c.fillStyle=j%3?'#fff2bb':'#ffc675';c.fillRect(xx-j*2,yy-Math.round(j*.31),2,1)}
+  prop82(c,'star',xx,yy,false,2)
+ }else if(prop==='music'){
+  for(let j=0;j<3;j++){
+   const h=reduce?j*10:(time*15+j*13)%39
+   prop82(c,'music',x+Math.sin(j*4+h*.1)*11,y-h,j===1,1,j===1?'#ffc766':'#72fce3')
+  }
+ }else if(prop==='cup'){
+  prop82(c,'cup',x,y-8*span82(u,-.3,1.85,.45),false,1.5)
+  if(u>=0&&u<1.2)sparkle(x,y-7)
+ }else if(u>0&&u<.74)sparkle(x,prop==='five'?floor-25:y-6,5)
+}
+function flight82(v){
+ const c=v.canvas.getContext('2d'),a=crew78.get(v.plane.i)
+ const t=reduce?.9:v.plane.age
+ const x=Math.max(26,Math.min(196,Math.round(a.x-v.center+111)))
+ const y=a.kind==='sit'?52:76
+ const left=x>111,origin=left?23:199
+ const go=limit82(t/.68),back=limit82((t-1.04)/.86)
+ const at=back>0?1-back:go
+ const arc=Math.sin(at*Math.PI)
+ const cx=origin+(x-origin)*at,cy=y-22*arc+11*(1-at)
+ if(t<1.95){
+  prop82(c,'plane',cx,cy,back>0?left:!left,1.5)
+  if(back>0)prop82(c,'heart',cx+(left?11:-11),cy-5)
+ }
+ if(t>.54&&t<1.46)prop82(c,'bang',x+(left?14:-14),y-6,false,1.5)
+}
+function resident82(c,t,x){
+ if(!s.life82?.pixel||meet82?.story.prop==='cat')return
+ // Only one Pixel. The cat curls up by the same armrest in both projections.
+ const tail=Math.round(2*Math.sin(t*.23))
+ c.fillStyle='#21162f';c.fillRect(x-9,79,21,3);c.fillRect(x-6,70,12,10)
+ c.fillStyle='#f58a5d';c.fillRect(x-6,73,14,7);c.fillRect(x-5,70,2,4);c.fillRect(x,70,2,4)
+ c.fillRect(x+7,76+tail,4,3);c.fillRect(x+9,74+tail,2,3)
+ c.fillStyle='#ffddb7';c.fillRect(x-6,76,10,4);c.fillRect(x-4,74,3,4)
+ c.fillStyle='#381c3e';c.fillRect(x-5,76,2,1);c.fillRect(x,76,2,1)
+ if(t%51<29)prop82(c,'z',x+3,64-Math.floor(t%51/7))
+}
+
 let presence78=null
 function places78(){
  const desks=[],salon=[],rooms=rooms70.map(()=>[]),offsite=[],rest=[],labels={}
@@ -3484,6 +4265,7 @@ function startTrip78(a,target,permanent=false){
 function refresh78(){
  const prev=presence78,plan=places78()
  const fresh=!prev||prev.game!==s
+ reset82(fresh,plan)
  if(fresh){crew78.clear();next78=elapsed78+1.35}
  zones78=layout78(plan)
  const salon=part78(-2),taken=new Set(),homes=new Map()
@@ -3516,6 +4298,7 @@ function step78(dt){
  for(const a of crew78.values()){
   if(a.kind==='sit')continue
   moving++
+  if(a.kind==='meet')continue
   const age=elapsed78-a.start
   if(a.kind==='stop'){
    if(age>2.6+a.i%3*.55)startTrip78(a,a.home,true)
@@ -3528,12 +4311,13 @@ function step78(dt){
   if(a.returning)a.progress=Math.min(a.progress,Math.max(0,(a.length+.84-age)/.42))
   a.moving=pos>0&&pos<a.length
   if(age>=a.length+.84){
-   a.x=a.to;a.kind=a.returning?'sit':'stop';a.start=elapsed78
+   a.x=a.to;a.kind=a.meet82?'meet':a.returning?'sit':'stop';a.start=elapsed78
+   if(a.meet82)a.dir=a.i===a.meet82.ids[0]?1:-1
    a.due=elapsed78+(a.zone===-1?23:9)+(a.i*5)%8
   }
  }
  // Stagger departures. The office stays occupied while most of the team works.
- if(elapsed78<next78||moving>=Math.min(3,Math.ceil(crew78.size/3)))return
+ if(meet82||elapsed78<next78||moving>=Math.min(3,Math.ceil(crew78.size/3)))return
  const a=[...crew78.values()].filter(p=>p.kind==='sit'&&p.due<=elapsed78).sort((a,b)=>a.due-b.due)[0]
  if(!a)return
  const choices=a.zone===-2?[has70(0)?0:-3,-1,1,2,5]:a.zone===-1?[0,-2,3,2,1]:[-1,-2,0,4,5]
@@ -3562,11 +4346,16 @@ function walkers78(c,x0,x1,offset=0,floor=118,follow=null){
   const base=seat78[zone===-1?0:zone===-2?1:zone+2]+(zone>=0?39:29)
   const dist=atHome?a.progress:1,y=Math.round(base+(floor+(a.i%3)*3-base)*dist)
   c.fillStyle='#160f2799';c.fillRect(x-9,y-1,18,3);c.fillRect(x-6,y+2,12,1)
+  if(a.kind==='meet'){
+   act82(c,a,x,floor,pose82(a));continue
+  }
   const prop=a.returning||a.kind==='stop'?a.prop||0:0
   const sip=a.kind==='stop'&&prop===1?Math.max(0,Math.min(1,(age-.4)*3,(2-age)*3)):0
   walk78(c,a.i,x,y,a.dir,a.moving?a.step:atHome?age*2%1:null,prop,sip)
   if(a.i===follow)marker78(c,x,y-35)
  }
+ const m=meet82
+ if(m&&m.time>=0&&m.mid>=x0&&m.mid<x1)gesture82(c,m.mid+offset,floor,m)
 }
 function marker78(c,x,y){
  c.fillStyle='#221730';c.fillRect(x-5,y-3,11,5)
@@ -3671,7 +4460,7 @@ function desks78(c,t,area){
   }
  })
 }
-function walk78(c,i,x,feet,dir,phase,prop=0,sip=0){
+function walk78(c,i,x,feet,dir,phase,prop=0,sip=0,pose=null){
  const skin=['#ffbf95','#b96b4a','#e9a47a','#ffcf9f','#ac5e41','#f3ac7f'][i%6],
  hair=['#482945','#281931','#432035','#bb563b','#21172d','#ffdc91','#722d4c','#2c223a'][i%8],
  shirt=['#ff856d','#68cfca','#a38bef','#ffc255','#ef6293','#6b9ff6'][i%6],
@@ -3735,22 +4524,108 @@ function walk78(c,i,x,feet,dir,phase,prop=0,sip=0){
   r(a-2,b,5,2,shirt);r(a-2,b,1,2,shadow)
  }
  r(hand-2,20-up,4,1,shadow);r(hand-1,21-up,3,3,skin)
+ if(pose){
+  for(let n=0;n<12;n++){
+   const j=round(4+(pose.arm-4)*n/11),k=round(17+(pose.high-17)*n/11)
+   r(j-1,k-1,3,4,shadow);r(j-1,k-1,3,3,n<7?shirt:skin)
+  }
+  r(pose.arm-1,pose.high-1,3,3,skin)
+  if(!reduce&&pose.speaking&&Math.sin(pose.age*16)>.12)h(11,11,2,2,'#822d42')
+  if(!reduce&&i%3!==1&&((pose.age+i*.52)%3.1)<.12){h(9,9,1,1,skin);h(14,9,1,1,skin)}
+ }
  c.restore()
+}
+// Live subtitles paint only when the line changes. The buttons themselves are
+// stable, including while a frame is being drawn or the roster is moving.
+function escaped82(text){
+ const el=document.createElement('span')
+ el.textContent=String(text);return el.innerHTML
+}
+function line82(m,place=false){
+ if(!m)return ''
+ const [i,j]=m.ids,speaker=speaker82(m),talk=m.index>=0,who=talk?speaker:i
+ const words=talk?m.story.lines[m.index]:'En chemin · '+keyPlace82(m.zone)
+ return face(who)+'<span class="words82"><b style="color:'+light81[badges40[who][0]]+'">'+(talk?names[who]:names[i]+' × '+names[j])+(place?' · '+keyPlace82(m.zone):'')+'</b><span>'+escaped82(words)+'</span></span>'
+}
+function log82(){
+ return history82().slice(0,6).map(e=>{
+  const [a,b]=e.ids
+  return '<section><small>'+escaped82(e.place)+' · Saison '+e.season+' · S'+e.week+'</small>'+
+   e.lines.map((line,k)=>'<p><b>'+names[k%2?(a===e.actor?b:a):e.actor]+'</b> '+escaped82(line)+'</p>').join('')+'</section>'
+ }).join('')
+}
+function caption82(){
+ return '<div class="bubble82" id="talk82" role="status" aria-atomic="true"></div>'
+}
+function extras82(){
+ return '<div class="control82"><button id="live82" onclick="focusLife82()" aria-pressed="true"><span></span> Auto</button>'+
+ '<button id="throw82" onclick="throw82()"><svg width="20" height="16" viewBox="0 0 16 13" aria-hidden="true" shape-rendering="crispEdges"><path fill="#fff3c2" d="M1 6h3V5h2V4h3V3h3V2h3v3h-1v3h-1v3h-1V9h-2V8H9v2H8v1H7V8H4V7H1z"/><path fill="#d78a56" d="M6 7h2V6h2V5h2V4h1v1h-1v1h-1v1H9v1H7v2H6z"/></svg> Lancer un avion</button>'+
+ '<button id="hold82" aria-label="Mettre en pause" onclick="hold82()">Ⅱ</button></div>'
+}
+function paper82(){
+ return '<details id="echoes82"><summary>Derniers échanges</summary><div id="past82">'+log82()+'</div></details>'
+}
+function refreshUI82(){
+ const m=meet82,real=!!m&&seeing82(m),known=m&&m.ids.every(i=>crew78.has(i))
+ const stamp=known?m.ids.join('-')+'-'+m.story.code+'-'+m.index+'-'+m.zone:''
+ if(!modal.open&&tab<2){
+  const el=$('tour78'),key=[stamp,tab,real,!!quiet82].join('/')
+  if(el.dataset.line!==key){
+   el.dataset.line=key
+   const words=real?line82(m):pixel75(1)+'<span class="words82"><b>Suivre l’équipe</b><span>'+(known?names[m.ids[0]]+' et '+names[m.ids[1]]+' · '+keyPlace82(m.zone):'Dans les bureaux')+'</span></span>'
+   el.innerHTML=words+'<strong aria-hidden="true">'+(real?'<em>Suivre</em> ↗':'›')+'</strong>'
+   el.classList.toggle('on82',real)
+   el.setAttribute('aria-label',(real?[...el.querySelector('.words82').children].map(a=>a.textContent).join(' · ')+' · ':'')+'Suivre l’équipe dans les bureaux')
+  }
+ }
+ const el=$('talk82')
+ if(!el||!modal.open||!tracker78&&!visit78)return
+ const pin=tracker78?.auto?-1:tracker78?.i??-1
+ const progress=real&&known&&m.time<0?Math.round(100*Math.min(...m.ids.map(i=>{
+  const a=crew78.get(i)
+  return a.kind==='meet'?1:limit82((elapsed78-a.start)/(a.length+.84))
+ }))):0
+ el.style.setProperty('--route82',progress+'%')
+ const plane=tracker78?.plane
+ const key=[stamp,pin,real,serial82(),want82?.kind,quiet82,plane?.line].join('/')
+ if(el.dataset.line!==key){
+  el.dataset.line=key
+  el.classList.toggle('going82',!!known&&m.time<0&&real&&!plane)
+  if(plane)el.innerHTML=face(plane.i)+'<span class="words82"><b>'+names[plane.i]+'</b><span>'+plane.line+'</span></span>'
+  else if(real&&known)el.innerHTML=line82(m)
+  else{
+   const i=pin>=0?pin:m?.ids[0]??s.team[0]
+   const elsewhere=visit78&&known?'La pause commence dans un instant.':pin>=0?quirks82[pin][2]:history82().length?['Retour au boulot.','Un instant de calme.','Chacun reprend son souffle.','On entend le bruit des claviers.'][serial82()%4]:'On s’installe…'
+   el.innerHTML=face(i)+'<span class="words82"><b>'+(pin>=0?names[pin]:known?'Un instant…':'Petite pause')+'</b><span>'+escaped82(elsewhere)+'</span></span>'
+  }
+  if(tracker78){
+   $('live82').setAttribute('aria-pressed',String(tracker78.auto))
+   $('hold82').textContent=quiet82?'▶':'Ⅱ'
+   $('hold82').setAttribute('aria-label',quiet82?'Reprendre':'Mettre en pause')
+   $('throw82').disabled=!!plane
+   $('throw82').lastChild.textContent=plane?' En vol…':' Lancer un avion'
+   const log=$('past82')
+   if(log.dataset.serial!==String(serial82())){
+    log.dataset.serial=serial82()
+    log.innerHTML=log82()||'<p>La première conversation apparaîtra ici.</p>'
+   }
+  }
+ }
 }
 function tour78(){
  if(!ready70()||!crew78.size)return
  const people=[...crew78.values()].sort((a,b)=>s.team.indexOf(a.i)-s.team.indexOf(b.i))
- const body='<canvas id="rail78" width="344" height="130" role="img"></canvas><div class="readout78"><b id="track78"></b><span id="here78"></span></div>'+
- '<div class="follow78">'+people.map(a=>'<button aria-label="Suivre '+names[a.i]+'" onclick="follow78('+a.i+')" data-person="'+a.i+'">'+face(a.i)+'<span>'+names[a.i]+'</span></button>').join('')+'</div>'
- sheet77('tour','Dans les bureaux',body,'closeM()',4)
- tracker78={canvas:$('rail78'),i:null}
- const a=people.find(p=>p.kind==='walk')||people.slice().sort((a,b)=>a.due-b.due)[0]
- follow78(a.i)
+ const body='<div class="movie82"><canvas id="rail78" width="222" height="130" role="img"></canvas><div class="readout78"><b id="track78"></b><span id="here78"></span></div></div>'+
+ caption82()+extras82()+'<div class="follow78">'+people.map(a=>'<button aria-label="Suivre '+names[a.i]+'" onclick="follow78('+a.i+')" aria-pressed="false" data-person="'+a.i+'">'+face(a.i)+'<span>'+names[a.i]+'</span></button>').join('')+'</div>'+paper82()
+ sheet77('tour','Bruits de couloir',body,'closeM()',4)
+ tracker78={canvas:$('rail78'),i:meet82?.ids[0]??people[0].i,auto:true}
+ quiet82=false
+ if(!meet82)wait82=.2
+ cue75('card');trackFrame78()
 }
 function follow78(i){
  if(!tracker78||!crew78.has(i))return
- cue75('card')
- tracker78.i=i
+ cue75('card');tracker78.auto=false;tracker78.i=i;tracker78.plane=null
  for(const el of modal.querySelectorAll('[data-person]')){
   el.setAttribute('aria-pressed',String(i===+el.dataset.person))
   if(i===+el.dataset.person)el.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'})
@@ -3759,30 +4634,49 @@ function follow78(i){
 }
 function trackFrame78(){
  if(!tracker78)return
- const v=tracker78,a=crew78.get(v.i)
+ const v=tracker78,m=meet82
+ if(v.auto&&m)v.i=m.ids[0]
+ const a=crew78.get(v.i)
  if(!a||!v.canvas.isConnected||!modal.open){tracker78=null;return}
  const first=Math.min(...zones78.map(z=>z.x)),last=Math.max(...zones78.map(z=>z.end)),half=v.canvas.width/2
- const center=Math.max(first+half,Math.min(last-half,a.x))
- if(!v.center||reduce)v.center=center
+ const paired=m&&(v.auto||m.ids.includes(v.i))
+ const [one,two]=paired?m.ids.map(i=>crew78.get(i)):[a,a]
+ const span=Math.abs(one.x-two.x)
+ const center=Math.max(first+half,Math.min(last-half,paired&&span<2*half-32?(one.x+two.x)/2:a.x))
+ if(v.center==null||reduce)v.center=center
  else v.center+=Math.sign(center-v.center)*Math.min(Math.abs(center-v.center),Math.max(3,Math.abs(center-v.center)*.19))
- floorView78(v.canvas.getContext('2d'),reduce?15:Math.floor(performance.now()/130),scope(),v.center,a.i)
- const who=names[a.i],here=name78(a.i)
- foot78(v,a)
+ const t=reduce?15:Math.floor(performance.now()/130)
+ if(!quiet82||v.t==null)v.t=t
+ floorView78(v.canvas.getContext('2d'),v.t,scope(),v.center,paired||v.auto?null:a.i)
+ v.canvas.classList.toggle('closer82',!!paired&&m.time>=0&&!reduce)
+ if(v.plane)flight82(v)
+ const who=paired?m.ids.map(i=>names[i]).join(' × '):names[v.i],here=paired?keyPlace82(m.zone):name78(a.i)
+ if(!quiet82&&!reduce)foot78(v,a)
  if($('track78').textContent!==who)$('track78').textContent=who
  if($('here78').textContent!==here)$('here78').textContent=here
- v.canvas.setAttribute('aria-label',who+' · '+here)
+ const label=who+' · '+here+(paired&&m.time>=0?' · '+gestures82[m.story.prop][1]:'')
+ if(label!==v.label){v.canvas.setAttribute('aria-label',label);v.label=label}
+ refreshUI82()
+}
+function stillChanged82(el){
+ const key=meet82?[meet82.zone,meet82.story.code,meet82.index].join('/'):'idle'
+ if(el.dataset.still82===key)return false
+ el.dataset.still82=key;return true
 }
 // A single clock is paused when a story or another modal takes over the stage.
 function tick78(){
  const stamp=performance.now(),dt=Math.max(0,Math.min(.1,(stamp-last78)/1000))
  last78=stamp
- if(reduce||document.hidden||!presence78)return
- if(modal.open&&!tracker78&&(!visit78||visit78.party))return
- step78(dt)
+ if(document.hidden||!presence78||modal.open&&!tracker78&&(!visit78||visit78.party))return
+ if(!quiet82){step78(dt);handle82(dt)}
  if(tracker78)trackFrame78()
- else if(visit78)frame78()
- else if(!modal.open&&(tab<2||Math.floor(stamp/130)!==Math.floor((stamp-dt*1000)/130)))paint()
+ else if(visit78){if(!reduce||stillChanged82(visit78.canvas))frame78();refreshUI82()}
+ else if(!modal.open){
+  if(reduce?tab<2&&stillChanged82($('city')):tab<2||Math.floor(stamp/130)!==Math.floor((stamp-dt*1000)/130))paint()
+  if(tab<2)refreshUI82()
+ }
 }
+
 setInterval(tick78,50)
 // Footsteps are audible only in the close-up, at contact with the floor.
 function foot78(v,a){
@@ -3934,6 +4828,7 @@ function team76(c,t,team,area){
   mug(x+(x<=271?6-u:u-12),75-u,j===1?mint:cream,false)
   c.restore()
  })
+ resident82(c,t,320+16)
  // Coffee table, notebook, pencil, saucer and cookies.
  for(let x of [234,305])r(x,88,4,11,ink)
  round(225,82,94,9,plum);round(223,81,98,7,wood,peach);r(225,82,94,3,'#e18a5c')
@@ -5919,12 +6814,14 @@ function prep73(id,l,h,b,f){
  sheet77('pitch','Ta réplique',body,'pitch('+[id,l,h].join(',')+')',2)
 }
 
-function place(j,k,i){if(!s.accounts[j]||![0,1].includes(k)||i!==-1&&!s.team.includes(i))return;const prior=projected77(s.accounts[j]).q;s.accounts.forEach(a=>a.slots=a.slots.map(x=>x===i?-1:x));s.accounts[j].slots[k]=i;const q75=projected77(s.accounts[j]).q;s.log=brands[s.accounts[j].id][0]+' • '+q75+' % du brief couvert.';cue75(i<0?'release':q75===100?'perfect':'place');closeM();focusGuide66();if(teaching80()&&!tab&&i>=0)pulseDesk80(j,k,i,prior);else toast75(j,k,i,prior)}
+function place(j,k,i){if(!s.accounts[j]||![0,1].includes(k)||i!==-1&&!s.team.includes(i))return;const changed82=s.accounts[j].slots[k]!==i,prior=projected77(s.accounts[j]).q;s.accounts.forEach(a=>a.slots=a.slots.map(x=>x===i?-1:x));s.accounts[j].slots[k]=i;const q75=projected77(s.accounts[j]).q
+if(changed82&&i>=0&&s.accounts[j].slots.every(n=>n>=0))hint82('pair',...s.accounts[j].slots,s.accounts[j].id)
+s.log=brands[s.accounts[j].id][0]+' • '+q75+' % du brief couvert.';cue75(i<0?'release':q75===100?'perfect':'place');closeM();focusGuide66();if(teaching80()&&!tab&&i>=0)pulseDesk80(j,k,i,prior);else toast75(j,k,i,prior)}
 function terms(id){return (mode52()===1?'<p>'+styles52[1][3]+' '+styles52[1][4]+'</p>':'')+'<p>'+(coordination(id)?'Coordination hebdo · '+euro(coordination(id))+'<br>':'')+'Forfait hebdo avec lead <b>'+euro(fees[id])+'</b><br>Commission de '+rates[id]+' % sur '+euro(Math.round(budget(id)*(1+boost(id)/100)))+(boost(id)?' (bonus inclus)':'')+' de média par vague active, pondérée par le carré du taux de couverture du brief (80 % du brief donne 64 % de commission).<br>Semaines actives chaque mois <b>'+[...bursts[id]].map((x,i)=>x=='1'?i+1:'–').join(' · ')+'</b></p>'}
 function person(i,hire=false){return '<article><div class="row">'+face(i,'big')+'<div><small>'+status(i,false)+'</small><h2>'+names[i]+'</h2>'+roles[i]+'</div></div>'+energyPanel(i)+'<p>« '+lines[i]+' »</p>'+hint37(i)+traits40(i)+tag62(i)+graph(mission62(i))+payslip(i)+'<small>'+(job(i)?brands[job(i).id][0]:hire?'Candidature':'Disponible')+'</small><footer>'+(hire?btn('Recruter • '+euro(hireCost(i)),'hire('+i+')','green',s.cash<hireCost(i)||away(i)>0):btn(restGain(i)?'Repos +'+restGain(i)+' • '+euro(restCost(i)):'Repos · Énergie max','rest('+i+')','',s.energy[i]>=100||s.cash<restCost(i))+btn(s.level[i]>=4?'Niveau max':'Former · '+euro(trainCost(i))+'<small>Salaire '+plus(nextPay(i))+' / sem.</small>','train('+i+')','',s.level[i]>=4||s.cash<trainCost(i))+'</footer><small>'+ (s.level[i]<4?'Expérience '+s.xp[i]+' / 4':'')+'</small>')+(!hire?(i<3?career(i):btn('Licencier…','confirmExit('+i+')','exit33')):'')+'</article>'}
-function rest(i){if(s.energy[i]>=100||s.cash<restCost(i))return;s.cash-=restCost(i);s.energy[i]+=restGain(i);chord51('rest');draw()}
-function train(i){if(s.level[i]>=4||s.cash<trainCost(i))return;s.cash-=trainCost(i);if(discount42('formation'))delete s.voucher42;s.level[i]++;s.log=names[i]+' · Nouveau salaire de '+euro(salary(i))+' / sem.';chord51('level');draw()}
-function hire(i){if(away(i)||!s.pool.includes(i)||s.cash<hireCost(i))return;s.cash-=hireCost(i);if(discount42('recrutement'))delete s.voucher42;s.pool=s.pool.filter(x=>x!=i);s.team.push(i);s.log=names[i]+' rejoint l’agence.';draw();welcome(i)}
+function rest(i){if(s.energy[i]>=100||s.cash<restCost(i))return;s.cash-=restCost(i);s.energy[i]+=restGain(i);hint82('rest',i);chord51('rest');draw()}
+function train(i){if(s.level[i]>=4||s.cash<trainCost(i))return;s.cash-=trainCost(i);if(discount42('formation'))delete s.voucher42;s.level[i]++;hint82('train',i);s.log=names[i]+' · Nouveau salaire de '+euro(salary(i))+' / sem.';chord51('level');draw()}
+function hire(i){if(away(i)||!s.pool.includes(i)||s.cash<hireCost(i))return;s.cash-=hireCost(i);if(discount42('recrutement'))delete s.voucher42;s.pool=s.pool.filter(x=>x!=i);s.team.push(i);hint82('hire',i);s.log=names[i]+' rejoint l’agence.';draw();welcome(i)}
 tier.push('R','R','SR','SSR','SSR','UR')
 roles.push('Social Ads','UGC','E-commerce','Conseil média','Économétrie','Création virale')
 lines.push('Je l’ai lancé. On attend juste les droits.','Je filme ça dans l’ascenseur.','Le panier marche. Le bouton Payer, moins.','Le CPM a baissé. On va fêter ça en comité.','Je te fais la version courte. Quarante slides.','J’ai coupé les quinze premières secondes. Il en reste une.')
@@ -6114,7 +7011,7 @@ function title67(){
  const existing=!s.founding52||s.intro67!=null
  show('<canvas id="pan68" aria-hidden="true"></canvas><div class="home68"><button class="ost79" onclick="jukebox79(2)">'+discIcon79()+'Jukebox</button><div class="genre68">Gestion d’agence média</div><h1 aria-label="Pitch Shift">'+logo68()+'</h1><div class="menu68">'+
  (existing?btn('<span>Continuer<small class="save68"></small></span>','resume()'):'')+
- btn('Nouvelle partie',existing?'again67()':'start67()')+btn('Paramètres','options67()')+'</div><footer><span>PARIS　/　11ᵉ</span><span>V8.1</span></footer></div>',true)
+ btn('Nouvelle partie',existing?'again67()':'start67()')+btn('Paramètres','options67()')+'</div><footer><span>PARIS　/　11ᵉ</span><span>V8.2</span></footer></div>',true)
  modal.className='title67'
  if(existing)modal.querySelector('.save68').textContent=s.founding52?'Prologue en cours':clean52(s.agency52?.name)+' · '+areaName()+' · S'+s.season+' · Sem. '+Math.min(16,s.week+1)
  const menu=modal.querySelector('.menu68'),choices=[...menu.children]
@@ -7467,6 +8364,7 @@ function studioPlan78(){
 }
 let visit78=null
 function endVisit78(){
+ if(tracker78)quiet82=false
  tracker78=null
  if(!visit78)return
  clearTimeout(visit78.timer)
@@ -7498,7 +8396,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visit78)f
 function play78(i){
  const v=visit78
  if(!v||v.i!==i||!modal.open||!has70(i)||performance.now()-v.start<2340)return
- v.start=performance.now();frame78();roomFx78(i)
+ invite82(i,'prop');v.start=performance.now();frame78();roomFx78(i)
 }
 function canvas78(label){
  return '<canvas id="room78" width="240" height="96" role="img" aria-label="'+label+'"></canvas>'
@@ -7508,13 +8406,15 @@ function enter78(i,cast,party=false){
  modal.querySelector('.cap77 .px75')?.replaceWith()
  modal.querySelector('.cap77').insertAdjacentHTML('afterbegin',sign78(i))
  visit78={i,cast,party,canvas:$('room78'),play:$('play78'),start:-Infinity}
- frame78()
+ if(!party&&has70(i))invite82(i)
+ frame78();refreshUI82()
 }
 function room70(i){
  if(tab!==4||!ready70()||!rooms70[i])return
  const [name,cost]=rooms70[i],owned=has70(i),balance=s.cash-cost
  const cast=owned?occupants78(i):[],guests=cast.map(j=>names[j]).join(', ')
  let body=canvas78(name+(guests?' · '+guests:''))+'<div class="meta78"><span>'+(owned?'✓ Installé':'Aperçu')+'</span><b id="guests78">'+(guests||areaName())+'</b></div>'
+ if(owned)body+=caption82()
  body+='<div class="bonus78"><b>'+perks78[i][0]+'</b><small>'+perks78[i][1]+'</small></div>'
  if(!owned){
   const forecast=()=>net()+restPlan().gain,before=forecast(),old=s.rooms70,cash=s.cash
@@ -7649,7 +8549,7 @@ function toast75(j,k,i,prior){
 
 function draw(){
 prepare65();award65();planSeason();prepare61();planRival();planIncidents();manage58();if(active36()&&used62()&&!chats63().some(e=>e.kind==='promotion'&&e.season===s.season))appointment63(s.appointment62.i,s.appointment62.k);agendaBar();save();refresh78();paint();lobby74();const pauses=restPlan(),forecast=net()+pauses.gain;
-radio79.forecast=forecast;hud75(pauses,forecast);scene76()
+radio79.forecast=forecast;hud75(pauses,forecast);scene76();refreshUI82()
 $('progress32').innerHTML=legacyMarket()?legacyNotice():scope()?'<div class="goal32"><b>'+mission()+'</b><button onclick="tab=2;draw()">Pitchs ›</button></div>'+status50()+bar58():compass69()
 $('tabs').innerHTML=nav51()
 $('board').innerHTML=summary75()+(tab==0?(current56()!=null?door56():'')+(s.accounts.length>1?btn('Optimiser les affectations · '+s.team.filter(i=>!job(i)).length+' libres','previewStaff()','wide planBtn33'):'')+s.accounts.map((a,j)=>card(a,j,pauses)).join('')+btn('＋   Voir les appels d’offres','tab=2;draw()','wide'):tab==1?'<div class="links76">'+door74()+box53()+door71()+door81()+door62()+'</div>'+(enabled58()?btn('Formation collective','school58()','wide planBtn33'):'')+notice42('formation')+autoPanel(pauses)+'<small>'+s.team.length+' consultants · '+s.team.filter(i=>!job(i)).length+' libres · '+euro(pay())+' / sem.</small><br>'+team51():tab==2?door56()+menu59()+btn('Marché de la partie · 11 sur 23 ›','marketInfo37()','wide')+(active36()?btn('Agences rivales · '+areaName()+' ›','league36()','wide planBtn33'):'')+(pitchOrder().filter(id=>!own(id)).map(id=>'<article class="pitch75" data-client="'+id+'" style="--brand75:'+brands[id][5]+'">'+ticket76(id)+(grand55(id)&&!s.offers.includes(id)?'<small class="green">◆ Grand appel d’offres · 4 étapes</small>':'')+shortTerms(id)+'<div class="needs75">'+brands[id][2].map((v,k)=>'<span>'+skillMark(k)+skills[k]+' <b>'+v+'</b></span>').join('')+'</div>'+btn(s.offers.includes(id)?'Signer • '+euro(cost(id)):s.tried.includes(id)?'Prochaine tentative la semaine prochaine':'Affronter '+rivals[id]+'  →',s.offers.includes(id)?'sign('+id+')':'pitch('+id+')','wide',s.offers.includes(id)?s.cash<cost(id):s.tried.includes(id))+'</article>').join('')||'<p>Tous les comptes sont signés.</p>'):tab===3?market():agency75())
@@ -8931,6 +9831,8 @@ function settleReview(){
  s.recoveredReview=false
  s.visits34??={};s.visits34[m.id]=(s.visits34[m.id]||0)+1;s.wins+=+won;s.phase=s.week>=16||s.cash<0?'end':'desk'
  s.log=brands[m.id][0]+(won?' renouvelle son contrat ! +2 400 €':' demande des ajustements. Contrat conservé, aucune pénalité financière.')
+ const account82=s.accounts.find(a=>a.id===m.id)
+ if(account82)hint82(won?'win':'loss',...account82.slots,m.id)
  s.log+=news60
  if(referrals&&from>gain-referrals+1){
   const n=Math.min(referrals,from-1-(gain-referrals))
