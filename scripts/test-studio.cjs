@@ -19,6 +19,13 @@ for(const lang of ['fr','en']){
  const file=lang==='fr'?'portfolio-item.html':'portfolio-en.html',page=read(file);
  assert.ok(home.includes('class="mode-switch"')&&home.includes('href="'+file+'"'));
  assert.equal(page.match(/class="plate-link"/g).length,projects.length);
+ assert.ok(home.includes('href="'+file+'#roman"'));
+ assert.doesNotMatch(page,/feuillets|sculpture 3D|3D sculpture|<canvas/i);
+ const feature=projects.find(p=>p.id==='invention_mag_vendee_globe_map');
+ assert.ok(page.includes('class="featured-work" href="'+feature[lang].href+'"'));
+ assert.ok(page.includes('property="og:image" content="https://philippeszelag.fr/'+feature.image+'"'));
+ for(const path of ['img/pitch-shift-cover.jpg','img/campaign-simulator.webp'])assert.ok(fs.existsSync(path)&&page.includes(path));
+ assert.ok(page.includes('href="campaign-simulator'+(lang==='fr'?'':'-en')+'.html"'));
  const graph=JSON.parse(page.match(/<script type="application\/ld\+json" id="ps-structured-data">([\s\S]*?)<\/script>/)[1])['@graph'];
  const list=graph.find(x=>x['@type']==='ItemList');
  assert.equal(list.numberOfItems,projects.length);
@@ -29,6 +36,6 @@ for(const lang of ['fr','en']){
    assert.ok(list.itemListElement.some(x=>x.url.endsWith('/'+href)));
    assert.ok(['illustration','design','writing'].includes(project.group));
  }
- for(const item of ['id="callback-form"','href="portfolio-item_football_live_articles.html"','js/feuillets.js','js/studio.js','id="galerie"','class="viewer"'])assert.ok(page.includes(item),item);
+ for(const item of ['id="callback-form"','href="portfolio-item_football_live_articles.html"','id="roman"','href="#roman"','href="#interactif"','href="pitch-shift.html"','class="featured-work"', 'js/studio.js','id="galerie"','class="viewer"'])assert.ok(page.includes(item),item);
 }
 console.log('Studio OK · 2 languages · 6 case studies · 10 original projects · metadata, assets and navigation verified');

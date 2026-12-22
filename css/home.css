@@ -446,7 +446,7 @@ details[open] > summary span { transform: rotate(45deg); }
     border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg);
   }
   .ps-theme-control select:hover { background-color: var(--surface-alt); }
-  .site-header nav a { white-space: nowrap; }
+  .site-header nav a { white-space: nowrap; display: inline-flex; align-items: center; gap: .25rem; min-height: 44px; }
   .site-header nav { row-gap: .4rem; }
   .site-header .wordmark { flex-shrink: 0; }
   .site-header .language-switch { min-width: 40px; min-height: 42px; }
@@ -493,7 +493,7 @@ details[open] > summary span { transform: rotate(45deg); }
     main :is(input, select, textarea):not([type=hidden]) { font-size: 1rem; }
   }
   @media (max-width: 455px), (min-width: 721px) and (max-width: 1000px) {
-    .ps-theme-control select { width: 50px; padding: 0; color: transparent; font-size: 1rem; }
+    .ps-theme-control select { width: 50px; overflow: hidden; padding: 0; color: transparent; font-size: 1rem; }
     .ps-theme-control option { background: var(--paper); color: var(--ink); }
     .ps-theme-icon { left: 8px; }
     .ps-theme-control::after { right: 9px; }

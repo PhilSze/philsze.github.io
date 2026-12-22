@@ -15,8 +15,6 @@
      return !el.hidden;
    });
    $('#wall-count').textContent=pad(selected.length);
-   $('#wall-count').setAttribute('aria-live','polite');
-   language.hash=f===filters[0]?'':'galerie-'+f.dataset.filter;
  }
  function view(i){
    index=(i+selected.length)%selected.length;
@@ -42,20 +40,29 @@
      button.setAttribute('aria-label',$('h3',plate).firstChild.textContent.trim());
      button.append(pic);button.onclick=()=>view(j);strip.append(button);
    });
-   viewer.showModal();view(i);
+   viewer.showModal();viewer.scrollTop=0;view(i);
+ }
+ function syncNavigation(){
+   const hash=location.hash;
+   const section=hash.startsWith('#galerie-')?'#galerie':hash;
+   if(language)language.hash=['#galerie','#roman','#interactif','#contact'].includes(section)?hash:'';
+   for(const link of all('#navigation a[href^="#"]')){
+     if(link.hash===section)link.setAttribute('aria-current','location');
+     else link.removeAttribute('aria-current');
+   }
  }
  function fromLink(){
    const key=location.hash.match(/^#galerie-(design|illustration|writing)$/)?.[1];
-   filter(key||'all');
+   if(key||location.hash==='#galerie'||!root.dataset.filter)filter(key||'all');
    if(key)$('#galerie').scrollIntoView({behavior:'instant'});
+   syncNavigation();
  }
  fromLink();
- window.addEventListener('hashchange',()=>{
-   if(location.hash.startsWith('#galerie'))fromLink();
- });
+ window.addEventListener('hashchange',fromLink);
  for(const b of filters)b.onclick=()=>{
    filter(b.dataset.filter);
-   history.replaceState(null,'',b===filters[0]?'#galerie':'#galerie-'+b.dataset.filter);
+   history.replaceState(history.state,'',b===filters[0]?'#galerie':'#galerie-'+b.dataset.filter);
+   syncNavigation();
  };
  $('.wall-tools').hidden=false;
  if(!viewer.showModal){$('.open-viewer').hidden=true;return;}

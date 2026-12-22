@@ -56,7 +56,7 @@ Le générateur du CV recrée les pages et fichiers texte, mais les PDF doivent
 
 - Les pages d’accueil restent centrées sur le conseil. Le sélecteur ouvre [la galerie](portfolio-item.html) ou [sa version anglaise](portfolio-en.html).
 - Les textes, les visuels et les liens des dix projets se trouvent dans `data/studio.json`. La galerie conserve les liens vers les fiches sans JavaScript. Le mode plein écran est pilotable par les flèches du clavier, les miniatures et un balayage horizontal.
-- `js/feuillets.js` dessine les trois variantes de Feuillets en projetant les feuilles en 3D. La rotation s’arrête hors écran et ne démarre pas si la réduction des animations est activée.
+- La carte du Vendée Globe, la présentation du roman en cours et les deux jeux sont intégrés dans `scripts/build-studio.cjs`. Après une modification, lancer `node scripts/build-studio.cjs` puis `node scripts/test-studio.cjs`. Seule la présentation du roman est publique.
 
 ## Funnel Explorer
 

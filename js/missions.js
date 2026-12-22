@@ -192,7 +192,10 @@
     const id = location.hash.slice(1);
     const isCase = id === overviewId || items.some(item => id === item.id);
     if (isCase || !id || id === 'travail') display(isCase ? id : '');
-    if (language && !isCase) language.setAttribute('href', originalHref);
+    if (language && !isCase) {
+      const section = document.getElementById(id);
+      language.setAttribute('href', originalHref + (section?.matches('main section') ? location.hash : ''));
+    }
     if (isCase) reader.scrollIntoView({behavior:'instant'});
   }
   display('');

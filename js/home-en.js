@@ -13,6 +13,14 @@ if (menuButton && navigation) {
   navigation.addEventListener('click', (event) => {
     if (event.target.closest('a')) setMenuOpen(false);
   });
+  const closeOutside = (event) => {
+    if (menuButton.getAttribute('aria-expanded') === 'true' &&
+        !menuButton.contains(event.target) && !navigation.contains(event.target)) setMenuOpen(false);
+  };
+  document.addEventListener('click', closeOutside);
+  document.addEventListener('focusin', (event) => {
+    if (event.target.matches(':focus-visible')) closeOutside(event);
+  });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
       setMenuOpen(false);
