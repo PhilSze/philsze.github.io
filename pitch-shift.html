@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V9.1 — Jeu de gestion d’agence média</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V9.1.1 — Jeu de gestion d’agence média</title>
 <meta property="og:title" content="Pitch Shift — Jeu de gestion d’agence média">
 <meta property="og:description" content="Visez le Top 10 des agences indépendantes de Paris, puis le podium français et la première place mondiale.">
 <meta property="og:type" content="website">
@@ -2956,6 +2956,41 @@ dialog.drawer77.network77{--g90:8px}
  .legend54 .inset91{flex-basis:60px;width:60px;height:50px}
  .legend54 .inset91 .face{width:50px;height:50px}
 }
+.home68 .decks911{position:absolute;z-index:2;right:4vw;top:max(22px,env(safe-area-inset-top));display:flex;align-items:center;gap:8px}
+.home68 .decks911 button{position:static;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 14px;min-width:0;margin:0;font:700 14px Arial,sans-serif;background:#1a1637ed;border:1px solid #ac8ab9;box-shadow:0 3px #24162f;color:#ffe4ad;border-radius:28px;letter-spacing:0}
+.home68 .decks911 button:hover{background:#473660;color:white}
+.home68 .decks911 button:focus-visible{outline:2px solid #ffe4ad;outline-offset:3px}
+.home68 .decks911 svg{width:21px;height:21px;flex-shrink:0}
+#titleMusic911{color:#d9ff79;border-color:#abba78}
+#titleMusic911[data-state=off]{color:#ded6ef;border-color:#9884b3}
+#titleMusic911 svg>*{display:none}
+#titleMusic911:is([data-state=ready],[data-state=retry]) .play911,#titleMusic911:is([data-state=on],[data-state=loading]) .bars911,#titleMusic911[data-state=off] .mute911{display:block}
+.bars911 rect{transform-origin:0 17px}
+#titleMusic911[data-state=loading] rect{transform:scaleY(.35)}
+@media(prefers-reduced-motion:no-preference){
+ #titleMusic911[data-state=on] rect{animation:bars911 .62s steps(4) infinite alternate}
+ #titleMusic911[data-state=on] rect:nth-child(2){animation-delay:-.29s}
+ #titleMusic911[data-state=on] rect:nth-child(3){animation-delay:-.48s}
+ #titleMusic911[data-state=on] rect:nth-child(4){animation-delay:-.13s}
+}
+@keyframes bars911{from{transform:scaleY(.35)}to{transform:scaleY(1.13)}}
+@media(max-aspect-ratio:11/10){
+ .home68 .decks911{top:auto;bottom:max(1.3dvh,env(safe-area-inset-bottom));inset-inline:0;width:max-content;margin-inline:auto;gap:6px}
+ .home68 .decks911 button{font-size:12px;padding:6px 11px;gap:6px;min-height:40px}
+ .home68 .decks911 svg{width:18px;height:18px}
+ .home68 footer{bottom:calc(max(1.3dvh,env(safe-area-inset-bottom)) + 12px);inset-inline:4vw}
+ .home68{padding-bottom:max(8dvh,64px,calc(54px + env(safe-area-inset-bottom)))}
+}
+@media(max-aspect-ratio:11/10) and (max-width:440px){
+ .home68 .zip911{display:none}
+}
+@media(max-aspect-ratio:11/10) and (max-width:355px){
+ .home68 .decks911 button{padding-inline:7px;gap:4px}
+ .home68 footer{letter-spacing:.06em;font-size:9px}
+}
+@media(max-aspect-ratio:11/10) and (max-width:299px){
+ .home68 footer{display:none}
+}
 </style><main><button id="mini51" hidden onclick="top51()"></button><header><h1>PITCH <em>SHIFT</em></h1><span class="by75">Agence média</span><button class="right" id="music" aria-label="Musique" aria-pressed="false" onclick="toggleMusic()" title="Musique"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5v12a4 3.3 0 1 0 2 3V9l9-2v7a4 3.3 0 1 0 2 3V2Z"/></svg>Musique</button><button onclick="sound()" id="audio" aria-pressed="false" title="Bruitages">Effets</button><button id="mixBtn75" onclick="mix75()" title="Son et dialogues" aria-label="Son et dialogues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true"><path d="M5 3v10m0 4v4M12 3v4m0 4v10M19 3v9m0 4v5M2 15h6M9 9h6M16 14h6"/></svg></button><button class="openRules" onclick="help()" aria-label="Codex">Codex</button></header><div id="toast75" role="status" hidden></div>
 <div class="hud75"><div class="scene"><div style="position:relative"><canvas role="img" id="city" width="544" height="106"></canvas><button id="sign52" onclick="studio52()" title="Identité de l’agence"></button><div class="caption mono" id="locationTag"></div><button hidden id="signal43" onclick="open43()" aria-label="Au bureau · Nouvelle scène"></button><div id="musicStrip" hidden><button id="trackTitle" onclick="jukebox79()" aria-label="Ouvrir le jukebox"></button><input aria-label="Volume de la musique" id="musicVolume" type="range" min="1" max="100" step="1" value="38" oninput="volumeChange()"></div><button id="night79" aria-label="Quatre heures passées · Vinyle rare · Ouvrir le jukebox" hidden onclick="jukebox79()"><span aria-hidden="true">☾</span> Quatre heures passées <small>Vinyle rare</small> ›</button></div><button id="tour78" onclick="tour78()" aria-label="Suivre l’équipe dans les bureaux">Suivre l’équipe　↗</button><button hidden id="lobby74" onclick="open74()"></button><div class="stats" id="stats"></div></div>
 <section class="week75"><div id="week75"></div><button id="agenda" onclick="agenda()"></button><div id="run75"></div></section></div>
@@ -3011,7 +3046,7 @@ function store86(game,rest,slot,open){
 function save(){
  pass86=opened86()
  const error=store86(s,other86,slot86,pass86)
- $('save').textContent=error||(other86?(slot86?'Agence +':'Agence initiale')+' • Sauvegarde locale':'Sauvegarde locale • V9.1')
+ $('save').textContent=error||(other86?(slot86?'Agence +':'Agence initiale')+' • Sauvegarde locale':'Sauvegarde locale • V9.1.1')
  return !error
 }
 function take86(target,parked,slot){
@@ -3280,22 +3315,49 @@ function preferences66(){
 function remember66(key,on){
  try{localStorage.setItem('pitchShift_'+key,on?'on':'off')}catch{}
 }
-function startAudio66(e){
- if(!e.isTrusted||document.hidden||e.target.closest('#music,#audio,.sound66'))return
- if(!audioStarted66){
-  audioStarted66=true
-  if(musicOn)playTrack()
+// The title can start before any input. A suspended device may still decode
+// the track. Only a running device commits the record to the player.
+function device911(c){
+ if(ctx!==c)return
+ const R=radio79
+ if(c.state==='running'&&R.waiting){
+  const k=R.waiting
+  R.waiting=null
+  if(k===R.target&&musicOn&&!document.hidden)sync79(true)
  }
- if((beepOn||musicOn)&&ctx?.state==='suspended')ctx.resume().catch(()=>{})
+ paintSound911()
 }
+function tryResume911(c){
+ if(c.state!=='running')c.resume().then(()=>device911(c)).catch(()=>paintSound911())
+}
+function startAudio66(e){
+ if(!e.isTrusted||document.hidden||e.target.closest?.('#music,#audio,.sound66,#music66,#titleMusic911'))return
+ if(!audioStarted66||ctx?.state==='closed'){
+  audioStarted66=true
+  if(musicOn){playTrack();return}
+ }
+ if((beepOn||musicOn)&&ctx&&ctx.state!=='running')tryResume911(ctx)
+}
+// Mouse activation starts on press. Touch and pen activation arrive on release.
+// Click also covers assistive technology. None of these handlers consumes input.
+document.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='mouse'&&e.button===0)startAudio66(e)
+},{capture:true,passive:true})
+document.addEventListener('pointerup',e=>{
+ if(e.pointerType!=='mouse'&&e.isPrimary)startAudio66(e)
+},{capture:true,passive:true})
 document.addEventListener('click',startAudio66,true)
 document.addEventListener('keydown',e=>{
- if(!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key.length===1)startAudio66(e)
+ if(!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!['Shift','Escape'].includes(e.key))startAudio66(e)
 },true)
 function context(){
- if(!ctx||ctx.state==='closed')ctx=new (window.AudioContext||window.webkitAudioContext)()
+ if(!ctx||ctx.state==='closed'){
+  const c=ctx=new (window.AudioContext||window.webkitAudioContext)()
+  c.addEventListener('statechange',()=>device911(c))
+ }
  return ctx
 }
+
 function sound(){
  beepOn=!beepOn;remember66("effects",beepOn);updateBus75()
  $('audio').setAttribute('aria-pressed',String(beepOn))
@@ -3374,6 +3436,7 @@ function lowerVinyl79(){
  g.setTargetAtTime(+volume.value*.0048,t+2.01,.22)
 }
 function musicUi(label){
+ paintSound911()
  musicButton.setAttribute('aria-pressed',String(musicOn))
  musicButton.title=musicOn?'Couper la musique':'Activer la musique'
  $('musicStrip').hidden=!label
@@ -3414,7 +3477,7 @@ function leave79(v,duration){
 function cancel79(){
  clearTimeout(radio79.timer)
  const p=radio79.loading
- radio79.loading=null
+ radio79.loading=null;radio79.waiting=null
  if(p)p.abort()
 }
 function stopTrack(){
@@ -3467,8 +3530,7 @@ async function load79(k){
  R.loading=controller
  try{
   const c=context()
-  if(c.state!=='running')await c.resume()
-  if(controller.signal.aborted)return
+  // Decode in parallel with the device waking, even when autoplay needs a gesture.
   let buf=R.library.get(k)
   if(!buf){
    const url=k==='metro'?'pitch-shift-dernier-metro.mp3':'audio/pitch-shift/'+k+'.mp3'
@@ -3490,6 +3552,11 @@ async function load79(k){
   R.library.delete(k);R.library.set(k,buf)
   // Two decoded tracks at most, including the current crossfade.
   while(R.library.size>2)R.library.delete(R.library.keys().next().value)
+  if(c.state!=='running'){
+   R.waiting=k
+   musicUi('Lecture en attente')
+   return
+  }
   change79(k,buf,c)
  }catch(e){
   if(controller.signal.aborted||R.target!==k)return
@@ -3518,7 +3585,8 @@ function sync79(force=false){
 function playTrack(){
  try{
   const c=context()
-  if(c.state!=='running')c.resume().catch(()=>{})
+  audioStarted66=true
+  tryResume911(c)
   sync79(true)
  }catch{musicUi('Audio indisponible')}
 }
@@ -3529,12 +3597,12 @@ function toggleMusic(){
  if($('playerToggle79'))paintControls79()
 }
 document.addEventListener('visibilitychange',()=>{
- if(!audioStarted66||!musicOn)return
+ if(!musicOn)return
  if(document.hidden)stopTrack()
- else playTrack()
+ else if(!radio79.target)playTrack()
 })
 window.addEventListener('pagehide',stopTrack)
-window.addEventListener('pageshow',()=>{if(audioStarted66&&musicOn&&!document.hidden)playTrack()})
+window.addEventListener('pageshow',e=>{if(e.persisted&&musicOn&&!document.hidden&&!radio79.target)playTrack()})
 function nightNotice79(){
  const el=$('night79')
  el.hidden=false
@@ -10911,13 +10979,49 @@ function logo68(){
  }).join('')
  return '<svg viewBox="0 0 353 175" aria-hidden="true" fill-rule="evenodd"><defs><g id="ps68" transform="skewX(-13)">'+word('PITCH',43,6)+word('SHIFT',88,80)+'</g></defs><g stroke-linejoin="round"><use href="#ps68" y="12" stroke="#181332" stroke-width="10"/><use href="#ps68" y="7" stroke="#181332" stroke-width="10"/><use href="#ps68" stroke="#181332" stroke-width="10"/><use href="#ps68" y="8" fill="#ca405f"/><use href="#ps68" y="4" fill="#ff9271"/><g transform="skewX(-13)"><g fill="#fff5db">'+word('PITCH',43,6)+'</g><g fill="#d6ff60">'+word('SHIFT',88,80)+'</g><path fill="#ff8975" d="M22 84H76V95H38ZM8 104H76V115H25ZM28 124H76V135H44Z"/><path fill="#d6ff60" d="M316 0h6v-8h6v8h7v6h-7v8h-6V6h-6Z"/></g></g></svg>'
 }
+function titleState911(){
+ if(!musicOn)return 'off'
+ if(!radio79.current&&!radio79.target&&radio79.failures.metro>performance.now())return 'retry'
+ if(ctx?.state!=='running')return 'ready'
+ return radio79.current?'on':'loading'
+}
+function paintSound911(){
+ const b=$('titleMusic911')
+ if(!b)return
+ const state=titleState911()
+ if(state===b.dataset.state)return
+ b.dataset.state=state
+ const label={ready:'Lire la musique',off:'Activer la musique',retry:'Réessayer la lecture',loading:'Couper la musique',on:'Couper la musique'}[state]
+ b.setAttribute('aria-label',label)
+ b.title=label
+}
+function titleSound911(){
+ const state=titleState911()
+ if(state==='retry')return playTrack()
+ if(state==='ready'){
+  if(!ctx||ctx.state==='closed'||!radio79.target)return playTrack()
+  tryResume911(ctx)
+  return
+ }
+ toggleMusic()
+}
+function controls911(){
+ return '<div class="decks911"><button type="button" id="titleMusic911" onclick="titleSound911()">'+
+ '<svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" shape-rendering="crispEdges">'+
+ '<path class="play911" d="M4 2h3v2h3v2h3v2h3v4h-3v2h-3v2h-3v2H4z"/>'+
+ '<path class="mute911" d="M1 7h3V5h2V3h3v14H6v-2H4v-2H1zm10-1h2v2h-2zm2 2h3v4h-3zm3-2h2v2h-2zm-5 6h2v2h-2zm5 0h2v2h-2z"/>'+
+ '<g class="bars911"><rect x="1" y="9" width="3" height="8"/><rect x="6" y="3" width="3" height="14"/><rect x="11" y="6" width="3" height="11"/><rect x="16" y="10" width="3" height="7"/></g></svg>Musique</button>'+
+ '<button type="button" class="ost79" onclick="jukebox79(2)">'+discIcon79()+'Jukebox</button></div>'
+}
+
 function title67(){
  const existing=!s.founding52||s.intro67!=null
- show('<canvas id="pan68" aria-hidden="true"></canvas><div class="home68"><button class="ost79" onclick="jukebox79(2)">'+discIcon79()+'Jukebox</button><div class="genre68">Gestion d’agence média</div><h1 aria-label="Pitch Shift">'+logo68()+'</h1><div class="menu68">'+
+ show('<canvas id="pan68" aria-hidden="true"></canvas><div class="home68">'+controls911()+'<div class="genre68">Gestion d’agence média</div><h1 aria-label="Pitch Shift">'+logo68()+'</h1><div class="menu68">'+
  (existing?btn('<span>Continuer<small class="save68"></small></span>','resume()'):'')+
  (existing&&opened86()?btn(other86?'Mes deux agences':'Nouvelle partie +','keysDesk86(0)','key86'):'')+
- btn(slot86?'Nouveau départ +':existing&&opened86()?'Recommencer à zéro':'Nouvelle partie',slot86?'keysDesk86(0,true)':existing?'again67()':'start67()')+btn('Paramètres','options67()')+'</div><footer><span>PARIS　/　11ᵉ</span><span>V9.1</span></footer></div>',true)
+ btn(slot86?'Nouveau départ +':existing&&opened86()?'Recommencer à zéro':'Nouvelle partie',slot86?'keysDesk86(0,true)':existing?'again67()':'start67()')+btn('Paramètres','options67()')+'</div><footer><span>PARIS<span class="zip911">　/　11ᵉ</span></span><span>V9.1.1</span></footer></div>',true)
  modal.className='title67'
+ paintSound911()
  if(existing)modal.querySelector('.save68').textContent=s.founding52?'Prologue en cours':clean52(s.agency52?.name)+' · '+areaName()+' · S'+s.season+' · Sem. '+Math.min(16,s.week+1)
  const menu=modal.querySelector('.menu68'),choices=[...menu.children]
  menu.onkeydown=e=>{
@@ -17540,4 +17644,5 @@ preferences66()
 setup37()
 try{paused67=localStorage.getItem('pitchShift_dialogues')==='manual'}catch{}
 title67()
+if(musicOn&&!document.hidden)playTrack()
 </script></html>
