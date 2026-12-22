@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V8.0 — Jeu de gestion d’agence média</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V8.1 — Jeu de gestion d’agence média</title>
 <meta property="og:title" content="Pitch Shift — Jeu de gestion d’agence média">
 <meta property="og:description" content="Visez le Top 10 des agences indépendantes de Paris, puis le podium français et la première place mondiale.">
 <meta property="og:type" content="website">
@@ -2072,6 +2072,116 @@ dialog.home80{width:min(94vw,514px);padding:17px 20px 20px;background:radial-gra
 .goal80 b{color:#ffda92}
 @media(max-height:700px){.home80 .goal80{font-size:12px;margin-bottom:6px}.home80:has(.goal80) h2{margin-bottom:5px}}
 @media(hover:none) and (pointer:coarse){main>footer #save+small{display:none}}
+/* V8.1 · Carnets d’équipe */
+#board .links76 .door81{border-color:#ad7c60;color:#ffdfaa;background:#453041}
+#board .links76 .door81.new81{background:linear-gradient(112deg,#713947,#553345);color:#fff1b6;border-color:#ffc584}
+#board .links76 .door81:hover{background:#763b4b}
+.tease81,.news81{margin:10px 0 0;background:#352b43;color:#ffdea4;border:1px solid #956551;border-radius:10px;font-size:13px;text-align:left;padding:9px 10px}
+button.tease81{display:flex;align-items:center;gap:8px;min-height:44px}
+.tease81 b{flex:none;margin-left:auto}
+.news81 small{margin-top:5px;color:#ffbd94}
+.pin81{width:18px;height:18px;vertical-align:middle;flex:none;color:#ffd880;filter:drop-shadow(0 2px #884352)}
+#board .member51 .task51 .pin81{margin-right:5px;width:15px;height:15px}
+dialog.notes77{
+ --gold77:#ffdc94;--shade77:#633f57;--dark77:#201a32;--edge77:#895970;
+ width:min(94vw,512px);background:radial-gradient(ellipse at 99% 0,#623950,transparent 58%),linear-gradient(150deg,#37243f,#1d1b32 79%);border-color:#b57878
+}
+.notes77 .page77{padding:10px 14px 14px}
+.notes77 .cap77 h2{font-size:clamp(14px,4.2vw,20px)}
+.notes77 .cap77{padding-block:8px}
+.notes77 button:focus-visible,.tease81:focus-visible{outline:2px solid #fff4bb;outline-offset:-3px}
+.notes77 .roster81{display:flex;align-items:center;gap:5px;margin:0 0 8px;position:relative}
+.faces81{display:flex;flex:1;align-items:center;gap:5px;max-width:100%;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#925876 transparent;padding-top:3px}
+.faces81 button{flex:none;position:relative;display:grid;justify-items:center;gap:4px;padding:4px 7px;background:#1a172c;border:1px solid #594461;min-width:60px;font-size:12px;line-height:1.15;color:#d9c6d6}
+.faces81 button:first-child{margin-left:auto}
+.faces81 button:last-child{margin-right:auto}
+.faces81 button[aria-pressed=true]{background:#533546;color:#fff4bb;border-color:#ffd781;box-shadow:inset 0 -3px #ffd781}
+.faces81 em{position:absolute;top:-3px;right:2px;font:16px/1 Arial;color:#ffda8b;text-shadow:0 1px 3px #2c0f1a,0 0 3px #360d34}
+.faces81 em.new81{color:#fff68a;animation:pin81 2.8s ease-in-out infinite}
+.notes77 .faces81 .face{width:34px;height:34px;border-radius:7px;border-width:1px}
+.notes77 .face .mark,.notes77 .face .specialty,.notes77 .faces81 .face>*{display:none}
+.notes77 .step81{flex:none;width:32px;min-height:54px;background:#211b31;color:#f8bf96;border:1px solid #875a74;font-size:24px;padding:0}
+.art81{border:2px solid #ffcd91;box-shadow:0 3px #8d4a52,0 5px #140f26;border-radius:7px;position:relative;overflow:hidden}
+#stage81{padding:0;margin:0;display:block;width:100%;height:auto;image-rendering:pixelated;background:#20162f}
+.slip81{position:absolute;left:5px;bottom:5px;background:#16132aeb;color:#ffedc0;padding:4px 7px;border:1px solid #885468;border-radius:3px;font:bold 10px/1.2 monospace;letter-spacing:.6px;text-transform:uppercase}
+.who81{display:flex;gap:8px;align-items:center;margin:14px 0 0;flex-wrap:wrap}
+.who81 h3,.goal81 h3,.mid81{letter-spacing:0;margin:0}
+.who81 h3{font:23px/1.2 Enseignes,monospace;text-shadow:0 2px #8c4d58;text-transform:uppercase;color:#fff2da}
+.who81 span{font-size:13px;color:var(--colour);background:#130f25aa;border:1px solid currentColor;border-radius:6px;padding:3px 6px;font-weight:bold}
+.who81 small{margin-left:auto;color:#dfc9d6;letter-spacing:0;text-transform:none;font-size:12px}
+.notes77 .voice81{position:relative;color:#fff2df;padding:8px 11px;margin:9px 0;font-size:15px;line-height:1.4;border-left:3px solid var(--colour);background:linear-gradient(90deg,#ffffff0e,transparent)}
+.goal81{background:#171528;border:1px solid #66465c;border-radius:10px;padding:10px 13px;color:#dccfdf;font-size:13px}
+.goal81 small,.notes77 .jump81 small{font:bold 11px/1.4 monospace;color:#ffd38e;text-transform:uppercase;letter-spacing:.55px}
+.goal81 small b{float:right;color:var(--colour);font-size:12px}
+.goal81 h3{font-size:17px;line-height:1.15;margin:5px 0 6px;color:#fff5e3}
+.ticks81{display:flex;gap:4px;margin:9px 0 6px}
+.ticks81 span{height:7px;border-radius:2px;background:#504057;flex:1}
+.ticks81 .lit81{background:var(--colour);box-shadow:inset 0 -2px #100f295c}
+.gold81{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;font-size:14px;padding:7px;margin:9px 0 2px;border-color:#ffe9b3;background:linear-gradient(#ffe49e,#ffb975);box-shadow:0 3px #a85745;color:#341a30}
+.gold81 .pin81{color:#9e3b52;filter:none}
+.notes77 .jump81{display:flex;align-items:center;gap:10px;text-align:left;min-height:52px;font-weight:400;background:#27253d;color:#e1dbeb;border:1px solid #605478;margin-top:8px;padding:8px 11px;font-size:13px}
+.notes77 .jump81 .face{width:36px;height:36px;border-radius:6px}
+.notes77 .jump81 small{color:#8ce7d2;margin-bottom:3px}
+.notes77 .jump81 b{font-size:14px;color:#fff2dd}
+.notes77 .jump81 strong{font-size:20px;margin-left:auto}
+.notes77 .coffee81{border-color:#8f5760;background:#41273b}
+.notes77 .coffee81 small,.voice81 b{color:#ffcb90}
+.mug81{font-size:23px;text-align:center;width:36px}
+.notes77 .hint81{font-size:13px;color:#d9cadc;line-height:1.35;margin-top:10px}
+.twins81,.duel81{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0}
+.mid81{text-align:center}
+.twins81 .px75{width:28px;height:28px}
+.duel81 b{flex:1;text-align:center;font-size:18px}
+.duel81 strong{color:var(--colour);font:24px Enseignes,monospace;white-space:nowrap}
+.round81{display:grid;grid-template-columns:24px 1fr 1fr;gap:6px;font-size:13px;padding:10px 6px;border-bottom:1px dashed #654663;align-items:center}
+.round81>b{color:#ffa383}
+.round81 span{text-align:center}
+.round81 span b{white-space:nowrap}
+.archive81{justify-content:space-between;margin-top:12px}
+.notes77 .archive81 button{padding:6px 10px;font-size:13px}
+.won81 .art81{border-color:#fff8bc}
+.won81 .award81{margin:10px 0;background:linear-gradient(110deg,#723b46,#382540);border-color:#eaa76f}
+.won81 .voice81{font-size:17px;margin:14px 0 20px}
+.seal81{position:absolute;bottom:9px;right:9px;width:48px;height:48px;display:grid;place-items:center;transform:rotate(11deg);border:3px solid #ffe4a5;border-radius:50%;background:#a1494d;box-shadow:0 3px #321730,inset 0 0 0 3px #732e45;animation:stamp81 .5s ease-out}
+.seal81 .pin81{height:25px;width:25px}
+.notes77 .plain81{background:#352b40;border-color:#ac6e76}
+@keyframes stamp81{0%{transform:rotate(-25deg) scale(2);opacity:0}65%{transform:rotate(13deg) scale(.9)}}
+@keyframes pin81{50%{transform:scale(1.13) rotate(-8deg)}}
+@media (max-width:430px),(max-height:730px){
+ .notes77 .page77{padding:7px 10px 11px}
+ .who81{gap:5px}.who81 h3{font-size:19px}
+ .notes77 .voice81{font-size:14px;padding:7px 10px}
+ .who81 small{font-size:11px}
+ .notes77 .jump81{padding:7px 9px}
+ .goal81{padding:8px 10px}
+ .notes77 .cap77 h2{font-size:16px}
+}
+@media(max-width:365px){
+ .notes77 .cap77 h2{font-size:14px}
+ .notes77 .cap77 .px75,.who81 small{display:none}
+ .notes77 .faces81 button{min-width:53px;padding:4px}
+ .notes77 .step81{width:28px}
+ .notes77 .dismiss77{font-size:13px}
+ .round81{font-size:12px;gap:2px}
+ .notes77 .jump81 small{font-size:10px;letter-spacing:0}
+}
+dialog.notes77 button.gold81{background:linear-gradient(#ffe49e,#ffb975);color:#341a30;border-color:#ffe9b3}
+dialog.notes77 button.gold81:enabled:hover{background:#ffde9a}
+.notes77 .date81{display:block;color:#ffddaa;margin-top:3px;font-weight:bold}
+.notes77 .voice81{text-wrap:pretty}
+.notes77 .book81 .jump81{background:#27253d;color:#e1dbeb}
+.notes77 .book81 .coffee81{background:#41273b}
+.notes77 .book81 .jump81:hover{border-color:var(--colour)}
+.notes77 .book81 .who81 small{white-space:nowrap}
+.notes77 .faces81{scroll-snap-type:x proximity}
+.notes77 .faces81 button{scroll-snap-align:center}
+.notes77 .faces81 button:focus-visible{outline-offset:-2px}
+.notes77 .faces81 .face{pointer-events:none}
+.notes77 .faces81 button[aria-pressed=true]:focus-visible{outline-color:#a1ffc0}
+.notes77 .faces81 button[aria-pressed=true]{border-color:#ffdf91}
+.staff77 .almost81{color:#ffda8b}
+.roster81:has(.step81) .faces81 button{flex:0 0 calc((100% - 20px)/5);min-width:0;padding-inline:0}
+@media(max-width:379px){.roster81:has(.step81) .faces81 button{flex-basis:calc((100% - 10px)/3)}}
 </style><main><button id="mini51" hidden onclick="top51()"></button><header><h1>PITCH <em>SHIFT</em></h1><span class="by75">Agence média</span><button class="right" id="music" aria-label="Musique" aria-pressed="false" onclick="toggleMusic()" title="Musique"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5v12a4 3.3 0 1 0 2 3V9l9-2v7a4 3.3 0 1 0 2 3V2Z"/></svg>Musique</button><button onclick="sound()" id="audio" aria-pressed="false" title="Bruitages">Effets</button><button id="mixBtn75" onclick="mix75()" title="Son et dialogues" aria-label="Son et dialogues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true"><path d="M5 3v10m0 4v4M12 3v4m0 4v10M19 3v9m0 4v5M2 15h6M9 9h6M16 14h6"/></svg></button><button class="openRules" onclick="help()" aria-label="Codex">Codex</button></header><div id="toast75" role="status" hidden></div>
 <div class="hud75"><div class="scene"><div style="position:relative"><canvas role="img" id="city" width="544" height="106"></canvas><button id="sign52" onclick="studio52()" title="Identité de l’agence"></button><div class="caption mono" id="locationTag"></div><button id="tour78" onclick="tour78()" aria-label="Suivre l’équipe dans les bureaux">Suivre l’équipe　↗</button><button hidden id="signal43" onclick="open43()" aria-label="Au bureau · Nouvelle scène"></button><div id="musicStrip" hidden><button id="trackTitle" onclick="jukebox79()" aria-label="Ouvrir le jukebox"></button><input aria-label="Volume de la musique" id="musicVolume" type="range" min="1" max="100" step="1" value="38" oninput="volumeChange()"></div><button id="night79" aria-label="Quatre heures passées · Vinyle rare · Ouvrir le jukebox" hidden onclick="jukebox79()"><span aria-hidden="true">☾</span> Quatre heures passées <small>Vinyle rare</small> ›</button></div><button hidden id="lobby74" onclick="open74()"></button><div class="stats" id="stats"></div></div>
 <section class="week75"><div id="week75"></div><button id="agenda" onclick="agenda()"></button><div id="run75"></div></section></div>
@@ -2179,6 +2289,18 @@ function cue75(kind,index=0){
    if(index===2)layer(f*.41,f/2,.024,.20,.022,'triangle')
    if(index===3){pluck(784,.053,.015,.1);pluck(988,.10,.011,.16)}
    if(index===4)layer(392,392,.048,.32,.017)
+  }else if(kind==='souvenir81'){
+   const tune=[[330,494,659,740,988],[392,494,587,784,1175],[440,659,880,988,1319]][index]
+   tap(175,.033)
+   tune.forEach((f,j)=>pluck(f,.042+.091*j,j===4?.028:.036,j===4?.86:.33))
+   layer(tune[0]/2,tune[0]/2,.13,.69,.038,'sine',.065)
+  }else if(kind==='coffee81'){
+   tap(276,.028)
+   for(const at of [.02,.15]){
+    layer(1480,1468,at,.28,.015)
+    layer(2120,2114,at+.008,.12,.012)
+    layer(461,440,at,.14,.024,'triangle')
+   }
   }else if(kind==='card'||kind==='paper'){
    tap(kind==='card'?205:258,.03)
    layer(600,930,.018,.056,.011,'triangle')
@@ -3096,7 +3218,7 @@ function refreshBox79(){
 }
 
 function tone(f){note51(f)}
-function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V8.0'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
+function save(){try{localStorage.pitchShift_v2=JSON.stringify(s);$('save').textContent='Sauvegarde locale • V8.1'}catch{$('save').textContent='Partie en mémoire • Garder cet onglet ouvert'}}
 const euro=n=>n.toLocaleString('fr-FR')+' €',plus=n=>(n>0?'+':'')+euro(n),job=i=>s.accounts.find(a=>a.slots.includes(i)),fatigue=(i,bonus=0)=>Math.floor((100-s.energy[i]-bonus)/35),power=(i,bonus=0)=>i<0?[0,0,0]:permanent(i).map(v=>Math.max(1,v-fatigue(i,bonus))),face=(i,b='')=>worn54(i)?night54(i,b):base54(i,b),base54=(i,b='')=>i>=23&&i<100?portrait37(i,b):tile(i===103?8:i>=100?15+i-100:i>=14?18+i-14:i>=8?i+1:i,b,i),tile=(i,b,id)=>'<div class="face '+(i>=18?"new33 ":i>=9?"extra ":"")+b+'" style="background-position:'+i%3*50+'% '+Math.floor(i%9/3)*50+'%">'+portraitMarks(id)+'</div>';
 function specialties(i){
  if(i>=100)return i<103?[i-100]:[]
@@ -5563,7 +5685,7 @@ function assign(j,k,free=false,origin=0){
   const row='<div class="who77"><b>'+names[i]+'</b> <span style="color:'+energyColor(i)+'">'+s.energy[i]+' %</span><small>'+meta+'</small><div class="skill75">'+stats+'</div></div>'
   const combo=scope()?combo40(...slots):''
   const solo=forecast57(plan.energy,()=>metrics({...a,slots:[i,-1]})).q===100
-  const info=hint37(i,a.id)+row71(...slots)+(combo?'<small>'+combo+'</small>':'')+(solo?'<small>100 % en solo</small>':'')
+  const info=hint37(i,a.id)+row71(...slots)+near81(a,m,slots)+(combo?'<small>'+combo+'</small>':'')+(solo?'<small>100 % en solo</small>':'')
   return btn(face(i)+row+result+(risk?'<span class="risk75">'+risk+'</span>':'')+(info?'<span class="perk77">'+info+'</span>':''),
   'place('+j+','+k+','+i+')','option'+(advice?' point39':''))
  }).join('')
@@ -5992,7 +6114,7 @@ function title67(){
  const existing=!s.founding52||s.intro67!=null
  show('<canvas id="pan68" aria-hidden="true"></canvas><div class="home68"><button class="ost79" onclick="jukebox79(2)">'+discIcon79()+'Jukebox</button><div class="genre68">Gestion d’agence média</div><h1 aria-label="Pitch Shift">'+logo68()+'</h1><div class="menu68">'+
  (existing?btn('<span>Continuer<small class="save68"></small></span>','resume()'):'')+
- btn('Nouvelle partie',existing?'again67()':'start67()')+btn('Paramètres','options67()')+'</div><footer><span>PARIS　/　11ᵉ</span><span>V8.0</span></footer></div>',true)
+ btn('Nouvelle partie',existing?'again67()':'start67()')+btn('Paramètres','options67()')+'</div><footer><span>PARIS　/　11ᵉ</span><span>V8.1</span></footer></div>',true)
  modal.className='title67'
  if(existing)modal.querySelector('.save68').textContent=s.founding52?'Prologue en cours':clean52(s.agency52?.name)+' · '+areaName()+' · S'+s.season+' · Sem. '+Math.min(16,s.week+1)
  const menu=modal.querySelector('.menu68'),choices=[...menu.children]
@@ -7530,7 +7652,7 @@ prepare65();award65();planSeason();prepare61();planRival();planIncidents();manag
 radio79.forecast=forecast;hud75(pauses,forecast);scene76()
 $('progress32').innerHTML=legacyMarket()?legacyNotice():scope()?'<div class="goal32"><b>'+mission()+'</b><button onclick="tab=2;draw()">Pitchs ›</button></div>'+status50()+bar58():compass69()
 $('tabs').innerHTML=nav51()
-$('board').innerHTML=summary75()+(tab==0?(current56()!=null?door56():'')+(s.accounts.length>1?btn('Optimiser les affectations · '+s.team.filter(i=>!job(i)).length+' libres','previewStaff()','wide planBtn33'):'')+s.accounts.map((a,j)=>card(a,j,pauses)).join('')+btn('＋   Voir les appels d’offres','tab=2;draw()','wide'):tab==1?'<div class="links76">'+door74()+box53()+door71()+door62()+'</div>'+(enabled58()?btn('Formation collective','school58()','wide planBtn33'):'')+notice42('formation')+autoPanel(pauses)+'<small>'+s.team.length+' consultants · '+s.team.filter(i=>!job(i)).length+' libres · '+euro(pay())+' / sem.</small><br>'+team51():tab==2?door56()+menu59()+btn('Marché de la partie · 11 sur 23 ›','marketInfo37()','wide')+(active36()?btn('Agences rivales · '+areaName()+' ›','league36()','wide planBtn33'):'')+(pitchOrder().filter(id=>!own(id)).map(id=>'<article class="pitch75" data-client="'+id+'" style="--brand75:'+brands[id][5]+'">'+ticket76(id)+(grand55(id)&&!s.offers.includes(id)?'<small class="green">◆ Grand appel d’offres · 4 étapes</small>':'')+shortTerms(id)+'<div class="needs75">'+brands[id][2].map((v,k)=>'<span>'+skillMark(k)+skills[k]+' <b>'+v+'</b></span>').join('')+'</div>'+btn(s.offers.includes(id)?'Signer • '+euro(cost(id)):s.tried.includes(id)?'Prochaine tentative la semaine prochaine':'Affronter '+rivals[id]+'  →',s.offers.includes(id)?'sign('+id+')':'pitch('+id+')','wide',s.offers.includes(id)?s.cash<cost(id):s.tried.includes(id))+'</article>').join('')||'<p>Tous les comptes sont signés.</p>'):tab===3?market():agency75())
+$('board').innerHTML=summary75()+(tab==0?(current56()!=null?door56():'')+(s.accounts.length>1?btn('Optimiser les affectations · '+s.team.filter(i=>!job(i)).length+' libres','previewStaff()','wide planBtn33'):'')+s.accounts.map((a,j)=>card(a,j,pauses)).join('')+btn('＋   Voir les appels d’offres','tab=2;draw()','wide'):tab==1?'<div class="links76">'+door74()+box53()+door71()+door81()+door62()+'</div>'+(enabled58()?btn('Formation collective','school58()','wide planBtn33'):'')+notice42('formation')+autoPanel(pauses)+'<small>'+s.team.length+' consultants · '+s.team.filter(i=>!job(i)).length+' libres · '+euro(pay())+' / sem.</small><br>'+team51():tab==2?door56()+menu59()+btn('Marché de la partie · 11 sur 23 ›','marketInfo37()','wide')+(active36()?btn('Agences rivales · '+areaName()+' ›','league36()','wide planBtn33'):'')+(pitchOrder().filter(id=>!own(id)).map(id=>'<article class="pitch75" data-client="'+id+'" style="--brand75:'+brands[id][5]+'">'+ticket76(id)+(grand55(id)&&!s.offers.includes(id)?'<small class="green">◆ Grand appel d’offres · 4 étapes</small>':'')+shortTerms(id)+'<div class="needs75">'+brands[id][2].map((v,k)=>'<span>'+skillMark(k)+skills[k]+' <b>'+v+'</b></span>').join('')+'</div>'+btn(s.offers.includes(id)?'Signer • '+euro(cost(id)):s.tried.includes(id)?'Prochaine tentative la semaine prochaine':'Affronter '+rivals[id]+'  →',s.offers.includes(id)?'sign('+id+')':'pitch('+id+')','wide',s.offers.includes(id)?s.cash<cost(id):s.tried.includes(id))+'</article>').join('')||'<p>Tous les comptes sont signés.</p>'):tab===3?market():agency75())
 $('side').innerHTML=track72()+sidebar75()+'<div class="log75">'+s.log+'</div><div id="ledger75">'+'<details><summary>Résultat prévu　'+plus(forecast)+'</summary>'+[['Forfaits',sum(m=>m.base)],['Commissions',pauses.energy?forecast57(pauses.energy,()=>sum(m=>m.commission)):sum(m=>m.commission)+pauses.cost+pauses.gain],...(s.autoRest&&scope()?[['Repos auto',-pauses.cost]]:[]),...(current56()!=null?[['Groupe après coordination',pauses.group??plan56().net]]:[]),['Salaires',-pay()],['Bureaux',-450],...(overhead()>450?[['Coordination',450-overhead()]]:[])].map(([l,n])=>'<div class="row">'+l+'<b class="right">'+plus(n)+'</b></div>').join('')+'</details></div>'
 $('labZone39').innerHTML=labBar39()+link42();coach39();signal43();paint51();bind66($('board'));bind66($('guide66'));bind66($('progress32'))
 }
@@ -7607,7 +7729,7 @@ function team51(){
 function member51(i){
  const a=job(i),kind=badges40[i][0],pay=euro(salary(i)),gain=restGain(i)
  return '<article class="member51" id="member51-'+i+'" style="--job51:'+colors[kind]+'"><button class="row reveal77" onclick="fiche77('+i+')" aria-label="Fiche de '+names[i]+'">'+face(i,'big')+'<div><small>'+status(i,false)+'</small><h2>'+names[i]+'</h2><span>'+roles[i]+'</span></div>'+pass76(i)+'</button>'+
- '<div class="row task51"><b>'+(a?brands[a.id][0]:teamLabel56(i))+'</b><span class="right">'+pay+' / sem.</span></div>'+energyPanel(i)+tag62(i)+graph(mission62(i))+
+ '<div class="row task51"><b>'+(ambition81(i).done?pin81(i):'')+(a?brands[a.id][0]:teamLabel56(i))+'</b><span class="right">'+pay+' / sem.</span></div>'+energyPanel(i)+tag62(i)+graph(mission62(i))+
  '<div class="actions51">'+btn(gain?'Repos +'+gain+' · '+euro(restCost(i)):'Énergie max.','rest('+i+')','',!gain||s.cash<restCost(i))+
  btn(s.level[i]>=4?'Niveau max.':'Former · '+euro(trainCost(i))+'<small>Salaire '+plus(nextPay(i))+' / sem.</small>','train('+i+')','',s.level[i]>=4||s.cash<trainCost(i))+'</div>'+
  link53(i)+'<details><summary>Profil et salaire'+(s.level[i]<4?'<span>XP '+s.xp[i]+'/4</span>':'')+'</summary>'+btn('✦ Paris de nuit'+(earned54(i)?' · Voir la carte':' · À débloquer'),'look54('+i+')','key54 wide')+'<p>« '+lines[i]+' »</p>'+hint37(i)+traits40(i)+payslip(i)+(i<3?career(i):btn('Licencier…','confirmExit('+i+')','exit33'))+'</details></article>'
@@ -7635,7 +7757,7 @@ function fiche77(i,prospect=false,quiet=false){
  (!prospect?'<b>'+euro(salaryNow)+' / sem.</b>':'')+'<small>'+(s.level[i]>=4?'Niveau max.':'XP '+s.xp[i]+' / 4')+'</small></div></div>'+
  '<p class="quote77">« '+lines[i]+' »</p>'+energyPanel(i)+
  '<div class="powers77">'+stat.map((v,k)=>'<div>'+skillMark(k)+skills[k]+' <b>'+v+'</b>'+bar(v*100/top,colors[k])+'</div>').join('')+'</div>'+
- tag62(i)+hint37(i)+paying+'<div class="actions77">'+actions+'</div>'+
+ tag62(i)+hint37(i)+paying+'<div class="actions77">'+actions+'</div>'+teaser81(i,prospect)+
  '<details class="fold77"><summary>'+(prospect?'Détail du salaire':'Carrière et salaire')+(scope()?' · Talents':'')+'</summary>'+traits40(i)+payslip(i)+extra+'</details>'+
  (list.length>1?'<div class="pager77">'+nav(-1,'Profil précédent')+'<small>'+(index+1)+' / '+list.length+'</small>'+nav(1,'Profil suivant')+'</div>':'')+'</div></section>')
  modal.className='fiche77'
@@ -8416,7 +8538,7 @@ function advance58(ack=false){
   const before=s.week
   runWeek(false,true)
   if(before===s.week)return
-  rows.push(line63(s.digest63[0])+answer46()+echo43()+note71()+earned44()+receipt63)
+  rows.push(line63(s.digest63[0])+answer46()+echo43()+note71()+note81()+earned44()+receipt63)
   reason=s.issue34?'Imprévu':s.approach?'Offre concurrente':due72()?seasons72[arc72().id].title:s.phase==='brief'?'Bilan client':s.phase!=='desk'?'Fin de saison':warnings58()[0]?.[0]||last63()[0]?.[0]
   if(reason)break
  }
@@ -8491,12 +8613,14 @@ function runWeek(skip57=false,fast58=false,confirmed69=false,empty80=false){
  const savings71=new Map(s.accounts.map(a=>[a,gain71(level71(...a.slots))]))
  let profit=net()-pauses.cost,report='',ride=s.accounts.map(a=>{let m=metrics(a);return [a.id,m.rev,a.slots[0],clientComment(a,m)]});tick72(profit);s.history.push(profit);s.committed39=[...tech39()];
 const pool56=plan56(),receipt56=settle56(pool56,ride)+track59(pool56)
+const live81=[]
 for(let a of s.accounts){let m=metrics(a);
+if(m.active)live81.push({slots:a.slots,id:a.id,q:m.q})
 if(scope()&&m.active&&combo40(...a.slots)){
  const raw=metrics(a,[],brands[a.id],extra39(a.id),-1)
  report+='<small class="green">'+brands[a.id][0]+' · '+combo40(...a.slots)+(m.rev>raw.rev?' · '+plus(m.rev-raw.rev):'')+'</small>'
 }
-wave65(a,m);week53(a,m);wave71(a,m);week45(a,m);check46(a,m);check50(a,m)
+wave65(a,m);week53(a,m);wave71(a,m);week81(a,m);week45(a,m);check46(a,m);check50(a,m)
 if(m.active&&m.q>=95&&(a.tier38||0)===(a.unlock38||0))a.steps38=Math.min(2,(a.steps38||0)+1)
 if(m.adjust60)report+='<small>'+brands[a.id][0]+' · '+(m.adjust60>0?'Partenaire':'Partage')+' · '+plus(m.adjust60)+'</small>'
 if(avail(a.id)){a.n++;a.sum+=m.active?m.q:0}
@@ -8518,14 +8642,14 @@ if(!s.chapter&&s.season===1&&s.week<4&&!s.milestone69){
   report+='<p class="green">Double réussite · Deux campagnes à 90 % ou plus. Toute l’équipe récupère 8 points d’énergie.</p>'
  }
 }
-let bonus=sum(m=>m.extra);s.cash+=profit;s.week++;if(!s.chapter&&s.week===16)s.staffed80=managed80();record74(profit);s.tried=[];s.log='Semaine terminée • '+plus(profit)+'. '+(s.team.some(i=>s.energy[i]<66)?'Fatigue en hausse. Prévois du repos dans Équipe.':'Un pitch à tenter ?');
+let bonus=sum(m=>m.extra);s.cash+=profit;match81(live81);s.week++;if(!s.chapter&&s.week===16)s.staffed80=managed80();record74(profit);s.tried=[];s.log='Semaine terminée • '+plus(profit)+'. '+(s.team.some(i=>s.energy[i]<66)?'Fatigue en hausse. Prévois du repos dans Équipe.':'Un pitch à tenter ?');
 s.phase=s.cash<0?'end':s.week%4==0?'brief':'desk';rivalApproach();triggerIncident();tab=0;receipt63=receipt56;if(before63)digest63(before63);chooseNight79(fast58);draw();
 if(!fast58)collect(profit,report,ride,bonus,pauses,receipt56)}
 function collect(profit,report,ride,bonus,pauses,receipt56=''){
 const firstPay80=teaching80()&&s.week===1
 let week=s.week,month=week%4===0,total=s.history.slice(-4).reduce((a,b)=>a+b,0),cars=ride.filter(a=>a[1]>0),gross=cars.reduce((n,a)=>n+a[1],0)
 let lines=['« La V12_finale est validée ! »','« Qui a renommé les UTM ? »','« On a enfin les accès au BM ! »','« Le client a répondu. Juste “OK”. »','« C’était pour hier, apparemment. »','« Le pixel remonte deux fois. Joie. »','« Personne ne touche au fichier ! »','« On a survécu à la worklist. »']
-show('<div class="settle"><div class="row"><span class="tag">Semaine '+week+' / 16</span><small class="right">'+(month?'Clôture du mois '+week/4:'Encaissements')+'</small></div><div id="driver" aria-live="polite"></div><canvas width="270" height="100" id="street"></canvas><div class="count"><small id="source"></small><h2 id="amount"></h2></div><div id="receipt" hidden><div class="row"><span>Honoraires '+euro(gross)+'</span><span class="right">Charges '+euro(gross-profit)+'</span></div>'+(firstPay80?firstReceipt80()+'<details class="more80"><summary>Détail des campagnes</summary>':'')+(pauses.cost?'<details class="pause57"><summary>Repos auto · '+pauses.ids.length+' profils · '+euro(pauses.cost)+'</summary>'+pauses.ids.map(i=>names[i]).join(', ')+'<br>Inclus dans les charges · effet net '+plus(pauses.gain)+'</details>':'')+(bonus?'<div class="green">'+retail(week)[0]+' · dont '+plus(bonus)+' de commission bonus</div>':'')+(month?'<div class="note">Exploitation du mois <b>'+plus(total)+'</b><small>Hors primes et investissements</small></div>':'')+receipt56+(cars.length?'<details><summary>Échos clients · '+cars.length+'</summary>'+cars.map(clientQuote).join('')+'</details>':'')+answer46()+echo43()+note71()+earned44()+'<details><summary>Marges et niveaux</summary>'+report+'</details>'+(firstPay80?'</details>':'')+'</div><div class="row"><button id="fast38" aria-label="Vitesse des encaissements">×'+(s.speed38||1)+'</button><button id="go" style="flex:1">Passer ››</button></div>'+fast57()+'</div>',true)
+show('<div class="settle"><div class="row"><span class="tag">Semaine '+week+' / 16</span><small class="right">'+(month?'Clôture du mois '+week/4:'Encaissements')+'</small></div><div id="driver" aria-live="polite"></div><canvas width="270" height="100" id="street"></canvas><div class="count"><small id="source"></small><h2 id="amount"></h2></div><div id="receipt" hidden><div class="row"><span>Honoraires '+euro(gross)+'</span><span class="right">Charges '+euro(gross-profit)+'</span></div>'+(firstPay80?firstReceipt80()+'<details class="more80"><summary>Détail des campagnes</summary>':'')+(pauses.cost?'<details class="pause57"><summary>Repos auto · '+pauses.ids.length+' profils · '+euro(pauses.cost)+'</summary>'+pauses.ids.map(i=>names[i]).join(', ')+'<br>Inclus dans les charges · effet net '+plus(pauses.gain)+'</details>':'')+(bonus?'<div class="green">'+retail(week)[0]+' · dont '+plus(bonus)+' de commission bonus</div>':'')+(month?'<div class="note">Exploitation du mois <b>'+plus(total)+'</b><small>Hors primes et investissements</small></div>':'')+receipt56+(cars.length?'<details><summary>Échos clients · '+cars.length+'</summary>'+cars.map(clientQuote).join('')+'</details>':'')+answer46()+echo43()+note71()+note81()+earned44()+'<details><summary>Marges et niveaux</summary>'+report+'</details>'+(firstPay80?'</details>':'')+'</div><div class="row"><button id="fast38" aria-label="Vitesse des encaissements">×'+(s.speed38||1)+'</button><button id="go" style="flex:1">Passer ››</button></div>'+fast57()+'</div>',true)
 let canvas=$('street'),c=canvas.getContext('2d'),start=performance.now(),interval=2250,len=1150+cars.length*interval,prev=-1,stop=false
 const rect=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(Math.floor(x),Math.floor(y),w,h)},ink='#1b1630',gold='#ffd773'
 function frame(now){
@@ -9693,6 +9817,484 @@ function firstReceipt80(){
   marius80(forecast>0?'Les salaires et le loyer sont payés. <b>'+euro(forecast)+'</b> restent dans la caisse.':'Tes charges absorbent les recettes. Vérifie les campagnes et les salaires.')
 }
 
+// V8.1 · Carnets. IDs follow the permanent roster, including staff who leave and return.
+// Temperament, ambition, objective, private voice, keepsake, friendly challenge.
+const cast81=[
+ ['Boute-en-train','Lancer une radio de quartier','tempo','Entre deux spots, je passerais vos morceaux préférés.','Maman a appelé pour dédicacer le premier disque à « toute la boîte ».','On parie le café du matin ?'],
+ ['Improvisateur','Signer un film à deux','duo','Tout seul, je coupe toujours la meilleure scène.','On entend nos deux rires sur le générique. J’ai monté le son.','Le dernier paie les croissants.'],
+ ['Tête chercheuse','Prendre les commandes','lead','J’aimerais mener ma propre enquête, du brief au verdict.','La première fois, j’ai relu mon nom trois fois sur la porte.','Je note le score au dos du ticket.'],
+ ['Prévoyant','Fermer le bureau à l’heure','tempo','Mon rêve ? Le vendredi, fermer le tableur à dix-huit heures.','Il est dix-sept heures cinquante-huit. Qui vient au ciné ?','J’ai préparé le tableau des scores.'],
+ ['Franche','Faire changer deux marques d’avis','tour','Je voudrais qu’on nous appelle avant de rédiger le brief.','Deux appels ce matin. Les deux commençaient par « Tu en penses quoi ? ».','Promis, on ne parle pas boulot après.'],
+ ['Perfectionniste','Décrocher la double séance','gold','Voir deux fois mon travail sur grand écran, avec le son.','Je me suis assis tout au fond. Les gens ont arrêté de parler.','On garde la meilleure prise.'],
+ ['Patiente','Former un tandem de recherche','duo','Il me manque quelqu’un pour contester mes hypothèses.','On s’est disputé la dernière décimale. On publie ensemble.','Je parie sur un écart minuscule.'],
+ ['Fédérateur','Présider le comité','lead','Je veux entendre la voix de chaque personne dans cette salle.','On a fini en retard. Tout le monde avait quelque chose à dire.','Je réserve la grande table.'],
+ ['Débrouillard','Devenir le renfort qu’on rappelle','help','J’aime bien arriver au moment où tout clignote en rouge.','Mon téléphone a sonné. Pour une fois, c’était juste pour dire merci.','Je peux utiliser mon joker ?'],
+ ['Spontanée','Tourner dans deux quartiers','tour','Je veux filmer les voisins comme des stars de cinéma.','Deux avant-premières et un tapis rouge emprunté au pressing.','J’enregistre ta promesse.'],
+ ['Pragmatique','Faire deux sans-faute','gold','Il faudrait que mon père puisse commander sans m’appeler.','Il vient de commander deux fois. Il adore vraiment ces baskets.','Le café est déjà dans mon panier.'],
+ ['Diplomate','Mener le bal','lead','Un jour, je choisirai la musique du comité de direction.','Ils ont tous tapé du pied. Même la direction financière.','Chacun choisit une chanson.'],
+ ['Pince-sans-rire','Écrire un papier à quatre mains','duo','Je cherche une personne assez brave pour couper mes annexes.','Deux signatures, une seule page. Même moi, j’ai tout lu.','La probabilité que je gagne ? Oui.'],
+ ['Électrique','Réussir deux plans-séquences','gold','J’aimerais faire un film sans toucher aux ciseaux.','Deux plans, zéro coupe. Mes ciseaux ont posé leurs congés.','Le perdant regarde la version longue.'],
+ ['Obstiné','Tenir la fréquence','tempo','Je veux entendre notre pub dans le taxi du retour.','Le chauffeur connaissait déjà le refrain. Il a fait les chœurs.','On joue le prochain trajet ?'],
+ ['Généreuse','Donner un coup de projecteur','help','J’aimerais voir l’idée de quelqu’un d’autre remplir une vitrine.','On a passé la soirée devant le magasin, à regarder les passants.','J’offre les biscuits avec le café.'],
+ ['Attentif','Suivre deux parcours','tour','Derrière les lignes du fichier, je cherche des visages.','Deux cartes postales sont arrivées. Des clients, avec leur prénom.','Un pari entre nous, sans témoin.'],
+ ['Exploratrice','Relier deux univers','tour','Et si deux marques racontaient la même histoire ?','Deux enseignes, une seule file d’attente. On l’a fait.','On se retrouve à mi-chemin ?'],
+ ['Instinctif','Trouver mon partenaire de tournage','duo','Il me faut quelqu’un qui cadre avant que je dise « action ».','J’ai à peine ouvert la bouche. On avait déjà la prise.','Tout se joue au démarrage.'],
+ ['Méthodique','Lire la saison','tempo','Je veux prédire le retour du printemps à partir des ventes.','Mon modèle a battu le premier bourgeon de deux jours.','Je prends les paris avant la météo.'],
+ ['Noctambule','Piloter la relève','lead','J’aimerais prendre le premier appel quand Paris dort encore.','J’ai salué trois pays avant la première fournée du boulanger.','On compte dans quel fuseau ?'],
+ ['Singulière','Créer deux images inoubliables','gold','Je voudrais qu’on reconnaisse ma patte sans lire mon nom.','Deux enfants ont pointé nos affiches. « C’est la même dame ! »','Le premier dessine sur la tasse.'],
+ ['Rêveur','Mettre mon modèle en pilote','lead','J’aimerais donner à ma machine un vrai bureau.','Mon modèle a une chaise. Le chat dort dessus.','Mon algorithme te donne une chance.'],
+ ['Voisin de palier','Faire le tour des commerces','tour','J’aimerais qu’on parle de la rue entière, boutique après boutique.','Deux vitrines côte à côte. J’ai appelé le quartier pour la photo.','Le café au coin, ça te dit ?'],
+ ['Chaleureuse','Partager le plateau','duo','Je cherche un complice qui résiste au gâteau jusqu’à la fin.','Il restait deux parts après le tournage. On a fermé la porte.','Le dessert est en jeu.'],
+ ['Discret','Sauver les couverts vides','help','Je veux aider les petites salles à faire le plein.','Le patron a dû sortir la table pliante de la réserve.','On réserve une table pour deux ?'],
+ ['Solaire','Capter deux lumières parfaites','gold','Un lever du jour et une heure dorée. Sans retouche.','Les deux tirages sèchent sur le fil. On dirait du miel.','La plus belle lumière gagne.'],
+ ['Compétiteur','Porter le brassard','lead','Cette fois, c’est moi qui appelle la première action.','J’ai gardé le brassard. Tout le vestiaire l’a signé.','Deux points, et on refait le match.'],
+ ['Curieux','Faire revenir le public','tempo','Je veux entendre « encore un épisode » au fond du bureau.','On a fini la saison sur le canapé. Il faisait déjà jour.','Le public veut une revanche.'],
+ ['Solidaire','Renforcer le rayon','help','Je voudrais aider les petits à se faire une place en tête de gondole.','Notre petite boîte est à hauteur des yeux. Sans escabeau.','Le café est en promo, profites-en.'],
+ ['Minimaliste','Signer un diptyque','gold','Deux images suffiraient. Un regard, puis un geste.','Ils ont gardé les deux photos. Ils ont retiré le texte.','On joue en silence.'],
+ ['Mélomane','Enregistrer un duo','duo','Je cherche une deuxième voix pour mon refrain.','On a gardé le souffle entre nos deux voix. Ça sonne vivant.','Le gagnant choisit la face B.'],
+ ['Lucide','Épauler le terrain','help','Je veux que les équipes en boutique puissent enfin nous croire.','Une vendeuse a accroché notre courbe près de la caisse.','On comptera après les retours.'],
+ ['Globe-trotteuse','Prendre le départ','lead','J’aimerais être celle qui donne le top à toutes les capitales.','Au premier feu vert, on a dit « go » dans cinq langues.','À l’arrivée, café en terrasse.'],
+ ['Sceptique','Comparer deux terrains','tour','Je veux refaire le test ailleurs. Surtout si ça marche.','Deux terrains, deux réponses. Enfin une bonne question.','Je mise contre ma propre prévision.'],
+ ['Audacieuse','Décrocher deux écrans de rêve','gold','Je veux le dernier spot avant le match et le premier après.','J’ai raté le match. J’étais debout pour les deux coupures.','Marché conclu, même en prolongation.'],
+ ['Conteur','Trouver ma moitié créative','duo','Mes meilleures histoires ont besoin d’une autre fin.','On a écrit la dernière phrase au même moment. La même.','Je vois déjà le titre du match.'],
+ ['Rigoureuse','Garder le cap','tempo','Je veux une série assez longue pour que le doute se taise.','Toute la série tient sur une ligne. J’ai enfin rangé ma gomme.','Aucun arrondi, d’accord ?']
+]
+const goals81={
+ tempo:[5,'5 semaines à 90 % du brief'],
+ duo:[3,'3 semaines à 95 % avec le même binôme'],
+ lead:[4,'4 semaines actives comme responsable'],
+ gold:[2,'2 semaines à 100 % du brief'],
+ help:[3,'3 semaines en renfort à 90 % du brief'],
+ tour:[2,'2 clients différents à 90 % du brief']
+}
+function friend81(i){
+ let best=-1,n=0
+ for(const j of s.team){
+  const v=level71(i,j)
+  if(v>n){best=j;n=v}
+ }
+ return best
+}
+function ambition81(i){
+ const [trait,title,key,voice,end,bet]=cast81[i], [max,label]=goals81[key]
+ const rec=s.carnets81?.[i]
+ // Reuse dated V5.3 and V7.1 history, even if a duo later split up.
+ const first=key==='duo'?Object.values(s.duos44||{}).filter(d=>d.i===i||d.j===i)
+  .sort((a,b)=>b.n-a.n||a.season-b.season||a.week-b.week)[0]:null
+ const mate=first?(first.i===i?first.j:first.i):-1
+ const progress=key==='tempo'?s.bonds53?.[i]?.n:key==='duo'?first?.n:key==='tour'?rec?.brands?.length:rec?.n
+ const n=Math.min(max,progress||0),done=max===n
+ const date=!done?null:key==='tempo'?s.bonds53?.[i]?.[5]?.slice(1):key==='duo'?[first.season,first.week]:rec.date
+ return {trait,title,key,voice,end,bet,max,label,n,done,fresh:done&&!rec?.seen,rec,date,mate}
+}
+function valid81(key,slot,m,id,rec){
+ if(!m.active||m.q<90&&key!=='lead')return false
+ switch(key){
+  case 'lead':return slot===0
+  case 'gold':return m.q===100
+  case 'help':return slot===1
+  case 'tour':return !rec?.brands?.includes(id)
+  default:return false
+ }
+}
+// Only the weekly settlement mutates counters. Forecasts, redraws and modal opens never settle a wave.
+function week81(a,m){
+ if(!m.active)return
+ const token=s.season*16+s.week+1
+ a.slots.forEach((i,k)=>{
+  if(i<0||!s.team.includes(i))return
+  const {key,done,rec}=ambition81(i)
+  if(done||rec?.last===token||!valid81(key,k,m,a.id,rec))return
+  const log=(s.carnets81??={})[i]??={}
+  log.last=token
+  if(key==='tour')(log.brands??=[]).push(a.id)
+  else log.n=(log.n||0)+1
+  if(ambition81(i).done)log.date=[s.season,s.week+1]
+ })
+}
+function ready81(){return s.season>1||!!s.chapter||s.week>=4}
+function near81(a,m,slots){
+ if(!ready81()||!m.active||slots[0]<0)return ''
+ const ids=slots.filter((i,k)=>{
+  if(i<0)return false
+  const {key,done,n,max,rec}=ambition81(i)
+  if(done||n!==max-1)return false
+  if(key==='duo')return m.q>=95&&level71(...slots)===2
+  return key==='tempo'?m.q>=90:valid81(key,k,m,a.id,rec)
+ })
+ return ids.length?'<small class="almost81">★ Ambition à portée · '+ids.map(i=>names[i]).join(' et ')+'</small>':''
+}
+// Friendly two-point matches. One per month, open only while both accounts run.
+// No RNG, payroll, fatigue or ranking changes. A reunion can settle a match together.
+function match81(teams){
+ if(!ready81()||s.cash<0)return
+ const month=(s.season-1)*4+Math.floor(s.week/4)+1,week=s.week+1
+ const book=s.cups81??=[],prev=book[0]
+ if(prev?.month===month&&(prev.result||prev.week===week))return
+ let game=prev?.month===month?prev:null
+ const by=i=>teams.find(t=>t.slots.includes(i))
+ if(game&&game.ids.some(i=>!s.team.includes(i)))game=null
+ if(!game){
+  const pairs=[]
+  for(let u=0;u<teams.length;u++)for(const b of teams.slice(u+1)){
+   const a=teams[u]
+   for(const i of a.slots)for(const j of b.slots){
+    if(i<0||j<0||i===j||!s.team.includes(i)||!s.team.includes(j))continue
+    const history=book.reduce((v,r,k)=>v+(r.ids.includes(i)+r.ids.includes(j))*(book.length-k),0)
+    pairs.push({ids:[i,j],value:history*10-Math.min(6,level71(i,j))+Math.abs(a.q-b.q)/100})
+   }
+  }
+  if(!pairs.length)return
+  const {ids}=pairs.sort((a,b)=>a.value-b.value)[0]
+  game={month,season:s.season,ids,score:[0,0],rounds:[]}
+  if(prev?.month===month)book.shift()
+  book.unshift(game);book.length=Math.min(8,book.length)
+ }
+ const [a,b]=game.ids.map(by)
+ if(!a||!b)return
+ if(a===b&&a.q<95)return
+ const [x,y]=game.score
+ game.week=week
+ game.rounds.push([week,a.id,a.q,b.id,b.q])
+ if(a===b)game.result='together'
+ else{
+  game.score=[x+Number(a.q>=b.q),y+Number(b.q>=a.q)]
+  const [l,r]=game.score
+  if(l===2||r===2)game.result=l===r?'draw':l>r?'left':'right'
+ }
+}
+function lastMatch81(){
+ const d=s.cups81?.[0]
+ return d&&d.ids.every(i=>s.team.includes(i))?d:null
+}
+function result81(d){
+ if(d.result==='together')return 'Trêve en duo'
+ if(d.result==='draw')return 'Ex æquo'
+ if(d.result)return 'Victoire de '+names[d.ids[d.result==='left'?0:1]]
+ return d.month<=(s.season-1)*4+Math.floor(s.week/4)?'Temps écoulé':'Duel en cours'
+}
+function note81(){
+ if(!ready81())return ''
+ const d=lastMatch81(),items=s.team.filter(i=>{const t=ambition81(i).date;return t?.[0]===s.season&&t[1]===s.week})
+ const score=d?.season===s.season&&d.week===s.week
+ return !items.length&&!score?'':'<div class="news81">'+(items.length?'<div>★ '+items.map(i=>names[i]).join(', ')+' · '+(items.length>1?'Ambitions réalisées':'Ambition réalisée')+'</div>':'')+(score?'<div>☕ '+names[d.ids[0]]+' '+d.score.join(' – ')+' '+names[d.ids[1]]+' · '+result81(d)+'</div>':'')+'<small>Équipe › Carnets</small></div>'
+}
+const light81=['#77f1da','#ffb381','#c9afff']
+// Enamel pins. Each objective has its own silhouette in the notebook and on the player's pass.
+const pins81={
+ tempo:'M4 3h7v8H8V9h2V5H5v7H2V9h2zM5 3V2h6v1z',
+ duo:'M1 4h1V3h3v1h1v1h1V4h1V3h3v1h1v4h-1v1h-1v1H9v1H8v1H6v-1H5v-1H4V9H3V8H2V7H1z',
+ lead:'M1 3h1v1h1v1h1v1h1V4h1V2h1v2h1v2h1V5h1V4h1V3h1v7H1zM2 11h9v1H2z',
+ gold:'M5 1h3v3h4v3h-2v2H8v3H5V9H3V7H1V4h4z',
+ help:'M5 1h3v4h4v3H8v4H5V8H1V5h4z',
+ tour:'M1 5h1V4h3V3h3V2h3V1h1v4h-1v3h-1v3H9v1H8v-2H7V8H5V7H3V6H1z'
+}
+function pin81(i){
+ return '<svg class="pin81" viewBox="0 0 13 13" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="'+pins81[cast81[i][2]]+'"/><path fill="#fffadc" d="M4 4h1v1H4zM5 3h1v1H5z"/></svg>'
+}
+// Postcards, 228 × 88 native pixels. The three disciplines each have a different set.
+function sketch81(c,i,t,unlocked,mate=-1){
+ const kind=badges40[i][0],ink='#19152f',cream='#fff0c7',gold='#ffd276',pink='#ff7a77',ice='#67e3d4',violet='#ac88eb'
+ const r=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(Math.floor(x),Math.floor(y),w,h)}
+ function ball(x,y,n,k){
+  for(let j=-n;j<=n;j++){const v=Math.round(Math.sqrt(n*n-j*j));r(x-v,y+j,2*v+1,1,k)}
+ }
+ function ray(x,y,x2,y2,k,w=1){
+  const n=Math.max(Math.abs(x2-x),Math.abs(y2-y))||1
+  for(let a=0;a<=n;a++)r(x+(x2-x)*a/n,y+(y2-y)*a/n,w,w,k)
+ }
+ function star(x,y,k){
+  r(x-1,y,3,1,k);r(x,y-2,1,5,k);r(x,y,1,1,cream)
+ }
+ function shade(y,h,stops){
+  const g=c.createLinearGradient(0,y,0,y+h)
+  stops.forEach((v,n)=>g.addColorStop(n/(stops.length-1),v));r(0,y,228,h,g)
+ }
+ const day=unlocked?[['#251e58','#a23d77','#ff9396'],['#332747','#be4e56','#f4915d'],['#113355','#226c87','#64ceae']][kind]:[['#734586','#ef8383','#ffc086'],['#332747','#be4e56','#f4915d'],['#141437','#393578','#bf6b9f']][kind]
+ shade(0,65,day)
+ for(let n=0;n<36;n++){
+  const a=(n*57+n*n*13+i*19)%228,b=(n*29+i*7)%41
+  if((n+t)%31===2)star(a,b,cream)
+  else r(a,b,1,1,(n+t)%19<6?'#fffbd9':'#ffe6c079')
+ }
+ if(kind===1){
+  // The tiny cinema. A train crosses a viaduct on the projected film.
+  r(0,2,228,64,'#482041');r(17,5,194,61,ink)
+  c.save();c.beginPath();c.rect(20,8,188,55);c.clip()
+  shade(8,51,unlocked?['#29225c','#704990','#ee8285']:['#545596','#c999bc','#ffdca0'])
+  ball(72,34,14,'#ffd3a456');ball(72,34,11,cream)
+  for(let n=0;n<2;n++)for(let x=14;x<210;x++){
+   const y=Math.floor(38+n*7+6*Math.sin(x/17+n*3)+Math.cos(x/8)*2)
+   r(x,y,1,65-y,n?'#825080':'#b4708c')
+  }
+  r(0,49,228,3,'#392745')
+  for(let x=5;x<230;x+=24){r(x,52,5,13,'#392745');r(x-3,52,11,3,'#392745')}
+  for(let n=0;n<4;n++){
+   const x=(t*2+120)%330-28*n-15
+   r(x,40,27,9,ink);r(x+1,40,25,7,'#e98160');r(x+2,40,22,1,cream)
+   for(let j=0;j<5;j++)r(x+2+j*5,42,3,3,gold)
+   if(!n){r(x+26,45,2,1,cream);for(let j=1;j<12;j++)r(x+27+j,45-Math.floor(j/4),1,1+Math.floor(j/2),'#ffd48b77')}
+  }
+  c.restore()
+  for(let a of [0,208])for(let n=0;n<5;n++){
+   r(a+n*4,0,4,70,['#512140','#b54251','#9b354e','#692143','#401c38'][n])
+   r(a+n*4,0,1,70,'#fa9b9740')
+  }
+  for(let n=0;n<=12;n++){const a=n*18;ball(a,0,10,'#77213e');r(a-6,7,13,1,'#e08155')}
+ }else{
+  const night=kind===2
+  ball(155,24,16,night?'#6c70c675':'#ffb98659')
+  ball(155,24,12,night?'#e1ddfb':'#ffe3a2')
+  if(night){
+   ball(159,21,10,'#514287')
+   const pts=[[56,25],[74,17],[83,22],[96,14],[111,22]]
+   pts.forEach(([x,y],j)=>{if(j)ray(...pts[j-1],x,y,'#b3c3ed85');star(x,y,ice)})
+   const x=(t*3+12)%440-14
+   for(let j=0;j<14;j++)r(x-j,4+Math.floor((x-j)/6),1,1,j?'#dff4ff88':cream)
+  }else{
+   for(let j=0;j<7;j++){
+    const a=(((j*61+t/4)%254)-30),b=9+(j*13)%26
+    r(a,b,30,1,'#ffd0a085');r(a+7,b-2,9,2,'#ffd0a066')
+   }
+  }
+  for(let n=0;n<2;n++)for(let j=0;j<24;j++){
+   const x=j*11-n*3,y=34+n*11+(j*13+i*7+n)%15
+   const color=(night?['#554680','#24224f']:['#b6586c','#603353'])[n]
+   r(x,y,12,70-y,color);r(x+2,y-2,8,2,color);r(x+5,y-6,1,5,color)
+   for(let z=0;z<3;z++)for(let a=0;a<2;a++)r(x+2+a*5,y+2+z*4,2,2,(a+j+z+n+i)%4?'#ffffff1c':gold)
+  }
+  if(!night){
+   ray(139,13,126,56,ink,2);ray(139,13,151,56,ink,2);r(139,7,1,10,ink)
+   for(let j=0;j<4;j++)r(136-j*2,22+j*8,8+4*j,2,ink)
+   star(139,7,t%23<10?cream:gold)
+  }
+  r(0,0,228,4,ink)
+  for(let a of [0,34,122,189,224]){r(a,0,4,64,ink);r(a+4,0,1,63,night?'#9577c9':'#ffaf74');r(a+5,0,6,63,'#fff5cd10')}
+  r(0,61,228,4,ink)
+ }
+ // Foreground, props, a personal item in the agency's colour.
+ r(0,65,228,23,ink)
+ if(kind===0){
+  r(6,7,52,15,ink);r(8,9,48,11,'#aa3749');r(11,11,42,7,'#f65050')
+  r(15,13,2,3,cream);r(20,13,2,3,cream)
+  for(let n=0;n<11;n++){const h=1+Math.round(5*Math.abs(Math.sin(t*.3+n*5)));r(26+n*2,15-Math.floor(h/2),1,h,cream)}
+  for(let a of [6,187]){
+   r(a,29,34,42,ink);r(a+2,31,30,38,'#60374e')
+   for(const [b,z] of [[40,6],[57,10]]){
+    ball(a+17,b,z,'#21182e');ball(a+17,b,z-2,'#422842');ball(a+17,b,z-4+(t%7<3?1:0),ink);ball(a+17,b,2,pink)
+   }
+  }
+ }else if(kind===2){
+  // A brass telescope, two monitors and the observatory's star atlas.
+  ray(174,38,161,68,ink,2);ray(176,38,185,69,ink,2);r(174,37,2,30,ink)
+  for(let n=0;n<8;n++)ray(157,40+n,192,21+n,[cream,gold,gold,'#e39953','#c0684c','#843858','#843858',ink][n])
+  ray(190,18,195,30,ink,4);ray(192,17,197,29,ice,2);ray(154,41,157,48,ink,3);ball(174,38,4,ink);ball(174,38,2,gold)
+ }else{
+  for(let j=0;j<11;j++){const x=j*22-6;r(x,60,21,16,'#3b1a39');r(x+2,58,17,7,'#943045');r(x+3,57,15,2,'#c34754')}
+ }
+ const bob=t%24<9?1:0
+ r(67,50,45,28,ink);r(70,49,39,30,kind===1?'#8f2e47':'#473153')
+ c.save();c.translate(70,28+bob);c.scale(2,2);sprite(c,i,0,0,t+i*5)
+ if(kind===0){
+  r(4,4,1,7,ink);r(5,2,2,3,ink);r(6,1,8,1,ink);r(14,2,2,3,ink);r(16,4,1,7,ink)
+  for(let a of [2,15]){r(a,8,3,5,ink);r(a,9,2,3,ice)}
+ }
+ if(t%36<5)r(10,12,2,1,'#612d43')
+ c.restore()
+ if(unlocked&&mate>=0){
+  r(131,50,45,28,ink);r(133,49,41,30,'#8f2e47')
+  c.save();c.translate(174,28+(1-bob));c.scale(-2,2);sprite(c,mate,0,0,t+17);c.restore()
+  if(t%36<24){const y=18+(t%14<6?1:0);r(117,y,4,4,pink);r(123,y,4,4,pink);r(118,y+2,8,4,pink);r(120,y+6,4,2,pink);r(121,y+8,2,1,pink);r(118,y+1,2,1,cream)}
+ }
+ r(0,69,228,4,'#7c3a54');r(0,69,228,1,'#ffb16c');r(0,73,228,15,'#352040')
+ if(kind===0){
+  ray(45,69,53,45,ink,3);ray(53,45,64,53,ink,3);ball(65,54,5,ink);r(64,51,3,4,'#b77980')
+  r(37,71,143,15,ink);r(38,72,141,12,'#473851')
+  for(let n=0;n<21;n++){
+   const a=43+n*6
+   if(n<10){r(a,73,2,10,ink);r(a-1,74+(n*i+n)%7,4,2,n%4?cream:pink)}
+   else{const h=1+Math.round(Math.abs(8*Math.sin(t*.19+n*3.4)));r(a,83-h,4,h,h>7?gold:ice)}
+  }
+ }else if(kind===1){
+  r(8,48,42,25,ink);r(11,50,36,19,'#693651');r(50,52,10,12,ink)
+  for(const a of [18,39]){ball(a,43,10,ink);ball(a,43,8,'#cd8b72');for(let j=0;j<4;j++){const q=j*Math.PI/2+t*.18;ball(a+Math.round(Math.sin(q)*5),43+Math.round(Math.cos(q)*5),2,ink)}}
+  r(142,59,46,16,ink);for(let n=0;n<9;n++)r(143+5*n,60,3,2,cream)
+  for(let j=0;j<5;j++)r(147+j*7,67,4,3,'#fff3c2')
+  r(190,53,16,21,pink);for(let n=0;n<3;n++)r(191+6*n,54,2,19,cream)
+  for(let n=0;n<6;n++)ball(191+n*3,53-(n*7)%5,2,gold)
+ }else{
+  r(10,35,52,35,ink);r(13,38,46,28,'#222e55')
+  for(let n=0;n<7;n++){const h=4+(7*n+Math.floor(t/9))%18;r(16+6*n,63-h,4,h,n%3?ice:violet)}
+  r(125,69,51,9,'#fed89e');r(129,68,19,2,cream);r(152,68,20,2,cream);r(150,69,2,9,'#a26869')
+  for(let j=0;j<4;j++)r(131+j*6,72,4,1,'#b27671')
+ }
+ r(110,62,11,11,light81[kind]);r(111,62,9,2,ink);r(121,64,3,5,gold)
+ for(let j=0;j<4;j++)r(114+Math.round(Math.sin(.3*t+j)),60-j*2-t%2,2,2,'#fff5d68a')
+ if(unlocked)for(let j=0;j<14;j++){
+  const a=(j*59+i*11)%228,b=(108+j*13-Math.floor(t/3)%86)%86
+  if((a<66||a>113)&&(j+t)%22<12)star(a,b,j%2?gold:light81[kind])
+ }
+}
+function film81(i,duel=null,unlocked=false){
+ const el=$('stage81'),c=el.getContext('2d')
+ const mate=unlocked?ambition81(i).mate:-1
+ let frame,last=-1,zero=performance.now()
+ function loop(now){
+  if(!el.isConnected||!modal.open)return
+  const t=Math.floor((now-zero)/96)
+  if(t!==last&&!document.hidden){
+   last=t
+   if(duel)set74(c,{i:duel.ids[0],j:duel.ids[1],id:'money',area:scope()},t,duel.ids[Math.floor(t/32)%2],0)
+   else sketch81(c,i,t,unlocked,mate)
+  }
+  if(!reduce)frame=requestAnimationFrame(loop)
+ }
+ loop(zero)
+ cleanup74=()=>cancelAnimationFrame(frame)
+}
+function door81(){
+ const fresh=s.team.filter(i=>ambition81(i).fresh)
+ return btn(pixel75(7)+'Carnets'+(fresh.length?' · '+fresh.length+' ★':' d’équipe')+' ›','book81()','wide door81'+(fresh.length?' new81':''))
+}
+function teaser81(i,prospect){
+ const {trait,title,done,n,max,fresh}=ambition81(i)
+ return prospect?'<div class="tease81"><span>'+trait+'</span> · '+title+'</div>':
+ btn(pin81(i)+'<span>'+trait+' · '+title+'</span><b>'+(done?fresh?'★':'✓':n+'/'+max)+' ›</b>','book81('+i+','+i+')','tease81 wide')
+}
+function plies81(i){
+ const a=job(i)
+ if(a&&a.slots[1]>=0)return null
+ const accounts=s.accounts.map((a,j)=>[a,j]).filter(([b])=>b.slots[0]>=0&&b.slots[1]<0&&(!a||b===a))
+ if(!accounts.length)return null
+ const base=forecast75(s.accounts),choices=[]
+ for(const [b,j] of accounts){
+  for(const free of (a?s.team.filter(k=>!job(k)):[i])){
+   const who=b.slots[0],{m,change}=pickInfo77(j,1,free,base)
+   if(!m.active||change<0)continue
+   const other=a?free:who
+   choices.push({j,who,free,other,m,change,level:level71(other,i)})
+  }
+ }
+ return choices.sort((a,b)=>b.m.q-a.m.q||b.level-a.level||b.change-a.change)[0]||null
+}
+function together81(i,from){
+ const a=job(i),mate=a?.slots.find(k=>k>=0&&k!==i)??-1
+ const pick=mate<0?plies81(i):null
+ const other=mate>=0?mate:pick?.other??friend81(i)
+ if(other<0)return btn(pixel75(10)+'Former un duo dans Comptes ›','go39(0)','jump81 wide')
+ const n=level71(i,other),title=mate>=0?'Binôme actuel':pick?'Duo possible · '+pick.m.q+' %':'Lien le plus fort'
+ const sub=pick?brands[s.accounts[pick.j].id][0]+' · '+plus(pick.change)+'/sem.':label71(n)
+ return btn(face(other)+'<span><small>'+title+'</small><b>'+names[other]+'</b> · '+sub+'</span><strong>›</strong>','duo81('+[i,from,other,!!pick]+')','jump81 wide')
+}
+function duo81(i,from,j,suggested){
+ if(!s.team.includes(i)||!s.team.includes(j))return
+ const p=suggested?plies81(i):null
+ if(suggested&&p?.other!==j)return book81(i,from)
+ const a=p?s.accounts[p.j]:job(i),same=a&&a===job(j),m=p?.m||(same?projected77(a):null)
+ const n=level71(i,j),title=names[i]+' × '+names[j]
+ const score=p?projected77(a).q+' → '+m.q+' %':m?.active?m.q+' %':'Hors vague'
+ const brief=m?brand77(a.id,p?'Renfort libre · '+names[p.free]:'Sur le même compte',score):''
+ const hint=n===6?'Ensemble, ils économisent chacun 2 points d’énergie par semaine.':(n>=3?'Encore '+(6-n)+' sem. à 95 % pour économiser 2 points d’énergie chacun.':'À 3 semaines ensemble à 95 % du brief, chacun économise 1 point d’énergie.')
+ const action=p?pair77('Résultat agence / sem.',plus(p.change),'green')+btn('Affecter '+names[p.free]+' en renfort','join81('+[i,from,j,p.j,p.free]+')','cta wide'):
+ btn('Voir les comptes','go39(0)','wide')
+ cue75('paper')
+ sheet77('notes','Le binôme','<div class="twins81">'+face(i,'big')+pixel75(10)+face(j,'big')+'</div><h2 class="mid81">'+title+'</h2>'+row71(i,j,true)+'<p>'+hint+'</p>'+brief+action,'book81('+[i,from]+')',10)
+}
+function join81(i,from,j,index,free){
+ const p=plies81(i)
+ if(!s.team.includes(i)||!s.team.includes(j)||!p||p.j!==index||p.other!==j||p.free!==free||job(free)||s.accounts[index]?.slots[1]!==-1)return book81(i,from)
+ tab=0
+ place(index,1,free)
+ $('board').querySelectorAll('article.account75')[index]?.scrollIntoView({block:'center'})
+}
+function book81(i=-1,from=-1,open=false){
+ if(!s.team.includes(i))i=s.team.find(k=>ambition81(k).fresh)??s.team[0]
+ if(!cast81[i])return
+ const {trait,title,voice,end,max,n,label,done,fresh,date,mate}=ambition81(i)
+ const kind=badges40[i][0],back=from>=0?'fiche77('+from+')':null
+ const won=done&&open
+ if(won&&fresh){((s.carnets81??={})[i]??={}).seen=true;save()}
+ const select=k=>'book81('+[k,from]+')'
+ const faces=s.team.map(k=>{
+  const g=ambition81(k)
+  return '<button aria-pressed="'+(k===i)+'" onclick="'+select(k)+'" data-actor81="'+k+'">'+face(k)+'<span>'+names[k]+'</span>'+(g.done?'<em class="'+(g.fresh?'new81':'')+'" aria-label="Ambition réalisée">★</em>':'')+'</button>'
+ }).join('')
+ const index=s.team.indexOf(i),arrow=(k,prev)=>'<button class="step81" aria-label="Carnet '+(prev?'précédent':'suivant')+'" onclick="'+select(s.team[(index+k+s.team.length)%s.team.length])+'">'+(prev?'‹':'›')+'</button>'
+ const nav='<div class="roster81">'+(s.team.length>4?arrow(-1,true):'')+'<div role="group" aria-label="Carnets des consultants" class="faces81">'+faces+'</div>'+(s.team.length>4?arrow(1,false):'')+'</div>'
+ const desk=['Studio radio','Salle de projection','Observatoire'][kind]
+ const stamp=date?'Saison '+date[0]+' · S'+date[1]:''
+ const art='<div class="art81"><canvas width="228" height="88" id="stage81" aria-label="'+names[i]+' · '+desk+'"></canvas><span class="slip81">'+(won&&mate>=0?names[i]+' × '+names[mate]:desk)+'</span>'+(won?'<span class="seal81">'+pin81(i)+'</span>':'')+'</div>'
+ const head='<div class="who81"><h3>'+names[i]+'</h3><span>'+trait+'</span><small>'+roles[i]+'</small></div>'
+ const dots='<div class="ticks81" aria-hidden="true">'+Array.from({length:max},(_,j)=>'<span class="'+(j<n?'lit81':'')+'"></span>').join('')+'</div>'
+ const intro='<div class="goal81"><small>Mon ambition <b>'+n+' / '+max+'</b></small><h3>'+title+'</h3>'+dots+'<div>'+label+'</div>'+
+  (done?btn(pin81(i)+(fresh?'Découvrir mon souvenir':'Revoir mon souvenir')+' ›','book81('+[i,from,true]+')','gold81 wide'):'')+'</div>'
+ const gift='<div class="goal81 award81"><small>'+pin81(i)+' Ambition réalisée</small><h3>'+title+'</h3><div>'+label+(stamp?'<span class="date81">'+stamp+'</span>':'')+'</div></div>'
+ const d=lastMatch81()
+ const cup=d?btn('<span class="mug81" aria-hidden="true">☕</span><span><small>Duel du café · '+result81(d)+'</small><b>'+names[d.ids[0]]+'　'+d.score.join(' – ')+'　'+names[d.ids[1]]+'</b></span><strong>›</strong>','cup81('+[i,from]+')','jump81 wide coffee81'):
+ '<div class="hint81">☕ Duel du café · Dès le 2ᵉ mois, lance deux campagnes en même temps.</div>'
+ const by=won?gift+'<p class="voice81">« '+end+' »</p>'+btn('↓ Enregistrer la carte','print81('+i+')','gold81 wide'):'<p class="voice81">« '+voice+' »</p>'+intro+together81(i,from)+(ready81()?cup:'')
+ sheet77('notes',won?'Souvenir':'Carnets d’équipe','<div class="book81'+(won?' won81':'')+'" style="--colour:'+light81[kind]+'">'+(won?'':nav)+art+head+by+'</div>',won?select(i):back,won?7:1)
+ const box=modal.querySelector('.faces81'),target=box?.querySelector('[aria-pressed=true]')
+ if(box){
+  target.focus({preventScroll:true})
+  box.scrollLeft=target.offsetLeft-box.offsetLeft-(box.clientWidth-target.offsetWidth)/2
+  box.onkeydown=e=>{
+   if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+   e.preventDefault()
+   const k=s.team.indexOf(+e.target.closest('button').dataset.actor81)
+   book81(s.team[(k+(e.key==='ArrowLeft'?-1:1)+s.team.length)%s.team.length],from)
+   modal.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})
+  }
+ }
+ film81(i,null,won)
+ cue75(won?'souvenir81':'paper',kind)
+}
+function cup81(i,from,k=0){
+ const d=s.cups81?.[k]
+ if(!d)return book81(i,from)
+ const [a,b]=d.ids
+ const rounds=d.rounds.map(([w,x,q,y,r])=>'<div class="round81"><b>S'+w+'</b><span>'+brands[x][0]+' <b class="'+(q>=r?'green':'')+'">'+q+' %</b></span><span>'+brands[y][0]+' <b class="'+(r>=q?'green':'')+'">'+r+' %</b></span></div>').join('')
+ const winner=d.result==='left'?a:b,first=winner===a?b:a
+ const talk=d.result==='together'?'On a posé les tasses et fini le brief à deux.':d.result==='draw'?'On partage la dernière madeleine ?':d.result?['J’ai laissé ton café au chaud.','J’ai fait filmer l’arrivée. Pour la revanche.','J’ai vérifié le score. Deux fois.'][badges40[winner][0]]:cast81[b][5]
+ const pager=s.cups81.length>1?'<div class="row archive81">'+btn('‹ Avant','cup81('+[i,from,k+1]+')','',k===s.cups81.length-1)+'<small>Saison '+d.season+' · Mois '+((d.month-1)%4+1)+'</small>'+btn('Après ›','cup81('+[i,from,k-1]+')','',!k)+'</div>':''
+ const score='<div class="duel81"><b>'+names[a]+'</b><strong>'+d.score.join(' – ')+'</strong><b>'+names[b]+'</b></div>'
+ const info='<div class="hint81">Le brief le mieux couvert marque 1 point. En cas d’égalité, chacun marque. À 2 points, le café est gagné.</div>'
+ sheet77('notes','Duel du café','<div class="book81" style="--colour:#ffc689"><div class="art81"><canvas width="288" height="112" id="stage81" aria-label="'+names[a]+' et '+names[b]+' à la pause"></canvas><span class="slip81">'+result81(d)+'</span></div>'+score+
+  '<p class="voice81"><b>'+names[first]+'</b>　'+cast81[first][5]+'<br><b>'+names[winner]+'</b>　'+talk+'</p>'+rounds+
+  info+'<div class="hint81">À 95 % ensemble, c’est la trêve. Un défi par mois, sans frais.</div>'+pager+'</div>','book81('+[i,from]+')',11)
+ film81(a,d)
+ cue75('coffee81')
+}
+// The postcard is rendered and downloaded on the player's device.
+function print81(i){
+ const {done,mate,date,title,end,key}=ambition81(i)
+ if(!done||!s.team.includes(i))return
+ const image=document.createElement('canvas'),out=image.getContext('2d')
+ image.width=1440;image.height=930
+ const shot=document.createElement('canvas');shot.width=228;shot.height=88
+ sketch81(shot.getContext('2d'),i,14,true,mate)
+ out.imageSmoothingEnabled=false
+ const box=(x,y,w,h,color)=>{out.fillStyle=color;out.fillRect(x,y,w,h)}
+ const ink='#34203b',paper='#ffedcd',wine='#9d3e51'
+ box(0,0,1440,930,ink);box(12,12,1416,906,paper)
+ box(30,30,1380,540,ink);out.drawImage(shot,36,36,1368,528)
+ function text81(txt,x,y,font,col,w,align='left'){
+  out.font=font;out.textAlign=align;out.fillStyle=col;out.fillText(txt,x,y,w)
+ }
+ const who=names[i]+(mate>=0?' × '+names[mate]:'')
+ text81(who.toUpperCase(),48,653,'60px Enseignes,monospace',ink,800)
+ text81('Nº '+String(i+1).padStart(2,'0')+'   /   '+(date?'SAISON '+date[0]+'   S'+date[1]:'SOUVENIR'),1390,645,'bold 32px monospace',wine,490,'right')
+ text81(title,48,719,'bold 44px Arial',wine,1300)
+ text81('« '+end+' »',48,782,'italic 36px Arial',ink,1330)
+ for(let x=45;x<1402;x+=24)box(x,820,14,4,'#db9576')
+ out.save();out.translate(44,843);out.scale(4,4);out.fillStyle=wine;out.fill(new Path2D(pins81[key]));out.restore()
+ text81(clean52(s.agency52?.name),112,883,'bold 40px Arial',ink,900)
+ text81('PITCH SHIFT',1390,884,'italic 900 48px Arial',ink,340,'right')
+ const a=document.createElement('a')
+ a.href=image.toDataURL('image/png');a.download='Pitch-Shift-'+names[i]+'.png'
+ a.click();cue75('paper')
+}
+
 function task39(){return mission80()}
 function firstMonth66(){return paintCoach80()}
 function focusGuide66(){deskFocus80()}
@@ -9778,6 +10380,11 @@ const tipsCodex77=[
  'Choisis Expertise ou Management pour un profil de niveau 4 ou 5.'
 ]
 const keysCodex77={4:'classement gagner rang top 10 objectifs',5:'icônes couleurs',6:'argent frais',9:'affecter lead équipe client jouer',10:'fatigue repos xp former formation niveau',11:'recruter gacha talents tirer',13:'argent revenus marge budget bénéfice gagner facturer',14:'gagner signer compétition',15:'bilan comité client défendre chrono',21:'souvenirs scènes dialogues',22:'affinités',28:'spécialisation'}
+const sheet81=entries39.length
+entries39.push(['Carnets, ambitions et duels du café','Dans Équipe, ouvre Carnets. Chaque consultant rêve d’un projet. Son insigne et son souvenir se débloquent en jouant, même en avance rapide. Les semaines de campagne en pause ne comptent pas. Dès le deuxième mois, deux collègues sur des comptes actifs différents se disputent le café. Le meilleur taux de couverture marque un point, ou les deux à égalité. Deux points pour gagner. À 95 % sur le même compte, les rivaux font la paix. Aucun coût ni malus.'])
+groups39[1][1].push(sheet81)
+tipsCodex77.push('Ouvre Équipe puis Carnets pour découvrir ton prochain souvenir.')
+keysCodex77[sheet81]='consultants personnalités rivalités café duos amitié binôme affinités souvenirs carnet'
 const chapterCodex77=i=>groups39.findIndex(([,ids])=>ids.includes(i))
 const lockCodex77=i=>!scope()&&[0,7,16,17,18,20,24,25,26,27,28].includes(i)
 const inkCodex77=['#ffbe94','#75ebd0','#d3acff']
@@ -9854,7 +10461,7 @@ function intro39(){
 }
 function entry39(i){
  const [title,copy]=entries39[i]
-  const act=[['Simuler un contrat','growth38(0)'],['Marché','marketInfo37()'],['Revoir Marius','investor(true)'],['Calendrier','agenda()'],['Classement','pyramid()'],['Équipe','go39(1)'],['Équipe','go39(1)'],['Équipe','go39(1)'],['Équipe','go39(1)'],['Comptes','go39(0)'],['Équipe','go39(1)'],['Recruter','go39(3)'],['Comptes','go39(0)'],['Voir le contrat','detail(0)'],['Pitchs','go39(2)'],['Entraînement','academy38()'],['Lab produits','lab39()'],['Rivales','league36()'],['Tester une équipe','studio40(0)'],['S’entraîner aux questions','academy38()'],['Contacts','hub42()'],['Les coulisses','gallery41()'],['Duos cultes','album44()'],['Cannes','shelf45()'],['Réputation','journal46()'],['Légendes','show48()'],['Mes comptes','go39(0)'],['Agences rivales','league36()'],['Équipe','go39(1)']][i]
+  const act=[['Simuler un contrat','growth38(0)'],['Marché','marketInfo37()'],['Revoir Marius','investor(true)'],['Calendrier','agenda()'],['Classement','pyramid()'],['Équipe','go39(1)'],['Équipe','go39(1)'],['Équipe','go39(1)'],['Équipe','go39(1)'],['Comptes','go39(0)'],['Équipe','go39(1)'],['Recruter','go39(3)'],['Comptes','go39(0)'],['Voir le contrat','detail(0)'],['Pitchs','go39(2)'],['Entraînement','academy38()'],['Lab produits','lab39()'],['Rivales','league36()'],['Tester une équipe','studio40(0)'],['S’entraîner aux questions','academy38()'],['Contacts','hub42()'],['Les coulisses','gallery41()'],['Duos cultes','album44()'],['Cannes','shelf45()'],['Réputation','journal46()'],['Légendes','show48()'],['Mes comptes','go39(0)'],['Agences rivales','league36()'],['Équipe','go39(1)'],['Voir les carnets','book81()']][i]
  const chapter=chapterCodex77(i)
  pageCodex77(titleCodex77(groups39[chapter][0]+' · '+areaName())+'<h3>'+title+'</h3><div class="quickCX" style="--labelCX:'+inkCodex77[chapter]+'">'+pixel75([0,1,7][chapter])+'<b>'+tipsCodex77[i]+'</b></div>'+
  (lockCodex77(i)?'<small>Disponible en France</small>':btn(act[0]+' →',act[1],'wide cta'))+
