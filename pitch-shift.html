@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V9.1.1 — Jeu de gestion d’agence média</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V9.2 — Jeu de gestion d’agence média</title>
 <meta property="og:title" content="Pitch Shift — Jeu de gestion d’agence média">
 <meta property="og:description" content="Visez le Top 10 des agences indépendantes de Paris, puis le podium français et la première place mondiale.">
 <meta property="og:type" content="website">
@@ -2991,8 +2991,141 @@ dialog.drawer77.network77{--g90:8px}
 @media(max-aspect-ratio:11/10) and (max-width:299px){
  .home68 footer{display:none}
 }
+/* V9.2 • Le déclic */
+.lamp92{display:block;flex:none;filter:drop-shadow(0 1px 5px #ffba5033)}
+#flash92:not([hidden]),.paid92,.ticket92,.secret92,.account75 .slip92{display:flex;align-items:center;width:100%;margin:0;text-align:left;gap:11px;color:#ffe4ad}
+#flash92:not([hidden]){padding:9px 16px;background:linear-gradient(114deg,#654050,#39223e 70%);border:0;border-top:1px solid #d38a75;box-shadow:none;border-radius:0;font:700 14px/1.26 Arial}
+#flash92:not([hidden]):hover{background:#63394a}
+#flash92.answer92:not([hidden]){background:linear-gradient(110deg,#184751,#2b2746);border-color:#4c9996;color:#85f8da}
+#flash92 small,.paid92 small,.ticket92 small{display:block;color:#ede2f3;margin:2px 0 0;font:13px/1.23 Arial}
+#flash92 strong,.ticket92 em,.slip92 b,.paid92 strong{margin-left:auto;white-space:nowrap;flex-shrink:0;font:700 13px/1.25 Arial}
+.paid92,.ticket92,.secret92,.account75 .slip92{border-radius:8px;background:#423045;border:1px solid #96657a;padding:9px;font-size:13px;margin:9px 0}
+.paid92 strong{color:#d8ff87}
+.account75 .slip92{font-weight:700;gap:6px;box-shadow:none}
+.slip92 .lamp92,.secret92 .lamp92{width:18px;height:18px}
+.ticket92 small{margin:0 0 3px}
+.ticket92 em{color:#98f6e1}
+.ticket92:hover,.account75 .slip92:hover{background:#634350;border-color:#ffc779}
+details.shelf92{background:#291e37;border:1px solid #925c69;border-radius:9px;margin:12px 0;padding:0 10px;color:#e3daf2}
+.shelf92 summary{display:flex;align-items:center;gap:8px;padding:10px 0;font-weight:bold;color:#ffdd91;cursor:pointer}
+.shelf92 summary:after{content:'＋';margin-left:auto}
+.shelf92[open] summary:after{content:'−'}
+.shelf92> b,.tracks92>b{font:700 12px monospace;text-transform:uppercase;letter-spacing:.04em;color:#ffdfaa}
+.tracks92{padding:9px;border-radius:8px;background:#1f1931;margin:0 0 12px}
+.tracks92 small{display:block;font:13px/1.35 Arial;color:#ddd5ea;margin:5px 0}
+.tracks92 button{display:flex;width:100%;align-items:center;justify-content:space-between;font-size:13px;gap:6px;padding:9px 0;min-height:40px;border-radius:0;border:none;border-top:1px dashed #705374;background:transparent;color:#fff4e2;box-shadow:none}
+.tracks92 button b{color:#98f6e1}
+dialog.drawer77.spark77{--edge77:#89596b;--dark77:#241833;--gold77:#ffe29e;--accent77:#ffb885;--shade77:#64314b;--g92:13px;width:min(95vw,488px);max-height:min(95dvh,875px);background:linear-gradient(156deg,#532941 0%,#281b38 48%,#17162f 86%);border:1px solid #db936f;box-shadow:0 6px #160e2a,0 30px 84px #0e001dc9}
+.spark77 .page77{padding:var(--g92);display:block}
+.spark77 [hidden],#flash92[hidden],#show92[hidden]{display:none!important}
+.spark77 button:focus-visible,#flash92:focus-visible,.slip92:focus-visible,.ticket92:focus-visible,.shelf92 summary:focus-visible{outline:2px solid #fff3ac;outline-offset:2px}
+.spark77 .header92,.spark77 .bar92,.role92,.prompt92,.row92,.reply92{display:flex;align-items:center;gap:9px;text-align:left}
+.spark77 .header92{padding:0 1px var(--g92)}
+.header92>span:nth-child(2){min-width:0}
+.spark77 .header92 b{display:block;font-size:17px;color:#fff5da;line-height:1.16}
+.spark77 .header92 small{display:block;margin:2px 0 0;color:#efddea;font-size:13px}
+.spark77 .header92 strong{max-width:122px;margin-left:auto;border:1px solid #ffbc7a;background:#3c233b;color:#ffe794;padding:5px 8px;border-radius:6px;font:bold 11px/1.23 monospace;letter-spacing:.04em;text-align:center;text-transform:uppercase}
+.frame92{margin:0;overflow:hidden;border:1px solid #b77981;border-radius:10px;box-shadow:0 3px #160e27;background:#170f2b}
+#movie92{display:block;width:100%;aspect-ratio:192/84;image-rendering:pixelated}
+#speak92{display:block;position:relative;text-align:left;width:100%;min-height:96px;margin:0;padding:12px 30px 12px 14px;background:#1d1833;color:#fff7dc;border:0;border-top:2px solid #e89a7b;border-radius:0;font:16px/1.34 Arial;box-shadow:none;transform:none}
+#speak92:focus-visible{outline-offset:-3px}
+#speak92:hover{background:#2b2042}
+#speak92 .role92{margin:0 0 6px;min-height:18px}
+#name92{font:bold 14px monospace;text-transform:uppercase;letter-spacing:.07em}
+#dots92{display:flex;gap:4px}
+#dots92 i{width:7px;height:4px;background:#674566;border:0;border-radius:0;margin:0}
+#dots92 i.lit92{background:#ffc870}
+.more92{position:absolute;bottom:12px;right:13px;color:#ffda8b;font-size:20px}
+.spark77 .bar92{justify-content:space-between;margin-top:var(--g92)}
+.spark77 .bar92 button,#show92{color:#f3ddff;background:#392846;border-radius:7px;border:1px solid #846186;min-height:39px;font-size:13px;box-shadow:none;padding:7px 12px}
+.spark77 #nav92 button:last-child,#show92{color:#ffe59c;background:#523147;border-color:#c58372}
+.spark77 .bar92 button:hover{border-color:#ffe7c0}
+.spark77 .bar92 small{font-size:12px;color:#d4bed5}
+#show92{width:100%;margin:8px 0 0}
+.prompt92{margin:15px 0 8px;justify-content:space-between;gap:6px}
+.prompt92 b{color:#fff3c9;font-size:15px}
+.spark77 .prompt92 small{margin:0;color:#d6c6e1;text-align:right;font-size:12px}
+.twice92{display:grid;grid-template-columns:1fr;gap:10px}
+.cut0{--pick:#ffab88;--ground:#582d47;--lining:#b96b73}
+.cut1{--pick:#80f4db;--ground:#1e4450;--lining:#448a92}
+.spark77 .page77 button.cut92,.selected92{position:relative;display:flex;width:100%;gap:8px;align-items:center;text-align:left;border:1px solid var(--lining);border-left:4px solid var(--pick);background:linear-gradient(105deg,var(--ground),#221c36 106%);color:#e9dfed;box-shadow:0 3px #130e26;border-radius:9px;padding:11px 12px;margin:0;font:14px/1.29 Arial,sans-serif;overflow-wrap:anywhere;white-space:normal}
+.spark77 .page77 button.cut92:hover{border-color:var(--pick);filter:brightness(1.13)}
+.cut92 .copy92{flex:1}
+.arrow92{font:700 23px monospace;color:var(--pick)}
+.row92{color:var(--pick);justify-content:space-between;font:700 12px/1.32 Arial,sans-serif}
+.tag92{font:700 11px/1.3 monospace;text-transform:uppercase;letter-spacing:.055em}
+.cut92 .copy92>b,.spark77 .selected92 h3{display:block;font:bold 18px/1.14 Arial,sans-serif;color:#fff6e2;letter-spacing:-.02em;margin:4px 0;text-transform:none}
+.selected92{display:block;margin:var(--g92) 0}
+.spark77 .selected92 h3{font-size:21px}
+.reply92,.next92,.pay92{color:#f6e4da;margin:10px 0;font-size:14px;line-height:1.4}
+.reply92{align-items:flex-start}
+.reply92 b{display:block;color:#ffe199}
+.pay92{color:#d8ff9b;font-weight:bold}
+.spark77 .page77 .cta{margin:7px 0 0}
+@media(max-width:440px),(max-height:730px){
+ dialog.drawer77.spark77{--g92:10px}
+ .spark77 .header92 strong{font-size:10px;max-width:102px}
+ .spark77 .page77 button.cut92{padding:9px 10px;font-size:13px}
+ .cut92 .copy92>b{font-size:17px}
+ .spark77 .prompt92 small{font-size:11px;max-width:155px}
+ .spark77 .header92 b{font-size:16px}
+ .spark77 .header92 small{font-size:12px}
+ #flash92:not([hidden]){padding:8px 10px;font-size:13px;gap:8px}
+ #flash92 small,.ticket92 small{font-size:12px}
+ #speak92{font-size:15px;padding:10px 25px 10px 12px}
+ .spark77 .page77 .row92,.spark77 .tag92{font-size:11px}
+ .spark77 .bar92 button{padding:6px 9px}
+}
+@media(max-width:360px),(max-height:620px){
+ dialog.drawer77.spark77{--g92:7px;max-height:97dvh}
+ .spark77 .cap77{padding:6px 8px}
+ .spark77 .header92{gap:6px}
+ .spark77 .header92 strong{font-size:9px;max-width:89px}
+ .spark77 .header92 b{font-size:14px}
+ .spark77 .header92 small{font-size:11px}
+ .spark77 .prompt92{margin-top:9px}
+ .spark77 .prompt92 small{max-width:118px}
+ .spark77 .page77 button.cut92{padding:6px 7px;gap:4px}
+ .spark77 .copy92>b{font-size:16px;margin:2px 0}
+ .spark77 .bar92 button,.spark77 .bar92 small{font-size:12px}
+ .twice92{gap:7px}
+ .spark77 .page77 .row92,.spark77 .tag92{font-size:10px}
+}
+@media(max-height:570px) and (min-width:380px){
+ #movie92{height:min(32dvh,160px);object-fit:contain}
+}
+@media(prefers-reduced-motion:no-preference){
+ .lamp92{animation:lit92 1s steps(5) 2 alternate}
+ .spark77 #options92:not([hidden]){animation:paper92 .26s ease-out}
+ .spark77 .more92{animation:lit92 .7s steps(4) infinite alternate}
+ .spark77 .cut92{transition:filter .13s,border-color .13s}
+ @keyframes lit92{from{filter:drop-shadow(0 0 1px #ffab4a66)}to{filter:drop-shadow(0 0 6px #ffcf6788) brightness(1.21)}}
+ @keyframes paper92{from{transform:translateY(6px);opacity:.2}to{transform:none;opacity:1}}
+}
+#flash92 small,.spark77 .page77 small,.paid92 small,.ticket92 small,.shelf92 small{font-family:Arial,sans-serif;letter-spacing:0;text-transform:none;font-weight:500;line-height:1.28}
+.spark77 .page77 .header92 small{color:#fdd9c7;font-weight:600}
+.spark77 .page77 .prompt92 small{font-size:12px}
+.spark77 .page77 .prompt92 b{font-size:14px}
+.spark77 .header92 strong{white-space:nowrap;max-width:none;letter-spacing:.015em}
+.spark77 .page77 .tag92{font-size:12px;letter-spacing:.06em}
+.spark77 .page77 .bar92 small{letter-spacing:.01em}
+.spark77 .page77 .reply92{line-height:1.28}
+.spark77 .page77 .selected92{padding:10px 12px}
+@media(min-width:501px){
+ main[data-view="0"] #signal43:not([hidden])+#musicStrip:not([hidden]){right:136px;max-width:35%}
+ main[data-view="0"] #signal43:not([hidden])+#musicStrip #musicVolume{min-width:0}
+}
+@media(max-width:370px),(max-height:620px){
+ .spark77 .page77 .selected92{padding:6px 9px;font-size:13px}
+ .spark77 .page77 .header92 strong{font-size:9px;padding:4px 5px}
+ .spark77 .page77 .selected92 h3{font-size:17px}
+ .spark77 .page77 .reply92,.spark77 .page77 .pay92,.spark77 .page77 .next92{font-size:13px;margin:6px 0}
+ .spark77 .page77 .prompt92 small{font-size:11px}
+ .spark77 .page77 .prompt92 b{font-size:13px}
+ .spark77 .page77 .tag92{font-size:11px}
+}
 </style><main><button id="mini51" hidden onclick="top51()"></button><header><h1>PITCH <em>SHIFT</em></h1><span class="by75">Agence média</span><button class="right" id="music" aria-label="Musique" aria-pressed="false" onclick="toggleMusic()" title="Musique"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5v12a4 3.3 0 1 0 2 3V9l9-2v7a4 3.3 0 1 0 2 3V2Z"/></svg>Musique</button><button onclick="sound()" id="audio" aria-pressed="false" title="Bruitages">Effets</button><button id="mixBtn75" onclick="mix75()" title="Son et dialogues" aria-label="Son et dialogues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true"><path d="M5 3v10m0 4v4M12 3v4m0 4v10M19 3v9m0 4v5M2 15h6M9 9h6M16 14h6"/></svg></button><button class="openRules" onclick="help()" aria-label="Codex">Codex</button></header><div id="toast75" role="status" hidden></div>
-<div class="hud75"><div class="scene"><div style="position:relative"><canvas role="img" id="city" width="544" height="106"></canvas><button id="sign52" onclick="studio52()" title="Identité de l’agence"></button><div class="caption mono" id="locationTag"></div><button hidden id="signal43" onclick="open43()" aria-label="Au bureau · Nouvelle scène"></button><div id="musicStrip" hidden><button id="trackTitle" onclick="jukebox79()" aria-label="Ouvrir le jukebox"></button><input aria-label="Volume de la musique" id="musicVolume" type="range" min="1" max="100" step="1" value="38" oninput="volumeChange()"></div><button id="night79" aria-label="Quatre heures passées · Vinyle rare · Ouvrir le jukebox" hidden onclick="jukebox79()"><span aria-hidden="true">☾</span> Quatre heures passées <small>Vinyle rare</small> ›</button></div><button id="tour78" onclick="tour78()" aria-label="Suivre l’équipe dans les bureaux">Suivre l’équipe　↗</button><button hidden id="lobby74" onclick="open74()"></button><div class="stats" id="stats"></div></div>
+<div class="hud75"><div class="scene"><div style="position:relative"><canvas role="img" id="city" width="544" height="106"></canvas><button id="sign52" onclick="studio52()" title="Identité de l’agence"></button><div class="caption mono" id="locationTag"></div><button hidden id="signal43" onclick="open43()" aria-label="Au bureau · Nouvelle scène"></button><div id="musicStrip" hidden><button id="trackTitle" onclick="jukebox79()" aria-label="Ouvrir le jukebox"></button><input aria-label="Volume de la musique" id="musicVolume" type="range" min="1" max="100" step="1" value="38" oninput="volumeChange()"></div><button id="night79" aria-label="Quatre heures passées · Vinyle rare · Ouvrir le jukebox" hidden onclick="jukebox79()"><span aria-hidden="true">☾</span> Quatre heures passées <small>Vinyle rare</small> ›</button></div><button id="tour78" onclick="tour78()" aria-label="Suivre l’équipe dans les bureaux">Suivre l’équipe　↗</button><button hidden id="flash92" onclick="see92(+this.dataset.day)"></button><button hidden id="lobby74" onclick="open74()"></button><div class="stats" id="stats"></div></div>
 <section class="week75"><div id="week75"></div><button id="agenda" onclick="agenda()"></button><div id="run75"></div></section></div>
 <nav id="tabs" aria-label="Navigation du jeu"></nav>
 <div class="layout"><section id="left75"><div id="labZone39"></div><div id="coach39"></div><div id="board"></div></section>
@@ -3046,7 +3179,7 @@ function store86(game,rest,slot,open){
 function save(){
  pass86=opened86()
  const error=store86(s,other86,slot86,pass86)
- $('save').textContent=error||(other86?(slot86?'Agence +':'Agence initiale')+' • Sauvegarde locale':'Sauvegarde locale • V9.1.1')
+ $('save').textContent=error||(other86?(slot86?'Agence +':'Agence initiale')+' • Sauvegarde locale':'Sauvegarde locale • V9.2')
  return !error
 }
 function take86(target,parked,slot){
@@ -5371,6 +5504,7 @@ function remember82(meet){
  d.serial++
  if(!code.startsWith('cafe'))(d.seen??={})[code]=d.serial
  else d.coffee=code
+ if(story.spark)remember92(meet)
  if(code==='arc10')d.pixel=true
  d.log.unshift({code,ids,zone,actor,lines,prop,place:part78(zone).name,week:s.week+1,season:s.season})
  d.log.length=Math.min(10,d.log.length)
@@ -5407,7 +5541,7 @@ function leave82(short=false){
   a.due=elapsed78+10+i%6
  }
  meet82=null
- wait82=short?.65:(tracker78||visit78?4.8:8)+(serial82()*7%4)
+ wait82=(short||book92().some(e=>!e.seen&&!e.performed&&!e.later&&e.choice==null))?.72:(tracker78||visit78?4.8:8)+(serial82()*7%4)
  next78=elapsed78+1.4
 }
 function reset82(fresh,plan){
@@ -5508,12 +5642,14 @@ function lane91(a,floor,dist){
  return floor+aisle-(aisle+4)*fade
 }
 function begin82(){
- const target=want82?.zone??roomFor82(),kind=want82?.kind||'auto'
+ let target=want82?.zone??roomFor82(),kind=want82?.kind||'auto'
  want82=null
  if(!part78(target)||crew78.size<2)return
- const ids=cast82(target,kind)
+ const offer=encounter92(target,kind)
+ if(offer)target=offer.zone
+ const ids=offer?.ids||cast82(target,kind)
  if(!ids)return
- const story=story82(target,...ids,kind)
+ const story=offer?.story||story82(target,...ids,kind)
  const sorted=ids.map(i=>crew78.get(i)).sort((a,b)=>a.x-b.x||a.i-b.i)
  const piece=story.decor,room=part78(target)
  const side=target===-1&&piece?.piece===4&&piece.side<2?piece.side:null
@@ -5581,6 +5717,7 @@ function handle82(dt){
  if(m.index!==index){
   m.index=index
   if(seeing82(m)&&!reduce)voice82(m,index)
+  if(seeing82(m)&&m.story.spark&&index===m.times.length-1&&!reduce&&ambience79)cue75('card')
  }
  const effect=m.time-m.times[0]+.34
  if(effect>=0&&m.pulse<0){
@@ -5590,7 +5727,10 @@ function handle82(dt){
  if(m.time>=m.duration){
   if(m.exposed)remember82(m)
   leave82(!!want82)
- }else if(seeing82(m))m.exposed=true
+ }else if(seeing82(m)){
+  m.exposed=true
+  if(m.story.spark&&m.index===(m.seenLines||0))m.seenLines=m.index+1
+ }
 }
 function focusLife82(){
  if(!tracker78)return
@@ -5720,7 +5860,7 @@ function pose82(a){
  const m=a.meet82,prop=m.story.prop
  const left=m.ids[0]===a.i,first=m.story.actor===a.i
  const waiting=m.time<0,age=waiting?elapsed78-a.start:m.time
- const speaking=!waiting&&speaker82(m)===a.i
+ const speaking=!waiting&&!m.final&&speaker82(m)===a.i
  const u=reduce?.64:age-m.times[0]+.34
  const beat=Math.sin(age*10.4+(left?0:.4))
  const dance=prop==='music'&&!waiting&&u>-.75
@@ -5754,7 +5894,7 @@ function act82(c,a,x,feet,pose){
  if(pose.waiting){if(!reduce&&pose.age>.4)marks82(c,x,top-45,'dot',pose.age,true);return}
  const {time,story,index}=m
  if(pose.speaking)marks82(c,x,top-46,'dot',time,true)
- else if(index>=1){
+ else if(index>=1&&!m.final){
   const symbol=story.prop==='bug'||story.prop==='plane'?'bang':story.prop==='music'?'music':story.prop==='five'?'star':'heart'
   if(reduce||time-m.times[0]>.25)prop82(c,symbol,x,top-39-(reduce?0:2*Math.sin(time*5)),dir===-1)
  }
@@ -5766,6 +5906,7 @@ function act82(c,a,x,feet,pose){
  }
 }
 function gesture82(c,x,floor,m){
+ if(m.story.spark&&m.index===m.story.lines.length-1)light92(c,x,floor-(m.story.closeup?46:51),m.time-m.times.slice(0,-1).reduce((a,b)=>a+b,0))
  const {story,time,times}=m,prop=story.prop,dir=(m.ids[0]===story.actor?1:-1)*(story.code==='pair'&&story.prop==='plane'?-1:1)
  const u=reduce?.6:time-times[0]+.34,f=limit82(u/.9),arc=Math.sin(f*Math.PI)
  const hand=m.gap-10,y=floor-16,from=x-hand*dir,to=x+hand*dir
@@ -7645,7 +7786,7 @@ function tour78(){
  if(!ready70()||!crew78.size)return
  const people=[...crew78.values()].sort((a,b)=>s.team.indexOf(a.i)-s.team.indexOf(b.i))
  const body='<div class="movie82"><canvas id="rail78" width="222" height="130" role="img"></canvas><div class="readout78"><b id="track78"></b><span id="here78"></span></div></div>'+
- caption82()+extras82()+'<div class="follow78">'+people.map(a=>'<button aria-label="Suivre '+names[a.i]+'" onclick="follow78('+a.i+')" aria-pressed="false" data-person="'+a.i+'">'+face(a.i)+'<span>'+names[a.i]+'</span></button>').join('')+'</div>'+paper82()
+ caption82()+liveIdeas92()+extras82()+'<div class="follow78">'+people.map(a=>'<button aria-label="Suivre '+names[a.i]+'" onclick="follow78('+a.i+')" aria-pressed="false" data-person="'+a.i+'">'+face(a.i)+'<span>'+names[a.i]+'</span></button>').join('')+'</div>'+paper82()
  sheet77('tour','Bruits de couloir',body,'closeM()',4)
  tracker78={canvas:$('rail78'),i:meet82?.ids[0]??people[0].i,auto:true}
  quiet82=false
@@ -10216,8 +10357,8 @@ function settle60(m,won){
 }
 
 function metrics(a,rested=[],b=brands[a.id],bonus=extra39(a.id),point=a.live==null?-1:point40(...a.slots)){
-let [l,h]=a.slots,v=powered37(l,a.id,rested.includes(l)?restGain(l):0,a.live!=null).map((n,k)=>n+powered37(h,a.id,rested.includes(h)?restGain(h):0,a.live!=null)[k]+(l>=0?bonus[k]+(a.live!=null?boost70(k):0):0)+(point===k?1:0)),q=l<0?0:Math.round(b[2].reduce((z,n,k)=>z+Math.min(1,v[k]/n),0)*100/3),active=a.live&&avail(a.id)&&l>=0,base=l<0?0:fees[a.id],normal=active?Math.round((b[3]-base)*(q/100)**2):0,extra=Math.round(normal*boost(a.id)/100),adjust52=variable52(normal,q),adjust60=adjustment60(a,normal+extra+adjust52),commission=normal+extra+adjust52+adjust60,rev=base+commission,margin=rev-coordination(a.id)-a.slots.reduce((t,i)=>t+(salary(i)||0),0);
-return {v,q,active,base,extra,commission,rev,margin,adjust52,adjust60}}
+let [l,h]=a.slots,v=powered37(l,a.id,rested.includes(l)?restGain(l):0,a.live!=null).map((n,k)=>n+powered37(h,a.id,rested.includes(h)?restGain(h):0,a.live!=null)[k]+(l>=0?bonus[k]+(a.live!=null?boost70(k):0):0)+(point===k?1:0)),q=l<0?0:Math.round(b[2].reduce((z,n,k)=>z+Math.min(1,v[k]/n),0)*100/3),active=a.live&&avail(a.id)&&l>=0,base=l<0?0:fees[a.id],normal=active?Math.round((b[3]-base)*(q/100)**2):0,extra=Math.round(normal*boost(a.id)/100),adjust52=variable52(normal,q),adjust60=adjustment60(a,normal+extra+adjust52),spark92=revenue92(a.id,q,active),commission=normal+extra+adjust52+adjust60+spark92,rev=base+commission,margin=rev-coordination(a.id)-a.slots.reduce((t,i)=>t+(salary(i)||0),0);
+return {v,q,active,base,extra,commission,rev,margin,adjust52,adjust60,spark92}}
 const sum=f=>s.accounts.reduce((t,a)=>t+f(metrics(a)),0),pay=()=>s.team.reduce((t,i)=>t+salary(i),0),net=()=>sum(m=>m.rev)-pay()-overhead()+plan56().net;
 function graph(v,n){return '<div class="grid">'+skills.map((k,j)=>'<div>'+skillMark(j)+k+' <b>'+v[j]+(n?' / '+n[j]:'')+'</b>'+bar(v[j]*100/(n?n[j]:10),colors[j])+'</div>').join('')+'</div>'}
 // Keep action handling on a stable parent when a tab replaces its content.
@@ -10246,6 +10387,7 @@ function activeModal66(){
  return modal.open&&(!CSS.supports('selector(:modal)')||modal.matches(':modal'))
 }
 function show(html,hold=false){
+ reel92=null
  box79=null;endVisit78()
  if(!modal.open){
   const opener=document.activeElement
@@ -10363,6 +10505,7 @@ addEventListener('keydown',e=>{
  modal.scrollTop=top
 })
 function closeM(){
+ reel92=null
  box79=null;endVisit78()
  const prev=origin77
  stop74();modal.close();locked=false;draw()
@@ -10456,7 +10599,7 @@ function clientQuote([id,,,line,name,ink]){
 function status(i,compact=true){return '<b style="color:'+({R:'#8cd9ff',SR:'#cfabff',SSR:'#ffdb75',UR:'#8dffec',LG:'#ffdc80'})[grade(i)]+'">'+grade(i)+'</b> · Niv. '+(s.level[i]+1)+(compact?'<small style="color:'+energyColor(i)+'">Énergie '+s.energy[i]+' %</small>':'')}
 function card(a,j,plan=restPlan()){
 let id=a.id,m=projected77(a,plan),simple80=teaching80()&&!s.week;
-return '<article class="account75" style="--brand75:'+brands[id][5]+'">'+docket76(j)+'<div class="row top75">'+header(id)+coverage75(m,id)+'</div>'+alert59(id)+status60(a,m)+(delegated58(a)?'<small class="green">Gestion déléguée</small>':'')+hint50(a)+flag46(a)+badge39(id)+(m.adjust52?'<small class="'+(m.adjust52>0?'green':'warn')+'">Performance · '+plus(m.adjust52)+'</small>':'')+(boost(id)?'<small class="green">'+retail()[0]+' · +'+boost(id)+' % média · '+(m.active?plus(m.extra)+' de commission':'Campagne inactive')+'</small>':'')+graph(m.v,brands[id][2])+'<div class="row">'+a.slots.map((i,k)=>btn((i>=0?face(i):'<b class="green">＋</b>')+'<span><small>'+(k?'Renfort':'Lead')+'</small>'+(i<0?'Affecter':names[i]+' <small>'+status(i,false)+'</small><small style="color:'+energyColor(i)+'">Énergie '+s.energy[i]+' %</small>')+'</span>','assign('+j+','+k+')','slot '+(i>=0?'full':''))).join('')+'</div>'+(simple80?'<details class="sub80"><summary>Contrat, marge et campagne</summary>':'')+'<footer><div><small>Marge '+(plan.ids.length?'prévue':'')+'</small><b class="money '+(m.margin<0?'warn':'green')+'">'+plus(m.margin)+'</b></div>'+btn('Contrat','detail('+j+')','right')+btn(!avail(id)?'Hors vague':a.live?'● En ligne':'▶ Activer','toggle('+j+')',m.active?'green':'',!avail(id)||a.slots[0]<0)+'</footer>'+account71(a)+summary40(a,j)+after57(()=>soloNote(a,j)+growthBar(a,j))+(simple80?'</details>':'')+'</article>'}
+return '<article class="account75" style="--brand75:'+brands[id][5]+'">'+docket76(j)+'<div class="row top75">'+header(id)+coverage75(m,id)+'</div>'+alert59(id)+status60(a,m)+(delegated58(a)?'<small class="green">Gestion déléguée</small>':'')+hint50(a)+flag46(a)+badge39(id)+(m.adjust52?'<small class="'+(m.adjust52>0?'green':'warn')+'">Performance · '+plus(m.adjust52)+'</small>':'')+(boost(id)?'<small class="green">'+retail()[0]+' · +'+boost(id)+' % média · '+(m.active?plus(m.extra)+' de commission':'Campagne inactive')+'</small>':'')+graph(m.v,brands[id][2])+'<div class="row">'+a.slots.map((i,k)=>btn((i>=0?face(i):'<b class="green">＋</b>')+'<span><small>'+(k?'Renfort':'Lead')+'</small>'+(i<0?'Affecter':names[i]+' <small>'+status(i,false)+'</small><small style="color:'+energyColor(i)+'">Énergie '+s.energy[i]+' %</small>')+'</span>','assign('+j+','+k+')','slot '+(i>=0?'full':''))).join('')+'</div>'+(simple80?'<details class="sub80"><summary>Contrat, marge et campagne</summary>':'')+'<footer><div><small>Marge '+(plan.ids.length?'prévue':'')+'</small><b class="money '+(m.margin<0?'warn':'green')+'">'+plus(m.margin)+'</b></div>'+btn('Contrat','detail('+j+')','right')+btn(!avail(id)?'Hors vague':a.live?'● En ligne':'▶ Activer','toggle('+j+')',m.active?'green':'',!avail(id)||a.slots[0]<0)+'</footer>'+account92(id,m)+account71(a)+summary40(a,j)+after57(()=>soloNote(a,j)+growthBar(a,j))+(simple80?'</details>':'')+'</article>'}
 function toggle(j){let a=s.accounts[j];a.live=!a.live;cue75(a.live?'start':'halt');draw()}
 function after57(fn){return full57()?forecast57(batch57().energy,fn):fn()}
 // Compact, keyboard-accessible secondary screens. Only open sheets hold a back target.
@@ -10494,7 +10637,7 @@ function detail(j,fromFinance=false){
  cue75('paper')
  const id=a.id,plan=restPlan(),m=projected77(a,plan),coord=coordination(id),n=s.accounts.length
  const page=n>1?'<div class="leaf77">'+btn('‹ Précédent','detail('+((j+n-1)%n)+','+fromFinance+')')+'<b>'+(j+1)+' / '+n+'</b>'+btn('Suivant ›','detail('+((j+1)%n)+','+fromFinance+')')+'</div>':''
- const cash=pair77('Forfait',euro(m.base))+pair77('Commission',euro(m.commission))+pair77('Salaires affectés',euro(m.margin-m.rev+coord))+(coord?pair77('Coordination',euro(-coord)):'')
+ const cash=pair77('Forfait',euro(m.base))+pair77('Commission',euro(m.commission-m.spark92))+(m.spark92?pair77('Prime du déclic',plus(m.spark92),'green'):'')+pair77('Salaires affectés',euro(m.margin-m.rev+coord))+(coord?pair77('Coordination',euro(-coord)):'')
  const history=active36()?fold77('Fidélité et bilans',status60(a,m,true)+minutes64(a)):''
  const duo=a.slots.map((i,k)=>btn((i>=0?face(i):'<div class="vacant77">+</div>')+'<span><small>'+(k?'Renfort':'Responsable')+'</small>'+(i<0?'Affecter':names[i])+'</span><span class="right">›</span>','assign('+j+','+k+',false,'+(fromFinance?2:1)+')')).join('')
  const line='<div class="ticketCash77">'+cash+pair77('Marge · S'+(s.week+1),plus(m.margin),m.margin<0?'warn':'green')+'</div>'
@@ -11019,7 +11162,7 @@ function title67(){
  show('<canvas id="pan68" aria-hidden="true"></canvas><div class="home68">'+controls911()+'<div class="genre68">Gestion d’agence média</div><h1 aria-label="Pitch Shift">'+logo68()+'</h1><div class="menu68">'+
  (existing?btn('<span>Continuer<small class="save68"></small></span>','resume()'):'')+
  (existing&&opened86()?btn(other86?'Mes deux agences':'Nouvelle partie +','keysDesk86(0)','key86'):'')+
- btn(slot86?'Nouveau départ +':existing&&opened86()?'Recommencer à zéro':'Nouvelle partie',slot86?'keysDesk86(0,true)':existing?'again67()':'start67()')+btn('Paramètres','options67()')+'</div><footer><span>PARIS<span class="zip911">　/　11ᵉ</span></span><span>V9.1.1</span></footer></div>',true)
+ btn(slot86?'Nouveau départ +':existing&&opened86()?'Recommencer à zéro':'Nouvelle partie',slot86?'keysDesk86(0,true)':existing?'again67()':'start67()')+btn('Paramètres','options67()')+'</div><footer><span>PARIS<span class="zip911">　/　11ᵉ</span></span><span>V9.2</span></footer></div>',true)
  modal.className='title67'
  paintSound911()
  if(existing)modal.querySelector('.save68').textContent=s.founding52?'Prologue en cours':clean52(s.agency52?.name)+' · '+areaName()+' · S'+s.season+' · Sem. '+Math.min(16,s.week+1)
@@ -13394,7 +13537,7 @@ function toast75(j,k,i,prior){
 }
 
 function draw(){
-prepare65();award65();planSeason();prepare61();begin90();planRival();planIncidents();manage58();if(active36()&&used62()&&!chats63().some(e=>e.kind==='promotion'&&e.season===s.season))appointment63(s.appointment62.i,s.appointment62.k);agendaBar();save();refresh78();paint();lobby74();const pauses=restPlan(),forecast=net()+pauses.gain;
+prepare65();award65();planSeason();prepare61();begin90();planRival();planIncidents();manage58();if(active36()&&used62()&&!chats63().some(e=>e.kind==='promotion'&&e.season===s.season))appointment63(s.appointment62.i,s.appointment62.k);agendaBar();returning92();save();refresh78();paint();lobby74();notice92();const pauses=restPlan(),forecast=net()+pauses.gain;
 radio79.forecast=forecast;hud75(pauses,forecast);scene76();refreshUI82()
 $('progress32').innerHTML=legacyMarket()?legacyNotice():scope()?'<div class="goal32"><b>'+mission()+'</b><button onclick="tab=2;draw()">Pitchs ›</button></div>'+status50()+bar58():compass69()
 $('tabs').innerHTML=nav51()
@@ -14286,7 +14429,7 @@ function advance58(ack=false){
   const before=s.week
   runWeek(false,true)
   if(before===s.week)return
-  rows.push(line63(s.digest63[0])+answer46()+echo43()+note71()+note81()+earned44()+receipt63)
+  rows.push(line63(s.digest63[0])+answer46()+echo43()+note71()+note81()+earned44()+receipt92()+receipt63)
   reason=s.issue34?'Imprévu':s.approach?'Offre concurrente':due72()?seasons72[arc72().id].title:s.phase==='brief'?'Bilan client':s.phase!=='desk'?'Fin de saison':warnings58()[0]?.[0]||last63()[0]?.[0]
   if(reason)break
  }
@@ -14393,14 +14536,14 @@ if(!s.chapter&&s.season===1&&s.week<4&&!s.milestone69){
 week85(live81)
 week90(live81)
 const receipt86=week86(live81)
-let bonus=sum(m=>m.extra);s.cash+=profit;match81(live81);s.week++;if(!s.chapter&&s.week===16)s.staffed80=managed80();record74(profit);s.tried=[];s.log='Semaine terminée • '+plus(profit)+'. '+(s.team.some(i=>s.energy[i]<66)?'Fatigue en hausse. Prévois du repos dans Équipe.':'Un pitch à tenter ?');
+let bonus=sum(m=>m.extra);s.cash+=profit;match81(live81);week92(live81);s.week++;if(!s.chapter&&s.week===16)s.staffed80=managed80();record74(profit);s.tried=[];s.log='Semaine terminée • '+plus(profit)+'. '+(s.team.some(i=>s.energy[i]<66)?'Fatigue en hausse. Prévois du repos dans Équipe.':'Un pitch à tenter ?');
 s.phase=s.cash<0?'end':s.week%4==0?'brief':'desk';rivalApproach();triggerIncident();tab=0;receipt63=receipt86+receipt56;if(before63)digest63(before63);chooseNight79(fast58);draw();
 if(!fast58)collect(profit,report,ride,bonus,pauses,receipt86+receipt56)}
 function collect(profit,report,ride,bonus,pauses,receipt56=''){
 const firstPay80=teaching80()&&s.week===1
 let week=s.week,month=week%4===0,total=s.history.slice(-4).reduce((a,b)=>a+b,0),cars=ride.filter(a=>a[1]>0),gross=cars.reduce((n,a)=>n+a[1],0)
 let lines=['« La V12_finale est validée ! »','« Qui a renommé les UTM ? »','« On a enfin les accès au BM ! »','« Le client a répondu. Juste “OK”. »','« C’était pour hier, apparemment. »','« Le pixel remonte deux fois. Joie. »','« Personne ne touche au fichier ! »','« On a survécu à la worklist. »']
-show('<div class="settle"><div class="row"><span class="tag">Semaine '+week+' / 16</span><small class="right">'+(month?'Clôture du mois '+week/4:'Encaissements')+'</small></div><div id="driver" aria-live="polite"></div><canvas width="270" height="100" id="street"></canvas><div class="count"><small id="source"></small><h2 id="amount"></h2></div><div id="receipt" hidden><div class="row"><span>Honoraires '+euro(gross)+'</span><span class="right">Charges '+euro(gross-profit)+'</span></div>'+(firstPay80?firstReceipt80()+'<details class="more80"><summary>Détail des campagnes</summary>':'')+(pauses.cost?'<details class="pause57"><summary>Repos auto · '+pauses.ids.length+' profils · '+euro(pauses.cost)+'</summary>'+pauses.ids.map(i=>names[i]).join(', ')+'<br>Inclus dans les charges · effet net '+plus(pauses.gain)+'</details>':'')+(bonus?'<div class="green">'+retail(week)[0]+' · dont '+plus(bonus)+' de commission bonus</div>':'')+(month?'<div class="note">Exploitation du mois <b>'+plus(total)+'</b><small>Hors primes et investissements</small></div>':'')+summary85()+stub90()+receipt56+(cars.length?'<details><summary>Échos clients · '+cars.length+'</summary>'+cars.map(clientQuote).join('')+'</details>':'')+answer46()+echo43()+note71()+note81()+earned44()+'<details><summary>Marges et niveaux</summary>'+report+'</details>'+(firstPay80?'</details>':'')+'</div><div class="row"><button id="fast38" aria-label="Vitesse des encaissements">×'+(s.speed38||1)+'</button><button id="go" style="flex:1">Passer ››</button></div>'+fast57()+'</div>',true)
+show('<div class="settle"><div class="row"><span class="tag">Semaine '+week+' / 16</span><small class="right">'+(month?'Clôture du mois '+week/4:'Encaissements')+'</small></div><div id="driver" aria-live="polite"></div><canvas width="270" height="100" id="street"></canvas><div class="count"><small id="source"></small><h2 id="amount"></h2></div><div id="receipt" hidden><div class="row"><span>Honoraires '+euro(gross)+'</span><span class="right">Charges '+euro(gross-profit)+'</span></div>'+(firstPay80?firstReceipt80()+'<details class="more80"><summary>Détail des campagnes</summary>':'')+(pauses.cost?'<details class="pause57"><summary>Repos auto · '+pauses.ids.length+' profils · '+euro(pauses.cost)+'</summary>'+pauses.ids.map(i=>names[i]).join(', ')+'<br>Inclus dans les charges · effet net '+plus(pauses.gain)+'</details>':'')+(bonus?'<div class="green">'+retail(week)[0]+' · dont '+plus(bonus)+' de commission bonus</div>':'')+(month?'<div class="note">Exploitation du mois <b>'+plus(total)+'</b><small>Hors primes et investissements</small></div>':'')+summary85()+stub90()+receipt56+(cars.length?'<details><summary>Échos clients · '+cars.length+'</summary>'+cars.map(clientQuote).join('')+'</details>':'')+answer46()+echo43()+note71()+note81()+earned44()+receipt92()+'<details><summary>Marges et niveaux</summary>'+report+'</details>'+(firstPay80?'</details>':'')+'</div><div class="row"><button id="fast38" aria-label="Vitesse des encaissements">×'+(s.speed38||1)+'</button><button id="go" style="flex:1">Passer ››</button></div>'+fast57()+'</div>',true)
 let canvas=$('street'),c=canvas.getContext('2d'),start=performance.now(),interval=2250,len=1150+cars.length*interval,prev=-1,stop=false
 const rect=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(Math.floor(x),Math.floor(y),w,h)},ink='#1b1630',gold='#ffd773'
 function frame(now){
@@ -16160,6 +16303,11 @@ entries39.push(['Mon groupe','Dès le Monde, Marius finance ton premier bureau d
 groups39[2][1].push(sheet90)
 tipsCodex77.push('Le pilote change chaque mois. Pour viser plus haut, choisis Grand format avant de lancer une semaine.')
 keysCodex77[sheet90]='monde groupe international fonds agence direction montréal dakar tokyo grand format relais globe'
+const sheet92=entries39.length
+entries39.push(['Le déclic','Après le premier bilan, fais travailler deux collègues sur une campagne active. Une ampoule signale deux idées. Choisis quand tu veux. La prime compte une seule fois, à la prochaine vague active. Retrouve les idées dans Équipe puis Affinités.'])
+groups39[1][1].push(sheet92)
+tipsCodex77.push('Deux semaines à 95 % avec certains duos ouvrent la voie à une idée exclusive.')
+keysCodex77[sheet92]='declic déclic concept publicitaire exclusif binôme duo ampoule idée créativité'
 const chapterCodex77=i=>groups39.findIndex(([,ids])=>ids.includes(i))
 const lockCodex77=i=>!scope()&&[0,7,16,17,18,20,24,25,26,27,28].includes(i)
 const inkCodex77=['#ffbe94','#75ebd0','#d3acff']
@@ -17062,6 +17210,556 @@ function choose43(k){
 }
 
 // Canonical key survives role swaps, transfers and rehires. Record only the first unlock.
+const reels92={
+ D0:{"key":"D0","order":0,"prop":"mugs","lines":["Et si on photographiait les gens avant leur premier café ?","On risque des poursuites judiciaires.","Justement."],"options":[["Avant le premier café","Un photomaton, deux clichés, un expresso entre les deux.","Un client réclame qu’on efface la photo de gauche. C’est le patron."],["Le premier instant à soi","Toute la ville attend que tu finisses ta tasse.","Une infirmière de nuit a reconnu son petit matin."]],"cast":[0,1,0]},
+ D1:{"key":"D1","order":1,"prop":"photo","lines":["Sur notre premier ticket, t’avais écrit « plan de conquête ».","Retourne-le.","Ah. Ça continue sur la table."],"options":[["Le plan de table","Deux complices dessinent un empire au dos d’un reçu.","On a dû signer les nappes à la sortie."],["L’addition pour trois","Trois amis se retrouvent à la table de leurs débuts.","Les habitués nous ont envoyé des photos de leur première table."]],"cast":[0,1]},
+ D2:{"key":"D2","order":2,"prop":"note","lines":["Ton graphique ressemble aux toits de Paris.","Lou, tu le tiens à l’envers.","Encore mieux. Maintenant on monte."],"options":[["Paris à l’envers","Un coursier traverse la ville au plafond.","Le public a retourné son téléphone. Même dans le métro."],["La fenêtre allumée","Une lumière veille au dernier étage de chaque courbe.","Un voisin a reconnu sa fenêtre. Il veut la photo."]],"cast":[0,2]},
+ D3:{"key":"D3","order":3,"prop":"photo","lines":["La prise 17 a deux fois plus de vues.","Normal. Tu l’as regardée combien de fois ?","Attends, je vérifie. Dix-huit."],"options":[["La boucle impossible","La dernière seconde vole la place de la première.","On nous demande la fin. Elle est au début."],["Une seconde de plus","On laisse tourner juste après le mot « coupez ».","Tout le monde a gardé le rire de la fin."]],"cast":[1,2]},
+ D4:{"key":"D4","order":4,"prop":"plane","lines":["Mon frère veut acheter un écran de pub.","Il a quel budget ?","Deux billes. Une agate, quand même."],"options":[["Le tarif récré","Des enfants négocient la meilleure place du quartier.","L’agate a tenu jusqu’au dernier tour des enchères."],["Le mercredi de Jules","Le plus jeune de la famille choisit la pub du soir.","On reçoit des dessins de télévisions au crayon."]],"cast":[0,3]},
+ D5:{"key":"D5","order":5,"prop":"note","lines":["Ma mère a rebaptisé toute ta campagne.","Elle a gardé mon slogan ?","Elle en a fait une liste de courses."],"options":[["Validé par maman","Une mère corrige nos affiches au gros feutre rouge.","La version raturée a eu son fan-club."],["En toutes lettres","Des proches racontent la marque avec leurs mots.","Trois familles nous ont laissé leurs messages vocaux."]],"cast":[4,1]},
+ D6:{"key":"D6","order":6,"prop":"cat","lines":["Il manque une ligne à ton tableau.","Milo. Tu l’as découpée ?","Il me fallait une moustache."],"options":[["Le chiffre en cavale","Une case s’échappe et se déguise en ville.","Une classe a retrouvé la case dans les sourcils du maire."],["De fil en ligne","Un trait relie ceux qui ont participé au projet.","L’équipe de nuit a trouvé sa signature dans le dessin."]],"cast":[2,5]},
+ D7:{"key":"D7","order":7,"prop":"plane","lines":["J’ai fait une maquette du plan média.","À l’échelle ?","Ne pose pas ta tasse. C’est Lyon."],"options":[["Panique en carton","Une main géante sème la pagaille en miniature.","Les Lyonnais veulent récupérer leur rond-point."],["La ville de poche","On déplie une rue en papier, boutique après boutique.","Un libraire expose la maquette entre deux romans."]],"cast":[3,5]},
+ D8:{"key":"D8","order":8,"prop":"note","lines":["Pourquoi tu parles à la chaise vide ?","C’est la place du public.","Enfin quelqu’un qui me laisse finir."],"options":[["L’avis du fauteuil","Le siège du premier rang note notre présentation.","Le fauteuil a eu une invitation pour la prochaine avant-première."],["Une place pour toi","La caméra s’assoit à côté de la dernière personne arrivée.","Des gens ont réservé une deuxième place pour leurs amis."]],"cast":[4,7]},
+ D9:{"key":"D9","order":9,"prop":"music","lines":["Ton micro enregistre depuis quand ?","Depuis « personne ne doit entendre ça ».","Parfait. C’est notre bande-annonce."],"options":[["Sur écoute","On diffuse les cinq secondes avant chaque interview.","Le preneur de son doit maintenant signer des autographes."],["Une vraie question","Un micro passe de voisin en voisin sans script.","Une dame de 89 ans a enregistré sa première chronique."]],"cast":[6,8]},
+ D10:{"key":"D10","order":10,"prop":"photo","lines":["J’ai retiré tous les filtres, Kim.","Même mes lunettes roses ?","Elles étaient sur l’objectif."],"options":[["Verres roses","Le décor change à chaque paire de lunettes.","On a eu des vidéos tournées derrière des pots de confiture."],["La tête du dimanche","Chacun se filme chez soi, sans refaire de prise.","Le chat du dernier plan a reçu le plus de courriers."]],"cast":[9,13]},
+ D11:{"key":"D11","order":11,"prop":"note","lines":["J’ai laissé un message à un panier abandonné.","Il a rappelé ?","Il veut qu’on voie d’autres gens."],"options":[["Vu à 22 h 14","Les objets délaissés envoient des vocaux dramatiques.","Les gens consolent leurs paniers en commentaire."],["Garde-le-moi","Une voix met de côté une trouvaille pour un proche.","On a reçu des messages qui commençaient tous par « j’ai pensé à toi »."]],"cast":[10,11]},
+ D12:{"key":"D12","order":12,"prop":"star","lines":["Tu avais prévu du soleil à minuit.","Sur le bon fuseau ?","Sur mon deuxième écran."],"options":[["Le soleil de minuit","Des noctambules déroulent un lever de soleil en pleine rue.","Les boulangers ont demandé une séance à quatre heures."],["Ceux qui veillent","Un petit mot attend les premiers arrivés au petit jour.","L’équipe du matin nous a répondu avant le réveil."]],"cast":[12,14]},
+ D13:{"key":"D13","order":13,"prop":"note","lines":["Tu as écrit mon prénom sur la vitrine ?","Il fallait un volontaire.","Ça fait trois passants qui me disent bonjour."],"options":[["Salut, toi !","La rue interpelle les passants avec des prénoms improbables.","On a fini par trouver un vrai Barnabé."],["Comme à la maison","La devanture reconnaît les habitués par leur petit nom.","Un monsieur est passé montrer son surnom à sa fille."]],"cast":[15,16]},
+ D14:{"key":"D14","order":14,"prop":"plane","lines":["Tu m’as envoyé une carte postale du bureau ?","Regarde le trajet.","Elle a fait trois pays pour traverser le couloir."],"options":[["Le grand détour","Un message fait le tour du monde pour aller à côté.","Le facteur a suivi les étapes sur une carte."],["Tu es ici","Deux adresses lointaines se rejoignent sur un pli.","Un couple nous a envoyé sa propre carte pliée."]],"cast":[17,20]},
+ D15:{"key":"D15","order":15,"prop":"photo","lines":["Je prédis que les gens vont tourner leur écran.","Dans quel sens ?","Enzo, descends du mur."],"options":[["À côté du cadre","Un acteur s’agrippe aux bords d’une vidéo verticale.","Un internaute a filmé la suite depuis le plafond."],["Changer d’angle","Une même journée vue d’en haut puis à hauteur d’enfant.","Plus personne n’avait remarqué les dessins sur le trottoir."]],"cast":[18,19]},
+ D16:{"key":"D16","order":16,"prop":"cat","lines":["Mon modèle a trouvé la couleur de demain.","Montre.","Le chat s’est assis sur Entrée. C’est beige."],"options":[["Palette à moustaches","Un chat choisit toute la palette avec ses pattes.","Il reste des empreintes sur le tirage qu’on préfère."],["Le bleu du dimanche","Les gens envoient la couleur de leur jour de repos.","On a reçu cent nuances de ciel depuis des fenêtres."]],"cast":[21,22]},
+ D17:{"key":"D17","order":17,"prop":"pastry","lines":["J’ai raté le dernier bus pour une crêpe.","Tu regrettes ?","Il reste de la pâte ?"],"options":[["Terminus gourmand","Tout le quartier court après une camionnette.","Le conducteur a proposé une tournée supplémentaire."],["Les lumières du coin","On suit ceux qui laissent la lumière pour les retardataires.","Trois voisins ont enfin fait connaissance."]],"cast":[23,24]},
+ D18:{"key":"D18","order":18,"prop":"note","lines":["Tu as réservé une table pour le présentoir ?","Il est tout seul dans son allée.","Je vais chercher une deuxième chaise."],"options":[["Le rayon sort ce soir","Les objets ferment boutique et partent dîner en ville.","Il y a une vraie liste d’attente pour la table du fond."],["Table pour deux","Une rencontre commence quand deux mains hésitent au même endroit.","Une cliente nous a raconté sa rencontre dans le rayon trois."]],"cast":[25,29]},
+ D19:{"key":"D19","order":19,"prop":"photo","lines":["Le miroir est prêt. Où est le mannequin ?","Il a demandé à voir la doublure.","Ils échangent leurs vestes depuis une heure."],"options":[["Je prends ta place","Un reflet décide de sortir avant son modèle.","On nous demande le nom de la personne dans le miroir."],["Les mains invisibles","Gros plan sur les gestes qui préparent la scène.","Les couturières ont invité leurs familles à la projection."]],"cast":[26,30]},
+ D20:{"key":"D20","order":20,"prop":"five","lines":["J’ai coupé juste avant le penalty.","Et le but ?","Saison deux."],"options":[["À suivre…","On coupe au pire instant et le public invente la suite.","Une fin envoyée par un gardien a fait le tour du vestiaire."],["Le banc de touche","On ne voit que les visages de ceux qui attendent.","La mère du remplaçant a reconnu son fils à son sourire."]],"cast":[27,28]},
+ D21:{"key":"D21","order":21,"prop":"note","lines":["J’ai enregistré vingt caisses en même temps.","Axel, c’était l’inventaire.","J’ai aussi une version acoustique."],"options":[["Bip parade","Le quartier entier prend le rythme d’une seule caisse.","Les caissiers ont réclamé une répétition générale."],["Le bruit des habitudes","Une journée de marché racontée au creux de l’oreille.","On a reconnu la voix du fleuriste entre deux cageots."]],"cast":[31,32]},
+ D22:{"key":"D22","order":22,"prop":"plane","lines":["Ma boîte noire a pris l’avion sans moi.","Elle a laissé une explication ?","Une carte d’embarquement. Côté hublot."],"options":[["Bagage en liberté","La valise voyage seule et envoie ses preuves de vie.","Les gens proposent d’héberger la valise pour la nuit."],["Sous la même aile","On rapproche deux personnes qui regardent le même ciel.","On a reçu deux photos du même nuage à une heure d’écart."]],"cast":[33,34]},
+ D23:{"key":"D23","order":23,"prop":"note","lines":["J’ai obtenu cinq secondes d’antenne.","J’ai cinq mots.","Garde la dernière seconde pour les applaudissements."],"options":[["Un mot de trop","Le dernier mot déborde sur l’écran du voisin.","La régie voisine nous a demandé le premier mot."],["Quatre mots et un souffle","Une phrase très courte laisse place au regard.","Les spectateurs ont attendu la fin du silence pour applaudir."]],"cast":[35,36]},
+ D24:{"key":"D24","order":24,"prop":"note","lines":["J’ai une idée pour ta ville témoin.","On n’y diffuse rien, Léo.","C’est pile mon budget."],"options":[["La ville sans pub","Des panneaux vides se font remarquer partout ailleurs.","Les passants ont commencé à remplir les vides."],["Les mots du quartier","Les habitants choisissent les cinq mots de leur rue.","Une rue entière a voté pour le prénom du gardien."]],"cast":[36,37]},
+ D25:{"key":"D25","order":25,"prop":"photo","lines":["Tu as préparé le générique avant le film ?","Évidemment.","Bon. On tourne les scènes coupées."],"options":[["Coupé au montage","Un bêtisier dévoile une pub qui n’existe pas encore.","On nous demande une version longue des ratés."],["Pas de petits rôles","Chaque personne du plateau signe un plan du film.","Le stagiaire a emmené toute sa promo voir son plan."]],"cast":[5,13]},
+ D26:{"key":"D26","order":26,"prop":"music","lines":["Tu entends ce souffle sur ma radio ?","Oui, c’est magnifique.","C’est moi. Je dépoussière."],"options":[["Fréquence ménage","Une simple brosse déclenche un concert de quartier.","Une voisine a envoyé un solo de plumeau."],["Entre deux stations","Deux radios lointaines captent le même instant.","Le standard a reçu des appels des deux côtés de la frontière."]],"cast":[8,31]},
+ D27:{"key":"D27","order":27,"prop":"pastry","lines":["Tu as jonglé combien de fois avec ma crêpe ?","Onze.","Parfait. Onze assiettes de moins."],"options":[["Le geste du chef","Une équipe se passe le relais sans laisser tomber le goûter.","On a dû arbitrer un tournoi de spatules."],["La pause de la mi-temps","Deux équipes rivales partagent la même table.","Les deux capitaines se sont échangé leurs recettes."]],"cast":[24,27]},
+ B0:{"key":"B0","order":28,"prop":"mugs","lines":["Le serveur a écrit « courage » sur mon gobelet.","Tu lui as dit quoi ?","« Bonjour »."],"options":[["Le diagnostic du matin","Le barista devine la journée à la tête du client.","On a ajouté « vous allez y arriver » au tampon du matin."],["Un mot sous la tasse","La dernière gorgée révèle un mot laissé par un inconnu.","Un habitué est revenu dire merci au mot de mardi."]],"client":0},
+ B1:{"key":"B1","order":29,"prop":"music","lines":["Ton casque coupe vraiment tous les bruits ?","Pardon ?"],"options":[["Le test du voisin","Un batteur s’installe derrière chaque essayeur.","Le voisin a maintenant un groupe."],["Ma bulle à moi","Les transports s’effacent dès qu’on pose le casque.","Une lectrice vient d’écrire qu’elle a raté sa station."]],"client":1},
+ B2:{"key":"B2","order":30,"prop":"note","lines":["Tu as parfumé le brief ?","Je voulais qu’on se rappelle de moi.","L’ascenseur se rappelle de toi."],"options":[["Quelqu’un est passé","On remonte une piste de réactions dans tout Paris.","On a eu trois fausses pistes et une vraie déclaration."],["Le manteau prêté","Une odeur familière reste au creux d’un col.","Une cliente est revenue chercher le parfum de sa tante."]],"client":2},
+ B3:{"key":"B3","order":31,"prop":"five","lines":["Je viens de battre mon record à vélo.","Sur quelle distance ?","Entre deux feux rouges."],"options":[["Le petit maillot jaune","Un commentateur sportif suit un trajet de 80 mètres.","Un monsieur est passé en peignoir sur le podium."],["Les rues de traverse","Les cyclistes dessinent leur détour préféré.","Notre réparatrice a partagé son chemin au bord de l’eau."]],"client":3},
+ B4:{"key":"B4","order":32,"prop":"star","lines":["Le lancement est à minuit pile.","Je mets quoi ?","Un réveil."],"options":[["Minuit moins toi","Une garde-robe s’échappe avant les douze coups.","On a reçu des vidéos de cintres qui courent."],["Passé minuit","Deux amis échangent leurs vestes en rentrant.","Les gens racontent à qui ils ont prêté leur veste."]],"client":4},
+ B5:{"key":"B5","order":33,"prop":"plane","lines":["La place 42 est libre ?","C’est mon sac.","Il regarde le paysage depuis Dijon."],"options":[["Passager clandestin","Un sac à dos commente le trajet côté fenêtre.","Un sac a gagné le concours de la plus belle vue."],["Je te garde une place","Le siège vide se remplit à chaque nouvelle gare.","Un père a réservé deux places pour retrouver sa fille."]],"client":5},
+ B6:{"key":"B6","order":34,"prop":"pastry","lines":["Tu as un peu de sauce sur la joue.","Ici ?","Je parlais de la voiture."],"options":[["Le drive en smoking","Tout le monde mange en tenue de gala, sans serviette.","Le pressing d’à côté propose un partenariat."],["Deux pailles","On retrouve le trajet du retour après un premier rendez-vous.","Une dame nous a montré son premier ticket de drive."]],"client":6},
+ B7:{"key":"B7","order":35,"prop":"note","lines":["J’ai ouvert un compte pour mes économies.","Et alors ?","On les attend."],"options":[["Les deux derniers euros","Deux pièces refusent de quitter le porte-monnaie.","Des gens ont donné des prénoms à leurs pièces."],["Mon premier projet","On suit un tout petit virement jusqu’à un grand départ.","Une cliente a envoyé la photo de son premier atelier."]],"client":7},
+ B8:{"key":"B8","order":36,"prop":"photo","lines":["Tu m’appelles de quel pays ?","De la cuisine.","Le réseau traverse enfin le couloir."],"options":[["En direct du frigo","Un envoyé spécial couvre une expédition domestique.","Le présentateur du tiroir à légumes est devenu célèbre."],["Tu m’entends ?","Un même bonjour fait le tour des fuseaux horaires.","Une famille a refait le film dans cinq pays."]],"client":8},
+ B9:{"key":"B9","order":37,"prop":"five","lines":["J’ai couru derrière le bus ce matin.","Tu l’as eu ?","Non. Mais j’ai un sponsor."],"options":[["Tout est une finale","Des ralentis héroïques célèbrent nos petits efforts.","La montée du quatrième sans ascenseur remporte la finale."],["On finit ensemble","La caméra revient chercher le dernier du peloton.","Un club a instauré une arrivée groupée le dimanche."]],"client":9},
+ B10:{"key":"B10","order":38,"prop":"cat","lines":["Il y a un chat à la réception.","Il travaille ici ?","Il vient de me surclasser."],"options":[["Le directeur à moustaches","Un chat inspecte chaque lit du palace.","Une cliente a demandé à être reçue par la direction féline."],["Le premier soir","La chambre d’hôtel devient un peu chez soi.","On nous a envoyé des photos de tables de nuit."]],"client":10},
+ B11:{"key":"B11","order":39,"prop":"music","lines":["Qui a nommé cette playlist « rangement » ?","Moi.","Elle dure six minutes. J’admire ton optimisme."],"options":[["Un titre, une corvée","Chaque tâche devient une scène de tournée mondiale.","On a reçu un rappel pour la vaisselle."],["Je t’ai fait une liste","Deux amis se parlent à travers les titres de leurs playlists.","Une abonnée a retrouvé la compilation de son lycée."]],"client":11},
+ B12:{"key":"B12","order":40,"prop":"photo","lines":["C’est quelle teinte, ce rouge ?","Réunion de neuf heures.","Je le voudrais en vendredi soir."],"options":[["Humeur en tube","Le public baptise les couleurs de sa semaine.","On nous réclame déjà la teinte « Pont de mai »."],["Le premier trait","Deux générations s’apprennent leur geste préféré.","Une grand-mère a animé le prochain atelier."]],"client":12},
+ B13:{"key":"B13","order":41,"prop":"five","lines":["On essaie quoi aujourd’hui ?","Le saut en hauteur.","On avait dit un sport au rez-de-chaussée."],"options":[["Les débuts olympiques","Un jury décerne des dix aux plus beaux ratés.","Le jury a fini par s’inscrire au cours."],["La toute première fois","On retrouve le premier essai des moniteurs du club.","Le coach de natation nous a prêté ses premiers brassards."]],"client":13},
+ B14:{"key":"B14","order":42,"prop":"note","lines":["La liste d’attente du sac a tellement grandi…","On l’imprime ?","On pourrait en faire une anse."],"options":[["Le sac qui défile seul","Le sac salue, prend la pose et repart sans mannequin.","La première question portait sur son agent."],["Doublure secrète","On découvre la main qui brode une initiale à l’intérieur.","Une artisane a montré le film à son premier maître."]],"client":14},
+ B15:{"key":"B15","order":43,"prop":"plane","lines":["Tu as applaudi à l’atterrissage ?","C’était une répétition.","On est encore dans le bus."],"options":[["La tête dans les nuages","Un équipage assure le service en plein centre-ville.","Les passants ont demandé les horaires du prochain décollage."],["Le dernier virage","On reconnaît sa ville juste avant de se poser.","Un voyageur a entouré sa maison sur la photo."]],"client":15},
+ B16:{"key":"B16","order":44,"prop":"star","lines":["Le chauffeur a annoncé « prochaine étape, le sommeil ».","On arrive quand ?","Tu y étais déjà."],"options":[["Le championnat de sieste","Tout un car s’endort avant le premier péage.","Le gagnant dormait pendant la remise du prix."],["Avant que la ville s’éveille","Les premières lueurs du voyage défilent sans commentaire.","Une passagère a reconnu son arrêt au bruit des volets."]],"client":16},
+ B17:{"key":"B17","order":45,"prop":"pastry","lines":["Le livreur m’a souhaité bon anniversaire.","C’est aujourd’hui ?","Un an qu’on se connaît."],"options":[["Sa Majesté la frite","La dernière frite du sachet reçoit une escorte royale.","Des livreurs ont fabriqué des couronnes en carton."],["Le repas des copains","Un dîner improvisé réunit les gens du palier.","On a livré toute une cage d’escalier hier."]],"client":17},
+ B18:{"key":"B18","order":46,"prop":"note","lines":["Le banquier m’a demandé mes projets à cinq ans.","Tu as dit quoi ?","J’ai commencé par jeudi."],"options":[["Un plan très ambitieux","Une conférence de presse annonce un tout petit achat.","Un client nous a envoyé sa cérémonie d’ouverture de tirelire."],["À jeudi","Une conseillère garde le créneau du premier rendez-vous.","On nous a demandé si on pouvait vraiment venir avec ses plans."]],"client":18},
+ B19:{"key":"B19","order":47,"prop":"photo","lines":["On garde un épisode pour demain ?","Oui.","Tu peux arrêter de cliquer sur « suivant » ?"],"options":[["Encore un dernier","Le salon change de saison pendant un seul épisode.","On a repéré les quatre saisons. Et deux déménagements."],["Tu m’attends ?","Deux colocataires se jurent de regarder la suite ensemble.","Des abonnés ont signé un pacte sur le frigo."]],"client":19},
+ B20:{"key":"B20","order":48,"prop":"cat","lines":["Le carton est un peu grand.","C’était pour quoi ?","Un mètre ruban."],"options":[["Le déballage sans fin","Chaque carton contient un carton un peu plus petit.","Le chat du livreur a adopté le plus grand."],["Juste à temps","Un cadeau discret sauve une fête improvisée.","Une petite fille a refait le gâteau du film."]],"client":20},
+ B21:{"key":"B21","order":49,"prop":"pastry","lines":["Qui a fini le yaourt du tournage ?","C’est une question piège ?","Tu as encore la cuillère dans la main."],"options":[["Avis de recherche","On mène l’enquête dans le frigo de la famille.","Le coupable a été trahi par ses moustaches blanches."],["La cuillère de papa","Un dessert traverse trois générations de goûters.","On a reçu la recette d’un gâteau de 1972."]],"client":21},
+ B22:{"key":"B22","order":50,"prop":"photo","lines":["Il nous reste combien de temps pour la photo ?","Pour le cornet ?","Pour la flaque."],"options":[["Course contre la fonte","Un glacier commente la photo la plus rapide de l’été.","Un enfant a léché l’objectif pour sauver la glace."],["Deux boules de vacances","Un goût d’enfance ramène à la plage du premier été.","Une famille nous a envoyé la même photo à trente ans d’écart."]],"client":22},
+ A0:{"key":"A0","order":51,"prop":"note","lines":["La seule affiche disponible est derrière un arbre.","Il perd ses feuilles quand ?"],"options":[["La pub à trous","Le public doit se déplacer pour lire la suite.","Une dame a trouvé le bon angle depuis son balcon."],["Le temps des feuilles","L’image se révèle au rythme des saisons.","Des voisins nous ont envoyé des photos du même arbre en hiver."]],"skill":0},
+ A1:{"key":"A1","order":52,"prop":"photo","lines":["Tu as caché le logo ?","Disons qu’il prend l’air.","Il est sur ma manche."],"options":[["Où est la marque ?","Un minuscule signe se glisse dans chaque plan.","Tout le monde a trouvé le logo. Personne n’a vu le cheval."],["La petite marque","Un détail cousu accompagne les années qui passent.","On a reçu la photo d’une veste raccommodée huit fois."]],"skill":1},
+ A2:{"key":"A2","order":53,"prop":"cat","lines":["Il y a un pic de visites à 4 h 03.","C’est l’heure où le chat marche sur le clavier.","Il a du réseau."],"options":[["La nuit des chats","Les animaux prennent les commandes après minuit.","On a reçu trois cents photos et un mail de quatre pages de « k »."],["Pendant ton sommeil","On découvre la ville qui travaille quand on dort.","La boulangère a regardé le film à sa pause de quatre heures."]],"skill":2},
+ A3:{"key":"A3","order":54,"prop":"plane","lines":["J’ai payé pour un aller simple.","Un seul affichage ?","Sur un bus. Le voilà qui revient."],"options":[["La pub qui s’enfuit","Les passants tentent de rattraper une affiche en mouvement.","Un sprinteur a trouvé une meilleure idée. L’arrêt suivant."],["Le trajet familier","On redécouvre sa rue depuis le siège du conducteur.","Une vieille photo de la rue est arrivée par courrier."]],"skill":0},
+ A4:{"key":"A4","order":55,"prop":"note","lines":["Le client veut une accroche plus courte.","J’ai retiré un mot.","Il reste la virgule."],"options":[["Une seconde de pub","La virgule disparaît avant qu’on puisse la saisir.","Notre pause sur image a fait une très belle affiche."],["À demi-mot","Une phrase commencée par un inconnu se termine chez un autre.","Des passants ont écrit la fin sur des petits papiers."]],"skill":1},
+ A5:{"key":"A5","order":56,"prop":"five","lines":["J’ai demandé un avis impartial.","À qui ?","Aux gens qui ont détesté la dernière."],"options":[["Le jury impossible","Nos critiques les plus sévères tournent la pub.","L’avis le plus sévère portait sur leur propre montage."],["On vous a écoutés","Retour chez ceux qui nous avaient écrit la première fois.","On a retrouvé l’auteur du tout premier courrier."]],"skill":2},
+ A6:{"key":"A6","order":57,"prop":"star","lines":["Plus un seul panneau libre dans le quartier.","Même le ciel ?","On loue des nuages maintenant ?"],"options":[["Météo capricieuse","Une ombre géante joue à cache-cache avec la ville.","On a dû attendre le soleil pour la première rediffusion."],["Le même ciel","À la même minute, chaque quartier lève les yeux.","Les élèves d’une école ont envoyé leur bout de ciel."]],"skill":0},
+ A7:{"key":"A7","order":58,"prop":"photo","lines":["Tu as gardé la photo où je cligne des yeux ?","Laquelle ?","Aïe."],"options":[["Les yeux fermés","Une série de portraits rate systématiquement son grand moment.","Tout le monde a cligné des yeux pour la photo de groupe."],["La photo d’après","La vraie affiche se prend quand tout le monde se relâche.","On a enfin une photo où le directeur sourit."]],"skill":1},
+ A8:{"key":"A8","order":59,"prop":"note","lines":["Tu as compté les gens qui se retournent ?","Oui. Et ceux qui reviennent.","Le monsieur a oublié son parapluie."],"options":[["Demi-tour immédiat","La même rue se joue une seconde fois à l’envers.","Un figurant a battu le record de marche arrière."],["Le chemin du retour","On retrouve le passant qui a fait un détour pour aider.","Quelqu’un lui a rapporté le parapluie."]],"skill":2},
+ A9:{"key":"A9","order":60,"prop":"pastry","lines":["L’afficheur me propose un format inédit.","Combien de mètres ?","Douze centimètres. Sur un sachet de boulangerie."],"options":[["Le tirage du matin","La rue assemble un message avec ses petits sachets.","L’imprimeur s’est fait payer en chouquettes."],["Pour le trajet","Chaque passant repart avec un dessin à offrir.","Une collection complète tient sur le mur du fournil."]],"skill":0},
+ A10:{"key":"A10","order":61,"prop":"plane","lines":["Tu as envoyé quelle version ?","La bonne.","C’est le nom des neuf fichiers."],"options":[["La bataille des versions","Les brouillons se disputent la place à l’écran.","C’est le premier croquis qui a gagné. On cherche la gomme."],["La première feuille","On refait le parcours du premier trait au dernier plan.","Le premier dessin est sous verre à l’accueil."]],"skill":1},
+ A11:{"key":"A11","order":62,"prop":"photo","lines":["Notre public a passé trois minutes sur l’image.","C’est énorme !","Il cherchait la croix pour fermer."],"options":[["La croix en cavale","Le décor court après un petit signe qui se dérobe.","Les gens ont dessiné des raccourcis sur la capture."],["Le droit de partir","On donne le choix de rester pour une scène bonus.","Les spectateurs ont montré le dernier plan à leurs proches."]],"skill":2},
+ A12:{"key":"A12","order":63,"prop":"five","lines":["Tu me laisses le dernier mot ?","Oui.","Merci."],"options":[["Un partout","Deux porte-parole se coupent sans jamais se croiser.","Ils ont fini l’interview ensemble par accident."],["Un bout chacun","On laisse les passants compléter la même histoire.","Un enfant a mis le point final avec un tampon."]],"skill":0},
+ A13:{"key":"A13","order":64,"prop":"cat","lines":["Le décor est prêt ?","Il dort.","C’est un décor ou un chat ?"],"options":[["Le décor prend vie","Chaque accessoire décide de quitter le plateau.","Le canapé a eu droit à sa loge."],["Une pièce habitée","On devine qui vit ici aux objets laissés sur place.","Certains ont remarqué que les deux tasses allaient ensemble."]],"skill":1},
+ A14:{"key":"A14","order":65,"prop":"note","lines":["Le test est unanime.","Vous étiez combien ?","Je compte ma deuxième opinion ?"],"options":[["L’institut de poche","Une seule personne joue tout le panel à grand renfort de perruques.","On a reçu un sondage pour élire la meilleure perruque."],["Un visage sur mille","On écoute une histoire entière derrière un chiffre.","La personne du portrait est venue avec sa famille."]],"skill":2}
+}
+// V9.2 • Le déclic. All edits to the story catalogue are append-only.
+// A page owns its original market identity and writers, even after a transfer.
+const book92=()=>s.sparks92||[]
+const script92=e=>reels92[e.key]
+const house92=e=>e.brand<11?basic37[e.brand]:variants[e.brand-11].slice(1)
+const client92=e=>house92(e)[0]
+const ink92=e=>e.brand<11?basic37[e.brand][5]:variants[e.brand-11][3]
+const credit92=e=>e.ids.map(i=>names[i]).join(' × ')
+const item92=n=>book92().find(e=>e.day===n)
+const open92=id=>book92().find(e=>e.id===id&&!e.done)
+const secret92=e=>e.key[0]==='D'
+const same92=(e,i,j)=>key44(...e.ids)===key44(i,j)
+const fits92=(d,id,i,j)=>d.cast&&key44(...d.cast)===key44(i,j)&&(d.cast.length===2||d.cast[2]===key38(id))
+const at92=t=>'Saison '+(1+Math.floor((t-1)/16))+' · S'+((t-1)%16+1)
+const option92=e=>script92(e).options[e.choice]
+const rate92=(pick,q)=>pick===1?180:q>=95?350:0
+function revenue92(id,q,active){
+ if(!active||!s.sparks92)return 0
+ const e=open92(id)
+ return e?.choice!=null&&key38(id)===e.brand?rate92(e.choice,q):0
+}
+function pitchList92(i,j,id,used){
+ const a=badges40[i][0],b=badges40[j][0],n=level71(i,j)
+ // A named idea belongs to these two people only. The order of lead and
+ // support is irrelevant. Give their first spot for Moka priority.
+ return Object.values(reels92).filter(d=>!used.has(d.key)&&(d.cast?
+  n>=2&&fits92(d,id,i,j):d.client!=null?d.client===key38(id):d.skill===a||d.skill===b))
+}
+function discover92(live,day,returning=false){
+ const history=book92(),last=history[0]
+ if(day<4||s.cash<0||!live.length||legacyMarket()||last&&day<last.next)return
+ const used=new Set(history.map(e=>e.key)),recent=history.slice(0,3)
+ let best=-Infinity,winner=null
+ for(const {id,q,slots:[i,j]} of live){
+  if(i<0||j<0||i===j||!s.team.includes(i)||!s.team.includes(j)||open92(id))continue
+  const n=level71(i,j),brand=key38(id)
+  if(returning?n<2:n<1&&q<80)continue
+  const pair=key44(i,j),seen=recent.filter(e=>same92(e,i,j)).length
+  for(const d of pitchList92(i,j,id,used)){
+   // Local, stable tie-breaks. Discoveries never consume a simulation draw.
+   const salt=(day*373+pair*181+brand*29+d.order*71+s.season*13)%127
+   let score=salt/7+n*2-seen*23+Number(!history.some(e=>e.id===id))*12
+   if(last?.id===id)score-=21
+   if(last&&same92(last,i,j))score-=165
+   if(last&&script92(last).prop===d.prop)score-=11
+   if(d.cast)score+=d.cast.length>2?230:134
+   if(d.client!=null)score+=28
+   if(d.prop===quirks82[i][1]||d.prop===quirks82[j][1])score+=7
+   if(score<=best)continue
+   const neutral=salt%2?Math.min(i,j):Math.max(i,j)
+   const first=d.cast?d.cast[0]:d.skill!=null&&badges40[i][0]!==badges40[j][0]?(badges40[j][0]===d.skill?j:i):neutral
+   const ids=[first,first===i?j:i]
+   best=score
+   winner={key:d.key,id,brand,ids,day,next:day+3+salt%3,choice:null}
+  }
+ }
+ if(winner)(s.sparks92??=[]).unshift(winner)
+}
+function returning92(){
+ // Older saves with an established duo can see the new material immediately.
+ if(s.sparks92||!ready70()||clock82()<4||legacyMarket())return
+ s.sparks92=[]
+ discover92(s.accounts.filter(a=>metrics(a).active),clock82(),true)
+}
+function week92(live){
+ const day=clock82()+1
+ if(day<4)return
+ s.sparks92??=[]
+ for(const {id,q} of live){
+  const e=open92(id)
+  if(e?.choice==null||e.brand!==key38(id))continue
+  e.done=day;e.earned=rate92(e.choice,q);e.quality=q
+ }
+ discover92(live,day)
+}
+function archivePair92(i,j){
+ const a=book92().filter(e=>same92(e,i,j))
+ const fresh=Object.values(reels92).filter(d=>d.cast&&key44(...d.cast)===key44(i,j)&&!a.some(e=>e.key===d.key)&&
+  (d.cast.length===2||s.accounts.some(ac=>key38(ac.id)===d.cast[2])))
+ return (fresh.length?'<p class="secret92">'+lamp92()+(level71(i,j)<2?'Idée secrète · '+level71(i,j)+'/2 semaines à 95 %':'Idée secrète possible'+(fresh[0].cast.length===3?' chez Moka Club':'')+' en campagne ensemble.')+'</p>':'')+
+ a.map(e=>ticket92(e,2)).join('')
+}
+function notices92(){
+ const history=book92()
+ return history.filter(e=>e.choice==null&&!e.later&&(!e.seen||clock82()===e.day)&&clock82()-e.day<=2||e.done&&!e.read&&clock82()-e.done<2)
+}
+function notice92(){
+ const el=$('flash92'),e=notices92()[0]
+ el.hidden=!(e&&tab===0&&ready70())
+ if(el.hidden)return
+ const result=e.done,tag=result?'Retour de '+directory83[e.brand][0]:secret92(e)?'Déclic exclusif':'Le déclic'
+ el.dataset.day=e.day
+ el.classList.toggle('answer92',!!result)
+ el.innerHTML=lamp92()+'<span><b>'+tag+' · '+client92(e)+'</b><small>'+(result?option92(e)[0]+(e.earned?'  '+plus(e.earned):''):names[e.ids[0]]+' et '+names[e.ids[1]]+' ont deux idées')+'</small></span><strong>'+(result?'Lire':'Voir')+' ›</strong>'
+}
+function account92(id,m){
+ const e=open92(id)
+ if(!e)return ''
+ const text=e.choice==null?'Deux idées de '+credit92(e):option92(e)[0]
+ const amount=e.choice!=null?m.active?(m.spark92?plus(m.spark92):'Objectif 95 %'):'Prochaine vague':'Choisir'
+ return btn(lamp92()+'<span>'+text+'</span><b>'+amount+' ›</b>','see92('+e.day+')','slip92')
+}
+function receipt92(){
+ return book92().filter(e=>e.done===clock82()).map(e=>'<div class="paid92">'+lamp92()+'<span><b>'+option92(e)[0]+'</b><small>'+client92(e)+' · '+(e.earned?'Prime incluse dans la commission':e.quality+' % du brief · prime dès 95 %')+'</small></span>'+(e.earned?'<strong>'+plus(e.earned)+'</strong>':'')+'</div>').join('')
+}
+function nextWave92(e){
+ const from=clock82()
+ for(let n=0;n<4;n++){
+  const t=from+n
+  if(bursts[e.id][t%4]==='1')return t===from?'cette semaine':(Math.floor(t/16)>Math.floor(from/16)?'saison suivante, ':'')+'S'+(t%16+1)
+ }
+}
+// One real meeting. A pin, a prop request, or visiting a different room
+// takes precedence. No missing actor is conjured, and no UI step is forced.
+function encounter92(target,kind){
+ if(kind==='auto'&&reason82())return
+ if(!['auto','visit'].includes(kind)||visit78?.party||s.note84?.zone===target)return
+ const pin=tracker78&&!tracker78.auto?tracker78.i:-1
+ const e=book92().find(x=>x.choice==null&&!x.seen&&!x.later&&!x.performed&&
+  x.ids.every(i=>crew78.has(i))&&(pin<0||x.ids.includes(pin)))
+ if(!e)return
+ const d=script92(e)
+ const zone=visit78?target:tab===1&&!tracker78?-2:tracker78&&target>=0?target:-1
+ if(!part78(zone))return
+ return {zone,ids:e.ids,story:{actor:e.ids[0],lines:d.lines,prop:d.prop,code:'idea'+e.day,spark:e.day}}
+}
+function remember92(m){
+ const e=item92(m.story.spark)
+ if(e&&m.seenLines===m.story.lines.length)e.performed=true
+}
+function liveIdeas92(){
+ const e=item92(meet82?.story.spark)||book92().find(x=>x.choice==null&&!x.later&&!x.seen)||book92().find(x=>x.choice==null)
+ return e?.choice==null&&e?btn('Les idées de '+names[e.ids[0]]+' et '+names[e.ids[1]]+' ›','see92('+e.day+',3)').replace('<button ','<button id="show92" '):''
+}
+function endMeet92(e){
+ if(meet82?.story.spark===e.day)leave82(false)
+}
+// Tiny filament, drawn on the same pixel grid on the floor and in the close-up.
+const bulbPixels92=[
+ '    kkkkk    ','  kkwwyyykk  ',' kwwyyyyyyrk ',' kwyyyyyyyrk ','kwyyyyyyyyyrk','kwyyyyyyyyyrk','kyyyryyyryyrk',
+ ' kyyrwrwryrk ',' kyyyrrryyrk ','  kyyryryrk  ','   kyrrryk   ','   ksssssk   ',
+ '    kccck    ','    ksssk    ','     kkk     '
+]
+function lamp92(){
+ return '<svg aria-hidden="true" width="25" height="25" viewBox="0 0 23 23" shape-rendering="crispEdges" class="lamp92"><path fill="#fff482" d="M11 0h2v3h-2zM3 3h2v2H3zm15 0h2v2h-2zM0 10h3v2H0zm20 0h3v2h-3zM4 17h2v2H4zm13 0h2v2h-2z"/><path fill="#ffb331" d="M8 5h7v2h2v7h-2v2H8v-2H6V7h2z"/><path fill="#fff79b" d="M8 5h6v2h2v5h-2v3H9v-2H7V7h1z"/><path fill="#fff" d="M9 6h3v2H9v3H8V8h1z"/><path fill="#bb98ee" d="M9 17h5v2H9zm1 3h3v2h-3z"/></svg>'
+}
+function light92(c,x,y,age){
+ const t=reduce?2:Math.max(0,age),pulse=reduce?0:Math.sin(t*5)
+ const colors={k:'#321e45',y:'#ffed65',w:'#fffde5',r:'#ed8937',s:'#f6deff',c:'#8b77c0'}
+ c.save();c.translate(Math.round(x),Math.round(y+Math.max(0,5-t*24)+pulse))
+ const fill=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(x,y,w,h)}
+ const halo=c.createRadialGradient(0,-2,3,0,-2,19+pulse)
+ halo.addColorStop(0,'#ffec70a6');halo.addColorStop(1,'#ffad3000')
+ fill(-20,-22,40,40,halo)
+ for(let row=0;row<bulbPixels92.length;row++)for(const [col,p] of [...bulbPixels92[row]].entries())if(colors[p])fill(col-6,row-7,1,1,colors[p])
+ for(let i=0;i<7;i++){
+  const a=i*Math.PI/4+Math.PI*.75,d=10+Math.round(pulse+Math.max(0,4-t*5))
+  for(let n=0;n<3;n++)fill(Math.round(Math.cos(a)*(d+n)),Math.round(Math.sin(a)*(d+n))-1,2,2,n===2?'#ffb946':'#fff9b8')
+ }
+ c.restore()
+}
+// Three Paris backgrounds. Pre-paint walls and rooftops behind the performers.
+function scenery92(e,theme){
+ const cv=document.createElement('canvas');cv.width=192;cv.height=84
+ const c=cv.getContext('2d'),K='#1a1433',cream='#ffedbd',lit=ink92(e)
+ const rect=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(x,y,w,h)}
+ const cafe=theme===0,night=theme===1
+ const palette=[['#664388','#f8857c','#ffd58a','#a06582','#643e68','#3d2952','#e98963'],['#211950','#784db1','#ef8bbc','#69477f','#473369','#302248','#558caa'],['#413271','#f37e9d','#ffbf80','#a95f89','#673764','#361f48','#bb5a7a']][theme]
+ const [sky,mid,sun,far,roof,wood,edge]=palette
+ const fade=c.createLinearGradient(0,0,0,46)
+ fade.addColorStop(0,sky);fade.addColorStop(.64,mid);fade.addColorStop(1,sun)
+ rect(0,0,192,60,fade)
+ for(let i=0;i<48;i++){
+  const x=i*67%192,y=(i*41+i*i)%27
+  if(night||i%4===0)rect(x,y,1,1,'#fff5dfa6')
+  if(i<11)rect(x,10+i*7%25,3+i%5*4,i%2+1,'#ffdab533')
+ }
+ const disk=(x,y,r,k)=>{for(let a=-r;a<=r;a++){let w=Math.floor(Math.sqrt(r*r-a*a));rect(x-w,y+a,w*2+1,1,k)}}
+ disk(120,night?13:24,night?6:9,night?'#ffe9c3':'#ffeba1')
+ for(let x=0;x<192;x+=6){const y=28+((x*13)%11);rect(x,y,6,46-y,far);rect(x+1,y-2,3,3,far)}
+ // Iron lattice and the café window.
+ const tower=cafe?66:132
+ for(let y=5;y<40;y++){
+  const spread=Math.floor(1+(y-5)**2/125)
+  rect(tower-spread,y,2,1,roof);rect(tower+spread-2,y,2,1,roof)
+  if(y%5===0&&y<33)rect(tower-spread,y,spread*2,1,roof)
+ }
+ for(const [a,b] of [[11,5],[24,9],[32,17]])rect(tower-(b>>1),a,b,2,roof)
+ rect(tower,3,1,2,cream)
+ for(let x=-3;x<192;x+=13){
+  const y=34+((x+3)*11)%9
+  rect(x,y,12,23,roof);rect(x+2,y-2,9,3,roof);rect(x+3,y-5,2,5,roof)
+  for(let j=0;j<3;j++)for(let r=0;r<3;r++)rect(x+2+3*j,y+2+r*4,2,2,(x+3+j+r)%3?'#d18a9470':cream)
+ }
+ rect(0,48,192,13,wood)
+ for(let x=0;x<192;x+=5)rect(x,41,1,11,wood)
+ rect(0,42,192,1,'#201631')
+ rect(0,51,192,2,edge)
+ if(theme!==2){
+  for(const x of [0,42,81,110,149,188]){rect(x,0,4,52,K);rect(x+1,0,1,52,wood)}
+  rect(0,0,192,4,K);rect(0,4,192,1,edge);rect(0,15,192,2,K)
+  for(let i=0;i<4;i++){rect(9+i*45,6,2,8,'#ffddb52e');rect(12+i*45,6,4,8,'#ffddb52e')}
+ }else{
+  for(let i=0;i<192;i++){
+   const j=Math.round(3+Math.sin(i*.016)*8)
+   rect(i,j,1,1,K)
+   if(i%14===4){rect(i-1,j,3,4,K);rect(i-1,j+2,3,2,i%3?cream:'#ff98af')}
+  }
+ }
+ // Floorboards, riser and shadows.
+ rect(0,60,192,24,K)
+ for(let y=61;y<84;y+=5)for(let x=-(y%4)*9;x<192;x+=38){
+  rect(x,y,37,4,y<68?wood:roof);rect(x+3,y,13,1,edge+'77');rect(x+23,y+2,5,1,edge+'44')
+ }
+ rect(0,78,192,6,'#190e3075')
+ const plant=(x,y)=>{
+  rect(x-4,y-8,10,9,K);rect(x-3,y-6,8,6,'#c15e6b');rect(x-5,y-8,12,2,'#ffb979')
+  rect(x,y-20,1,12,'#50bba7')
+  for(let j=0;j<5;j++){
+   const side=j%2?-1:1,yy=y-10-3*j
+   for(let a=1;a<8;a++)rect(x+side*a,yy-(a>>1),1,a>5?2:3,j%2?'#27958d':'#65d6af')
+  }
+ }
+ if(cafe){
+  for(const x of [26,164]){
+   rect(x,0,1,11,K);rect(x-3,10,7,3,wood);rect(x-6,12,13,3,K);rect(x-7,15,15,1,cream);rect(x-2,16,5,2,'#fff9c7')
+   for(let j=0;j<24;j++)rect(x-6-(j>>2),17+j,13+(j>>2)*2,1,'#ffdb8d25')
+  }
+  rect(0,21,39,44,K);rect(1,22,36,39,wood)
+  for(let y=0;y<2;y++)for(let i=0;i<5;i++){
+   let x=2+i*7,b=24+10*y
+   rect(x,b,5,7,K);rect(x,b,5,1,cream);rect(x,b+3,4,3,[lit,'#f0895b','#ffd983'][i%3])
+  }
+  rect(0,32,38,1,edge);rect(0,42,38,1,edge)
+  rect(3,44,28,12,'#b45668');rect(5,46,16,3,cream);rect(6,49,15,7,K)
+  rect(23,46,5,2,'#8ce9be');rect(23,50,5,1,K);rect(15,49,3,4,'#a995a1')
+  rect(0,55,53,13,K);rect(0,56,52,2,edge);rect(0,58,51,1,cream)
+  for(let i=0;i<6;i++)rect(1+i*8,60,6,7,wood)
+  prop82(c,'mug',39,51);prop82(c,'pastry',24,54)
+  rect(152,23,36,23,K);rect(154,25,32,19,'#274250')
+  for(let j=0;j<4;j++){rect(157,28+4*j,10+j%2*4,1,cream);rect(178,28+4*j,4,1,lit)}
+  plant(167,68)
+ }else if(night){
+  rect(0,0,45,61,wood);rect(150,0,42,61,wood)
+  for(const x of [3,153]){
+   rect(x,6,34,26,K);rect(x+1,7,32,24,'#93586c')
+   for(let i=0;i<4;i++){let xx=x+4+15*(i%2),y=9+11*(i>>1);rect(xx,y,11,9,i%2?lit:cream);rect(xx+3,y+3,6,2,roof);rect(xx+5,y,2,1,K)}
+  }
+  for(const x of [10,154]){
+   rect(x+11,49,5,8,K);rect(x,35,27,17,K);rect(x+2,37,23,13,'#644e97')
+   for(let i=0;i<5;i++)rect(x+4+i*4,39+(i*3)%6,2,9-(i*3)%6,i%2?lit:'#ffb699')
+   rect(x-8,56,46,3,K);rect(x-8,56,46,1,'#7deced')
+   rect(x-4,59,3,8,K);rect(x+31,59,3,8,K)
+  }
+  plant(34,68);rect(80,0,34,5,K);rect(82,3,30,1,'#f7edff')
+ }else{
+  for(const x of [3,151]){
+   plant(x+9,62);plant(x+24,62)
+   rect(x,54,34,12,wood);rect(x,55,34,2,edge);rect(x+2,58,30,1,roof)
+  }
+  rect(15,0,1,34,wood);rect(7,11,19,1,wood);rect(10,8,13,1,wood)
+ }
+ return cv
+}
+function vignette92(c,v){
+ const {e,m,bg,theme,t}=v
+ c.drawImage(bg,0,0)
+ if(theme===0){
+  c.fillStyle='#ffeed6ac'
+  for(let j=0;j<4;j++)c.fillRect(38+Math.round(Math.sin(t*3+j)),43-j*2,2,1)
+ }
+ if(theme===1&&Math.sin(t*2)>.4){c.fillStyle='#ff9f91';c.fillRect(132,3,1,2)}
+ if(v.final&&e.choice!=null)return print92(c,e,t)
+ c.save()
+ c.translate(96,73);c.scale(1.16,1.16);c.translate(-96,-73)
+ const gap=m.gap
+ m.ids.forEach((i,j)=>{
+  const x=96+(j?gap:-gap),a={meet82:m,i,dir:j?-1:1}
+  c.fillStyle='#20102ec7';c.fillRect(x-13,72,26,3)
+  act82(c,a,x,73,pose82(a))
+ })
+ gesture82(c,96,73,m)
+ if(!reduce&&v.peek>=0)prop82(c,v.peek?'heart':'star',96+(v.peek?gap:-gap),29+Math.sin(t*5))
+ c.restore()
+}
+// A two-person contact print. The writer of the approved idea leads the pose.
+function print92(c,e,t){
+ const lead=e.choice,accent=lead?'#91ffcf':'#ffb178'
+ const r=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(Math.round(x),Math.round(y),w,h)}
+ const time=reduce?1.1:t,frame=Math.floor(time*9)
+ for(const j of [0,1]){
+  const i=e.ids[j],x=j?119:73
+  const age=time-(lead===j?.04:.56),act=reduce?9:age<0?-1:Math.floor(age*9)%53
+  const pose=act>=0&&act<=18?act:-1
+  c.save();c.translate(x-20,16);c.scale(2,2)
+  motions91(c,person91(i),frame,worn54(i),pose,true)
+  c.restore()
+ }
+ for(let n=0;n<4;n++){
+  const x=n%2?184:7,y=n<2?7:76
+  r(n%2?x-8:x,y,9,1,'#fff4e5')
+  r(x,n<2?y:y-8,1,9,'#fff4e5')
+ }
+ const badge=e.done?(e.earned?'star':'note'):lead?'heart':'star'
+ prop82(c,badge,96,13+Math.sin(time*5),false,1,accent)
+ for(let i=0;i<18;i++){
+  const p=(time*(.17+.07*(i%3))+i*.231)%1
+  const x=(i%2?156:36)+Math.cos(time*2+i)*6+(i%9-4)*5
+  const y=p*70+6
+  r(x,y,1+(i%2),2,i%3===0?accent:i%2?'#f7f3b3':'#d797ff')
+ }
+ if(!reduce&&time<.24)r(0,0,192,84,'rgba(255,235,184,'+(.35*(1-time/.24))+')')
+}
+// The existing Affinités drawer doubles as the archive. Closed dialogues and
+// their choices live in the save, never in the animation clock.
+function ticket92(e,from=1){
+ const status=e.choice==null?'À choisir':!e.done?'En préparation':e.earned?plus(e.earned):'Diffusé'
+ return btn(lamp92()+'<span><small>'+client92(e)+' · '+credit92(e)+'</small><b>'+(e.choice==null?(secret92(e)?'Déclic exclusif':'Deux idées'):option92(e)[0])+'</b></span><em>'+status+' ›</em>','see92('+e.day+','+from+')','ticket92')
+}
+function collection92(){
+ const history=book92(),n=history.filter(e=>e.choice==null).length,found=history.filter(secret92).length
+ const todo=Object.values(reels92).filter(d=>d.cast&&d.cast.slice(0,2).every(i=>s.team.includes(i))&&
+  !history.some(e=>e.key===d.key)&&(d.cast.length===2||s.accounts.some(a=>key38(a.id)===d.cast[2])))
+ if(!history.length&&(!todo.length||clock82()<4))return ''
+ const glimpse=todo.filter((d,k)=>todo.findIndex(x=>key44(...x.cast)===key44(...d.cast))===k).sort((a,b)=>level71(...b.cast)-level71(...a.cast)).slice(0,3)
+ return '<details class="shelf92" id="shelf92"><summary>'+lamp92()+'Les déclics · '+(n?n+' à choisir':history.length)+'</summary>'+
+ (glimpse.length?'<div class="tracks92"><b>À essayer ensemble</b><small>Deux semaines à 95 % du brief débloquent une chance de déclic exclusif.</small>'+
+ glimpse.map(d=>{const [i,j,id]=d.cast
+  const mark=Math.min(2,level71(i,j))
+  return btn('<span>'+names[i]+' × '+names[j]+(id===0?' · Moka Club':'')+'</span><b>'+(mark===2?'Prêts':mark+'/2')+' ›</b>','pair71('+[i,j]+')')
+ }).join('')+'</div>':'')+
+ (history.length?'<b>Vos idées · '+found+' exclusivité'+(found===1?'':'s')+'</b>'+[...history].sort((a,b)=>(a.choice!=null)-(b.choice!=null)).map(e=>ticket92(e)).join(''):'')+'</details>'
+}
+function back92(from,day){
+ if(from===1){
+  links71()
+  const el=$('shelf92')
+  if(el){el.open=true;el.firstElementChild.focus()}
+ }else if(from===2)pair71(...item92(day).ids)
+ else if(from===3)tour78()
+ else closeM()
+}
+const presser92=(s,v)=>'<span class="tag92">'+s+'</span><span class="risk92">'+v+'</span>'
+function picks92(e){
+ const a=s.accounts.find(a=>a.id===e.id),m=projected77(a)
+ const timing=m.active?'Brief prévu · '+m.q+' %':a.live&&a.slots[0]>=0?'Prochaine vague · '+nextWave92(e):'À la reprise'
+ return '<div class="prompt92"><b>Quelle idée présenter ?</b><small>'+timing+'</small></div><div class="twice92">'+
+ script92(e).options.map(([title,idea],k)=>'<button type="button" class="cut92 cut'+k+'" onpointerenter="peek92('+k+')" onfocus="peek92('+k+')" onpointerleave="peek92(-1)" onblur="peek92(-1)" onclick="greenlight92('+e.day+','+k+')"><span class="copy92">'+
+ '<span class="row92">'+(k?presser92(names[e.ids[1]]+' · Émotion','+180 € garantis'):presser92(names[e.ids[0]]+' · Buzz','+350 € dès 95 %'))+'</span>'+
+ '<b>'+title+'</b><span>'+idea+'</span></span><span class="arrow92" aria-hidden="true">›</span></button>').join('')+'</div>'
+}
+function taken92(e,from){
+ const [title,idea,reply]=option92(e),d=directory83[e.brand],k=e.choice
+ const state=e.done?'Diffusé · '+at92(e.done):'Concept retenu'
+ const signed='<div class="selected92 cut'+k+'"><span class="row92"><span class="tag92">'+state+'</span><b>✓</b></span><h3>'+title+'</h3><span>'+idea+'</span></div>'
+ const m=s.accounts.find(a=>a.id===e.id),next=m&&projected77(m)
+ const timing=m?.live&&m.slots[0]>=0?nextWave92(e):'à la reprise'
+ const text=e.done?(e.earned?'Prime versée · '+plus(e.earned):'Brief à '+e.quality+' % · prime non atteinte'):
+  (k?'180 € garantis':'350 € si le brief atteint 95 %')+(next?.active?' · '+next.q+' % prévus':'')
+ return signed+(e.done?'<div class="reply92">'+brandBadge(e.id,true,0,e.brand)+'<span><b>'+d[0]+' · '+client92(e)+'</b>« '+reply+' »</span></div>':
+  '<div class="next92">Prochaine vague active · '+timing+'</div>')+
+  '<div class="pay92">'+text+'</div>'+btn(['Au bureau','Mes déclics','Le binôme','Suivre l’équipe'][from],'back92('+[from,e.day]+')','wide cta')
+}
+let reel92=null
+function see92(day,from=0,replay=false){
+ const e=item92(day)
+ if(!e||!ready70())return
+ const d=script92(e),spoken=meet82?.story.spark===day?meet82.index:-1
+ if(spoken>=0){
+  e.cursor=spoken
+  if(meet82.seenLines===d.lines.length)e.performed=true
+ }
+ const finished=!replay&&(e.performed||e.choice!=null)
+ endMeet92(e)
+ e.seen=true
+ if(e.done)e.read=true
+ const theme=['pastry','mugs'].includes(d.prop)?0:d.prop==='star'||d.prop==='plane'?2:(d.order+e.brand)%3
+ const badge=secret92(e)?'Duo exclusif':'En campagne'
+ const jump='back92('+[from,day]+')'
+ const body='<div class="header92">'+brandBadge(e.id,true,0,e.brand)+'<span><b>'+client92(e)+'</b><small>'+credit92(e)+'</small></span><strong>'+badge+'</strong></div>'+
+ '<section class="frame92"><canvas width="192" height="84" id="movie92" role="img" aria-label="'+credit92(e)+[' au café',' au studio',' sur le toit'][theme]+'"></canvas>'+
+ '<button id="speak92" type="button" onclick="forward92()" aria-label="Réplique suivante"><span class="role92"><b id="name92"></b><span id="dots92"></span></span><span id="phrase92" aria-live="polite"></span><span class="more92" aria-hidden="true">▸</span></button></section>'+
+ '<div class="bar92" id="nav92"><button id="auto92" onclick="pause92()"></button><button onclick="finish92()">'+(e.choice==null?'Voir les idées':'Voir le concept')+' ›</button></div>'+
+ '<div id="options92" hidden></div>'
+ sheet77('spark','Le déclic',body,from?jump:null,1)
+ const cv=$('movie92'),m={ids:e.ids,story:{actor:e.ids[0],lines:d.lines,prop:d.prop,spark:e.day,closeup:true},time:0,index:0,gap:d.prop==='five'?17:d.prop==='mugs'?20:26}
+ timing82(m)
+ const v=reel92={e,from,m,theme,cv,c:cv.getContext('2d'),bg:scenery92(e,theme),last:performance.now(),t:0,mark:-1,elapsed:0,auto:!paused67&&!reduce,jump}
+ label92();say92(finished?d.lines.length-1:replay?0:e.cursor||0,finished)
+ if(finished)finish92(true)
+ save()
+ function frame(now){
+  if(v!==reel92||!cv.isConnected||!modal.open)return
+  const dt=Math.max(0,Math.min(.1,(now-v.last)/1000))
+  v.last=now
+  if(!document.hidden){
+   v.t+=dt
+   if(v.auto&&!v.final&&!modal.matches(':active')){
+    v.elapsed+=dt
+    if(v.elapsed>m.times[m.index])forward92(true)
+   }
+   if(!reduce&&Math.floor(v.t*18)!==v.mark){
+    v.mark=Math.floor(v.t*18)
+    m.time=v.offset+Math.min(v.t-v.start, v.final?10:m.times[m.index]-.04)
+    vignette92(v.c,v)
+   }
+  }
+  if(!reduce||v.auto&&!v.final)requestAnimationFrame(frame)
+  else v.sleep=frame
+ }
+ requestAnimationFrame(frame)
+}
+function label92(){
+ const el=$('auto92')
+ el.textContent=reel92.auto?'Ⅱ Pause':'▷ Auto'
+ el.setAttribute('aria-pressed',String(reel92.auto))
+}
+function pause92(){
+ const v=reel92
+ v.auto=!v.auto
+ if(v.sleep){v.last=performance.now();requestAnimationFrame(v.sleep);v.sleep=null}
+ label92()
+}
+function say92(k,silent=false){
+ const v=reel92,{m,e}=v,n=m.story.lines.length
+ m.index=k;v.start=v.t;v.elapsed=0;v.offset=m.time=m.times.slice(0,k).reduce((a,b)=>a+b,0)
+ const i=speaker82(m)
+ $('name92').textContent=names[i]
+ $('name92').style.color=k%2?'#7defdb':'#ffce87'
+ $('dots92').innerHTML=Array.from({length:n},(_,j)=>'<i'+(j<=k?' class="lit92"':'')+'></i>').join('')
+ $('phrase92').textContent=m.story.lines[k]
+ if(!silent){
+  if(!reduce)voice82(m,k)
+  if(k===1&&!reduce)foley82(m.story.prop)
+  if(k===n-1)cue75('card')
+ }
+ vignette92(v.c,v)
+ e.cursor=k
+}
+function forward92(auto=false){
+ const v=reel92
+ if(!v||v.final||!v.cv.isConnected)return
+ if(v.m.index===v.m.story.lines.length-1)return finish92(false,auto)
+ say92(v.m.index+1)
+}
+function finish92(silent=false,auto=false){
+ const v=reel92
+ if(!v||v.final||!v.cv.isConnected)return
+ const {e,m,from}=v
+ const focus=modal.contains(document.activeElement)&&document.activeElement?.matches('#speak92,.bar92 button')
+ v.final=true;e.performed=true
+ if(m.index!==m.story.lines.length-1)say92(m.story.lines.length-1,true)
+ m.time=v.offset+=.55;m.final=true
+ $('nav92').hidden=$('speak92').hidden=true
+ const box=$('options92')
+ box.innerHTML=(e.choice==null?picks92(e):taken92(e,from))+
+  '<div class="bar92"><button onclick="see92('+[e.day,from]+',true)">↺ Revoir la scène</button>'+
+  (e.choice==null?'<button onclick="later92('+e.day+')">Plus tard</button>':'<small>'+at92(e.day)+'</small>')+'</div>'
+ box.hidden=false
+ if(focus&&!auto)box.querySelector('button').focus({preventScroll:true})
+ if(!silent){cue75('paper');save()}
+ vignette92(v.c,v)
+}
+function later92(day){
+ const v=reel92
+ if(!v||v.e.day!==day||v.e.choice!=null||!v.cv.isConnected)return
+ v.e.later=true
+ save();back92(v.from,day)
+}
+function peek92(k){
+ const v=reel92
+ if(v&&v.final&&v.e.choice==null)v.peek=k
+}
+function greenlight92(day,pick){
+ const v=reel92,e=item92(day)
+ if(!v||!e||!ready70()||!v.final||v.e!==e||!v.cv.isConnected||e.choice!=null||![0,1].includes(pick)||key38(e.id)!==e.brand||!own(e.id))return
+ e.choice=pick
+ if(!reduce)foley82('photo')
+ cue75('deal')
+ see92(day,v.from)
+}
+
 const key44=(i,j)=>Math.min(i,j)*100+Math.max(i,j)
 const stories53=[["Le premier euro", "J’ai retrouvé le ticket de notre premier café à trois. Au dos, Sami a écrit « plan de conquête ». On en fait quoi ?", "Encadre-le au bureau.", "Glisse-le dans le prochain pitch.", "Marius a regardé le cadre dix minutes. Il cherchait où on avait caché le business plan.", "Le client a zoomé sur la note. Il veut rencontrer la personne qui a pris deux flans."], ["La prise 17", "Je rêve de réaliser un court. J’ai déjà le lieu, notre salle de réunion. Et un budget de zéro euro.", "Un film d’horreur sur un devis.", "Une romance entre deux collègues.", "La scène où le devis passe en « validé » a fait hurler toute la salle.", "Ils se sont tenus la main sous la table. Le micro a surtout capté le paquet de chips de Lou."], ["La marge d’erreur", "J’ai gardé le premier tableau de bord de l’agence. Tout est faux. Même la date. J’hésite à le montrer aux recrues.", "Fais-en un jeu des sept erreurs.", "Raconte comment tu l’as découvert.", "Ils en ont trouvé huit. On vient d’ouvrir un poste.", "J’ai raconté le dimanche passé à chercher une virgule. Lou a avoué que c’était elle. Enfin."], ["Le mercredi libre", "Mon petit frère croit que je décide des pubs à la télé. Il veut venir voir.", "Confie-lui le planning.", "Montre-lui les coulisses.", "Il a réservé tout le mercredi aux dinosaures. Solide connaissance de la cible.", "Il a dessiné l’agence. Je suis un tout petit bonhomme derrière un très grand écran."], ["Le vrai nom", "Ma mère vend des confitures. Elle veut un nom qui fasse « grande marque ».", "Et son prénom ?", "Pars du nom du verger.", "Elle signe chaque pot. Depuis, les gens l’appellent par son prénom au marché.", "Le verger a rouvert aux visites. J’ai passé dimanche à garer des voitures."], ["Le carton", "J’ai gardé toutes mes idées refusées dans un carton. Il déborde.", "Organise un vernissage.", "Tire une idée au hasard.", "Le client a reconnu ses commentaires au feutre rouge. Il a demandé le prix du cadre.", "Le pigeon en costume a enfin trouvé un rôle. Je ne peux pas t’en dire plus."], ["La première question", "Je voudrais donner un cours sur la mesure. J’ai peur de perdre la salle dès le premier graphique.", "Ouvre avec un pari.", "Commence par ton plus beau raté.", "Toute la salle a voté à main levée. Même le type venu réparer le vidéoprojecteur.", "Le prof a sorti ses propres résultats. On a fini en retard de quarante minutes."], ["La chaise vide", "Je dirige les rendez-vous depuis dix ans. J’aimerais entendre ce que l’équipe dit quand je me tais.", "Laisse une recrue ouvrir le bal.", "Assieds-toi côté client.", "On a gagné vingt minutes et une excellente idée. J’ai pris des notes.", "J’ai compris pourquoi personne ne lit nos tableaux. De là, ils sont minuscules."], ["La radio", "Mon ancien lycée relance sa radio. Ils me proposent une chronique.", "Raconte la pub du coin.", "Fais parler les auditeurs.", "Le boulanger a enregistré son premier jingle. Il chante faux avec beaucoup de conviction.", "Ma prof de maths a appelé. Elle attend encore mon devoir."], ["Sans filtre", "Mon père veut faire sa première vidéo pour sa boutique. Il a écrit trois pages.", "Garde juste sa première phrase.", "Filme-le au travail.", "Il a dit « ça tourne déjà ? ». On a gardé ça.", "Il a oublié la caméra en deux minutes. Moi, j’ai retrouvé le bruit de mon enfance."], ["Panier oublié", "Je fais des sites marchands depuis des années et mon propre atelier n’a toujours pas de boutique.", "Mets une seule pièce en vente.", "Invite les gens à l’atelier.", "Première commande à minuit. Ma sœur jure que ce n’est pas elle.", "Les gens sont restés pour le goûter. J’ai trois nouvelles commandes sur une serviette."], ["La voix", "Je voudrais animer une table ronde. J’ai le trac rien qu’en écrivant l’invitation.", "On répète dans l’ascenseur ?", "Invite quelqu’un qui te rassure.", "J’ai fait six étages sans regarder mes notes. Le livreur a applaudi.", "Mon ancienne tutrice a pris le premier rang. Je n’ai plus regardé l’heure."], ["La météo", "Je veux expliquer mon métier à mon fils. Il pense que je prédis l’avenir.", "Parle-lui de la pluie.", "Fais une expérience avec lui.", "Il m’a confié le parapluie familial. Grosse responsabilité.", "On a lancé une pièce cent fois. Il est parti à la douzième. J’ai continué."], ["Le générique", "Je monte une vidéo sur les gens qu’on ne voit jamais à l’image. Par qui je commence ?", "La personne qui monte le son.", "La régie.", "On a passé une heure à écouter des portes. J’ai trouvé la bonne pour mon film.", "La régie a fourni des images du premier jour. On avait tous la même coupe."], ["La nuit", "Je collectionne les captures de pubs qui s’affichent à des endroits improbables.", "Fais-en un calendrier.", "On organise un quiz ?", "Février, c’est la pub pour les vacances sur le site des retards de train.", "Personne n’a deviné le site du club de pétanque. Même moi j’avais oublié."], ["La vitrine", "La libraire du coin me laisse sa vitrine pour un week-end. Carte blanche.", "Expose les livres à l’envers.", "Affiche des avis manuscrits.", "Un enfant a lu tous les titres la tête en bas. Sa mère a pris une photo.", "Les clients ont ajouté leurs propres mots. La vitrine est devenue un forum de quartier."], ["Le prénom", "Mon grand-père reçoit toutes mes newsletters de test. Cette fois il a répondu.", "Appelle-le.", "Écris-lui une vraie lettre.", "Il m’a lu les fautes à voix haute. Puis il m’a dit qu’il était fier.", "Il a affiché la lettre sur le frigo. Mon meilleur taux de visibilité."], ["La carte", "J’ai une carte de la ville avec tous les endroits où j’ai bossé. Il reste un coin vide.", "Ajoute notre bureau.", "Dessine le prochain.", "J’ai relié les points. On dirait un chat. C’est officiellement mon parcours.", "J’ai dessiné une terrasse. Marius veut déjà savoir combien de postes on peut y mettre."], ["Le format libre", "Je passe ma vie à filmer en vertical. J’ai envie de tourner un paysage.", "Va au bord de l’eau.", "Filme la ville au réveil.", "J’ai attendu le coucher du soleil. Pour une fois, la lumière a respecté le brief.", "À cinq heures, les seuls figurants étaient les boulangers. On a partagé un café."], ["Le pronostic", "Mes amis me demandent de prédire le score du match. Mon modèle est prêt.", "Publie ta prévision.", "Garde-la sous enveloppe.", "Zéro pointé. Je suis désormais responsable des boissons.", "On a ouvert l’enveloppe après les tirs au but. J’avais prévu une annulation."], ["La carte postale", "Je n’ai jamais rencontré les équipes que j’appelle tous les matins. Je voudrais leur envoyer quelque chose.", "Une photo du bureau.", "Un colis de spécialités.", "Ils nous ont renvoyé la même pose. Même la plante était au bon endroit.", "Les biscuits ont passé la douane. On les a mangés ensemble en visio."], ["La couleur", "J’ai enfin trouvé le bleu que je cherchais depuis des mois. Sur un ticket de métro.", "Scanne-le vite.", "Donne-lui un nom.", "Au scanner, il est gris. J’ai collé l’original sur mon écran.", "« Correspondance à République » vient de rentrer dans la charte."], ["Le dimanche", "Je m’entraîne à dessiner à la main. Tous mes dessins finissent en nuages de points.", "Essaie un portrait.", "Dessine ce que tu entends.", "Sami s’est reconnu à ses lunettes. Il n’en porte pas.", "J’ai dessiné la machine à café. On entend presque la panne."], ["Dernier départ", "Le chauffeur du dernier bus me salue tous les soirs. J’aimerais raconter sa ligne.", "Fais le trajet complet.", "Demande-lui son arrêt préféré.", "Le terminus donne sur les champs. Je n’avais jamais vu la ville finir.", "Il a choisi celui où sa fille monte après le lycée."], ["La recette", "Ma tante refuse de me donner sa recette. Elle accepte que je filme.", "Cadre ses mains.", "Enregistre sa voix.", "J’ai compté trois pincées. Elle dit toujours qu’elle n’en met qu’une.", "On a surtout enregistré ses souvenirs. J’ai oublié de noter la cuisson."], ["La table pour deux", "Je réserve toujours pour deux au resto et je finis souvent avec mon ordinateur.", "Invite quelqu’un de l’équipe.", "Laisse le portable ici.", "On a parlé de tout sauf du boulot. J’ai appris à jouer au go.", "Le serveur m’a demandé si on s’était disputés, mon ordinateur et moi."], ["Le miroir", "Ma sœur veut un portrait pour son salon. Elle déteste poser.", "Donne-lui le déclencheur.", "Photographie son reflet au travail.", "Elle a pris quarante photos. Sa préférée, c’est la première.", "Sur la photo, elle rit avec une cliente. Elle l’a accrochée face à la porte."], ["Le maillot", "Mon club d’enfance cherche un sponsor. J’ai encore mon ancien maillot.", "Va voir les commerçants.", "Réunis les anciens du club.", "Le fleuriste a signé. Nos adversaires repartent avec un bouquet.", "On a payé les maillots. On a aussi accepté un match. J’ai mal partout."], ["Le pilote", "J’écris un feuilleton dans le train. Je ne sais pas comment finir le premier épisode.", "Une porte s’ouvre.", "Le train ne s’arrête pas.", "Derrière la porte, un autre train. Maintenant j’ai un problème de budget.", "Une passagère a lu par-dessus mon épaule. Elle a raté sa gare."], ["Le premier rayon", "On me propose de retourner dans le magasin où j’ai fait mon premier job.", "Retrouve ton premier chef.", "Passe voir la nouvelle équipe.", "Il a gardé mon badge. La photo devrait être interdite.", "Je leur ai montré comment monter un présentoir. Le modèle a changé."], ["La doublure", "Je couds une veste pour ma première expo. Il manque un détail.", "Cache un message dedans.", "Ajoute une poche secrète.", "J’ai brodé le prénom de la personne qui m’a appris à coudre.", "Pile la taille d’un carnet à croquis. Je vais en mettre partout."], ["Le son du bureau", "J’ai de quoi composer un morceau avec les bruits de l’agence. Il manque la basse.", "Essaie le copieur.", "Écoute le métro sous le bureau.", "Bourrage papier en ré mineur. On tient le refrain.", "La ligne passe toutes les trois minutes. Ce sera un morceau assez lent."], ["Le marché", "Le primeur me demande pourquoi ses clients reviennent. J’ai envie de savoir aussi.", "Passe derrière le comptoir.", "Pose la question dans la file.", "Il connaît le prénom de tous les enfants. Et leur fruit préféré.", "Tout le monde a dit « les tomates ». On est en janvier."], ["Les escales", "Je garde une heure libre dans chaque ville. Demain, je fais quoi de cette heure ?", "Prends un tram au hasard.", "Trouve une librairie.", "Je suis tombée sur un orchestre en pleine répétition. J’ai raté le tram du retour.", "J’ai acheté le même livre en trois langues. On peut lancer un club."], ["La boîte noire", "Je veux construire un modèle que ma grand-mère puisse critiquer.", "Fais-le avec des cartes.", "Demande-lui ses critères.", "Elle a rebattu les cartes. Mon modèle s’est écroulé au deuxième tour.", "Elle a demandé qui manquait dans mon échantillon. J’ai rouvert le fichier."], ["Le silence", "Je négocie depuis vingt ans. On me demande mon secret pour la première fois.", "Laisse-les deviner.", "Raconte ton premier contrat.", "Je me suis tue. Au bout de dix secondes quelqu’un a compris.", "J’ai raconté comment j’avais négocié contre moi-même. Ça a décomplexé la salle."], ["Les cinq mots", "Je prépare une expo de slogans refusés. Il me faut un titre en cinq mots.", "« Le client préfère la V1 »", "« On en reparle en interne »", "Le client préfère effectivement la V1. Il a acheté l’affiche.", "Personne n’a osé confirmer sa présence. La salle était pleine."], ["La ville témoin", "Je retourne dans la ville de ma première étude. J’y ai passé six mois sans visiter.", "Retourne au café de la gare.", "Fais le tour à pied.", "La patronne se souvenait de mon thé. J’avais oublié son prénom.", "J’ai traversé en dix minutes la frontière entre deux zones supposées étanches. Intéressant."]]
 function earned54(i){return i>=0&&i<38&&!!s.bonds53?.[i]?.read}
@@ -17192,7 +17890,7 @@ function links71(){
  for(const {slots:[i,j]} of s.accounts)if(i>=0&&j>=0&&!level71(i,j))pairs.push({i,j})
  pairs.sort((a,b)=>level71(b.i,b.j)-level71(a.i,a.j))
  show('<div class="row"><small>Équipe · Affinités</small>'+btn('Fermer','closeM()','right')+'</div><h2>Les binômes de l’agence</h2><p>'+rules71+'</p><div class="note">3 semaines · Carte duo et −1 fatigue chacun<br>6 semaines · −2 fatigue chacun au total</div>'+
- (pairs.length?pairs.map(({i,j})=>btn('<span class="faces71">'+face(i)+face(j)+'</span><span>'+names[i]+' × '+names[j]+row71(i,j,true)+'</span><b class="right">›</b>','pair71('+i+','+j+')','option pair71')).join(''):'<p>Dans Comptes, choisis un responsable et un renfort pour une même campagne.</p>')+
+ collection92()+(pairs.length?pairs.map(({i,j})=>btn('<span class="faces71">'+face(i)+face(j)+'</span><span>'+names[i]+' × '+names[j]+row71(i,j,true)+'</span><b class="right">›</b>','pair71('+i+','+j+')','option pair71')).join(''):'<p>Dans Comptes, choisis un responsable et un renfort pour une même campagne.</p>')+
  btn('Voir les comptes','go39(0)','wide')+btn('Album des duos','album44()','wide'))
 }
 const lines71=[
@@ -17210,7 +17908,7 @@ function pair71(i,j){
  const dialog=lines71[[[0,1,2],[1,3,4],[2,4,5]][x][y]]
  const status=!together?'Séparés cette semaine. La progression est conservée.':brands[a.id][0]+' · '+(!m.active?'Campagne inactive':m.q+' % de couverture'+(n===6?'':m.q>=95?' · Cette semaine peut compter.':' · Vise 95 % pour progresser.'))
  show('<div class="row">'+btn('‹ Affinités','links71()')+btn('Fermer','closeM()','right')+'</div><h2>'+names[i]+' × '+names[j]+'</h2>'+row71(i,j,true)+'<p>'+status+'</p><div class="note">'+(n<6?'Encore '+(goal-n)+' semaine'+(goal-n>1?'s':'')+' à 95 % pour atteindre le niveau « '+titles71[tier71(goal)]+' ».':'Niveau maximal atteint.')+' Le bonus s’applique uniquement quand le duo travaille ensemble sur une campagne active.</div>'+
- (n>=6?dialog.map((line,k)=>'<div class="line71">'+face(k?j:i)+'<div><small>'+names[k?j:i]+'</small>'+line+'</div></div>').join(''):'')+
+ archivePair92(i,j)+(n>=6?dialog.map((line,k)=>'<div class="line71">'+face(k?j:i)+'<div><small>'+names[k?j:i]+'</small>'+line+'</div></div>').join(''):'')+
  (n>=3&&d?card44(d):'<p>'+rules71+'</p>'))
 }
 
