@@ -1,5 +1,5 @@
 {
-  "edition": "2026-12-21",
+  "edition": "2026-12-23",
   "sources": [
     {
       "name": "Jon Loomer",
@@ -128,6 +128,75 @@
     }
   ],
   "entries": [
+    {
+      "id": "snapchat-gaming-console",
+      "date": "2026-12-22",
+      "category": "creative",
+      "kind": "platform",
+      "platform": "Snapchat",
+      "source": "Snapchat for Business / GWI",
+      "url": "https://forbusiness.snapchat.com/blog/next-gen-gamers-snapchat",
+      "fr": {
+        "title": "Sur Snapchat, faut-il montrer la manette dès la première seconde ?",
+        "summary": "Parmi les joueurs interrogés qui utilisent Snapchat, 41 % déclarent jouer principalement sur console. L’étude GWI commandée par Snap en 2025 porte sur 856 joueurs de 16 à 45 ans, utilisateurs ou non de Snapchat. La publication ne précise pas les pays couverts.",
+        "takeaway": "Pour un jeu sur console, tester deux ouvertures en France. Montrer la manette en main dans l’une et le jeu en plein écran dans l’autre. Garder la suite identique et comparer la part des personnes exposées qui visitent la fiche du jeu."
+      },
+      "en": {
+        "title": "Should a Snapchat game ad show the controller in the first second?",
+        "summary": "Of the gamers surveyed who use Snapchat, 41% said a console was their main gaming device. The 2025 GWI study commissioned by Snap covered 856 gamers aged 16 to 45, including Snapchat users and non-users. Snap does not list the countries surveyed.",
+        "takeaway": "For a console title, test two openings in France. Show a controller in the player’s hands in one and full-screen gameplay in the other. Keep the rest identical and compare the share of people reached who visit the game’s product page."
+      },
+      "tool": {
+        "fr": "media-lab.html#significance",
+        "en": "media-lab-en.html#significance"
+      }
+    },
+    {
+      "id": "pinterest-shopping-duree-clic",
+      "date": "2026-12-21",
+      "category": "platforms",
+      "kind": "platform",
+      "platform": "Pinterest",
+      "source": "Pinterest Engineering",
+      "url": "https://medium.com/%40Pinterest_Engineering/building-a-more-adaptive-and-engaging-ads-retrieval-system-at-pinterest-30d15a0336d7",
+      "fr": {
+        "title": "Pinterest Shopping tient compte des clics courts pour sélectionner les annonces",
+        "summary": "Pour entraîner ses modèles d’engagement, Pinterest retenait les clics de plus de 10 secondes. La régie pondère désormais chaque clic selon sa durée, avec un plafond de 30 secondes. Le gain de ROAS de 9 % publié concerne les États-Unis et regroupe plusieurs évolutions du système.",
+        "takeaway": "Avant d’augmenter le budget d’un groupe de produits en France, vérifier si la baisse du CPC se traduit par des achats moins chers. Comparer la part des clics qui aboutissent à une page chargée, puis le taux d’achat par visite."
+      },
+      "en": {
+        "title": "Pinterest Shopping now uses short clicks to select ads",
+        "summary": "Pinterest previously used clicks lasting over 10 seconds as positive signals to train its engagement models. It now weights all clicks by duration, capped at 30 seconds. The reported 9% ROAS increase covers several system changes in the US.",
+        "takeaway": "Before increasing spend on a product group in France, check whether a lower CPC translates into cheaper purchases. Compare the share of clicks that lead to a loaded page, then the purchase rate per visit."
+      },
+      "tool": {
+        "fr": "media-lab.html#kpi",
+        "en": "media-lab-en.html#kpi"
+      }
+    },
+    {
+      "id": "tiktok-smart-plus-roas",
+      "date": "2026-12-21",
+      "category": "measurement",
+      "kind": "platform",
+      "platform": "TikTok",
+      "source": "TikTok for Business",
+      "url": "https://ads.tiktok.com/business/en-US/inspiration/365-bank-smart-plus-lead-generation-case-study",
+      "fr": {
+        "title": "TikTok Smart+ : peut-on comparer le ROAS de deux campagnes décalées ?",
+        "summary": "TikTok rapporte un ROAS supérieur de 21 % pour Smart+ face à une autre campagne Paid Social de 365.bank. Les deux campagnes visaient les prêts accordés, avec des règles d’attribution différentes. TikTok couvre la période du 1er juillet au 31 octobre 2026, l’autre campagne du 10 août au 9 octobre. L’étude de cas ne précise pas le marché ciblé.",
+        "takeaway": "Recalculer les deux ROAS du 10 août au 9 octobre avec la même règle d’attribution et le même délai de validation des dossiers. Même sur cette période commune, l’écart ne mesure pas le nombre de prêts supplémentaires générés."
+      },
+      "en": {
+        "title": "TikTok Smart+ – Can we compare ROAS across different campaign dates?",
+        "summary": "In its 365.bank case study, TikTok reports 21% higher ROAS for Smart+ than for another paid social campaign. Both optimised for approved loans but used different attribution settings. TikTok ran from 1 July to 31 October 2026 and the other campaign from 10 August to 9 October. The study does not specify the target market.",
+        "takeaway": "Recalculate ROAS for both campaigns from 10 August to 9 October using the same attribution rule and allowing the same time for loan approvals. Even over this common period, the gap cannot tell us how many additional loans the ads generated."
+      },
+      "tool": {
+        "fr": "media-lab.html#kpi",
+        "en": "media-lab-en.html#kpi"
+      }
+    },
     {
       "id": "linkedin-capi-crm-retention",
       "date": "2026-12-19",
