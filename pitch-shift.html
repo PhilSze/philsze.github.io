@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V9.9 — Jeu de gestion d’agence média</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V10.0 — Jeu de gestion d’agence média</title>
 <meta property="og:title" content="Pitch Shift — Jeu de gestion d’agence média">
 <meta property="og:description" content="Visez le Top 10 des agences indépendantes de Paris, puis le podium français et la première place mondiale.">
 <meta property="og:type" content="website">
@@ -3887,6 +3887,133 @@ body[data-view] dialog.oral77 .answers94 .option:enabled:is(:hover,:focus-visibl
  #modal.station99 .head99,#modal.station99 #foot99,#modal.station99 .stops99{grid-column:2;margin:5px 0 0}
  #modal.station99 .reply99{font-size:15px}
 }
+
+/* V10 · Le cinéma Étoile */
+#board button.door100,#modal button.door100{
+ display:flex;align-items:center;justify-content:flex-start;gap:14px;width:100%;margin:12px 0;padding:10px 14px;
+ font:700 17px/1.15 Arial,sans-serif;text-align:left;letter-spacing:0;text-transform:none;color:#fff4d7;
+ background:repeating-linear-gradient(90deg,#ffdf94 0 3px,transparent 3px 11px) left 4px top 3px/100% 2px no-repeat,repeating-linear-gradient(90deg,#ffcd77 0 3px,transparent 3px 11px) left 4px bottom 3px/100% 2px no-repeat,linear-gradient(112deg,#803449,#481d42 62%,#242047);
+ border:1px solid #fcaa76;border-radius:10px;box-shadow:0 3px #160e2a,inset 0 0 0 1px #542437}
+#board button.door100 svg,#modal button.door100 svg{display:block;width:45px;height:45px;flex-shrink:0;filter:drop-shadow(0 2px #28122e)}
+#board button.door100 small,#modal button.door100 small{display:block;margin:4px 0 0;color:#ffd69b;font:700 13px/1.2 Arial,sans-serif;text-transform:none;letter-spacing:0}
+#board button.door100 i,#modal button.door100 i{font:18px Arial;margin-left:auto;color:#ffd588}
+#modal.retro100{
+ --ice:#92f2db;--sun:#ffda8d;--teint:#e77b64;
+ width:min(94vw,calc((96dvh - 327px)*1.7778),756px);min-width:min(96vw,469px);max-width:96vw;
+ max-height:96dvh;padding:0 15px 14px;overflow:auto;overscroll-behavior:contain;border-radius:16px;
+ background:radial-gradient(ellipse at 45% -15%,#7d2c49,transparent 63%),linear-gradient(161deg,#3b1c3e,#1c1630 65%);
+ color:#fff1df;border:2px solid #d88a68;box-shadow:0 0 0 3px #341533,0 30px 90px #070218da;
+ text-align:left;font:16px/1.28 Arial,sans-serif;letter-spacing:0;text-transform:none;color-scheme:dark;
+}
+#modal.retro100::backdrop{background:radial-gradient(ellipse at 50% 20%,#2c112ed9,#0d0b1cfa 88%)}
+#modal.retro100 [hidden]{display:none!important}
+#modal.retro100 button,#modal.retro100 select,#modal.retro100 #filter100{
+ display:flex;align-items:center;justify-content:center;min-height:43px;min-width:0;padding:8px 11px;
+ border:1px solid #73506c;border-radius:9px;color:#ffefdf;background:#382342;
+ text-align:center;text-transform:none;letter-spacing:0;line-height:1;font:700 15px/1.15 Arial,sans-serif;
+ box-shadow:0 2px #120e21;margin:0;text-shadow:none;cursor:pointer;touch-action:manipulation;white-space:normal;
+}
+#modal.retro100 button:disabled{opacity:.42;cursor:default}
+#modal.retro100 :is(button,select):focus-visible,#board .door100:focus-visible,#modal .door100:focus-visible{outline:2px solid var(--ice,#91efdc);outline-offset:2px}
+#modal.retro100 .mast100{display:flex;align-items:center;gap:12px;padding:8px 0 10px;color:var(--sun);background:none;box-shadow:none;border:0}
+#modal.retro100 #brand100{font:900 15px/1.15 Arial,sans-serif;letter-spacing:.14em;color:#ffdf99;white-space:nowrap;text-shadow:0 1px 5px #f7444999}
+#modal.retro100 #brand100 em{font-style:normal;color:#ff786e}
+#modal.retro100 #counter100{margin-left:auto;color:#ffe8c8;font:700 13px/1.2 monospace}
+#modal.retro100 #quit100{min-height:36px;font-size:14px;color:#ffe2cc;background:#371b36;border-color:#98566f;white-space:nowrap}
+#modal.retro100 .picture100{position:relative;overflow:hidden;border-radius:6px;box-shadow:0 0 0 3px #100f21,0 0 0 4px #d6816285}
+#modal.retro100 #project100{display:block;position:static;width:100%;height:auto;max-height:none;aspect-ratio:16/9;image-rendering:pixelated;background:#17132e;border:0;box-shadow:none;border-radius:0;margin:0}
+#shutter100{position:absolute;inset:0;background:#130b26;opacity:0;pointer-events:none}
+#modal.retro100 .copy100{position:relative;padding:16px 5px 8px;min-height:144px}
+#modal.retro100 .tag100{display:flex;align-items:center}
+#modal.retro100 #date100{font:700 12px/1.2 Arial;color:var(--ice);letter-spacing:.09em;text-transform:uppercase}
+#modal.retro100 :is(#keep100,.save100){color:var(--sun);font:26px/1 Arial;background:#ffffff06;box-shadow:none;padding:0;width:43px;min-height:42px}
+#modal.retro100 #keep100{position:absolute;right:0;top:15px}
+#modal.retro100 :is(#keep100,.save100)[aria-pressed=true]{color:#ffcf6a;background:#723046;border-color:#fead6a}
+#modal.retro100 #title100{padding:0 51px 0 0;margin:4px 0 9px;border:0;background:none;color:var(--sun);font:900 clamp(21px,3vw,27px)/1.06 Arial,sans-serif;letter-spacing:-.02em;text-transform:none;overflow-wrap:anywhere;text-align:left}
+#modal.retro100 .story100{display:flex;align-items:center;gap:12px;min-height:54px}
+#modal.retro100 #icon100{flex:0 0 51px;align-self:start}
+#modal.retro100 #icon100 :is(.face,.head36){display:block;width:51px;height:51px;border-radius:8px;max-width:none;box-shadow:0 2px 0 #120d26;margin:0;border:1px solid #dc8d6a}
+#modal.retro100 #cast100{display:block;font:700 14px/1.19 Arial;color:#ffa78c;overflow-wrap:anywhere}
+#modal.retro100 #quote100{font:16px/1.33 Arial,sans-serif;text-align:left;color:#fff2df;padding:0;margin:3px 0 0;overflow-wrap:anywhere;letter-spacing:0}
+#modal.retro100 .bar100{height:5px;border-radius:2px;background:#58405a;overflow:hidden;margin:4px 0 12px}
+#step100{display:block;height:100%;background:var(--sun);transform-origin:left}
+#modal.retro100 :is(.actions100,.tool100){display:grid;grid-template-columns:1fr 2fr 1fr;gap:9px}
+#modal.retro100 .tool100{grid-template-columns:1.15fr 1.15fr .9fr;margin-top:8px}
+#modal.retro100 .tool100 button{font-size:14px;min-height:40px;color:#f0d7e7;background:#291c36}
+#modal.retro100 #song100[aria-pressed=true]{color:var(--ice)}
+#modal.retro100 #play100{font:900 16px/1 Arial;color:#3a1832;background:linear-gradient(#ffdf93,#ffb26f);border-color:#ffeab3;box-shadow:0 3px #bb5c52}
+#modal.retro100 #note100:not(:empty){position:absolute;bottom:15px;left:8px;right:8px;margin:auto;padding:12px;max-width:378px;background:#361f3f;color:var(--sun);font-weight:bold;font-size:14px;border:1px solid #c07469;border-radius:10px;text-align:center;pointer-events:none}
+#modal.retro100 .toolbar100{display:flex;gap:8px;align-items:center;padding:5px 0 14px}
+#modal.retro100 #filter100{flex:1;background:#281937;font-weight:700;color:var(--sun);text-align:left}
+#modal.retro100 #resume100{color:#281937;background:var(--sun);border-color:#ffc679}
+#modal.retro100 #cards100{height:min(68dvh,559px);overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#91667f transparent;padding:4px}
+#modal.retro100 .clip100{display:flex;align-items:center;gap:7px;margin-bottom:8px}
+#modal.retro100 .jump100{flex:1;justify-content:flex-start;gap:14px;text-align:left;background:#2c1e39;padding:7px}
+#modal.retro100 .now100 .jump100{border-color:var(--sun);background:#56233f}
+#modal.retro100 .jump100 canvas{width:29%;max-width:132px;height:auto;aspect-ratio:16/9;border-radius:4px;image-rendering:pixelated;display:block;flex-shrink:0;background:#221531}
+#modal.retro100 .jump100 span{display:grid;gap:4px;overflow-wrap:anywhere}
+#modal.retro100 .jump100 small,#modal.retro100 .jump100 i{font:700 12px/1.16 Arial;color:var(--ice);margin:0;text-transform:none;letter-spacing:0}
+#modal.retro100 .jump100 i{color:#f7bbc4;font-weight:400}
+#modal.retro100 .empty100{font:16px/1.4 Arial,sans-serif;padding:25px 10px;color:#ffe1c1}
+@media(hover:hover){
+ #modal.retro100 button:not(:disabled):hover,#modal button.door100:hover,#board button.door100:hover{border-color:#ffce85;filter:brightness(1.15)}
+}
+@media(max-width:520px),(max-height:719px){
+ #modal.retro100{padding:0 10px 12px}
+ #modal.retro100 #brand100{font-size:13px;letter-spacing:.06em}
+ #modal.retro100 #counter100{font-size:11px}
+ #modal.retro100 .mast100{gap:6px;padding:7px 0 10px}
+ #modal.retro100 button,#modal.retro100 select,#modal.retro100 #filter100{font-size:14px;padding:7px}
+ #modal.retro100 #quit100{font-size:13px}
+ #modal.retro100 .tool100 button{font-size:13px}
+ #modal.retro100 .copy100{padding:14px 2px 8px;min-height:145px}
+ #modal.retro100 #quote100{font-size:15px}
+ #modal.retro100 #cast100{font-size:13px}
+ #modal.retro100 #date100{font-size:11px}
+ #modal.retro100 .jump100{gap:8px;font-size:14px}
+ #modal.retro100 .jump100 small,#modal.retro100 .jump100 i{font-size:11px}
+ #modal.retro100 #icon100{flex-basis:44px}
+ #modal.retro100 #icon100 :is(.face,.head36){width:44px;height:44px}
+ #modal.retro100 .story100{gap:8px}
+}
+@media(min-width:650px) and (max-height:525px){
+ #modal.retro100{width:96vw;max-width:875px;padding:9px 13px 10px}
+ #modal.retro100 #screen100{display:grid;grid-template-columns:1.12fr 1fr;column-gap:15px;align-items:center}
+ #modal.retro100 .picture100{grid-row:1/5;grid-column:1}
+ #modal.retro100 :is(.copy100,.actions100,.tool100,.bar100){grid-column:2}
+ #modal.retro100 .copy100{padding-top:2px;min-height:120px}
+ #modal.retro100 #keep100{top:0}
+ #modal.retro100 .mast100{padding:0 0 9px}
+ #modal.retro100 #cards100{height:57dvh}
+}
+
+#modal.retro100 #icon100 .boss80{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 2px #160f26}
+#modal.retro100 .jump100 span{min-width:0}
+#modal.retro100 .jump100 i,#modal.retro100 .jump100 small{display:block;position:static;width:auto;height:auto;background:none;max-height:none;overflow:visible;padding:0;border:0;white-space:normal}
+#modal.retro100 :is(#prev100,#next100) span,#modal.retro100 .playMark100:before,#board button.door100 i,#modal button.door100 i{content:"";display:inline-block;width:0;height:0;padding:0;background:transparent;box-shadow:none;border:solid transparent;border-radius:0;border-width:7px 0 7px 12px;border-left-color:currentColor}
+#modal.retro100 #prev100 span{transform:rotate(180deg)}
+#modal.retro100 .playMark100:before{margin-right:9px}
+#modal.retro100 .tool100{grid-template-columns:repeat(3,1fr)}
+#modal.retro100 .tool100 button{white-space:nowrap;letter-spacing:0;padding:6px 3px}
+#modal.retro100 #song100{font-size:13px}
+#modal.retro100 .copy100{min-height:145px}
+#modal.retro100 #cast100{padding-right:20px}
+@media(min-height:760px) and (max-width:520px){#modal.retro100 .copy100{min-height:169px}}
+@media(max-height:525px) and (min-width:650px){#modal.retro100 .copy100{min-height:127px}}
+
+#modal.retro100 .former100{display:block;color:#ffdfb6;font-size:.94em;margin-bottom:3px}
+#modal.retro100 .copy100:has(.former100) #cast100{color:#ffa78c}
+
+@media(max-height:620px) and (max-width:380px){
+ #modal.retro100 .copy100{padding:10px 0 6px;min-height:127px}
+ #modal.retro100 #quote100{font-size:14px;line-height:1.26}
+ #modal.retro100 #title100{font-size:19px;margin-bottom:8px}
+ #modal.retro100 #icon100{display:none}
+ #modal.retro100 .tool100{margin-top:5px}
+ #modal.retro100 .bar100{margin:2px 0 7px}
+}
+
+
 </style><main><button id="mini51" hidden onclick="top51()"></button><header><h1>PITCH <em>SHIFT</em></h1><span class="by75">Agence média</span><button class="right" id="music" aria-label="Musique" aria-pressed="false" onclick="toggleMusic()" title="Musique"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5v12a4 3.3 0 1 0 2 3V9l9-2v7a4 3.3 0 1 0 2 3V2Z"/></svg>Musique</button><button onclick="sound()" id="audio" aria-pressed="false" title="Bruitages">Effets</button><button id="mixBtn75" onclick="mix75()" title="Son et dialogues" aria-label="Son et dialogues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true"><path d="M5 3v10m0 4v4M12 3v4m0 4v10M19 3v9m0 4v5M2 15h6M9 9h6M16 14h6"/></svg></button><button class="openRules" onclick="help()" aria-label="Codex">Codex</button></header><div id="toast75" role="status" hidden></div>
 <div class="hud75"><div class="scene"><div style="position:relative"><canvas role="img" id="city" width="544" height="106"></canvas><button id="sign52" onclick="studio52()" title="Identité de l’agence"></button><div class="caption mono" id="locationTag"></div><button hidden id="signal43" onclick="open43()" aria-label="Au bureau · Nouvelle scène"></button><div id="musicStrip" hidden><button id="trackTitle" onclick="jukebox79()" aria-label="Ouvrir le jukebox"></button><input aria-label="Volume de la musique" id="musicVolume" type="range" min="1" max="100" step="1" value="38" oninput="volumeChange()"></div><button id="night79" aria-label="Quatre heures passées · Vinyle rare · Ouvrir le jukebox" hidden onclick="jukebox79()"><span aria-hidden="true">☾</span> Quatre heures passées <small>Vinyle rare</small> ›</button></div><button id="tour78" onclick="tour78()" aria-label="Suivre l’équipe dans les bureaux">Suivre l’équipe　↗</button><button hidden id="flash92" onclick="see92(+this.dataset.day)"></button><button hidden id="lobby74" onclick="open74()"></button><div class="stats" id="stats"></div></div>
 <section class="week75"><div id="week75"></div><button id="agenda" onclick="agenda()"></button><div id="run75"></div></section></div>
@@ -3942,7 +4069,7 @@ function store86(game,rest,slot,open){
 function save(){
  pass86=opened86()
  const error=store86(s,other86,slot86,pass86)
- $('save').textContent=error||(other86?(slot86?'Agence +':'Agence initiale')+' • Sauvegarde locale':'Sauvegarde locale • V9.9')
+ $('save').textContent=error||(other86?(slot86?'Agence +':'Agence initiale')+' • Sauvegarde locale':'Sauvegarde locale • V10.0')
  return !error
 }
 function take86(target,parked,slot){
@@ -4278,6 +4405,7 @@ const album79={
  pitch:['Face à face','Pitchs','Découvrir les appels d’offres',5760/140,'#ff998e'],
  bilan:['À huis clos','Bilan client','Participer à un bilan',3840/90,'#acb8ff'],
  toit:['Les heures dorées','Rooftop','Visiter le rooftop aménagé',5760/84,'#ffbf95'],
+ legende:['La lumière du 11ᵉ','Rétrospective','Voir le film de ton agence',80,'#ffd484'],
  nuit:['Quatre heures passées','Pressage rare','',60,'#bddaff']
 }
 const records79=Object.keys(album79)
@@ -4293,7 +4421,7 @@ function unlock79(k){
  if(!records79.includes(k)||heard79.has(k))return
  heard79.add(k)
  try{localStorage.setItem('pitchShift_records',JSON.stringify([...heard79]))}catch{}
- for(const el of document.querySelectorAll('[data-count79]'))el.textContent=heard79.size+' / 9'
+ for(const el of document.querySelectorAll('[data-count79]'))el.textContent=heard79.size+' / 10'
  if($('jukebox79'))populate79()
 }
 function chooseNight79(fast){
@@ -4306,6 +4434,7 @@ function chooseNight79(fast){
  }catch{}
 }
 function musicScene79(){
+ if(view100&&modal.open&&$('project100'))return 'legende'
  const R=radio79
  if(R.pending){
   if(R.pending.game!==s||R.pending.week!==s.week||R.pending.season!==s.season||R.manual)R.pending=null
@@ -4474,6 +4603,7 @@ async function load79(k){
  }finally{if(R.loading===controller)R.loading=null}
 }
 function sync79(force=false){
+ if(view100?.hold)return
  const R=radio79
  if(!audioStarted66||!musicOn||document.hidden)return
  const k=musicScene79()
@@ -4953,6 +5083,8 @@ function cover79(c,k,t=0){
    const x=F(17+34*C(j*.51)),y=F(76-35*S(j*.51))
    p(j%2?X:'#234453',4,111,x-6,y+5,x,y,x+2,y+7)
   }
+ }else if(k==='legende'){
+  cover100(c,t)
  }else if(k==='nuit'){
   // The headlamps stay still; only rain, halos and pools of light move.
   sky(72,'#090d24','#1e2d4d','#586790')
@@ -5006,7 +5138,7 @@ function discIcon79(){
  return '<svg class="disc79" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><circle cx="10" cy="10" r="2"/><path d="M5 10a5 5 0 0 1 5-5m0 10a5 5 0 0 0 5-5"/></svg>'
 }
 function jukeboxDoor79(from=0){
- return btn(discIcon79()+'Jukebox <span data-count79>'+heard79.size+' / 9</span>','jukebox79('+from+')','wide feature76 musicDoor79')
+ return btn(discIcon79()+'Jukebox <span data-count79>'+heard79.size+' / 10</span>','jukebox79('+from+')','wide feature76 musicDoor79')
 }
 function jukebox79(from=0){
  if(!from&&!ready70())return
@@ -5039,7 +5171,7 @@ function return79(){
 function populate79(){
  if(!box79||!$('list79'))return
  const before=document.activeElement?.dataset?.record
- $('total79').textContent=heard79.size+' / 9'
+ $('total79').textContent=heard79.size+' / 10'
  $('list79').innerHTML=records79.map((k,i)=>{
   const [title,subtitle,hint,len,hue]=album79[k],have=heard79.has(k),secret=k==='nuit'&&!have
   const label=secret?'Piste cachée':title
@@ -5098,7 +5230,7 @@ function refreshBox79(){
   const n=records79.indexOf(k)
   $('jukebox79').style.setProperty('--label79',hue)
   $('jukebox79').classList.toggle('on79',playing)
-  $('side79').textContent=k==='nuit'?'HORS SÉRIE':(n<4?'FACE A':'FACE B')+'　0'+(n%4+1)
+  $('side79').textContent=k==='nuit'?'HORS SÉRIE':k==='legende'?'GÉNÉRIQUE':(n<4?'FACE A':'FACE B')+'　0'+(n%4+1)
   $('now79').textContent=title
   $('kind79').textContent=status
   $('duration79').textContent=time79(len)
@@ -9319,6 +9451,7 @@ function create86(){
   game.rep+=parisSign86;game.bestRank=101-game.rep
  }
  game.log=['La machine est prête. Pense à faire tourner les missions.',names[mate]+' et '+names[partner86(mate)]+' sont sur Moka Club.','Moka Club et '+client86()+' ont signé. Pense à trouver un renfort pour Inès.'][k]
+ birth100(game)
  if(!take86(game,home,1))return
  desk86=null
  draw();top51();cue75('turn86',k);welcome86()
@@ -10175,6 +10308,7 @@ function promote62(i,k){
  const prior=role62(i)
  s.jobs62??={};s.jobs62[i]=k
  s.appointment62={season:s.season,i,k};appointment63(i,k)
+ collect100("promote",{i,k})
  s.log=names[i]+' · '+labels62[k]+' · '+euro(salary(i))+' / sem.'
  draw();chord51('level')
  const line=['J’ai négocié les écrans. Pour le titre, j’ai négocié aussi.','Je peux enfin dire « on repart de zéro » avec un titre officiel.','J’ai vérifié deux fois. La hausse de salaire est significative.','On vient de libérer deux heures dans vos agendas. Gardez ça pour vous.'][k]
@@ -10499,6 +10633,7 @@ function settle61(){
   const key=won?'lost85':'beat85'
   c[key]=(c[key]||0)+1
   memory85(id,won,'Défi');outcome99(id,won,true)
+  collect100('duel',{id,won,client,total,target:e.target},clock82())
   if(won&&bonus)c.read85=e.plan85
   l.reply={id,season:s.season,week:s.week,text:profile85(id)[won?4:5]}
  }
@@ -10894,7 +11029,8 @@ function challenge36(id){
  if(memory?.kind==='Défi')return quote36(id,memory.won?profile85(id)[6]:voice47(id)[5],memory.won?'Défi remporté':'Revanche')
  return quote36(id,rematch?voice47(id)[5]:a?a[2]:memory47(id)||(rank()<=seat61(id)&&brandMarket(id)===scope()?'Vous nous avez dépassés. Pour ce budget, il faudra encore me battre.':d[4]),foe61(id)?'Ennemie jurée':rematch?'Revanche':'Pitch')
 }
-function result36(id,won){
+function result36(id,won,n){
+ pitch100(id,won,n)
  outcome98(id,won);outcome99(id,won)
  if(!active36()||!boss36(id))return ''
  const h=note36(id,(won?'Victoire':'Défaite')+' · '+brands[id][0])
@@ -10902,7 +11038,10 @@ function result36(id,won){
  h.last47=won
  memory85(id,won,"Pitch")
  delete h.move47
- return quote36(id,retort47(id,h,won),h.w+' – '+h.l,true)
+ const reply=retort47(id,h,won)
+ const scene=history100().at(-1)
+ if(scene?.type==='pitch'&&scene.id===id)scene.reply=reply
+ return quote36(id,reply,h.w+' – '+h.l,true)
 }
 function passed36(from,to){
  return firms36().filter(id=>from>seat61(id)&&to<=seat61(id))
@@ -11216,7 +11355,7 @@ modal.addEventListener('keydown',e=>{
 })
 let homeReturn79=false
 modal.oncancel=e=>{
- if(e.cancelable&&modal.matches('.night97,.edition98')&&back77?.isConnected){
+ if(e.cancelable&&modal.matches('.night97,.edition98,.retro100')&&back77?.isConnected){
   e.preventDefault();back77.click();return
  }
  if(modal.matches('.plus86')){
@@ -11722,7 +11861,7 @@ function terms(id){return (mode52()===1?'<p>'+styles52[1][3]+' '+styles52[1][4]+
 function person(i,hire=false){return '<article><div class="row">'+face(i,'big')+'<div><small>'+status(i,false)+'</small><h2>'+names[i]+'</h2>'+roles[i]+'</div></div>'+energyPanel(i)+'<p>« '+lines[i]+' »</p>'+hint37(i)+traits40(i)+tag62(i)+graph(mission62(i))+payslip(i)+'<small>'+(job(i)?brands[job(i).id][0]:hire?'Candidature':'Disponible')+'</small><footer>'+(hire?btn('Recruter • '+euro(hireCost(i)),'hire('+i+')','green',s.cash<hireCost(i)||away(i)>0):btn(restGain(i)?'Repos +'+restGain(i)+' • '+euro(restCost(i)):'Repos · Énergie max','rest('+i+')','',s.energy[i]>=100||s.cash<restCost(i))+btn(s.level[i]>=4?'Niveau max':'Former · '+euro(trainCost(i))+'<small>Salaire '+plus(nextPay(i))+' / sem.</small>','train('+i+')','',s.level[i]>=4||s.cash<trainCost(i))+'</footer><small>'+ (s.level[i]<4?'Expérience '+s.xp[i]+' / 4':'')+'</small>')+(!hire?(i<3?career(i):btn('Licencier…','confirmExit('+i+')','exit33')):'')+'</article>'}
 function rest(i){if(s.energy[i]>=100||s.cash<restCost(i))return;s.cash-=restCost(i);s.energy[i]+=restGain(i);gain99(i,'rest');hint82('rest',i);chord51('rest');draw()}
 function train(i){if(s.level[i]>=4||s.cash<trainCost(i))return;s.cash-=trainCost(i);if(discount42('formation'))delete s.voucher42;s.level[i]++;gain99(i,'train');hint82('train',i);s.log=names[i]+' · Nouveau salaire de '+euro(salary(i))+' / sem.';chord51('level');draw()}
-function hire(i){if(away(i)||!s.pool.includes(i)||s.cash<hireCost(i))return;s.cash-=hireCost(i);if(discount42('recrutement'))delete s.voucher42;s.pool=s.pool.filter(x=>x!=i);rejoin99(i);s.team.push(i);hint82('hire',i);s.log=names[i]+' rejoint l’agence.';draw();welcome(i)}
+function hire(i){if(away(i)||!s.pool.includes(i)||s.cash<hireCost(i))return;s.cash-=hireCost(i);if(discount42('recrutement'))delete s.voucher42;s.pool=s.pool.filter(x=>x!=i);arrive100(i);rejoin99(i);s.team.push(i);hint82('hire',i);s.log=names[i]+' rejoint l’agence.';draw();welcome(i)}
 tier.push('R','R','SR','SSR','SSR','UR')
 roles.push('Social Ads','UGC','E-commerce','Conseil média','Économétrie','Création virale')
 lines.push('Je l’ai lancé. On attend juste les droits.','Je filme ça dans l’ascenseur.','Le panier marche. Le bouton Payer, moins.','Le CPM a baissé. On va fêter ça en comité.','Je te fais la version courte. Quarante slides.','J’ai coupé les quinze premières secondes. Il en reste une.')
@@ -11949,7 +12088,7 @@ function title67(){
  show('<canvas id="pan68" aria-hidden="true"></canvas><div class="home68">'+controls911()+'<div class="genre68">Gestion d’agence média</div><h1 aria-label="Pitch Shift">'+logo68()+'</h1><div class="menu68">'+
  (existing?btn('<span>Continuer<small class="save68"></small></span>','resume()'):'')+
  (existing&&opened86()?btn(other86?'Mes deux agences':'Nouvelle partie +','keysDesk86(0)','key86'):'')+
- btn(slot86?'Nouveau départ +':existing&&opened86()?'Recommencer à zéro':'Nouvelle partie',slot86?'keysDesk86(0,true)':existing?'again67()':'start67()')+btn('Paramètres','options67()')+'</div><footer><span>PARIS<span class="zip911">　/　11ᵉ</span></span><span>V9.9</span></footer></div>',true)
+ btn(slot86?'Nouveau départ +':existing&&opened86()?'Recommencer à zéro':'Nouvelle partie',slot86?'keysDesk86(0,true)':existing?'again67()':'start67()')+btn('Paramètres','options67()')+'</div><footer><span>PARIS<span class="zip911">　/　11ᵉ</span></span><span>V10.0</span></footer></div>',true)
  modal.className='title67'
  paintSound911()
  if(existing)modal.querySelector('.save68').textContent=s.founding52?'Prologue en cours':clean52(s.agency52?.name)+' · '+areaName()+' · S'+s.season+' · Sem. '+Math.min(16,s.week+1)
@@ -12279,6 +12418,7 @@ function dismissInvestor(){s.investorPending=false;if(s.newBoard)return enterMar
 function nextSeason(challenge=null){
  if(s.cash<0||s.phase!=='end')return
  if(challenge&&(!can50()||challenge.season!==s.season+1))return
+ wrap100()
  if(challenge)s.cup50=challenge
  else delete s.cup50
  if(legacyMarket()){
@@ -14278,7 +14418,7 @@ function place90(){
  tab=4;draw();atelier84();pick84(4);put84(9)
 }
 function agency75(){
- return '<article class="home75"><div class="head75">'+pixel75(4)+'<h2>Mon agence</h2></div>'+signature52(true)+door90()+door84()+(opened86()?door86():'')+studioPlan78()+'<h3>Ambitions</h3>'+(opened86()?'':door86())+btn(pixel75(11)+'Le pari de Marius','investor(true)','wide feature76')+btn(pixel75(7)+'Palmarès · '+target65(),'collection65()','wide door65 feature76')+
+ return '<article class="home75"><div class="head75">'+pixel75(4)+'<h2>Mon agence</h2></div>'+signature52(true)+door100()+door90()+door84()+(opened86()?door86():'')+studioPlan78()+'<h3>Ambitions</h3>'+(opened86()?'':door86())+btn(pixel75(11)+'Le pari de Marius','investor(true)','wide feature76')+btn(pixel75(7)+'Palmarès · '+target65(),'collection65()','wide door65 feature76')+
  (s.chapter===3?btn('★ Circuit mondial · '+earned50().length+'/9','cabinet50()','wide entry45'):'')+
  (active36()?news61()||btn('Agences rivales ›','league36()','wide'):'')+
  ((s.chapter===3||s.champion35)?btn('Le mot de Marius ★','champion35(true)','wide'):'')+
@@ -14709,7 +14849,7 @@ function close55(k,confirmLoss=false){
  if(won)reserve94(id,k)
  s.phase='desk';tab=2
  s.log=brands[id][0]+(won?' · Offre retenue !':' · Pitch perdu. Nouvelle tentative la semaine prochaine.')
- const reaction=result36(id,won)
+ const reaction=result36(id,won,n)
  save();chord51(won?'deal':'loss')
  if(s.bid.plan?.side!=null){curtain94(n,g.last94?.ok,won,reaction,pts);save();return}
  show((s.bid.plan?decision73(n):title55(id,4,n))+'<h2>'+s.log+'</h2><p>Dossier '+b+' · Réponses +'+g.points+' · Accord +'+pts+'</p>'+reaction+btn('Retour aux pitchs','closeM()','wide')+(won?btn('Signer · '+euro(cost(id)),'sign('+id+')','wide cta',s.cash<cost(id)):''))
@@ -14809,7 +14949,7 @@ function options(q,fn){
  return order.map((k,j)=>btn('<b class="green">'+'ABC'[j]+'</b>'+cases[q][k],fn+'('+(k===2)+')','option')).join('')
 }
 function bidQuestion(){if(s.bid.grand)return round55();let {id,b,q}=s.bid;if(s.bid.plan?.side!=null)return question94();if(teachingPitch80()&&s.bid.plan)return answerPitch80(id,b,q);show(bench73()+client(id)+'<div class="question">« '+cases[q][1]+' »</div>'+options(q,'verdict'),true)}
-function verdict(ok){if(s.phase!=='bid')return;if(s.bid.grand)return choose55(2,ok);let {id,b,q}=s.bid,n=b+grade73(ok,22),won=n>=need[id];if(won)reserve94(id);s.phase='desk';s.log=brands[id][0]+' • '+(won?'Pitch gagné ! Signature disponible dans Pitchs.':'Pitch perdu. Retente la semaine prochaine.');const reaction=result36(id,won);save();chord51(won?'deal':'loss');if(s.bid.plan?.side!=null){curtain94(n,ok,won,reaction);save();return}if(teachingPitch80()&&s.bid.plan)return finishPitch80(id,b,q,n,ok,won);show(decision73(n)+'<h2>'+s.log+'</h2>'+reaction+'<p>Dossier '+b+' · Soutenance +'+(n-b)+' pts. '+(ok?'Ta recommandation a convaincu le jury.':'Le jury attendait cette approche. '+cases[q][2])+'</p>'+btn('Retour','closeM()')+(won?btn('Signer • '+euro(cost(id)),'sign('+id+')','wide cta',s.cash<cost(id)):'') )}
+function verdict(ok){if(s.phase!=='bid')return;if(s.bid.grand)return choose55(2,ok);let {id,b,q}=s.bid,n=b+grade73(ok,22),won=n>=need[id];if(won)reserve94(id);s.phase='desk';s.log=brands[id][0]+' • '+(won?'Pitch gagné ! Signature disponible dans Pitchs.':'Pitch perdu. Retente la semaine prochaine.');const reaction=result36(id,won,n);save();chord51(won?'deal':'loss');if(s.bid.plan?.side!=null){curtain94(n,ok,won,reaction);save();return}if(teachingPitch80()&&s.bid.plan)return finishPitch80(id,b,q,n,ok,won);show(decision73(n)+'<h2>'+s.log+'</h2>'+reaction+'<p>Dossier '+b+' · Soutenance +'+(n-b)+' pts. '+(ok?'Ta recommandation a convaincu le jury.':'Le jury attendait cette approche. '+cases[q][2])+'</p>'+btn('Retour','closeM()')+(won?btn('Signer • '+euro(cost(id)),'sign('+id+')','wide cta',s.cash<cost(id)):'') )}
 // One seasonal agreement on new business only. Group brands have stable keys.
 const groupKey59=(g,j)=>100+10*g+j
 const sectors59=['Restauration','Musique et streaming','Beauté','Mobilité','Mode et accessoires','Sport','Alimentation','Joaillerie']
@@ -14920,7 +15060,7 @@ function recap59(){
  return '<p class="note">'+d.name+' · '+(d.closed?'Exclusivité levée':d.paid==null?'Prime non versée':'Prime versée '+plus(d.paid))+(d.isolated.length?'<small>Reporting séparé · −'+euro(d.isolated.length*4*unit59())+'</small>':'')+'</p>'
 }
 
-function sign(id,choice=0){if(!canPitch(id)||own(id)||!s.offers.includes(id)||s.cash<cost(id)||!authorize59(id,cost(id),choice))return;s.cash-=cost(id);s.offers=s.offers.filter(x=>x!=id);s.accounts.push({id,slots:[-1,-1],live:true,sum:0,n:0,...attach94(id)});joinPress98(id);sign99(id);s.log=brands[id][0]+' signé ! Confie le compte à un responsable.';let from=rank();s.rep+=legacyMarket()?1:signGain(id);recordRank(from,'Signature · '+brands[id][0]);tab=0;closeM();tone(800);pyramid(true)}
+function sign(id,choice=0){if(!canPitch(id)||own(id)||!s.offers.includes(id)||s.cash<cost(id)||!authorize59(id,cost(id),choice))return;s.cash-=cost(id);s.offers=s.offers.filter(x=>x!=id);s.accounts.push({id,slots:[-1,-1],live:true,sum:0,n:0,...attach94(id)});joinPress98(id);sign99(id);collect100('sign',{id,ids:s.accounts.at(-1)?.paper94?.duo});s.log=brands[id][0]+' signé ! Confie le compte à un responsable.';let from=rank();s.rep+=legacyMarket()?1:signGain(id);recordRank(from,'Signature · '+brands[id][0]);tab=0;closeM();tone(800);pyramid(true)}
 const groups56=[{"name": "Maison Varenne", "sector": "Luxe et patrimoine", "person": "Victoire Aubry", "ink": "#ffd98d", "question": "Deux maisons veulent le même emplacement en une du même magazine. Le siège refuse de les voir enchérir l’une contre l’autre.", "options": ["Laisser chaque maison enchérir avec son plafond habituel.", "Négocier un calendrier commun avec une exclusivité par lancement.", "Réserver les deux créations dans la même rotation."], "good": 1, "line": "Les maisons ont validé le calendrier en cinq minutes. Un record.", "houses": [["Delorme", "Maroquinerie", "Clara", 1, 6, "0101", "La liste d’attente des sacs s’allonge."], ["Aubrac & Fils", "Bagagerie", "Louis", 0, 7, "1010", "Les voyageurs réservent leur malle en boutique."], ["Éléonore", "Couture", "Salomé", 1, 9, "0110", "Le défilé a rempli nos salons."], ["Maison Sève", "Parfums", "Anna", 2, 7, "1001", "Les essais en boutique se transforment en ventes."], ["Montfaucon", "Champagne", "Paul", 0, 8, "0011", "Les cavistes renouvellent leurs commandes."], ["Céleste", "Joaillerie", "Rita", 2, 9, "1100", "Les rendez-vous privés affichent complet."]]}, {"name": "Groupe Keravel", "sector": "Mode et création", "person": "Maël Le Guen", "ink": "#ff9b91", "question": "Nos deux défilés se suivent à Milan. Chaque direction veut sa propre identité. Où mutualiser les coûts ?", "options": ["Faire un film unique avec une signature de groupe.", "Appliquer la charte du premier défilé aux deux films.", "Partager la captation technique et confier les montages aux maisons."], "good": 2, "line": "Deux défilés, une seule régie. Même la direction financière applaudit.", "houses": [["Lisière", "Prêt-à-porter", "Adèle", 1, 8, "1010", "Les essayages ont doublé."], ["Ferrovia", "Souliers", "Luca", 0, 7, "0101", "Les tailles rares trouvent preneur."], ["Oriel", "Lunetterie", "Mona", 2, 6, "1001", "Les opticiens voient arriver nos clients."], ["Velluto", "Couture", "Alba", 1, 9, "0110", "Les invitations sont parties en trois heures."]]}, {"name": "Aveline International", "sector": "Nutrition et eaux", "person": "Sofia Valès", "ink": "#81e1c4", "question": "Nos trois marques se disputent le même rayon. Le distributeur veut savoir si le portefeuille progresse vraiment.", "options": ["Comparer les ventes totales du groupe à des magasins témoins.", "Additionner les ventes attribuées par chaque plateforme.", "Retenir la progression de notre meilleure référence."], "good": 0, "line": "Le distributeur vient de nous accorder un rayon supplémentaire.", "houses": [["Bellecombe", "Eaux minérales", "Jade", 0, 6, "1010", "Les commandes de packs décollent."], ["Ferme d’Avril", "Produits frais", "Hugo", 1, 7, "0101", "Les dégustations font revenir les familles."], ["Orée", "Nutrition sportive", "Léa", 2, 8, "1010", "Le réachat dépasse nos attentes."], ["Nivale", "Desserts", "Sana", 1, 6, "0011", "La nouvelle recette fait salle comble."]]}, {"name": "Orphéa", "sector": "Beauté et soin", "person": "Nina Delmas", "ink": "#f0b1df", "question": "Le siège veut doubler la portée de trois marques beauté. Les mêmes fans suivent nos trois comptes. Comment vérifier le gain ?", "options": ["Additionner les trois portées et diviser par la fréquence cible.", "Prendre le nombre total de vues des trois films.", "Mesurer la couverture dédupliquée et les nouveaux publics du groupe."], "good": 2, "line": "Nos marques rencontrent enfin de nouveaux publics.", "houses": [["Roseraie", "Parfums", "Mila", 1, 8, "0110", "Le coffret découverte est épuisé."], ["Studio 17", "Maquillage", "Éva", 0, 6, "1010", "Les tutoriels remplissent les ateliers."], ["Calme", "Soin", "Arthur", 2, 7, "0101", "Les diagnostics débouchent sur des achats."]]}, {"name": "Westbridge", "sector": "Grande consommation", "person": "James Hall", "ink": "#9bc7ff", "question": "Les prix et promotions varient selon les enseignes. Les campagnes envoient les clients vers des offres expirées.", "options": ["Faire tourner partout l’offre nationale la plus attractive.", "Relier les créations aux dates et stocks de chaque enseigne.", "Prolonger toutes les annonces pendant le week-end."], "good": 1, "line": "On a enfin les bons prix jusque dans les points de vente.", "houses": [["Sunday Field", "Petit déjeuner", "Noah", 0, 6, "1100", "Le format familial fait un carton."], ["Pollen", "Entretien", "Lily", 2, 7, "0011", "Les coupons reviennent en caisse."], ["Kindred", "Hygiène", "Alex", 1, 7, "1010", "Le nouveau format plaît en magasin."]]}, {"name": "Hartenwerke", "sector": "Mobilité", "person": "Greta Wolf", "ink": "#b3c8dc", "question": "Nos concessions remontent beaucoup de contacts en double entre marques. Quel résultat présenter au directoire ?", "options": ["Suivre les essais uniques par prospect avec une vue par marque.", "Additionner les demandes initiales de chaque concession.", "Présenter le volume brut de formulaires par modèle."], "good": 0, "line": "Les concessions ont sorti toutes leurs voitures de démonstration.", "houses": [["Kessel", "Berlines", "Jan", 0, 8, "1010", "Les essais du nouveau modèle sont complets."], ["Licht", "Électrique", "Anke", 2, 9, "0101", "Les essais se transforment en commandes."], ["Veloce Nord", "Sport", "Marc", 1, 8, "1001", "Les journées circuit affichent complet."]]}, {"name": "Meridian Holdings", "sector": "Haute horlogerie", "person": "Luc Morel", "ink": "#f6c889", "question": "Une vente privée peut se conclure six mois après la publicité. La direction veut un indicateur intermédiaire fiable.", "options": ["Comparer les achats en ligne de la semaine de lancement.", "Suivre les rendez-vous honorés puis les ventes des mêmes cohortes.", "Classer les maisons selon le coût du clic sur le catalogue."], "good": 1, "line": "Les collectionneurs ont réservé tous les créneaux privés.", "houses": [["Chauxmont", "Montres", "Iris", 1, 9, "0101", "La série numérotée est réservée."], ["Arcade", "Joaillerie", "Lucie", 2, 8, "0110", "Les commandes sur mesure progressent."], ["Port-Serein", "Accessoires", "Martin", 0, 7, "1010", "Nos vitrines attirent une nouvelle clientèle."]]}, {"name": "Asterion Industries", "sector": "Énergie et industrie", "person": "Mina Roy", "ink": "#90e5f1", "question": "Nos divisions ciblent les mêmes usines mais des métiers différents. Comment éviter trois sollicitations du même acheteur ?", "options": ["Laisser chaque division importer sa liste et son propre plafond.", "Réserver les trois campagnes à la direction générale.", "Partager la liste de comptes et coordonner les prises de parole par fonction."], "good": 2, "line": "La direction achats vient de demander une démonstration commune.", "houses": [["Trame", "Automatisation", "Yann", 2, 8, "1100", "Les démonstrations débouchent sur des devis."], ["Helion", "Énergie", "Ari", 0, 7, "0011", "Les installateurs réservent nos formations."], ["Rive Haute", "Infrastructures", "Zoe", 1, 8, "1010", "Notre film attire les bureaux d’études."]]}]
 const visible56=()=>active36()&&(scope()===2||s.week>=12)
 const open56=()=>scope()===2&&active36()&&localDeals()>=1&&s.phase==='desk'&&s.week<16
@@ -15328,7 +15468,7 @@ if(!s.chapter&&s.season===1&&s.week<4&&!s.milestone69){
 week85(live81)
 week90(live81)
 const receipt86=week86(live81)
-let bonus=sum(m=>m.extra);s.cash+=profit;match81(live81);week92(live81);week94(live81);week95(live81);week96(live81);week99(live81);s.week++;if(!s.chapter&&s.week===16)s.staffed80=managed80();record74(profit);s.tried=[];s.log='Semaine terminée • '+plus(profit)+'. '+(s.team.some(i=>s.energy[i]<66)?'Fatigue en hausse. Prévois du repos dans Équipe.':'Un pitch à tenter ?');
+let bonus=sum(m=>m.extra);s.cash+=profit;match81(live81);week92(live81);week94(live81);week95(live81);week96(live81);week99(live81);wave100(live81);s.week++;if(!s.chapter&&s.week===16)s.staffed80=managed80();record74(profit);s.tried=[];s.log='Semaine terminée • '+plus(profit)+'. '+(s.team.some(i=>s.energy[i]<66)?'Fatigue en hausse. Prévois du repos dans Équipe.':'Un pitch à tenter ?');
 s.phase=s.cash<0?'end':s.week%4==0?'brief':'desk';rivalApproach();triggerIncident();tab=0;receipt63=receipt86+receipt56;if(before63)digest63(before63);chooseNight79(fast58);draw();
 if(!fast58)collect(profit,report,ride,bonus,pauses,receipt86+receipt56)}
 function collect(profit,report,ride,bonus,pauses,receipt56=''){
@@ -15625,6 +15765,7 @@ function settleReview(){
  s.log=brands[m.id][0]+(won?' renouvelle son contrat ! +2 400 €':' demande des ajustements. Contrat conservé, aucune pénalité financière.')
  const account82=s.accounts.find(a=>a.id===m.id)
  verdict83(m,won)
+ collect100("review",{id:m.id,won,from,to:rank(),market:scope(),ids:account82?.slots?.filter(i=>i>=0)},clock82())
  if(account82)hint82(won?'win':'loss',...account82.slots,m.id)
  s.log+=news60
  if(referrals&&from>gain-referrals+1){
@@ -15658,12 +15799,12 @@ function champion35(replay=false){
 }
 function ack35(){s.champion35=true;save();end()}
 function end(){
-const backFromCannes=modal.classList.contains("night97")
+const backFromCannes=modal.matches('.night97,.retro100')
 if(debut41())return
 if(s.chapter===2&&!legacyMarket()&&qualified()&&!s.champion35)return champion35()
 
 let ok=qualified(),bankrupt=s.cash<0,months=Array.from({length:Math.ceil(s.week/4)},(_,j)=>s.history.slice(j*4,j*4+4).reduce((a,b)=>a+b,0)),top=Math.max(1,...months.map(Math.abs))
-show('<div class="season">'+signature52()+'<small>Saison '+s.season+' • '+stageLabel()+'</small><h2>'+(bankrupt?'Dépôt de bilan':ok?[rank()===1?'Nº 1 à Paris !':'Top 10 à Paris !',rank()===1?'Nº 1 en France !':'Podium national !','Nº 1 mondial !','Titre mondial conservé !'][s.chapter]:'Objectif manqué')+'</h2><div class="parade">'+s.team.map((i,j)=>'<div style="animation-delay:'+j*.08+'s">'+face(i)+'</div>').join('')+'</div><div class="row"><strong>#'+rank()+'</strong><div class="right endcap"><small>Trésorerie</small><h2 id="wallet"></h2></div></div>'+entry45()+'<div class="note">'+s.accounts.length+' contrat'+(s.accounts.length>1?'s':'')+' • '+s.wins+' bilans gagnés • '+s.pulls+' tirages</div>'+end65()+recap90()+recap59()+'<small>Exploitation par mois</small>'+months.map((v,j)=>'<div class="row month"><b>M'+(j+1)+'</b><i><u style="width:'+Math.abs(v)/top*100+'%;background:'+(v<0?'salmon':'var(--lime)')+';animation-delay:'+(.15+j*.15)+'s"></u></i><b>'+plus(v)+'</b></div>').join('')+'<p>'+(bankrupt?'La trésorerie est passée sous zéro.':legacyMarket()?'Prochaine saison · entrée au rang 100 du classement '+areaName()+'. Tes comptes et ton équipe restent en place.':ok?['Marius investira 20 000 € pour le national. Entrée au rang 100 en France. Top 3 et 2 comptes nationaux. Le compte le moins bien servi passe en comité.','Marius investira 35 000 € pour l’international. Départ au rang 100 mondial. Vise la première place avec 2 comptes mondiaux. Ouvre ta première agence à l’étranger dans Mon groupe.','Défends ton titre en mode libre ou relève un défi du Circuit mondial. Tu gardes tes contrats, ton équipe et ta trésorerie.','Défends ta place avec deux comptes mondiaux. Chaque saison, tu peux choisir un nouveau défi.'][s.chapter]:!scope()&&s.staffed80<3&&s.accounts.length>=3?'Trois comptes devaient avoir chacun un responsable. Tu gardes tes contrats pour la prochaine saison.':'Retente ce palier avec la même équipe et tes contrats. Objectif '+mission()+' et une trésorerie positive.')+'</p>'+(arc72()?.step===3?recap72(arc72()):'')+end50()+(bankrupt?'':btn(can50()?'Continuer en mode libre →':'Continuer l’aventure →','nextSeason()','wide cta'))+(opened86()?door86(true):'')+btn(slot86?'Nouveau départ +':'Repartir de zéro',slot86?'keysDesk86(2,true)':'confirmRestart()','wide')+'</div>',true)
+show('<div class="season">'+signature52()+'<small>Saison '+s.season+' • '+stageLabel()+'</small><h2>'+(bankrupt?'Dépôt de bilan':ok?[rank()===1?'Nº 1 à Paris !':'Top 10 à Paris !',rank()===1?'Nº 1 en France !':'Podium national !','Nº 1 mondial !','Titre mondial conservé !'][s.chapter]:'Objectif manqué')+'</h2><div class="parade">'+s.team.map((i,j)=>'<div style="animation-delay:'+j*.08+'s">'+face(i)+'</div>').join('')+'</div><div class="row"><strong>#'+rank()+'</strong><div class="right endcap"><small>Trésorerie</small><h2 id="wallet"></h2></div></div>'+entry45()+'<div class="note">'+s.accounts.length+' contrat'+(s.accounts.length>1?'s':'')+' • '+s.wins+' bilans gagnés • '+s.pulls+' tirages</div>'+end65()+recap90()+recap59()+'<small>Exploitation par mois</small>'+months.map((v,j)=>'<div class="row month"><b>M'+(j+1)+'</b><i><u style="width:'+Math.abs(v)/top*100+'%;background:'+(v<0?'salmon':'var(--lime)')+';animation-delay:'+(.15+j*.15)+'s"></u></i><b>'+plus(v)+'</b></div>').join('')+'<p>'+(bankrupt?'La trésorerie est passée sous zéro.':legacyMarket()?'Prochaine saison · entrée au rang 100 du classement '+areaName()+'. Tes comptes et ton équipe restent en place.':ok?['Marius investira 20 000 € pour le national. Entrée au rang 100 en France. Top 3 et 2 comptes nationaux. Le compte le moins bien servi passe en comité.','Marius investira 35 000 € pour l’international. Départ au rang 100 mondial. Vise la première place avec 2 comptes mondiaux. Ouvre ta première agence à l’étranger dans Mon groupe.','Défends ton titre en mode libre ou relève un défi du Circuit mondial. Tu gardes tes contrats, ton équipe et ta trésorerie.','Défends ta place avec deux comptes mondiaux. Chaque saison, tu peux choisir un nouveau défi.'][s.chapter]:!scope()&&s.staffed80<3&&s.accounts.length>=3?'Trois comptes devaient avoir chacun un responsable. Tu gardes tes contrats pour la prochaine saison.':'Retente ce palier avec la même équipe et tes contrats. Objectif '+mission()+' et une trésorerie positive.')+'</p>'+(arc72()?.step===3?recap72(arc72()):'')+end50()+door100(true)+(bankrupt?'':btn(can50()?'Continuer en mode libre →':'Continuer l’aventure →','nextSeason()','wide cta'))+(opened86()?door86(true):'')+btn(slot86?'Nouveau départ +':'Repartir de zéro',slot86?'keysDesk86(2,true)':'confirmRestart()','wide')+'</div>',true)
 let start=performance.now(),w=$('wallet'),n=s.cash
 function count(t){if(!w.isConnected)return;let p=reduce||backFromCannes?1:Math.min(1,Math.max(0,(t-start)/1600));w.textContent=euro(Math.round(n*(1-(1-p)**3)));if(p<1)requestAnimationFrame(count)}
 count(start);if(!backFromCannes)riff(ok?[262,330,392,523,659,784,1047]:[349,330,294,262],140)
@@ -15813,8 +15954,9 @@ function studio52(){
  preview()
  field.form.onsubmit=e=>{
   e.preventDefault()
+  const before100=clean52(s.agency52?.name)
   s.agency52={name:clean52(field.value),mark,mode}
-  if(fresh)begin65()
+  if(fresh){birth100(s);begin65()}else if(before100!==s.agency52.name)collect100('rename',{was:before100,now:s.agency52.name})
   delete s.founding52
   chord51('deal')
   if(!fresh)return closeM()
@@ -17633,7 +17775,7 @@ function open74(stamp){
   elapsed=0;tick=-1
   if(!replay){
    if(e.key&&!e.memory)e.memory=Object.fromEntries(album74().filter(x=>x.key===e.key&&x.done&&x.stamp<e.stamp).reverse().map(x=>[x.id,x.choice]))
-   e.step=n;if(n===4)e.done=true;save();lobby74()}
+   e.step=n;if(n===4){e.done=true;collect100('aside',{e},(e.season-1)*16+e.week)}save();lobby74()}
   talk.innerHTML=face(i)+'<div><b style="color:'+colors[badges40[i][0]]+'">'+names[i]+'</b><p>'+words74(e,line)+'</p></div>'
   
   actions.replaceChildren()
@@ -23224,6 +23366,7 @@ function exit99(i,rid=-1,at=clock82(),legacy=false){
  if(trophy)e.prize={id:trophy.id,medal:trophy.medal,press:trophy.press98?.who===i}
  e.chief=!!(e.prize||e.raise||e.mentor>=0||e.lead||e.waves>=3||!legacy&&s.level[i]>=2)
  if(legacy)e.legacy=true
+ else collect100("leave",{i,id,rival},at+1)
  // A former director can keep a dated memory, never the same current post.
  for(const x of list)if(x.id===id&&x.rival===rival&&x.back==null&&x.end==null)x.end=at
  s.moves99=n+1;s.alumni99=[e,...list.filter(x=>x.i!==i)]
@@ -23860,6 +24003,1045 @@ function finale50(){
  show('<div class="backer31"><small>Circuit mondial　★　9 / 9</small><h2 class="green">Retour au 11ᵉ</h2><canvas id="founders31" width="270" height="83" aria-label="Marius et les fondateurs dans leur premier bureau"></canvas><h3>Marius Valmont</h3><p>« J’ai fait revenir la table de notre premier bureau. Vous savez, celle qui penchait tellement qu’on la calait avec le premier brief de Moka Club.</p><p>Les neuf coupes tiennent dessus. Mais personne ne touche au brief. »</p><p><b>Lou</b>　« Trop tard. Ils ont envoyé une V2. »</p>'+showcase50()+btn(endMode?'Retour au bilan':'Retour au palmarès',endMode?'end()':'cabinet50()','wide cta')+'</div>',endMode)
  investorScene(true,true);riff([392,494,587,784,880,988,1175,1568],140)
 }
+
+// V10 · La légende de ton agence. Facts belong to the agency, never to the device.
+function birth100(game){
+ game.story100={born:game.agency52.name,events:[],seq:0}
+}
+const title100=()=>clean52(s.agency52?.name)
+const history100=()=>s.story100?.events||[]
+const day100=(season,week)=>16*(season-1)+week
+const founders100=()=>s.plus86?.k===1?[0,1,2,s.plus86.mate]:[0,1,2]
+const cast100=ids=>{
+ const list=(ids||[]).map(i=>names[i]).filter(Boolean)
+ return list.length<3?list.join(' & '):list.slice(0,-1).join(', ')+' et '+list.at(-1)
+}
+const client100=id=>brands[id]?.[0]||'l’agence'
+const marks100=()=>s.story100?.stars||[]
+function collect100(type,detail,day=clock82()+1){
+ const box=s.story100??={events:[],seq:0},list=box.events
+ const e={type,day,...detail,num:++box.seq}
+ // Keep the first reels, recent events, major milestones and the player's selections.
+ list.push(e)
+ if(list.length>180){
+  const keep=new Set(marks100()),seen=new Set()
+  let out=-1
+  for(let i=0;i<list.length-48;i++){
+   const a=list[i],k=a.type+(a.type==='hire'?a.i:['duel','pitch'].includes(a.type)?a.id+'-'+a.won:a.type==='season'?a.market+'-'+a.ok:'')
+   if(i>=18&&seen.has(k)&&!keep.has(a.type==='season'?'fin'+a.day/16:'e'+a.num)){out=i;break}
+   seen.add(k)
+  }
+  list.splice(out<0?list.findIndex(a=>!keep.has(a.type==='season'?'fin'+a.day/16:'e'+a.num)):out,1)
+ }
+}
+function arrive100(i){
+ const h=history100(),alumni=old99(i),back=!!alumni&&alumni.back==null||h.some(a=>a.type==='hire'&&a.i===i)
+ const first=!!s.story100?.born&&!back&&!h.some(a=>a.type==='hire')
+ collect100('hire',{i,back,first,crew:s.team.slice(0,3)})
+}
+function pitch100(id,won,total){
+ const p=s.bid.plan
+ collect100('pitch',{id,won,total,target:need[id],jury:juryFor(id),side:p?.side,ids:(p?.duo||s.bid.grand?.duo)?.slice(),rival:!!(active36()&&boss36(id))})
+}
+function wave100(live){
+ if(!live.length)return
+ const h=history100(),day=clock82()+1
+ if((day===1||s.story100?.born)&&!h.some(a=>a.type==='wave')){
+  const a=live[0]
+  collect100('wave',{ids:a.slots.filter(i=>i>=0),id:a.id,q:a.q})
+ }
+ const b=live.find(a=>a.q===100)
+ if(b&&!h.some(a=>a.type==='full'||a.type==='wave'&&a.q===100))
+  collect100('full',{ids:b.slots.filter(i=>i>=0),id:b.id})
+}
+function wrap100(){
+ if(!legacyMarket())collect100('season',{market:scope(),to:rank(),ok:qualified(),count:s.accounts.length},clock82())
+}
+function ending100(first,opening,award){
+ const n=s.team.length,home=founders100().length,more=s.season>1||s.week>0
+ if(s.phase==='end'&&s.cash<0)return 'Il a fallu rendre les clés. La nappe, elle, est à vous. Et il reste de la place au dos.'
+ if(s.plus86&&!more&&!first)return 'Les clés d’un nouveau bureau. Le premier café est pour moi.'
+ if(!more&&!first&&n===home)return 'Le café est prêt. Reste à trouver ce qu’on va bien pouvoir raconter dans la scène suivante.'
+ if(!s.plus86&&first&&award?.cast.includes(first.i))return 'Sur la nappe, il y avait trois chaises. On n’avait pas prévu '+names[first.i]+'. Ni ce '+prize45(award)+'.'
+ if(s.champion35)return 'Numéro un mondial. J’ai retourné la nappe pour vérifier. Inès avait presque tout vu juste.'
+ if(first&&s.team.includes(first.i))return 'Pour '+names[first.i]+', on a tiré une chaise. '+(n>home+1?'Aujourd’hui, il faut en trouver '+n+'.':'Elle est toujours à la même place.')
+ if(opening&&opening!==title100())return 'Sur le premier jeu de clés, il y a encore écrit « '+opening+' ». Je l’ai gardé.'
+ if(award)return 'J’ai retrouvé le premier brief de Moka Club. Je le pose à côté du '+prize45(award)+' ?'
+ if(n>home)return 'On avait acheté '+(home===3?'trois':'quatre')+' tasses. Ce matin, j’ai compté '+n+' personnes sur la photo.'
+ return more?'Tout ce chemin depuis Moka Club. Et dans le premier tiroir de mon bureau, il y a toujours cette nappe.':'La suite, elle est à vous.'
+}
+// Reconstruct legacy footage from dated, completed scenes only. No calls to the economy,
+// encounter RNG, achievement checks, or dialogue choice handlers while projecting.
+function footage100(){
+ const all=[],agency=title100(),team=founders100(),log=history100(),born=s.story100?.born
+ const first=log.find(a=>a.type==='hire'&&a.first)
+ const add=(key,day,type,title,line,credit,ids=[],data={},weight=0)=>{
+  if(!Number.isFinite(day)||day<0)return
+  const scene={key,day,type,title,line,credit,ids,data,weight,order:all.length}
+  all.push(scene);return scene
+ }
+ add('premiere',0,'open',agency,'Un film de celles et ceux qui ont poussé cette porte.','La légende de ton agence',team)
+ if(!s.plus86)add('nappe',0,'cafe','Le calcul d’Inès',script67[3][1],'Marius',[2,0,1],{},111)
+ add('debut',1,'start',born&&born!==agency?'Le premier jour de '+born:'Le premier matin',s.plus86?.k===2?'Deux briefs sur la table. Moka Club et '+client100(2)+'. Il a fallu pousser les tasses.':team.length===4?names[team[3]]+' était là dès le premier café. Le premier brief portait le nom de Moka Club.':'Trois chaises, un café à partager. Sur la table, le tout premier brief de Moka Club.',cast100(team),team,{name:born||''},110)
+ const asideDays=new Set(),duels=new Set(),tallies=new Set()
+ const earlier=(a,p)=>log.slice(0,log.indexOf(a)).reverse().find(p)
+ for(const a of log){
+  const {type,day,id,i,ids,won,to,market}=a,k='e'+a.num,b=client100(id),n=names[i],pair=cast100(ids)
+  const put=(title,line,credit,cast=ids||[],score=0,art=type)=>add(k,day,art,title,line,credit,cast,a,score)
+  if(type==='hire'){
+   const q=person91(i).line
+   put(a.back?'Le retour de '+n:a.first?n+', la première recrue':n+' pousse la porte',
+    a.back?'Cette fois, '+n+' connaissait déjà le code de l’entrée.':q?'« '+q+' »':'On a fait de la place à côté de la fenêtre.',n+' · '+(a.back?'Retour à l’agence':'Premier jour'),[i,...a.crew],a.first?108:a.back?76:42)
+  }else if(type==='promote'){
+   const prev=earlier(a,x=>x.type==='hire'&&x.i===i)
+   put(n+' prend du galon',prev?'Depuis son arrivée en saison '+Math.ceil(prev.day/16)+', '+n+' a fait du chemin.':'C’est '+n+' qui a pris la parole à la réunion suivante.',labels62[a.k],[i],first?.i===i?89:57)
+  }else if(type==='leave'){
+   put('Au revoir, '+n,a.rival?rivals[id]+' a débauché '+n+'. Une chaise est restée vide.':'Le dernier carton de '+n+' a passé la porte du bureau.','Départ de l’équipe',[i],48)
+  }else if(type==='wave'||type==='full'){
+   put(type==='wave'?'À l’antenne !':'Pile dans le brief',type==='wave'?'Notre première diffusion pour '+b+'. '+a.q+' % du brief couvert.':b+' à 100 %. Pas un point de plus à aller chercher.',pair||b,ids,type==='wave'?79:41)
+  }else if(type==='sign'){
+   const prev=earlier(a,x=>x.type==='pitch'&&x.id===id&&x.won)
+   if(prev){
+    const pre=all.find(f=>f.key==='e'+prev.num)
+    if(pre&&prev.day===day){pre.signed=true;pre.line=pre.line.replace('Pitch gagné.','Contrat signé.');continue}
+   }
+   put(b+' signe chez nous','Le contrat est arrivé. Il fallait déjà préparer la première vague.',pair||'Nouveau client',ids,37)
+  }else if(type==='duel'||type==='pitch'){
+   if(type==='duel')duels.add(day+'-'+id)
+   if(type==='pitch'&&a.rival)tallies.add(id)
+   const prev=earlier(a,x=>x.type===type&&x.id===id),revenge=prev&&!prev.won&&won
+   const foe=type==='duel'||a.rival?boss36(id)?.[0]:null
+   const client=a.client||b,score=a.total+(type==='duel'?' % / '+a.target+' %':' / '+a.target+' pts')
+   const title=revenge?'La revanche':won?client+' nous choisit':client+' nous échappe'
+   const credit=foe?'Face à '+foe:pair||'Appel d’offres'
+   const line=(revenge?'Cette fois, le jury a choisi notre camp. ':type==='duel'?(won?'Défi remporté. ':'Défi perdu. '):won?'Pitch gagné. ':'Pitch perdu. ')+(revenge?client+' · ':'')+score
+   const shot=put(title,line,credit,ids,revenge?99:foe?73:won?46:44)
+   if(revenge){shot.match='e'+prev.num;shot.weight=100}
+  }else if(type==='review'){
+   const prev=earlier(a,x=>x.type==='review'&&x.id===id),change=a.from-to
+   const revival=prev&&!prev.won&&won
+   put(revival?'On a regagné leur confiance':won?b+' rempile':'Les retours de '+b,
+    (revival?b+' reste chez nous. ':'')+(won?(change>0?'Le bilan nous a fait gagner '+change+' place'+(change>1?'s':'')+'.':'Le client a renouvelé sa confiance.'):'On est sortis avec des corrections. Et toujours un contrat.'),
+    scopeNames[market]+' · Nº '+a.from+' → Nº '+to,ids,revival?85:won&&to===1?73:22)
+  }else if(type==='season')season('fin'+Math.ceil(day/16),day,a)
+  else if(type==='rename')put('Une autre enseigne','« '+a.was+' » est devenu « '+a.now+' ».','Changement de nom',[],51)
+  else if(type==='aside'){aside(k,a.e);asideDays.add(day)}
+ }
+ function season(k,day,a){
+  const {market,to,ok,count}=a,name=scopeNames[market]
+  const next=market===2?'Le monde à nos pieds':market?'Cap sur le monde':'Paris nous ouvre la France'
+  add(k,day,'season',ok?next:'On reste en course',ok?count+' comptes au moment de boucler la saison.':'Cette fois, on a manqué l’objectif. Il reste du film dans la caméra.',name+' · Nº '+to,[],a,ok?market===2?98:84:43)
+ }
+ function aside(k,e){
+  if(!e.done||![0,1].includes(e.choice)||!scripts74[e.id])return
+  const d=scripts74[e.id]
+  add(k,day100(e.season,e.week),'aside',d[0],'« '+words74(e,d[7][e.choice])+' »',names[e.j]+' · '+d[2],[e.i,e.j],e,71)
+ }
+ if(s.phase==='end'&&s.cash>=0&&!legacyMarket())season('fin'+s.season,clock82(),{market:scope(),to:rank(),ok:qualified(),count:s.accounts.length})
+ for(const e of album74())if(!asideDays.has(day100(e.season,e.week)))aside('m'+e.stamp,e)
+ for(const e of released93())if(script92(e)){
+  add('a'+e.day+'-'+e.key,e.done,'spot',option92(e)[0],client92(e)+' · '+e.quality+' % du brief couvert.',credit92(e),e.ids,e,88)
+ }
+ for(const e of rolls95())if(e.done&&e.choice!=null&&script95(e)){
+  add('b'+e.start+'-'+e.brand,e.done,'street',quote96(original96(e)),'« '+route95(e)[4]+' »',client100(e.id)+' · '+route95(e)[0],e.team96||[],e,81)
+  if(filmed96(e)){
+   const i=e.encore96.author
+   add('c'+e.start+'-'+e.brand,filmed96(e),'sequel',quote96(title96(e)),'« '+result96(e)+' »',names[i]+' · '+client100(e.id),[i],e,82)
+  }
+ }
+ for(const d of pairs44()){
+  if(d.n!==3||!d.season||!d.week||!names[d.i]||!names[d.j])continue
+  add('duo'+key44(d.i,d.j),day100(d.season,d.week),'duo',names[d.i]+' et '+names[d.j],
+   'Trois semaines ensemble à 95 % ou plus. La dernière, sur '+client100(d.client)+'.','La complicité s’installe',[d.i,d.j],d,49)
+ }
+ for(const i of list53()){
+  const d=s.bonds53[i],story=stories53[i]
+  if(!story||!d.read||!d[5]||![0,1].includes(d.pick))continue
+  const [b,year,week]=d[5]
+  add('msg'+i,day100(year,week),'msg',story[0],'« '+story[4+d.pick]+' »',names[i]+' · '+b,[i],{i,pick:d.pick},first?.i===i?82:59)
+ }
+ for(const [idText,d] of Object.entries(s.wires83||{})){
+  const id=+idText,g=d.gift
+  if(!g?.season||![0,1].includes(d.pick)||!brands[id])continue
+  const p=person83(id),who=d.to===-2?'toi':dedication83(d)
+  add('gift'+id,day100(g.season,Math.min(16,g.week+1)),'gift',p[2],
+   '« '+p[4+d.pick][2]+' »',p[0]+' · '+client100(id),[],{id,who},68)
+ }
+ for(const a of s.shelf72||[]){
+  const d=seasons72[a.id]
+  if(!d||a.step!==3||d.ends[a.ending]==null)continue
+  add('arc'+a.season,day100(a.season,13),'serial',d.title,d.ends[a.ending],d.choices[a.risk],d.cast,a,62)
+ }
+ for(const d of archive45()){
+  const i=d.mic98,j=d.cast.indexOf(i),t=d.show97
+  const line=j>=0&&t&&(t.callbacks?.[j]?.[0]||remarks97[i]?.[t.takes?.[j]])
+  add('pr'+d.season,d.season*16,'prize',prize45(d)+' · '+title97(d),line?'« '+line+' »':score97(d),line?names[i]+' au micro':name45(d),d.cast,d,93+d.medal*2)
+  const p=d.press98
+  if(p)add('p'+d.season,d.season*16+p.week,'press',p.title,'« '+p.quote+' »',names[p.who]+' · La Pige',[p.who],d,78)
+ }
+ for(const e of all99()){
+  if(e.pick!=null&&e.date!=null){
+   const lines=words99(e)
+   add('r'+e.date+'-'+e.i,e.date+1,'train','Sur le quai de Passy','« '+lines[1]+' »',names[e.i]+' · '+site99(e),[e.i],e,91)
+  }
+  if(e.back!=null&&!log.some(x=>x.type==='hire'&&x.i===e.i&&x.day===e.back+1))
+   add('old'+e.i,e.back+1,'hire','Le retour de '+names[e.i],names[e.i]+' est de retour dans l’équipe.','Retrouvailles',[e.i],{i:e.i,back:true},65)
+ }
+ for(const m of [1,2]){
+  for(const n of league61(m)?.news||[]){
+   if(!n.played85||!boss36(n.id85))continue
+   const day=day100(n.season85,(n.month85+1)*4),id=n.id85
+   if(duels.has(day+'-'+id))continue
+   add('d'+day+'-'+id,day,'duel',n.client85,n.score,'Face à '+boss36(id)[0],[],{id,won:n.won85},73)
+  }
+  for(const id of firms36(m)){
+   const h=past36(id),p=h.pin47
+   if(p)add('pin'+id,day100(p.season,p.week),'contact',boss36(id)[0],'« '+voice47(id)[3+p.pick][1]+' »',rivals[id],[],{id},55)
+   if(!tallies.has(id)&&h.w+h.l>0)
+    add('head'+id,clock82()+1,'score','Face à '+boss36(id)[0],h.w+' victoire'+(h.w>1?'s':'')+' et '+h.l+' défaite'+(h.l>1?'s':'')+' en pitch.',rivals[id],[],{id,summary:true},68)
+  }
+ }
+ ;(net90()?.offices||[]).forEach((o,i)=>{
+  if(o&&o.season&&o.week){
+   const city=cities90[i],director=city.directors[o.director]
+   add('office'+i,day100(o.season,o.week),'city',city.name+', nous voilà','Ouverture de '+city.studio+' avec '+director[0]+'.','À l’international',[],{i},79)
+  }
+ })
+ // Continuous chronology, including same-week decisions. Undated legacy records are
+ // confined to the closing credits and never presented as a dated first.
+ const award=archive45().slice().sort((a,b)=>b.medal-a.medal)[0]
+ const recap=(s.records||[]).filter(Boolean)
+ if(recap.length&&!log.some(a=>a.type==='season'&&a.ok))
+  add('records',clock82()+1,'career','La montée',recap.join('   ·   '),'Nos classements',[],{summary:true},77)
+ // Some legacy albums rotate. Preserve only a starred excerpt, never a bitmap.
+ for(const x of s.story100?.clips||[])if(!all.some(a=>a.key===x.key))all.push({...x})
+ all.sort((a,b)=>a.day-b.day||a.order-b.order)
+ for(const x of all){
+  if(['spot','street','sequel','pitch'].includes(x.type)){
+   const last=log.filter(a=>a.type==='rename'&&a.day<=x.day).at(-1)
+   x.agency=last?.now||log.find(a=>a.type==='rename')?.was||born||agency
+  }
+ }
+ add('credits',clock82()+2,'final',agency,ending100(first,born,award),'Marius · Générique',s.team.slice(),{summary:true})
+ return all
+}
+function cut100(all){
+ const chosen=new Set(all.filter(x=>['open','start','cafe','final'].includes(x.type)))
+ const best=(test)=>all.filter(x=>!chosen.has(x)&&test(x)).sort((a,b)=>b.weight-a.weight||b.day-a.day)[0]
+ function take(...types){
+  const scene=best(x=>types.includes(x.type))
+  if(scene)chosen.add(scene)
+  return scene
+ }
+ take('hire')
+ take('spot','sequel','street')
+ const duel=best(x=>['duel','score','contact'].includes(x.type)||x.type==='pitch'&&(x.data.rival||x.match))
+ if(duel){
+  if(duel.match)chosen.add(all.find(x=>x.key===duel.match))
+  chosen.add(duel)
+ }
+ const personal=take('aside','train','msg','gift','duo','serial')
+ if(personal?.type==='train'){
+  const bye=all.find(x=>x.type==='leave'&&x.data.i===personal.data.i&&x.day===personal.data.left+1)
+  if(bye)chosen.add(bye)
+ }
+ take('prize','season','career')
+ const tail=all.slice(2,-1).reverse().find(x=>!x.data.summary&&!['review','rename'].includes(x.type))
+ if(tail)chosen.add(tail)
+ // Reward variety and distance in time. Don't pad a short career with routine reviews.
+ while(chosen.size<11){
+  let pick=null,top=37
+  for(const x of all){
+   if(chosen.has(x))continue
+   const gap=Math.min(...[...chosen].map(y=>Math.abs(y.day-x.day)))
+   const copies=[...chosen].filter(y=>y.type===x.type).length
+   const score=x.weight+Math.min(18,gap*2)-copies*39
+   if(score>top){top=score;pick=x}
+  }
+  if(!pick)break
+  chosen.add(pick)
+ }
+ return all.filter(x=>chosen.has(x))
+}
+function date100(x){
+ if(x.type==='open')return 'Paris · 11ᵉ'
+ if(x.type==='cafe')return 'Vendredi · 21 h'
+ if(x.type==='final')return 'Aujourd’hui'
+ if(x.data.summary)return 'Au générique'
+ return 'Saison '+Math.ceil(x.day/16)+' · Semaine '+(1+(x.day-1)%16)
+}
+function sentence100(x,u){
+ const a=x.data
+ if(x.type==='cafe'&&u<.52)return ['Inès',script67[2][1]]
+ if(x.type==='msg'&&u<.47)return ['Ta réponse',stories53[a.i][2+a.pick]]
+ if(x.type==='pitch'&&a.reply&&u>.46)return [boss36(a.id)[0]+' · '+rivals[a.id],'« '+a.reply+' »']
+ if(x.type==='aside'&&u<.52)return [names[a.i]+' · '+scripts74[a.id][2],'« '+words74(a,scripts74[a.id][5])+' »']
+ if(x.type==='aside')return [names[a.j]+' · '+scripts74[a.id][6][a.choice],x.line]
+ if(x.type==='train'&&u<.41)return ['Toi','« '+words99(a)[0]+' »']
+ if(x.type==='spot'&&u>.6)return [client92(a)+' · '+credit92(a),'« '+option92(a)[2]+' »']
+ return [x.credit,x.line]
+}
+
+// The Étoile, a neighbourhood cinema. Each set is painted on the same 320 × 180 frame.
+const ink100='#17132e',honey100='#ffd37a',cream100='#fff2ca',fire100='#ff665f',mint100='#78f1dc'
+function words100(c,txt,x,y,w,z,k){
+ if(/^[a-zÀ-ÿ0-9 À-ÿ'!&?.-]+$/i.test(txt)&&txt.length*5<=w){
+  print93(c,txt,x,y,w,z,k);return
+ }
+ c.save();c.fillStyle=k;c.textAlign='center';c.textBaseline='middle'
+ c.font='900 '+(z*9+1)+'px sans-serif';c.fillText(txt,x,y+z*4,w);c.restore()
+}
+function castFrame100(c,i,x,y,z,t,act=-1,night=false,say=false){
+ c.save();c.translate(Math.round(x-10*z),Math.round(y-29*z));c.scale(z,z)
+ motions91(c,person91(i),Math.floor(t*8),!!night,act,true,say);c.restore()
+}
+function paris100(c,t,sun=false){
+ const {r,line,grad,glow,dot,star}=kit93(c)
+ const sky=sun?['#5975aa','#f9978a','#ffdf91']:['#1a1849','#553677','#f36b85']
+ grad(0,0,320,111,...sky);r(0,110,320,70,ink100)
+ for(let i=0;i<78;i++){
+  const x=i*113%320,y=i*i*17%56
+  r(x,y,1,1,'#ffecba91')
+  if((i*3+Math.floor(t*6))%55<3)star(x,y,1,cream100)
+ }
+ const x=sun?78:273,y=sun?50:23
+ glow(x,y,45,'#ffd57e68');dot(x,y,11,'#ffebaf')
+ if(!sun)dot(x-4,y-4,9,'#694573')
+ for(let j=0;j<12;j++){
+  const x=(j*107+t*2)%390-53,y=13+(j*33)%50
+  r(x,y,45,2,'#ffad9633');r(x+8,y-2,12,2,'#ffcfba28');r(x-4,y+1,22,2,'#bd558444')
+ }
+ for(let layer=0;layer<2;layer++){
+  const dark=layer?'#38275b':'#6d4470'
+  for(let i=0;i<22;i++){
+   const x=i*16-7,y=(layer?72:55)+(i*i*3+i*37+layer*5)%21
+   r(x,y,18,115-y,dark);r(x+2,y-2,14,2,dark);r(x+12,y-7,3,7,dark)
+   for(let j=0;j<5;j++)for(let a=0;a<3;a++)if((i*7+a*3+j)%5<3)r(x+3+a*5,y+4+j*6,2,3,(j+a)%2?'#ffba819e':'#ff8480aa')
+  }
+ }
+ for(const d of [-1,1]){
+  const X=48,K='#352148'
+  for(let n=0;n<63;n++){
+   const a=Math.round(17*(n/62)**2.7),w=1+Math.floor(n/18)
+   r(X+d*a-w/2,n+12,w,1,K)
+   if(n%7===1)r(X+d*a,n+12,1,1,honey100)
+  }
+  for(const [w,y] of [[4,38],[10,56],[16,66]]){r(X-w,y,w*2+1,3,K);r(X-w,y,w*2+1,1,'#ffcb7a')}
+ }
+ glow(48,12,8,'#ffcc6566');star(48,12,1,cream100)
+}
+function marquee100(c,name,t){
+ const {r,grad,glow,star,line,block,dot,oval}=kit93(c)
+ const W=cream100,K=ink100,Y=honey100,R=fire100,A=mint100
+ paris100(c,t)
+ // Old Parisian buildings and the lights from the projection room.
+ for(const side of [-1,1]){
+  c.save();if(side===1){c.translate(320,0);c.scale(-1,1)}
+  const base=side===1?52:39
+  r(-4,base+10,31,96,'#282046');r(0,base,19,12,'#201936')
+  r(4,base-7,5,8,K);r(0,base+16,31,3,'#b1566c')
+  for(let m=0;m<3;m++){
+   for(let x=3;x<30;x+=14){
+    r(x,base+23+20*m,8,11,K);r(x+1,base+24+20*m,6,9,(m+x)%3?'#da756c':'#704568')
+    r(x+4,base+24+20*m,1,9,K)
+   }
+   r(0,base+32+20*m,30,1,K);r(0,base+36+20*m,31,2,K)
+  }
+  const l=Math.sin(t*.75)*17
+  for(let n=0;n<58;n++)r(100-n*1.25+l*n/58-n*.28,55-n,2+n*.53,1,'#ffc38622')
+  c.restore()
+ }
+ r(33,76,254,70,K);r(42,95,236,48,'#813748')
+ for(let i=0;i<5;i++){
+  const x=86+i*30
+  r(x,93,29,53,K);grad(x+3,97,23,45,'#ffb759','#bd374b','#541938')
+  r(x+13,98,2,44,K);r(x+9,124,10,1,Y);r(x+3,132,23,4,'#e9694b')
+ }
+ for(const x of [51,252]){
+  block(x-3,99,26,38,'#361740');grad(x,102,20,30,x<100?'#6c467c':'#cf3850',x<100?'#46cabe':'#ffbc5d')
+  dot(x+10,115,7,x<100?'#ffe174':'#59d6cc');r(x+2,126,16,2,W);star(x+11,114,4,K)
+ }
+ for(const x of [32,78,238,282]){
+  r(x,87,7,58,K);r(x+1,89,1,50,Y);r(x+3,89,2,51,R)
+  glow(x+3,107,22,'#ff664638')
+ }
+ r(0,144,320,36,'#251935')
+ for(let i=0;i<3;i++){r(28-6*i,143+i*3,263+12*i,2,'#95475b');r(35-6*i,143+i*3,250+12*i,1,'#ff996a')}
+ for(let a=0;a<240;a++){
+  const y=153+(a*37)%28,x=(a*113+Math.sin(y+t*3)*3)%316
+  r(x,y,a%14+2,1,['#ea665239','#ffbb7647','#77528062','#76609646'][a%4])
+ }
+ // Neon coronet and illuminated letterboard.
+ glow(160,34,99,'#fc52335b')
+ for(let j=0;j<4;j++){
+  const x=41+j*21,y=49-j*8
+  block(x,y,320-2*x,56-y,K,3);r(x+1,y+1,318-x*2,2,R);r(x+4,y+4,312-x*2,1,Y)
+ }
+ block(106,14,108,41,K,8);block(109,16,102,35,'#d43655',7);block(111,18,98,34,'#401943',5)
+ print93(c,'ÉTOILE',161,30,87,2,'#f4415b');print93(c,'ÉTOILE',160,28,87,2,W)
+ for(const x of [95,225]){glow(x,36,23,'#ff4a5599');star(x,36,5,Y);star(x,36,2,W)}
+ block(23,51,274,45,K,4);block(25,53,270,39,'#c83152',3);r(27,54,266,2,Y)
+ r(31,59,258,28,'#773248');grad(33,60,254,25,'#ffcd81','#fff6cb','#ffcd81')
+ for(const y of [65,71,77,82])r(33,y,254,1,'#b851391b')
+ words100(c,name,160,66,242,2,'#571b38')
+ for(let n=0;n<44;n++){
+  const x=31+n*6,on=(n+Math.floor(t*6))%4
+  for(const y of [56,89]){
+   r(x,y-1,2,2,on?W:'#fa713c')
+   if(on===1)glow(x,y,7,'#ffdb6c93')
+  }
+ }
+ for(const x of [13,307]){
+  r(x-1,101,3,56,K);r(x-3,145,7,12,K);r(x-6,99,13,3,K)
+  block(x-4,90,9,10,Y);r(x-5,89,11,2,K);glow(x,96,23,'#ffa94766')
+ }
+}
+function cover100(c,t){
+ c.save();c.scale(112/180,112/180);c.translate(-70,0)
+ marquee100(c,'LE FILM',t/9);c.restore()
+}
+function exterior100(c,x,t){
+ const {oval,glow,star}=kit93(c)
+ const people=x.type==='open'?x.ids:founders100()
+ marquee100(c,x.data.now||x.title,t)
+ for(let j=0;j<people.length;j++){
+  const i=people[j],d=j%2?1:-1,rest=160+d*(22+Math.floor(j/2)*45)
+  const dx=reduce?0:Math.max(0,Math.round((2.9+j*.44-t)*21))
+  const foot=155+(j%2)*4+(j>1?6:0),at=rest+d*dx
+  oval(at,foot,19,3,'#140c28b0')
+  if(dx){
+   c.save();c.translate(at,foot);c.scale(1.5,1.5);walk78(c,i,0,0,-d,(dx%32)/32);c.restore()
+  }else castFrame100(c,i,rest,foot,1.5,t,(Math.floor(t*8)+j*13)%43)
+ }
+ if(t>3){glow(30,58,14,'#fff6b04a');star(31,57,3,cream100)}
+}
+function cup100(c,x,y,k,t){
+ const {block,r,oval}=kit93(c)
+ oval(x,y+1,8,2,'#522739');block(x+4,y-7,5,6,k,1);r(x+5,y-6,3,4,'#632e44')
+ block(x-5,y-8,11,9,k);r(x-4,y-7,8,1,'#7b4042');r(x-2,y-4,4,2,'#cc5135')
+ for(let j=0;j<5;j++)r(x+Math.sin(t*5+j*.7),y-11-j*2,2,2,'#fff4d985')
+}
+function desk100(c,x,t){
+ const {r,line,block,grad,oval,glow,star,dot}=kit93(c)
+ const K=ink100,Y=honey100,W=cream100,A=mint100
+ const lobby=['hire','leave','promote'].includes(x.type)
+ paris100(c,t,true)
+ for(let j=0;j<5;j++){r(10+75*j,0,7,110,K);r(16+75*j,0,2,110,'#f78364')}
+ for(let j=0;j<4;j++){
+  for(let a=0;a<3;a++)r(16+75*j,2+a*6,71,4,'#5d3150')
+  for(let a=0;a<6;a++)line(34+j*75+2*a,21,21+j*75+2*a,41,'#ffe9b222',2)
+ }
+ r(0,0,320,4,K);r(0,99,320,28,'#56324b');r(0,98,320,3,Y)
+ grad(0,124,320,56,'#ac574a','#532942')
+ for(let i=0;i<12;i++)line(35+i*22,125,-110+i*48,180,'#663146',2)
+ for(let y of [129,140,159,178])r(0,y,320,2,'#71374b')
+ for(const x of [54,201]){
+  r(x,0,2,25,K);block(x-15,23,32,8,K);block(x-9,19,20,8,K);r(x-13,30,28,3,W);glow(x,32,37,'#ffd65e77')
+ }
+ // A box of files, a growing plant, the wall clock.
+ block(8,100,40,28,'#b7624f');r(10,102,36,24,'#d88759');r(23,103,10,8,Y)
+ r(19,111,19,8,W);r(21,114,14,2,K)
+ for(let j=0;j<8;j++){
+  const x=15+(j%4)*5,y=90-(j*19)%28
+  line(23,108,x,y,'#175753',2);oval(x,y,6,3,j%2?'#64b779':'#2d7267')
+ }
+ block(13,97,20,13,'#c64048');r(11,96,24,3,'#ff925c')
+ dot(121,34,14,K);dot(121,34,11,W);r(120,25,2,10,K);r(121,33,7,2,K);r(120,33,3,3,fire100)
+ if(lobby){
+  r(215,0,105,126,'#603554');r(221,8,84,119,K);grad(226,13,74,114,'#ffd392','#fff9bd','#e2824e')
+  for(let n=0;n<12;n++)r(230+n*6,59-(n*21)%36,6,45,'#ffbb6d77')
+  const angle=Math.min(1,t/1.35),width=reduce?12:Math.round(11+(1-angle)**2*59)
+  r(299-width,13,width,113,'#492045');r(298-width,14,2,111,'#ff926b')
+  dot(305-width,79,3,Y);glow(247,92,65,'#ffe56c5e')
+  const i=x.ids[0],leaving=x.type==='leave'
+  const move=reduce?0:leaving?Math.min(1,Math.max(0,(t-1.6)/2)):Math.max(0,1-t/2)
+  const dx=Math.round(34*move),at=231+dx,z=2.95-.85*move,feet=153-dx*.64
+  oval(at,Math.round(feet),37,5,'#30163494')
+  if(move>0&&move<1){
+   c.save();c.translate(at,feet);c.scale(z,z);walk78(c,i,0,0,leaving?1:-1,dx%24/24);c.restore()
+  }else castFrame100(c,i,at,feet,z,t,reduce?9:Math.floor((t-2)*6)%37,x.type==='promote',true)
+  if(x.type!=='leave'&&t>2){star(266,56,4,Y);star(193,76,2,W)}
+ }
+ const group=lobby?x.ids.slice(1):x.ids
+ const size=group.length<3?2.55:lobby||group.length>3?2:2.45
+ const span=lobby?166:288
+ for(let j=0;j<group.length;j++){
+  const i=group[j],pos=Math.round((j+.5)*span/group.length)+(lobby?5:16)
+  block(pos-17,92,35,39,K,5);block(pos-15,94,31,33,'#176076',4)
+  castFrame100(c,i,pos,lobby?121:130,size,t,reduce?7:(Math.floor(t*8)+j*17)%47,false,true)
+ }
+ const w=lobby?174:300
+ r(17,130,w-24,50,K);grad(5,118,w,21,'#fdac68','#d9724b')
+ r(5,138,w,8,'#72273b');r(5,138,w,3,Y);r(5,144,w,4,K)
+ for(const n of [11,w-11]){r(n,148,12,32,'#713347');r(n+2,148,3,32,'#9b4a52')}
+ for(let j=0;j<Math.max(group.length,1);j++){
+  const pos=Math.round((j+.5)*span/Math.max(1,group.length))+(lobby?0:4)
+  const laptop=group.length<4||j!==0
+  if(laptop){
+   block(pos-11,105,33,25,K,2);r(pos-9,107,29,21,'#625078');r(pos-12,128,37,2,'#d8bfd3');star(pos+6,117,3,A)
+  }
+  if(j===0||x.type!=='start')cup100(c,Math.min(w-8,pos+31),133,cream100,t+.6*j)
+ }
+ const txt=x.type==='start'?'MOKA CLUB':lobby?names[x.ids[0]]:client100(x.data.id)
+ block(39,150,w-68,24,'#311733',3);r(42,152,w-74,1,'#c97250')
+ words100(c,txt,5+w/2,158,w-75,1,cream100)
+ for(let j=0;j<28;j++)r((j*111+5*Math.sin(j+t))%316,(j*67+t*5)%123,1,2,'#fff19c99')
+}
+function roof100(c,x,t){
+ const {r,grad,line,block,glow,star,oval}=kit93(c)
+ const K=ink100,Y=honey100,W=cream100,R=fire100,A=mint100
+ const finale=x.type==='final',ids=x.ids
+ paris100(c,t,!finale)
+ for(let j=0;j<320;j+=13){
+  const y=Math.round(6+14*Math.abs(Math.sin(j*Math.PI/160)))
+  if(j>0)line(j-13,6+14*Math.abs(Math.sin((j-13)*Math.PI/160)),j,y,K)
+  r(j,y,2,3,K);block(j-1,y+2,4,5,j%3?Y:W,1);glow(j,y+5,9,'#ffd5837c')
+ }
+ const name=finale?title100():x.type==='career'?'PARIS  FRANCE  MONDE':scopeNames[x.data.market]+'  N° '+x.data.to
+ for(const x of [72,244]){r(x,44,4,63,K);r(x+1,48,1,55,'#f87261')}
+ block(60,32,200,30,K,4);block(62,34,196,26,'#bc3b55',3);block(64,36,192,22,'#461f49')
+ glow(159,52,84,'#ee6b6933');words100(c,name,160,40,186,2,W)
+ r(0,104,320,26,K);grad(0,125,320,55,'#5a3550','#27182f')
+ r(0,98,320,7,'#6d3959');r(0,99,320,2,'#ffb672')
+ for(let j=0;j<10;j++){line(32*j+16,126,42*j-30,180,'#281632');r(j*32,106,2,16,'#412544')}
+ for(const y of [134,149,169])r(0,y,320,1,K)
+ if(finale){
+  const count=ids.length,rows=Math.ceil(count/12)
+  const cols=Math.ceil(count/rows),z=Math.min(3,301/(19*cols),86/(29+(rows-1)*21))
+  const stride=Math.min(74,z*20)
+  for(const [j,i] of ids.entries()){
+   const row=Math.floor(j/cols),n=Math.min(cols,count-cols*row)
+   const pos=Math.floor(160+((j%cols)-(n-1)/2)*stride)
+   const y=Math.round(151-(rows-row-1)*z*21+Math.abs(pos-160)/25)
+   const beat=reduce?9:Math.floor(t*8-j*2)%45
+   oval(pos,y,Math.round(z*10),Math.ceil(z*1.6),'#160d31b8')
+   castFrame100(c,i,pos,y,z,t,beat,worn54(i))
+  }
+  const idsPerLine=10,lines=Math.ceil(ids.length/idsPerLine)
+  const line=reduce?0:Math.min(lines-1,Math.floor(t/2.1))
+  const namesLine=ids.slice(line*idsPerLine,line*idsPerLine+idsPerLine).map(i=>names[i])
+  const text=namesLine.join('  -  ')
+  block(5,160,310,17,K)
+  print93(c,text,160,165,298,1,Y)
+ }else{
+  const area=x.data.market??scope()
+  for(let i=0;i<3;i++){
+   const h=24+i*12,X=89+i*71
+   block(X-33,162-h,65,h,K,4);r(X-30,165-h,59,h-7,i<=area?'#ae454c':'#493459')
+   if(i<=area)star(X,152-h,6,Y)
+   print93(c,scopeNames[i],X,172-h,54,1,W)
+  }
+ }
+ if(finale||x.data.ok){
+  for(let j=0;j<37;j++){
+   const pos=(j*137+5*Math.sin(t*4+j))%320
+   if(pos<48||pos>270)r(pos,(j*59+t*(15+j%21))%192,1+j%3,2+j%3,[R,Y,W,A][j%4])
+  }
+ }
+ for(const i of [31,290,58,265])star(i,29+(i%21),Math.round(2+Math.sin(t*3+i)),W)
+}
+function strip100(c,x,w,h,top,bot){
+ const {r,block,grad,glow,star}=kit93(c)
+ grad(0,0,320,180,'#392149','#130f27','#331c37')
+ const y=(180-h)/2
+ for(let i=0;i<20;i++)for(const a of [2,173])r(i*16+3,a,9,5,'#ffcc7d25')
+ r(0,y-3,320,2,'#e99859');r(0,180-y+1,320,2,'#ed8758')
+ for(const yy of [y/2+1,179-y/2]){
+  star(28,Math.round(yy),2,honey100);star(291,Math.round(yy),2,honey100)
+  print93(c,yy<90?top:bot,160,Math.round(yy)-3,245,1,yy<90?cream100:mint100)
+ }
+}
+function sceneFrame100(cv,x,t,u,cache={}){
+ const c=cv.getContext('2d'),a=x.data,{r,block,star,glow}=kit93(c)
+ c.save();c.imageSmoothingEnabled=false
+ const src=(w,h)=>{const canvas=cache.src??=board93(w,h);return canvas.getContext('2d')}
+ const wide=(h,top,bot)=>{
+  strip100(c,x,320,h,top,bot);c.drawImage(cache.src,0,(180-h)/2,320,h)
+ }
+ switch(x.type){
+  case 'open':case 'rename': exterior100(c,x,t);break
+  case 'cafe':cafe100(c,x,t);break
+  case 'review':case 'sign':case 'gift':memento100(c,x,t);break
+  case 'start':case 'hire':case 'leave':case 'promote':case 'wave':case 'full':desk100(c,x,t);break
+  case 'msg':case 'duo':case 'serial':{
+   const [i,j]=x.ids
+   if(x.type==='msg'){
+    paris100(c,t)
+    r(0,117,320,63,'#321e43');r(0,117,320,3,honey100)
+    for(let n=0;n<10;n++)r(n*34,97,6,23,ink100)
+    glow(160,84,108,'#ff9b626e')
+    castFrame100(c,i,160,161,4.6,t,Math.floor(t*7)%41,true,true)
+    for(let n=0;n<13;n++)star(20+n*23,6+n*n%93,Math.round(1.7+Math.sin(n+t*3)),cream100)
+   }else{
+    set74(src(288,112),{id:x.type==='duo'?'first':'night',i,j},Math.floor(t*8),u<.52?i:j,1)
+    wide(124,x.type==='duo'?client100(a.client):scopeNames[a.area],cast100(x.ids))
+   }
+   break
+  }
+  case 'final':case 'season':case 'career':roof100(c,x,t);break
+  case 'spot':{
+   const z=cache.job??={...job93(a),agency97:x.agency},m=src(288,168)
+   if(u<.61)spot93(m,{z,t:u*8.6})
+   else{
+    const place=z.n%2,bg=cache.bg??=(place?rue93:metro93)(z,postcard93(z))
+    streetFrame93(m,{z,place,bg,t:reduce?4:.3+(u-.61)*10.4})
+   }
+   c.drawImage(cache.src,0,0,320,180);break
+  }
+  case 'street':case 'sequel':{
+   const m=src(288,168)
+   if(!cache.ed){
+    if(x.type==='street'){
+     cache.ed=edition95(a)
+     cache.ed.img=art95({...source95(a,a.choice),agency97:x.agency},a.choice)
+    }else{
+     cache.ed=projection96(a)
+     cache.ed.img=plate96(a,a.encore96.author,x.agency)
+    }
+   }
+   if(x.type==='street')set95(m,cache.ed,t)
+   else {cache.ed.t=t;draw96(m,cache.ed)}
+   c.drawImage(cache.src,0,0,320,180);break
+  }
+  case 'prize':prize97(c,{d:a,mode:'photo'},t,true);break
+  case 'train':{
+   src(320,128);station99({e:a,cv:cache.src,t,spoke:0,backdrop:cache.bg??=sky99(a),train:2.1})
+   wide(128,'PARIS  6',site99(a));break
+  }
+  case 'aside':{
+   set74(src(288,112),a,Math.floor(t*8),u<.52?a.i:a.j,u<.52?2:4)
+   wide(124,scripts74[a.id][2],cast100(x.ids));break
+  }
+  case 'press':{
+   cafe98(src(320,116),{choices:[a.press98],d:a,published:true,focus:0,bg:cache.bg??=dawn98(a)},t)
+   wide(116,'LA PIGE',title97(a));break
+  }
+  case 'city':{
+   scene90(src(282,96),a.i,Math.floor(t*9))
+   wide(110,'VOL  '+cities90[a.i].tag,cities90[a.i].studio);break
+  }
+  case 'pitch':{
+   if(a.side!=null){
+    const m=src(270,101),z=cache.z??={...mock94(a.id,a.side),agency97:x.agency}
+    m.drawImage(cache.bg??=room94(z,a.won),0,0,270,101)
+    x.ids.forEach((i,j)=>castFrame100(m,i,j?53:21,j?84:90,1.5,t,(Math.floor(t*7)+j*21)%46))
+    for(let j=0;j<3;j++)jury94(m,a.jury[j],j,t,a.won?1:-1,false,t,a.won&&t<1.78)
+    wide(120,client100(a.id),title95(z));break
+   }
+   if(!a.rival){desk100(c,x,t);break}
+  }
+  // The actual rival and their home skyline.
+  case 'duel':case 'contact':case 'score':{
+   cut85(src(240,80),a.id,Math.floor(t*8))
+   wide(108,rivals[a.id],boss36(a.id)[0])
+   break
+  }
+ }
+ c.restore()
+}
+
+// The napkin from the first conversation returns in Marius' closing line.
+function cafe100(c,x,t){
+ const {r,block,grad,glow,line,dot}=kit93(c)
+ const K=ink100,W=cream100,Y=honey100
+ paris100(c,t)
+ for(const x of [0,77,202,309]){r(x,0,10,110,K);r(x,0,1,100,'#d46966')}
+ r(0,89,320,29,'#5e243e');r(0,88,320,3,Y)
+ for(let n=0;n<10;n++){block(n*32,97,30,34,'#983446',4);r(n*32+4,100,21,2,'#c85751')}
+ for(const x of [133,267]){
+  r(x,0,2,22,K);dot(x,23,6,Y);block(x-15,15,31,9,K)
+  block(x-9,11,19,7,K);r(x-13,23,27,2,'#ff9948')
+  for(let i=0;i<82;i++)r(x-10-i*.49,25+i,20+i*.98,1,'#ffce6118')
+  glow(x,24,44,'#ffd77b8f')
+ }
+ for(const [j,i] of [1,2,0].entries()){
+  const X=[61,150,243][j]
+  castFrame100(c,i,X,j===1?116:122,2.4,t,(Math.floor(t*7)+j*16)%51,false,i===2)
+ }
+ grad(0,109,320,71,'#af5c41','#592939')
+ for(const y of [114,133,164]){r(0,y,320,2,'#5f2d3b');r(0,y+2,320,1,'#be7553')}
+ for(let a=0;a<27;a++)r(a*131%321,110+(a*29)%65,16+a*3%51,1,'#f98f5b2a')
+ c.save();c.translate(154,141);c.rotate(-.08)
+ r(-61,-21,128,56,'#37172c9e');r(-65,-25,130,54,'#ffdea6');r(-64,-24,128,50,'#fff0c8')
+ for(const j of [-60,59])r(j,-24,2,50,'#ec8260')
+ for(const j of [-20,21])r(-64,j,128,1,'#e56f5f')
+ const blue='#46345d'
+ print93(c,'LOYER',-51,-12,41,1,blue,'left')
+ r(-51,4,43,2,blue);r(-51,10,26,2,blue);r(-20,10,12,2,blue)
+ const p=reduce?1:Math.min(t*.66,1)
+ line(-54,0,-54+p*50,-17*p,'#c33843',2)
+ for(let n=0;n<3;n++)if(reduce||t>.65+n*.45){
+  const k=1+17*n
+  r(k,-7,11,3,blue);r(k,-5,2,18,blue);r(k+9,-5,2,18,blue);r(k,2,11,3,blue)
+ }
+ if(reduce||t>1.8)for(let n=0;n<Math.min(126,Math.floor((t-1.8)*100));n++){
+  const a=n*.05;r(23+32*Math.cos(a),1+16*Math.sin(a),2,2,'#bf3045')
+ }
+ c.restore()
+ const bias=(reduce?0:Math.round(Math.max(0,1-t*.27)*16))
+ line(197+bias,158,246+bias,137,K,6);line(198+bias,158,246+bias,137,Y,3);line(194+bias,162,200+bias,159,W,2)
+ for(const [x,y,z] of [[45,148,2],[264,126,1.4],[291,170,2]]){
+  c.save();c.translate(x,y);c.scale(z,z);cup100(c,0,0,W,t+x);c.restore()
+ }
+ for(let n=0;n<21;n++)r((n*17+2*Math.sin(t+n))%320,(n*31+t*6)%97,1,1,'#ffe6b479')
+}
+function memento100(c,x,t){
+ const {r,block,star}=kit93(c)
+ const K=ink100,Y=honey100,W=cream100
+ const gift=x.type==='gift',id=x.data.id,good=x.data.won!==false
+ const label=gift?'POUR '+x.data.who:client100(id)
+ paris100(c,t,true)
+ for(let j=0;j<320;j+=60){r(j,0,4,101,'#462744');r(j,0,1,101,Y)}
+ r(0,95,320,85,'#693043');r(0,98,320,3,Y)
+ for(let n=0;n<5;n++)r(0,110+16*n,320,1,'#462040')
+ c.save();c.translate(24,18);c.scale(3,3);drawContact83(c,key38(id),brands[id][5],t*1000,good);c.restore()
+ r(0,128,320,52,'#632d41');r(0,129,320,9,'#d37550');r(0,135,320,1,Y)
+ block(10,144,135,25,K,4);words100(c,person83(id)[0],77,153,124,1,W)
+ c.save();c.translate(224,90);c.rotate(.066);r(-61,-70,134,148,'#31172d87')
+ r(-66,-73,132,146,'#ffe3b6');r(-62,-69,124,138,W)
+ r(-57,-64,114,1,'#e7a582');r(-57,62,114,1,'#e7a582')
+ r(-21,-78,42,13,'#ea8175cf');words100(c,label,0,-52,108,1,K)
+ if(gift){
+  c.save();c.translate(-40,-39);c.scale(5,5);trinket83(c,id);c.restore()
+  words100(c,client100(id),0,44,109,1,K)
+ }else{
+  const z=mock94(id,0)
+  emblem93(c,z,-19,-41,38)
+  for(let n=0;n<3;n++)r(-42,n*6+3,n===2?47:84,2,'#b7a09a')
+  if(t>1.1||reduce){
+   c.rotate(-.18)
+   const ink=good?'#117868':'#af2943'
+   const word=x.type==='sign'?'SIGNÉ':good?'VALIDÉ':'À REVOIR'
+   block(-50,24,100,29,ink,3);block(-47,27,94,23,W,2)
+   print93(c,word,0,31,88,2,ink)
+  }
+ }
+ c.restore()
+ for(const x of [142,276,311])star(x,x%2?122:36,2+Math.round(Math.sin(x+t*5)),W)
+}
+
+
+let view100=null
+const pad100=i=>String(i).padStart(2,'0')
+function door100(end=false){
+ return '<button class="wide door100" onclick="cinema100('+end+')"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#fa6657" d="M4 13h21v16H4z"/><path fill="#ffd47a" d="M5 14h19v12H5z"/><path fill="#321a3b" d="M6 17h17v6H6zM24 18h6v10h-6z"/><path fill="#fffae5" d="M11 18v4l6-2z"/><circle cx="9" cy="8" r="6" fill="#ffeaaa"/><circle cx="21" cy="8" r="6" fill="#ffb772"/><path fill="#862f54" d="M7 6h4v4H7zM19 6h4v4h-4z"/></svg><span><b>Le film de l’agence</b><small>Revoir notre histoire</small></span><i aria-hidden="true"></i></button>'
+}
+function options100(v){
+ const years=[...new Set(v.all.filter(x=>x.day&&!x.data.summary).map(x=>Math.ceil(x.day/16)))]
+ const rows=[['cut','Le film'],['all','Toutes les scènes'],['stars','★ Mes scènes'],...years.map(y=>[y,'Saison '+y])]
+ return rows.map(([k,label])=>'<option value="'+k+'" '+(String(k)===v.filter?'selected':'')+'>'+label+'</option>').join('')
+}
+function select100(v,f){
+ if(f==='cut')return v.cut
+ if(f==='all')return v.all
+ if(f==='stars')return v.all.filter(x=>marks100().includes(x.key))
+ return v.all.filter(x=>!x.data.summary&&Math.ceil(x.day/16)===Number(f))
+}
+function runTime100(x){
+ if(x.type==='open')return 5.2
+ if(x.type==='spot'||x.data.reply)return 9.6
+ if(['aside','train','cafe','msg'].includes(x.type))return 9.5
+ if(x.type==='final')return 9
+ return Math.min(9,Math.max(6.6,2.4+x.line.length/14))
+}
+function cinema100(from=false){
+ if(view100||!(from?s.phase==='end':ready70()))return
+ const all=footage100(),cut=cut100(all)
+ const v={from,all,cut,list:cut,filter:'cut',idx:0,tab:'play',playing:!reduce&&!paused67,hold:false,
+  cv:null,serial:0,sources:new Set(),stamp:performance.now(),frame:0,observer:null,elapsed:0}
+ show('<header class="mast100"><b id="brand100">CINÉ <em>★</em> ÉTOILE</b><span id="counter100"></span><button type="button" id="quit100">'+(from?'Bilan':'Fermer')+' ×</button></header>'+
+ '<section id="screen100"><div class="picture100"><canvas id="project100" width="320" height="180" role="img"></canvas><div id="shutter100"></div></div>'+
+ '<div class="copy100"><div class="tag100"><span id="date100"></span><button id="keep100" aria-label="Ajouter à mes scènes" title="Ajouter à mes scènes"></button></div>'+
+ '<div aria-live="polite" aria-atomic="true"><h2 id="title100" dir="auto"></h2><div class="story100"><div id="icon100" aria-hidden="true"></div><div><b id="cast100"></b><p id="quote100"></p></div></div></div></div>'+
+ '<div class="bar100" aria-hidden="true"><span id="step100"></span></div>'+
+ '<div class="actions100"><button id="prev100" aria-label="Scène précédente" title="Scène précédente (←)"><span aria-hidden="true"></span></button><button id="play100" class="main100"></button><button id="next100" aria-label="Scène suivante" title="Scène suivante (→)"><span aria-hidden="true"></span></button></div>'+
+ '<div class="tool100"><button id="list100">▦ &nbsp;Scènes</button><button id="print100" title="Télécharger l’affiche de cette scène">↓ &nbsp;Affiche</button><button id="song100" title="Musique du jeu"></button></div></section>'+
+ '<section id="shelf100" hidden><div class="toolbar100"><select id="filter100" aria-label="Choisir le montage">'+options100(v)+'</select><button id="resume100">Retour au film</button></div><div id="cards100"></div></section><div id="note100" role="status"></div>',from)
+ view100=v;v.cv=$('project100')
+ modal.className='retro100';modal.setAttribute('aria-labelledby','brand100')
+ back77=$('quit100')
+ const here=()=>v===view100&&modal.open&&v.cv.isConnected
+ function quit(){if(!here())return;if(v.tab==='shelf')return hideShelf100(v);if(v.from)end();else closeM()}
+ function key(e){
+  if(e.ctrlKey||e.altKey||e.metaKey||!here())return
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(!e.repeat)quit();return}
+  if(v.tab==='shelf')return
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+   e.preventDefault();if(!e.repeat)go100(v,v.idx+(e.key==='ArrowRight'?1:-1))
+  }else if(e.key===' '&&(!e.target.closest('button')||e.target.id==='play100')){
+   e.preventDefault();if(!e.repeat)toggle100(v)
+  }
+ }
+ function close(){if(v===view100&&!modal.open)stop74()}
+ function vis(){v.stamp=performance.now();if(document.hidden)silence100(v)}
+ modal.addEventListener('keydown',key,true);modal.addEventListener('close',close)
+ document.addEventListener('visibilitychange',vis)
+ cleanup74=()=>{
+  v.observer?.disconnect();cancelAnimationFrame(v.frame);clearTimeout(v.notice)
+  modal.removeEventListener('keydown',key,true);modal.removeEventListener('close',close)
+  document.removeEventListener('visibilitychange',vis);silence100(v)
+  view100=null
+  requestAnimationFrame(()=>{if(!view100&&musicOn)sync79(true)})
+ }
+ back77.onclick=quit
+ $('prev100').onclick=()=>go100(v,v.idx-1)
+ $('next100').onclick=()=>go100(v,v.idx+1)
+ $('play100').onclick=()=>toggle100(v)
+ $('keep100').onclick=()=>star100(v,v.list[v.idx])
+ $('list100').onclick=()=>shelf100(v)
+ $('resume100').onclick=()=>hideShelf100(v)
+ $('filter100').onchange=e=>cards100(v,e.target.value)
+ $('print100').onclick=()=>poster100(v)
+ $('song100').onclick=()=>{toggleMusic();paint100(v)}
+ function loop(now){
+  if(!here())return
+  const delta=Math.max(0,Math.min(.25,(now-v.stamp)/1000))
+  v.stamp=now
+  if(v.tab==='play'&&!document.hidden&&v.playing){
+   v.elapsed+=delta
+   if(v.elapsed>=v.duration){
+    if(v.idx+1<v.list.length)go100(v,v.idx+1,true)
+    else {
+     v.elapsed=v.duration;v.playing=false;v.ended=true;paint100(v)
+     if(radio79.current?.k==='legende'&&radio79.manual!=='legende'){
+      v.hold=true;leave79(radio79.current,1.1);radio79.current=null;radio79.target=null
+     }
+    }
+   }
+   render100(v)
+  }
+  v.frame=requestAnimationFrame(loop)
+ }
+ if(radio79.current?.k!=='legende')radio79.positions.legende=0
+ if(musicOn)playTrack()
+ go100(v,0,true);$('play100').focus({preventScroll:true})
+ v.frame=requestAnimationFrame(loop)
+}
+function silence100(v){
+ ++v.serial
+ for(const s of v.sources)try{s.stop()}catch{}
+ v.sources.clear()
+}
+async function effect100(v,key){
+ if(!effectScale75()||document.hidden||v.hold)return
+ try{
+  const c=context(),ticket=v.serial
+  if(!buffers97.has(key)){
+   const raw={flash:click97,clap:jurySound94,paper:flipSound95,film:slide96}[key]
+   buffers97.set(key,c.decodeAudioData(Uint8Array.from(atob(raw),ch=>ch.charCodeAt(0)).buffer))
+  }
+  const b=await buffers97.get(key)
+  if(v!==view100||ticket!==v.serial||!effectScale75()||document.hidden||!modal.open||v.hold)return
+  const src=c.createBufferSource(),g=c.createGain();src.buffer=b
+  g.gain.value=({flash:.34,clap:.26,paper:.32,film:.21})[key]
+  src.connect(g);g.connect(effects75(c));v.sources.add(src)
+  src.onended=()=>{v.sources.delete(src);src.disconnect();g.disconnect()}
+  src.start()
+ }catch{}
+}
+function note100(v,txt){
+ clearTimeout(v.notice);$('note100').textContent=txt
+ v.notice=setTimeout(()=>{if(view100===v)$('note100').textContent=''},2600)
+}
+function star100(v,x){
+ const old=s.story100,prev=marks100(),on=prev.includes(x.key)
+ if(!on&&prev.length>=50)return note100(v,'50 scènes favorites. Retire une étoile pour faire de la place.')
+ const clips=(old?.clips||[]).filter(a=>a.key!==x.key)
+ if(!on&&!x.key.startsWith('e')&&['aside','serial','train','duel','score','contact','career','hire'].includes(x.type))clips.push({...x})
+ s.story100={...(old||{seq:0,events:[]}),clips,stars:on?prev.filter(k=>k!==x.key):[...prev,x.key]}
+ if(!save()){
+  if(old)s.story100=old;else delete s.story100
+  return note100(v,$('save').textContent)
+ }
+ cue75(on?'paper':'card');paint100(v)
+ if(v.tab==='shelf')cards100(v,$('filter100').value,true)
+ else note100(v,on?'Retirée de « Mes scènes »':'★ Ajoutée à « Mes scènes »')
+}
+function highlight100(el,x){
+ const on=marks100().includes(x.key)
+ el.setAttribute('aria-pressed',String(on));el.textContent=on?'★':'☆'
+ el.title=on?'Retirer de mes scènes':'Ajouter à mes scènes'
+ el.setAttribute('aria-label',el.title+' · '+x.title)
+}
+function paint100(v){
+ const x=v.list[v.idx]
+ $('counter100').textContent=pad100(v.idx+1)+' / '+pad100(v.list.length)
+ $('prev100').disabled=v.idx===0;$('next100').disabled=v.idx===v.list.length-1
+ $('play100').textContent=v.ended?'↺  Revoir':v.playing?'Ⅱ  Pause':'Lecture'
+ $('play100').classList.toggle('playMark100',!v.ended&&!v.playing)
+ $('play100').title=v.ended?'Revoir le montage':v.playing?'Mettre en pause':'Lecture automatique'
+ $('song100').textContent=musicOn?'♫  Musique':'♫  Coupée'
+ $('song100').setAttribute('aria-label',musicOn?'Couper la musique du jeu':'Activer la musique du jeu')
+ $('song100').setAttribute('aria-pressed',String(musicOn))
+ highlight100($('keep100'),x)
+}
+function go100(v,i,auto=false){
+ if(i<0||i>=v.list.length||view100!==v)return
+ silence100(v)
+ const x=v.list[i],duration=runTime100(x)
+ if(v.ended&&v.hold){v.hold=false;radio79.positions.legende=0;if(musicOn)playTrack()}
+ $('note100').textContent='';v.idx=i;v.elapsed=0;v.ended=false;v.cache={};v.drew=-1;v.lastLine=null
+ const length=v.list.reduce((a,x)=>a+runTime100(x),0)
+ v.duration=v.filter==='cut'&&v.list.length>=9?duration*79/length:duration
+ v.stamp=performance.now()
+ $('date100').textContent=date100(x);$('title100').textContent=x.title
+ v.cv.setAttribute('aria-label',x.title+' · '+x.credit+' · '+date100(x))
+ const fade=$('shutter100')
+ if(!reduce&&fade.animate)fade.animate([{opacity:.74},{opacity:0}],{duration:380,easing:'ease-out'})
+ paint100(v);render100(v,true)
+ if(!auto)cue75('paper')
+ if(document.activeElement?.disabled)$('play100').focus({preventScroll:true})
+ if(['prize','open','press','spot','final','street','sequel'].includes(x.type))
+  effect100(v,x.type==='prize'?'clap':x.type==='press'?'paper':x.type==='final'?'flash':'film')
+}
+function render100(v,force=false){
+ const x=v.list[v.idx],ratio=Math.min(1,v.elapsed/v.duration),tick=Math.floor(v.elapsed*12)
+ const u=reduce||!v.playing&&v.elapsed===0?.73:ratio,t=reduce||!v.playing&&v.elapsed===0?4.7:v.elapsed
+ const manual=!v.playing&&!v.elapsed||reduce
+ if(force||!reduce&&v.drew!==tick){
+  v.drew=tick
+  sceneFrame100(v.cv,x,t,u,v.cache)
+ }
+ const dialogue=['train','aside','cafe','msg'].includes(x.type)||!!x.data.reply
+ const [who,line]=sentence100(x,manual?.8:ratio)
+ if(v.lastLine!==line||force){
+  v.lastLine=line
+  const icon=$('icon100'),a=x.data
+  let i=x.ids[0]
+  if(x.type==='aside')i=manual||ratio>=.52?a.j:a.i
+  if(x.type==='press')i=a.press98.who
+  if(x.type==='prize')i=a.mic98??x.ids[0]
+  const foe=['duel','score','contact'].includes(x.type)||a.rival&&x.type==='pitch'
+  const hide=['open','start'].includes(x.type)||who==='Ta réponse'||x.type==='train'&&who==='Toi'
+  icon.innerHTML=x.type==='final'||x.type==='cafe'&&who==='Marius'?portraitM80():hide?'':foe?portrait47(a.id):i!=null?face(i):''
+  icon.hidden=!icon.innerHTML
+  $('cast100').textContent=who
+  const quote=$('quote100')
+  quote.textContent=line
+  if(manual&&dialogue){
+   const [lead,first]=sentence100(x,0)
+   const prev=document.createElement('span')
+   prev.className='former100';prev.textContent=(x.data.reply?'':lead.split(' · ')[0]+' — ')+first
+   quote.prepend(prev)
+  }
+ }
+ $('step100').style.transform='scaleX('+((v.idx+ratio)/v.list.length)+')'
+}
+function toggle100(v){
+ if(v.ended){
+  v.playing=true;v.hold=false
+  if(radio79.current?.k==='legende')stopTrack()
+  radio79.positions.legende=0
+  if(musicOn)playTrack()
+  go100(v,0);return
+ }
+ v.playing=!v.playing;v.hold=!v.playing;v.stamp=performance.now()
+ if(v.playing){if(musicOn)playTrack();render100(v,true)}
+ else {silence100(v);if(musicOn)stopTrack()}
+ paint100(v)
+}
+function shelf100(v){
+ v.tab='shelf';silence100(v);$('note100').textContent=''
+ $('screen100').hidden=true;$('shelf100').hidden=false
+ $('filter100').value=v.filter==='cut'?'all':v.filter
+ cards100(v,$('filter100').value);$('filter100').focus({preventScroll:true})
+ cue75('paper')
+}
+function cards100(v,filter,keep=false){
+ const el=$('cards100'),items=select100(v,filter),before=el.scrollTop
+ v.observer?.disconnect()
+ const current=v.list[v.idx]
+ $('counter100').textContent=items.length+' scène'+(items.length>1?'s':'')
+ el.innerHTML=items.map((x,j)=>'<div class="clip100 '+(x===current?'now100':'')+'"><button class="jump100" data-n="'+j+'"><canvas aria-hidden="true" width="320" height="180"></canvas><span><small>'+date100(x)+'</small><b dir="auto">'+escaped82(x.title)+'</b><i>'+escaped82(x.credit)+'</i></span></button><button class="save100"></button></div>').join('')||'<p class="empty100">Marque tes scènes préférées avec ☆ pour les revoir ici, dans l’ordre de ton histoire.</p>'
+ function preview(node){
+  const x=items[Number(node.dataset.n)]
+  sceneFrame100(node.querySelector('canvas'),x,4.7,x.type==='spot'?.5:.8)
+ }
+ const observer=v.observer=window.IntersectionObserver?new IntersectionObserver(entries=>{
+  if(view100!==v||v.tab!=='shelf'||v.observer!==observer)return
+  for(const entry of entries)if(entry.isIntersecting){
+   preview(entry.target);observer.unobserve(entry.target)
+  }
+ },{root:el,rootMargin:'90px'}):null
+ for(const [j,x] of items.entries()){
+  const row=el.children[j],btn=row.firstElementChild,star=row.lastElementChild
+  highlight100(star,x)
+  star.onclick=()=>star100(v,x)
+  btn.onclick=()=>{
+   v.filter=filter;v.list=items;v.idx=j
+   hideShelf100(v);go100(v,j)
+  }
+  if(observer)observer.observe(btn);else preview(btn)
+ }
+ el.scrollTop=keep?before:0
+}
+function hideShelf100(v){
+ v.observer?.disconnect();$('cards100').replaceChildren();v.tab='play';v.stamp=performance.now()
+ $('shelf100').hidden=true;$('screen100').hidden=false
+ modal.scrollTop=0;paint100(v);$('play100').focus({preventScroll:true})
+}
+// Private PNG made in the browser. The featured frame is surrounded by two different
+// scenes from this career. The print never contains an invented award or an inferred date.
+function printArt100(v,x){
+ const cv=board93(1440,1800),c=cv.getContext('2d')
+ const {r,block,star,grad,glow,line}=kit93(c)
+ const K='#21142e',Y='#ffcc78',R='#e55a51',W='#ffe9bb',A='#94ebd2'
+ grad(0,0,1440,1800,'#2d183a','#20182e','#301637')
+ glow(715,120,710,'#e8444e50')
+ for(let j=0;j<3900;j++)r((j*91+Math.floor(j/13))%1440,(j*71+j*j)%1800,3+j%3,3,'#ffb56b0d')
+ for(let j=0;j<2;j++){
+  const p=j===0?37:53
+  for(const a of [p,1440-p-4])r(a,p,4,1800-p*2,Y)
+  for(const a of [p,1800-p-4])r(p,a,1440-2*p,4,Y)
+ }
+ const text=(value,y,size,color,width=1190,font='Arial',weight=800)=>{
+  c.save();c.textAlign='center';c.textBaseline='middle'
+  c.fillStyle=color;c.font=weight+' '+size+'px '+font
+  c.fillText(value,720,y,width);c.restore()
+ }
+ for(let side of [-1,1]){
+  const X=720+side*518
+  for(let j=-1;j<2;j++)r(X-(139-24*Math.abs(j)),122+j*12,278-48*Math.abs(j),4,Y)
+  star(X-174*side,124,18,Y)
+ }
+ text('C I N É M A    É T O I L E      ★      P A R I S',125,35,Y)
+ const name=title100().toLocaleUpperCase('fr')
+ text(name,250,138,'#9b3648',1220,'Arial',1000);text(name,241,138,W,1220,'Arial',1000)
+ text('L A    L É G E N D E    D E    L ’ A G E N C E',351,31,A)
+ function still(a,left,y,size,hero){
+  const cv=board93(320,180)
+  sceneFrame100(cv,a,a.type==='open'?4.7:4.1,a.type==='spot'?.84:.78)
+  r(left-6,y-6,320*size+12,180*size+12,hero?Y:'#a86357')
+  c.drawImage(cv,left,y,320*size,180*size)
+ }
+ still(x,80,403,4,true)
+ const main=x.type==='open'?'La première':x.type==='final'?'La photo de famille':x.title
+ text(main,1196,63,W,1204)
+ text(date100(x)+'     ·     '+x.credit,1263,37,Y)
+ const rest=v.cut.filter(item=>item!==x),first=rest[0],last=rest.at(-1)
+ const mid=rest.find(t=>['prize','spot','street','pitch'].includes(t.type))||rest.find(t=>t!==first&&t!==last)
+ const strip=[first,mid,last].filter(Boolean)
+ r(77,1314,1286,288,'#151326')
+ for(let i=0;i<34;i++)for(const y of [1324,1575])block(90+i*37.6,y,21,14,'#dc9c6d',3)
+ for(const [j,z] of strip.entries())still(z,720-(strip.length-1)*212-184+424*j,1355,1.15,false)
+ const cast=[...new Set([...founders100(),...v.all.filter(z=>z.type==='hire').map(z=>z.data.i),...s.team])].map(i=>names[i])
+ const lines=Math.ceil(cast.length/13)
+ for(let j=0;j<lines;j++){
+  const n=Math.ceil(cast.length/lines)
+  text(cast.slice(j*n,j*n+n).join('   ·   '),1651-(lines-1)*13+j*27,lines===1?38:26,W,1210)
+ }
+ text('P I T C H   S H I F T     ◆     S A I S O N   '+pad100(s.season),1716,24,A)
+ return cv
+}
+function poster100(v){
+ const x=v.list[v.idx]
+ const link=document.createElement('a')
+ link.download='Pitch-Shift-'+(title100()+'-'+x.key).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-')+'.png'
+ link.href=printArt100(v,x).toDataURL('image/png')
+ modal.append(link);link.click();link.remove();effect100(v,'flash')
+ note100(v,'Affiche souvenir · PNG 1 440 × 1 800')
+}
+
 
 if(s.furn84)s.furn84=read84().layout
 preferences66()
