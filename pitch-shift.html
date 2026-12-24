@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V9.8 — Jeu de gestion d’agence média</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch Shift V9.9 — Jeu de gestion d’agence média</title>
 <meta property="og:title" content="Pitch Shift — Jeu de gestion d’agence média">
 <meta property="og:description" content="Visez le Top 10 des agences indépendantes de Paris, puis le podium français et la première place mondiale.">
 <meta property="og:type" content="website">
@@ -3824,6 +3824,69 @@ body[data-view] dialog.oral77 .answers94 .option:enabled:is(:hover,:focus-visibl
 #modal.night97 .piece98 small{color:#8e203a}
 #modal.edition98 #credit98{letter-spacing:.01em}
 #modal.edition98 .copy98{padding:0 2px}
+
+/* V9.9 · Les anciens */
+#board button.pass99,#board button.tag99,#modal button.tag99{display:flex;align-items:center;width:100%;margin:10px 0 12px;gap:12px;padding:9px 13px;border-radius:10px;text-transform:none;text-align:left;justify-content:flex-start;background:linear-gradient(112deg,#253450,#1c2943);box-shadow:0 3px #111228;color:#f9f0e2;border:1px solid #66949c;font:700 15px/1.2 Arial,sans-serif;letter-spacing:0}
+#board button.pass99{background:linear-gradient(112deg,#213454,#124547);border-color:#54b9ab}
+#board .pass99 .metro99,#modal.station99 .metro99{display:grid;place-items:center;flex:none;width:36px;height:36px;color:#ffe492;font:900 23px/1 Arial;border:3px solid currentColor;border-radius:50%;background:#213454}
+#board .pass99 strong,#board .tag99 strong,#modal button.tag99 strong{font:700 24px/1 Arial;margin-left:auto;color:#ffdb91}
+#board .pass99 small,#board .tag99 small,#modal .tag99 small{display:block;color:#a6f1dc;font:700 12px/1.28 Arial;text-transform:none;letter-spacing:.02em;margin:0 0 2px}
+#board .tag99 .face,#modal .tag99 .face{display:block;width:36px;height:36px;flex:0 0 36px;margin:0;border-radius:6px;max-width:none}
+#board button.tag99.pink99,#modal button.tag99.pink99{background:linear-gradient(115deg,#4d2645,#31223b);border-color:#a95a79}
+#board .tag99.pink99 small,#modal .tag99.pink99 small{color:#ffb1b8}
+#board .person small.hiring99{color:#ffcf94;text-transform:none;line-height:1.24;letter-spacing:0}
+#modal .signed .home99{background:#332344;color:#ffe297;padding:10px 14px;border:1px solid #675378;border-radius:12px;font:700 16px/1.35 Arial;max-width:380px;margin:10px auto 16px}
+#modal.station99{--mint:#9aefdc;--plate:#213a4b;--tint:#75c6bc;--paper:#ffe6ab;--ink:#221735;--label:#214a51;width:min(96vw,548px);max-width:96vw;max-height:96dvh;padding:0 15px 16px;background:linear-gradient(156deg,#243755,#201836 70%);color:#fff3dd;border:1px solid var(--tint);box-shadow:0 15px 80px #040420b8;border-radius:15px;overflow:auto;text-align:left;font:16px/1.35 Arial,sans-serif}
+#modal.station99.pink99{--mint:#ffb49a;--plate:#512947;--tint:#de878f;--label:#672547;background:linear-gradient(156deg,#562841,#231936 70%)}
+#modal.station99::backdrop{background:radial-gradient(ellipse at 50% 34%,#282044e5,#100b21f5)}
+#modal.station99 button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;background:var(--plate);border:1px solid #ffffff44;padding:10px 13px;color:#fff4d7;border-radius:8px;box-shadow:0 3px #140f27;letter-spacing:0;text-transform:none;font:700 15px/1.25 Arial,sans-serif;white-space:normal}
+#modal.station99 .head99,#modal.station99 .head99>div,#modal.station99 .role99,#modal.station99 .stops99{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#modal.station99 .head99{padding:10px 0 12px;font:bold 17px/1.15 Arial}
+#modal.station99 .head99 button{font-size:14px;padding:8px 13px}
+#modal.station99 .head99 .metro99{font-size:19px;width:30px;height:30px;border-width:2px}
+#modal.station99 .ticket99{overflow:hidden;border:2px solid #140f27;box-shadow:0 0 0 1px #ffffff42,0 4px #150f2c;border-radius:11px;background:#fff0d3}
+#modal.station99 #quai99{display:block;width:100%;height:auto;max-width:none;margin:0;background:#3d264c;border:0;border-radius:0;image-rendering:pixelated}
+#modal.station99 #chat99{background:linear-gradient(120deg,#fff1d2,#ffe3bc);color:var(--ink);padding:0 16px 16px}
+#modal.station99 .role99{background:var(--label);padding:10px 15px;margin:0 -16px 13px;color:var(--mint);line-height:1.15}
+#modal.station99 .role99 b{font-size:21px;color:#fff5da}
+#modal.station99 .role99 span{text-align:right;font-size:14px;font-weight:bold}
+#modal.station99 .reply99{font:700 18px/1.35 Arial;color:var(--ink);text-wrap:pretty}
+#modal.station99 .said99{color:#5d3c4c;display:flex;align-items:baseline;gap:9px;margin-bottom:9px;font-size:15px}
+#modal.station99 .said99 small{font:bold 12px/1.2 Arial;color:var(--label);letter-spacing:.07em;margin:0;text-transform:uppercase}
+#modal.station99 #foot99{margin-top:17px}
+#modal.station99 .ask99{display:block;font:700 12px/1.2 monospace;color:var(--mint);letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px}
+#modal.station99 .answer99,#modal.station99 .leave99{width:100%;margin:7px 0 0;justify-content:space-between;text-align:left;border-color:var(--tint);padding:11px 15px;min-height:48px}
+#modal.station99 .answer99 b{font-size:22px;line-height:1;color:var(--mint)}
+#modal.station99 .leave99{color:#2e1a31;background:linear-gradient(#ffe69b,#ffae6c);border-color:#fff0b0;box-shadow:0 3px #a64744;justify-content:center;text-align:center}
+#modal.station99 .recap99{font:14px/1.35 Arial;color:#ecdcec;background:transparent;padding:0;border:0;margin:0 0 5px}
+#modal.station99 .recap99 summary{font:700 13px/1.24 Arial;color:#ddd9ee;margin:0;cursor:pointer;min-height:36px;padding:8px 0}
+#modal.station99 .recap99 div{margin:4px 0 9px}
+#modal.station99 .update99{padding:10px 14px;background:#170f2b85;border-radius:8px;border-left:3px solid var(--mint);font-size:15px;color:#ffe9d0;margin-bottom:7px;line-height:1.3}
+#modal.station99 .update99 b{display:block;color:var(--mint);font-size:13px;margin:0 0 3px}
+#modal.station99 .stops99{position:static;background:none;margin:14px 0 0;padding:0;border:0;font:700 14px/1.2 Arial;color:#ebdcee}
+#modal.station99 .stops99 button{width:46px;font-size:21px;line-height:1}
+#modal.station99 button:hover,#board button.pass99:hover,#board button.tag99:hover,#modal button.tag99:hover{filter:brightness(1.17);border-color:#ffda8b}
+#modal.station99 :is(button,summary):focus-visible,#board .pass99:focus-visible,#board .tag99:focus-visible,#modal .tag99:focus-visible{outline:2px solid #ffe394;outline-offset:3px}
+#modal.station99 #err99{color:#ffbeb2;font-size:14px}
+@media(max-width:445px),(max-height:710px){
+ #modal.station99{padding:0 10px 13px}
+ #modal.station99 .head99{padding:6px 0 9px;font-size:16px}
+ #modal.station99 .reply99{font-size:16px}
+ #modal.station99 .role99{padding:9px 12px;margin-bottom:11px}
+ #modal.station99 .role99 b{font-size:18px}
+ #modal.station99 .role99 span{font-size:13px}
+ #modal.station99 .answer99{font-size:14px;padding:9px 11px;min-height:44px}
+ #modal.station99 #chat99{padding-bottom:12px}
+ #modal.station99 .stops99{margin-top:12px}
+ #modal.station99 #foot99{margin-top:13px}
+}
+@media(min-width:710px) and (max-height:500px){
+ #modal.station99{width:95vw;display:grid;grid-template-columns:1.13fr 1fr;gap:0 15px;align-items:center}
+ #modal.station99:not([open]){display:none}
+ #modal.station99 .ticket99{grid-column:1;grid-row:1/4;align-self:start;margin:12px 0 0}
+ #modal.station99 .head99,#modal.station99 #foot99,#modal.station99 .stops99{grid-column:2;margin:5px 0 0}
+ #modal.station99 .reply99{font-size:15px}
+}
 </style><main><button id="mini51" hidden onclick="top51()"></button><header><h1>PITCH <em>SHIFT</em></h1><span class="by75">Agence média</span><button class="right" id="music" aria-label="Musique" aria-pressed="false" onclick="toggleMusic()" title="Musique"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5v12a4 3.3 0 1 0 2 3V9l9-2v7a4 3.3 0 1 0 2 3V2Z"/></svg>Musique</button><button onclick="sound()" id="audio" aria-pressed="false" title="Bruitages">Effets</button><button id="mixBtn75" onclick="mix75()" title="Son et dialogues" aria-label="Son et dialogues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true"><path d="M5 3v10m0 4v4M12 3v4m0 4v10M19 3v9m0 4v5M2 15h6M9 9h6M16 14h6"/></svg></button><button class="openRules" onclick="help()" aria-label="Codex">Codex</button></header><div id="toast75" role="status" hidden></div>
 <div class="hud75"><div class="scene"><div style="position:relative"><canvas role="img" id="city" width="544" height="106"></canvas><button id="sign52" onclick="studio52()" title="Identité de l’agence"></button><div class="caption mono" id="locationTag"></div><button hidden id="signal43" onclick="open43()" aria-label="Au bureau · Nouvelle scène"></button><div id="musicStrip" hidden><button id="trackTitle" onclick="jukebox79()" aria-label="Ouvrir le jukebox"></button><input aria-label="Volume de la musique" id="musicVolume" type="range" min="1" max="100" step="1" value="38" oninput="volumeChange()"></div><button id="night79" aria-label="Quatre heures passées · Vinyle rare · Ouvrir le jukebox" hidden onclick="jukebox79()"><span aria-hidden="true">☾</span> Quatre heures passées <small>Vinyle rare</small> ›</button></div><button id="tour78" onclick="tour78()" aria-label="Suivre l’équipe dans les bureaux">Suivre l’équipe　↗</button><button hidden id="flash92" onclick="see92(+this.dataset.day)"></button><button hidden id="lobby74" onclick="open74()"></button><div class="stats" id="stats"></div></div>
 <section class="week75"><div id="week75"></div><button id="agenda" onclick="agenda()"></button><div id="run75"></div></section></div>
@@ -3879,7 +3942,7 @@ function store86(game,rest,slot,open){
 function save(){
  pass86=opened86()
  const error=store86(s,other86,slot86,pass86)
- $('save').textContent=error||(other86?(slot86?'Agence +':'Agence initiale')+' • Sauvegarde locale':'Sauvegarde locale • V9.8')
+ $('save').textContent=error||(other86?(slot86?'Agence +':'Agence initiale')+' • Sauvegarde locale':'Sauvegarde locale • V9.9')
  return !error
 }
 function take86(target,parked,slot){
@@ -3998,6 +4061,15 @@ function cue75(kind,index=0){
     tap(195,.03);layer(820,185,.024,.079,.013,'triangle')
     pluck(d.tempo>11?392:493.88,.076,.02,.22)
    }
+  }else if(kind==='quai99'){
+   const f=index?293.66:329.63
+   pluck(1.5*f,0,.028,.38);pluck(f*2,.115,.027,.57)
+   layer(f,f,.12,.58,.019,'sine',.018)
+   layer(f*4.01,f*4,.12,.30,.008,'sine',.02)
+  }else if(kind==='return99'){
+   tap(188,.024)
+   const f=index?349.23:392
+   pluck(f,.04,.027,.4);pluck(f*1.25,.126,.024,.48);pluck(f*1.5,.212,.024,.64)
   }else if(kind==='flight90'){
    tap(190,.032)
    layer(525,650,0,.36,.011,'sine',.043)
@@ -9014,15 +9086,23 @@ function recruit76(c,t,team,area){
 const zones76=['Bureau des comptes','Salon de l’équipe','Salle du jury','Arcade des talents','Siège de l’agence']
 function scene76(){
  const main=document.querySelector('main'),before=main.dataset.view
+ // A modal return may also change the tab. Never animate the interactive
+ // root while the browser is clearing its native modal inert state.
+ if(before!=null&&before!=tab)renewBoard66()
  main.dataset.view=document.body.dataset.view=tab
  $('locationTag').innerHTML='<span>'+areaName()+'　/　</span>'+zones76[tab]
  const present=tab===0?[...crew78.values()].filter(a=>a.x>0&&a.x<544).map(a=>a.i):tab===1?occupants78(-2):[]
  $('city').setAttribute('aria-label',[zones76[tab],stageLabel(),...present.map(i=>names[i])].join(' · '))
  if(before!=null&&before!=tab&&!reduce&&main.animate){
-  for(const el of [$('city'),$('board')]){
-   el.getAnimations().forEach(a=>a.cancel())
-   el.animate(el.id==='city'?[{opacity:.68},{opacity:1}]:[{opacity:.64,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:190,easing:'ease-out'})
-  }
+  const city=$('city')
+  city.getAnimations().forEach(a=>a.cancel())
+  city.animate([{opacity:.68},{opacity:1}],{duration:190,easing:'ease-out'})
+  // Select the newly painted, decorative menu heading, never its controls.
+  const board=$('board')
+  requestAnimationFrame(()=>{
+   if(!board.isConnected||modal.open)return
+   board.querySelector('.head75')?.animate([{opacity:.64,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:190,easing:'ease-out'})
+  })
  }
 }
 function docket76(j){
@@ -10418,7 +10498,7 @@ function settle61(){
  if(e.play){
   const key=won?'lost85':'beat85'
   c[key]=(c[key]||0)+1
-  memory85(id,won,'Défi')
+  memory85(id,won,'Défi');outcome99(id,won,true)
   if(won&&bonus)c.read85=e.plan85
   l.reply={id,season:s.season,week:s.week,text:profile85(id)[won?4:5]}
  }
@@ -10744,7 +10824,7 @@ function agencies85(l,m){
   const c=l.clubs[id],entry=e?.field85.find(x=>x.id===id)
   const badge=entry?entry.note:boss36(id)[0]
   return '<button class="team85"'+ink85(id)+' onclick="league36('+m+',1,false,'+id+')">'+portrait47(id)+
-   '<span class="teamName85"><small>'+(id===l.foe?'Ennemie jurée':badge)+'</small><b>'+rivals[id]+'</b><span>'+boss36(id)[0]+'</span></span>'+
+   '<span class="teamName85"><small>'+(id===l.foe?'Ennemie jurée':badge)+'</small><b>'+rivals[id]+'</b><span>'+(current99(id,true)?(current99(id,true).chief||current99(id,true).promoted!=null?'Direction · ':'Pitchs · ')+names[current99(id,true).i]:boss36(id)[0])+'</span></span>'+
    '<span class="pos85"><b>#'+position85(m,id)+'</b><small>'+(c.move>0?'▲ '+c.move:c.move<0?'▼ '+(-c.move):'—')+'</small></span><strong aria-hidden="true">›</strong></button>'
  }).join('')
  return heading+'<div class="teams85">'+teams+'</div>'+
@@ -10756,7 +10836,7 @@ function profileCard85(l,m,id){
  const line=last?(last.won?p[6]:voice47(id)[5]):memory47(id)||thread47(id)?.[1]||b[4]
  const vs=(w,d)=>w+' V · '+d+' D'
  const lastLine=last?last.kind+' · Sais. '+last.season+' · '+(last.won?'Tu as gagné':'Tu as perdu'):''
- return hero85(id,line,foe61(id)?'Ennemie jurée':skills[b[2]])+
+ return hero85(id,line,foe61(id)?'Ennemie jurée':skills[b[2]])+tag99(current99(id,true),4)+
  '<article class="style85"'+ink85(id)+'><div class="sub85"><b>'+p[0]+'</b><span>#'+position85(m,id)+'</span></div><div>'+p[2]+'</div><small>'+p[1]+'.</small>'+
  (c.read85==null?'':'<div class="memory85">Anticipe ta tactique « '+plans85[c.read85][0]+' ».</div>')+'</article>'+
  btn((h.pin47?'Revoir l’échange':'En aparté')+' · '+b[0].split(' ')[0]+'　›','private47('+id+')','cta join85 dmLink47')+
@@ -10815,7 +10895,7 @@ function challenge36(id){
  return quote36(id,rematch?voice47(id)[5]:a?a[2]:memory47(id)||(rank()<=seat61(id)&&brandMarket(id)===scope()?'Vous nous avez dépassés. Pour ce budget, il faudra encore me battre.':d[4]),foe61(id)?'Ennemie jurée':rematch?'Revanche':'Pitch')
 }
 function result36(id,won){
- outcome98(id,won)
+ outcome98(id,won);outcome99(id,won)
  if(!active36()||!boss36(id))return ''
  const h=note36(id,(won?'Victoire':'Défaite')+' · '+brands[id][0])
  h[won?'w':'l']++
@@ -10873,6 +10953,7 @@ function resolveOffer(keep){
   s.raises??={};s.raises[i]=(s.raises[i]||0)+1
   s.log=names[i]+' reste dans l’équipe. Salaire augmenté de '+euro(raise)+' par semaine.'
  }else{
+  exit99(i,rivals.indexOf(firm))
   if(a)a.slots=[a.slots[0]===i?a.slots[1]:a.slots[0],-1]
   s.team=s.team.filter(x=>x!==i)
   s.pool.unshift(i)
@@ -11349,7 +11430,7 @@ function detail(j,fromFinance=false){
  const alert=a.slots[0]<0?'Nomme un responsable pour toucher le forfait.':avail(id)&&!a.live?'Vague manquée si la campagne reste en pause.':''
  const body=brand77(id,acting77(a,m),coverage75(m,id))+waves77(id)+line+
   (alert?'<div class="warning77">'+alert+'</div>':'')+
-  '<div class="lineup77">'+duo+'</div>'+status60(a,m)+proof94(id,a.paper94||null)+trace95(id)+door83(j,fromFinance)+page+(scope()?growthBar(a,j):'')+
+  '<div class="lineup77">'+duo+'</div>'+status60(a,m)+proof94(id,a.paper94||null)+trace95(id)+tag99(current99(id,false),fromFinance?3:2)+door83(j,fromFinance)+page+(scope()?growthBar(a,j):'')+
   fold77('Brief et coût de l’équipe',graph(m.v,brands[id][2])+comparePay(a))+
   fold77('Calcul de la commission',terms(id)+'<p>En pause pendant une vague, tu perds la commission et le bilan en pâtit. Hors vague, l’équipe récupère.</p>')+history
  sheet77('deal','Contrat client',body,fromFinance?'finance75()':null)
@@ -11639,9 +11720,9 @@ if(changed82&&i>=0&&s.accounts[j].slots.every(n=>n>=0))hint82('pair',...s.accoun
 s.log=brands[s.accounts[j].id][0]+' • '+q75+' % du brief couvert.';cue75(i<0?'release':q75===100?'perfect':'place');closeM();focusGuide66();if(teaching80()&&!tab&&i>=0)pulseDesk80(j,k,i,prior);else toast75(j,k,i,prior)}
 function terms(id){return (mode52()===1?'<p>'+styles52[1][3]+' '+styles52[1][4]+'</p>':'')+'<p>'+(coordination(id)?'Coordination hebdo · '+euro(coordination(id))+'<br>':'')+'Forfait hebdo avec lead <b>'+euro(fees[id])+'</b><br>Commission de '+rates[id]+' % sur '+euro(Math.round(budget(id)*(1+boost(id)/100)))+(boost(id)?' (bonus inclus)':'')+' de média par vague active, pondérée par le carré du taux de couverture du brief (80 % du brief donne 64 % de commission).<br>Semaines actives chaque mois <b>'+[...bursts[id]].map((x,i)=>x=='1'?i+1:'–').join(' · ')+'</b></p>'}
 function person(i,hire=false){return '<article><div class="row">'+face(i,'big')+'<div><small>'+status(i,false)+'</small><h2>'+names[i]+'</h2>'+roles[i]+'</div></div>'+energyPanel(i)+'<p>« '+lines[i]+' »</p>'+hint37(i)+traits40(i)+tag62(i)+graph(mission62(i))+payslip(i)+'<small>'+(job(i)?brands[job(i).id][0]:hire?'Candidature':'Disponible')+'</small><footer>'+(hire?btn('Recruter • '+euro(hireCost(i)),'hire('+i+')','green',s.cash<hireCost(i)||away(i)>0):btn(restGain(i)?'Repos +'+restGain(i)+' • '+euro(restCost(i)):'Repos · Énergie max','rest('+i+')','',s.energy[i]>=100||s.cash<restCost(i))+btn(s.level[i]>=4?'Niveau max':'Former · '+euro(trainCost(i))+'<small>Salaire '+plus(nextPay(i))+' / sem.</small>','train('+i+')','',s.level[i]>=4||s.cash<trainCost(i))+'</footer><small>'+ (s.level[i]<4?'Expérience '+s.xp[i]+' / 4':'')+'</small>')+(!hire?(i<3?career(i):btn('Licencier…','confirmExit('+i+')','exit33')):'')+'</article>'}
-function rest(i){if(s.energy[i]>=100||s.cash<restCost(i))return;s.cash-=restCost(i);s.energy[i]+=restGain(i);hint82('rest',i);chord51('rest');draw()}
-function train(i){if(s.level[i]>=4||s.cash<trainCost(i))return;s.cash-=trainCost(i);if(discount42('formation'))delete s.voucher42;s.level[i]++;hint82('train',i);s.log=names[i]+' · Nouveau salaire de '+euro(salary(i))+' / sem.';chord51('level');draw()}
-function hire(i){if(away(i)||!s.pool.includes(i)||s.cash<hireCost(i))return;s.cash-=hireCost(i);if(discount42('recrutement'))delete s.voucher42;s.pool=s.pool.filter(x=>x!=i);s.team.push(i);hint82('hire',i);s.log=names[i]+' rejoint l’agence.';draw();welcome(i)}
+function rest(i){if(s.energy[i]>=100||s.cash<restCost(i))return;s.cash-=restCost(i);s.energy[i]+=restGain(i);gain99(i,'rest');hint82('rest',i);chord51('rest');draw()}
+function train(i){if(s.level[i]>=4||s.cash<trainCost(i))return;s.cash-=trainCost(i);if(discount42('formation'))delete s.voucher42;s.level[i]++;gain99(i,'train');hint82('train',i);s.log=names[i]+' · Nouveau salaire de '+euro(salary(i))+' / sem.';chord51('level');draw()}
+function hire(i){if(away(i)||!s.pool.includes(i)||s.cash<hireCost(i))return;s.cash-=hireCost(i);if(discount42('recrutement'))delete s.voucher42;s.pool=s.pool.filter(x=>x!=i);rejoin99(i);s.team.push(i);hint82('hire',i);s.log=names[i]+' rejoint l’agence.';draw();welcome(i)}
 tier.push('R','R','SR','SSR','SSR','UR')
 roles.push('Social Ads','UGC','E-commerce','Conseil média','Économétrie','Création virale')
 lines.push('Je l’ai lancé. On attend juste les droits.','Je filme ça dans l’ascenseur.','Le panier marche. Le bouton Payer, moins.','Le CPM a baissé. On va fêter ça en comité.','Je te fais la version courte. Quarante slides.','J’ai coupé les quinze premières secondes. Il en reste une.')
@@ -11674,6 +11755,7 @@ function confirmExit(i){
 }
 function releaseStaff(i){
  if(i<3||!s.team.includes(i)||s.phase!=='desk')return
+ exit99(i)
  s.accounts.forEach(a=>a.slots=a.slots.map(x=>x===i?-1:x))
  s.team=s.team.filter(x=>x!==i);s.pool.unshift(i)
  s.log=names[i]+' quitte l’équipe. Son profil reste dans Recruter.';closeM()
@@ -11745,7 +11827,7 @@ if(rare.length>=common.length)return rare
 return rare.flatMap(i=>Array(2*common.length).fill(i)).concat(common.flatMap(i=>Array(common.length-rare.length).fill(i)))}
 function market(){
 let n=left().length,h=odds(),total=talents.filter((_,i)=>unlocked(i)).length
-return banner48()+notice42('recrutement')+'<article class="banner">'+banner75()+'<small>Chasse de talents • '+(total-n)+' / '+total+'</small><h2>'+(n?'Prochaine recrue':total<35?'Vivier complet à cette étape':'Collection complète')+'</h2><p>Tire un profil, puis teste la recrue gratuitement. L’embauche se paie séparément.</p>'+(n?'<div class="row">'+btn('1 profil · 750 €','scout(1)','cta',s.cash<750)+btn('3 profils · 2 100 €','scout(3)','',s.cash<2100||n<3)+'</div>'+(s.cash<750?'<small>Il manque '+euro(750-s.cash)+' pour un tirage.</small>':n<3?'<small>Moins de trois profils disponibles.</small>':s.cash<2100?'<small>Il manque '+euro(2100-s.cash)+' pour trois profils.</small>':'')+streak76()+'<details><summary>Chances du prochain tirage</summary>'+Object.keys(shades).map(t=>'<b style="color:'+shades[t]+'">'+t+' '+(100*h.filter(i=>tier[i]===t).length/h.length).toFixed(1)+'% </b>').join('')+'<p>Sans doublons. Après 4 tirages sans SSR ou UR, le suivant garantit un de ces rangs si disponible. Embauche en supplément.</p></details>':'')+'</article><small>Candidatures • '+s.pool.length+'</small>'+s.pool.map(i=>'<div class="person">'+face(i)+'<div><b style="color:'+(i>=35?'#ffdc80':shades[tier[i]])+'">'+tier[i]+' · '+names[i]+'</b><small>'+roles[i]+'</small>'+hint37(i)+'</div>'+btn(away(i)?'Dans '+away(i)+' sem.':'Voir →','candidate('+i+')','right',away(i)>0)+'</div>').join('')
+return banner48()+notice42('recrutement')+'<article class="banner">'+banner75()+'<small>Chasse de talents • '+(total-n)+' / '+total+'</small><h2>'+(n?'Prochaine recrue':total<35?'Vivier complet à cette étape':'Collection complète')+'</h2><p>Tire un profil, puis teste la recrue gratuitement. L’embauche se paie séparément.</p>'+(n?'<div class="row">'+btn('1 profil · 750 €','scout(1)','cta',s.cash<750)+btn('3 profils · 2 100 €','scout(3)','',s.cash<2100||n<3)+'</div>'+(s.cash<750?'<small>Il manque '+euro(750-s.cash)+' pour un tirage.</small>':n<3?'<small>Moins de trois profils disponibles.</small>':s.cash<2100?'<small>Il manque '+euro(2100-s.cash)+' pour trois profils.</small>':'')+streak76()+'<details><summary>Chances du prochain tirage</summary>'+Object.keys(shades).map(t=>'<b style="color:'+shades[t]+'">'+t+' '+(100*h.filter(i=>tier[i]===t).length/h.length).toFixed(1)+'% </b>').join('')+'<p>Sans doublons. Après 4 tirages sans SSR ou UR, le suivant garantit un de ces rangs si disponible. Embauche en supplément.</p></details>':'')+'</article><small>Candidatures • '+s.pool.length+'</small>'+s.pool.map(i=>'<div class="person">'+face(i)+'<div><b style="color:'+(i>=35?'#ffdc80':shades[tier[i]])+'">'+tier[i]+' · '+names[i]+'</b><small>'+roles[i]+'</small>'+hint37(i)+hiring99(i)+'</div>'+btn(away(i)?'Dans '+away(i)+' sem.':'Voir →','candidate('+i+')','right',away(i)>0)+'</div>').join('')
 }
 function candidate(i){fiche77(i,true)}
 function scout(n=1){
@@ -11765,7 +11847,7 @@ function finish(){if(done||!el.isConnected||!modal.open)return;done=true;clearTi
 el.onclick=()=>{if(!el.isConnected||!modal.open)return;if(!done)return finish();if(j+1<batch.length)reveal(batch,j+1);else closeM()}
 if(!reduce)cue75('bid');revealTimer=setTimeout(finish,reduce?0:rare?1480:1050)
 }
-function welcome(i){show('<div class="signed"><div class="pair91">'+face(i,'big')+cameo91(i,'join')+'</div><h2>'+names[i]+' rejoint l’agence</h2><strong>SIGNÉ !</strong><p>'+roles[i]+' • '+euro(salary(i))+' / sem.</p>'+btn('Au bureau','tab=0;closeM()','cta')+'</div>');meet91(i);cue75('hire')}
+function welcome(i){show('<div class="signed"><div class="pair91">'+face(i,'big')+cameo91(i,'join')+'</div><h2>'+names[i]+(old99(i)?.back!=null?' revient à l’agence':' rejoint l’agence')+'</h2><strong>SIGNÉ !</strong>'+again99(i)+'<p>'+roles[i]+' • '+euro(salary(i))+' / sem.</p>'+btn('Au bureau','tab=0;closeM()','cta')+'</div>');meet91(i);cue75('hire')}
 const levels=[
  [76,100,'Collectifs'],[51,75,'Studios'],[21,50,'Indépendantes'],[11,20,'Challengers'],[4,10,'Nationales'],[2,3,'Podium'],[1,1,'Leader']
 ]
@@ -11867,7 +11949,7 @@ function title67(){
  show('<canvas id="pan68" aria-hidden="true"></canvas><div class="home68">'+controls911()+'<div class="genre68">Gestion d’agence média</div><h1 aria-label="Pitch Shift">'+logo68()+'</h1><div class="menu68">'+
  (existing?btn('<span>Continuer<small class="save68"></small></span>','resume()'):'')+
  (existing&&opened86()?btn(other86?'Mes deux agences':'Nouvelle partie +','keysDesk86(0)','key86'):'')+
- btn(slot86?'Nouveau départ +':existing&&opened86()?'Recommencer à zéro':'Nouvelle partie',slot86?'keysDesk86(0,true)':existing?'again67()':'start67()')+btn('Paramètres','options67()')+'</div><footer><span>PARIS<span class="zip911">　/　11ᵉ</span></span><span>V9.8</span></footer></div>',true)
+ btn(slot86?'Nouveau départ +':existing&&opened86()?'Recommencer à zéro':'Nouvelle partie',slot86?'keysDesk86(0,true)':existing?'again67()':'start67()')+btn('Paramètres','options67()')+'</div><footer><span>PARIS<span class="zip911">　/　11ᵉ</span></span><span>V9.9</span></footer></div>',true)
  modal.className='title67'
  paintSound911()
  if(existing)modal.querySelector('.save68').textContent=s.founding52?'Prologue en cours':clean52(s.agency52?.name)+' · '+areaName()+' · S'+s.season+' · Sem. '+Math.min(16,s.week+1)
@@ -14242,11 +14324,11 @@ function toast75(j,k,i,prior){
 }
 
 function draw(){
-prepare65();award65();planSeason();prepare61();begin90();planRival();planIncidents();manage58();if(active36()&&used62()&&!chats63().some(e=>e.kind==='promotion'&&e.season===s.season))appointment63(s.appointment62.i,s.appointment62.k);agendaBar();returning92();save();refresh78();paint();lobby74();notice92();const pauses=restPlan(),forecast=net()+pauses.gain;
+import99();prepare65();award65();planSeason();prepare61();begin90();planRival();planIncidents();manage58();if(active36()&&used62()&&!chats63().some(e=>e.kind==='promotion'&&e.season===s.season))appointment63(s.appointment62.i,s.appointment62.k);agendaBar();returning92();save();refresh78();paint();lobby74();notice92();const pauses=restPlan(),forecast=net()+pauses.gain;
 radio79.forecast=forecast;hud75(pauses,forecast);scene76();refreshUI82()
 $('progress32').innerHTML=legacyMarket()?legacyNotice():scope()?'<div class="goal32"><b>'+mission()+'</b><button onclick="tab=2;draw()">Pitchs ›</button></div>'+status50()+bar58():compass69()
 $('tabs').innerHTML=nav51()
-$('board').innerHTML=summary75()+([0,2].includes(tab)?pressStrip98():'')+(tab==0?door90(true)+door83()+(current56()!=null?door56():'')+(s.accounts.length>1?btn('Optimiser les affectations · '+s.team.filter(i=>!job(i)).length+' libres','previewStaff()','wide planBtn33'):'')+s.accounts.map((a,j)=>card(a,j,pauses)).join('')+btn('＋   Voir les appels d’offres','tab=2;draw()','wide'):tab==1?'<div class="links76">'+door74()+box53()+door71()+door81()+door62()+'</div>'+(enabled58()?btn('Formation collective','school58()','wide planBtn33'):'')+notice42('formation')+autoPanel(pauses)+'<small>'+s.team.length+' consultants · '+s.team.filter(i=>!job(i)).length+' libres · '+euro(pay())+' / sem.</small><br>'+team51():tab==2?door56()+menu59()+btn('Marché de la partie · 11 sur 23 ›','marketInfo37()','wide')+(active36()?news61():'')+(pitchOrder().filter(id=>!own(id)).map(id=>'<article class="pitch75" data-client="'+id+'" style="--brand75:'+brands[id][5]+'">'+ticket76(id)+urlLead98(id)+door94(id)+(grand55(id)&&!s.offers.includes(id)?'<small class="green">◆ Grand appel d’offres · 4 étapes</small>':'')+shortTerms(id)+'<div class="needs75">'+brands[id][2].map((v,k)=>'<span>'+skillMark(k)+skills[k]+' <b>'+v+'</b></span>').join('')+'</div>'+btn(s.offers.includes(id)?'Signer • '+euro(cost(id)):s.tried.includes(id)?'Prochaine tentative la semaine prochaine':'Affronter '+rivals[id]+'  →',s.offers.includes(id)?'sign('+id+')':'pitch('+id+')','wide',s.offers.includes(id)?s.cash<cost(id):s.tried.includes(id))+'</article>').join('')||'<p>Tous les comptes sont signés.</p>'):tab===3?market():agency75())
+$('board').innerHTML=summary75()+([0,2].includes(tab)?pressStrip98():'')+(tab==0?door90(true)+door83()+(current56()!=null?door56():'')+(s.accounts.length>1?btn('Optimiser les affectations · '+s.team.filter(i=>!job(i)).length+' libres','previewStaff()','wide planBtn33'):'')+s.accounts.map((a,j)=>card(a,j,pauses)).join('')+btn('＋   Voir les appels d’offres','tab=2;draw()','wide'):tab==1?friends99()+'<div class="links76">'+door74()+box53()+door71()+door81()+door62()+'</div>'+(enabled58()?btn('Formation collective','school58()','wide planBtn33'):'')+notice42('formation')+autoPanel(pauses)+'<small>'+s.team.length+' consultants · '+s.team.filter(i=>!job(i)).length+' libres · '+euro(pay())+' / sem.</small><br>'+team51():tab==2?door56()+menu59()+btn('Marché de la partie · 11 sur 23 ›','marketInfo37()','wide')+(active36()?news61():'')+(pitchOrder().filter(id=>!own(id)).map(id=>'<article class="pitch75" data-client="'+id+'" style="--brand75:'+brands[id][5]+'">'+ticket76(id)+urlLead98(id)+faces99(id).map(e=>tag99(e)).join('')+door94(id)+(grand55(id)&&!s.offers.includes(id)?'<small class="green">◆ Grand appel d’offres · 4 étapes</small>':'')+shortTerms(id)+'<div class="needs75">'+brands[id][2].map((v,k)=>'<span>'+skillMark(k)+skills[k]+' <b>'+v+'</b></span>').join('')+'</div>'+btn(s.offers.includes(id)?'Signer • '+euro(cost(id)):s.tried.includes(id)?'Prochaine tentative la semaine prochaine':'Affronter '+rivals[id]+'  →',s.offers.includes(id)?'sign('+id+')':'pitch('+id+')','wide',s.offers.includes(id)?s.cash<cost(id):s.tried.includes(id))+'</article>').join('')||'<p>Tous les comptes sont signés.</p>'):tab===3?market():agency75())
 $('side').innerHTML=track72()+sidebar75()+'<div class="log75">'+s.log+'</div><div id="ledger75">'+'<details><summary>Résultat prévu　'+plus(forecast)+'</summary>'+[['Forfaits',sum(m=>m.base)],['Commissions',pauses.energy?forecast57(pauses.energy,()=>sum(m=>m.commission)):sum(m=>m.commission)+pauses.cost+pauses.gain],...(s.autoRest&&scope()?[['Repos auto',-pauses.cost]]:[]),...(current56()!=null?[['Groupe après coordination',pauses.group??plan56().net]]:[]),['Salaires',-pay()],['Bureaux',-450],...(overhead()>450?[['Coordination',450-overhead()]]:[])].map(([l,n])=>'<div class="row">'+l+'<b class="right">'+plus(n)+'</b></div>').join('')+'</details></div>'
 $('labZone39').innerHTML=labBar39()+link42();coach39();signal43();paint51();bind66($('board'));bind66($('guide66'));bind66($('progress32'))
 }
@@ -14259,7 +14341,7 @@ const paths51=[
  'M3 21h18 M5 21V4h10v17 M15 10h5v11 M8 8h4 M8 12h4 M8 16h4']
 const icon51=n=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths51[n]+'"/></svg>'
 function nav51(){
- return ['Comptes','Équipe','Pitchs','Recruter','Agence'].map((l,i)=>btn(pixel75(i)+'<span>'+l+'</span>'+(i===1&&list53().some(unread53)?'<sup aria-label="Message disponible">●</sup>':i===3&&available48()?'<sup aria-label="Invitation disponible">★</sup>':''),'navigate51('+i+')',i===4?'agency51':'')).join('')
+ return ['Comptes','Équipe','Pitchs','Recruter','Agence'].map((l,i)=>btn(pixel75(i)+'<span>'+l+'</span>'+(i===1&&(list53().some(unread53)||news99().some(e=>!e.read))?'<sup aria-label="Message disponible">●</sup>':i===3&&available48()?'<sup aria-label="Invitation disponible">★</sup>':''),'navigate51('+i+')',i===4?'agency51':'')).join('')
 }
 let current51=-1
 function scroll51(){
@@ -14293,7 +14375,8 @@ function navigate51(i){
  clearTimeout(toast75.timer);$('toast75').hidden=true
  const retain=$('tabs').contains(document.activeElement)
  if(current51===i&&mobile51.matches){top51();return}
- tab=i;renewBoard66();draw()
+ if(tab===i)renewBoard66()
+ tab=i;draw()
  if(scrollY>0)scrollTo({top:0,behavior:'instant'})
  scroll51()
  if(retain)$('tabs').children[i].focus({preventScroll:true})
@@ -14352,7 +14435,7 @@ function fiche77(i,prospect=false,quiet=false){
  (!prospect?'<b>'+euro(salaryNow)+' / sem.</b>':'')+'<small>'+(s.level[i]>=4?'Niveau max.':'XP '+s.xp[i]+' / 4')+'</small></div></div>'+
  cameo91(i)+energyPanel(i)+
  '<div class="powers77">'+stat.map((v,k)=>'<div>'+skillMark(k)+skills[k]+' <b>'+v+'</b>'+bar(v*100/top,colors[k])+'</div>').join('')+'</div>'+
- tag62(i)+hint37(i)+paying+'<div class="actions77">'+actions+'</div>'+teaser81(i,prospect)+
+ tag62(i)+hint37(i)+tag99(old99(i),1)+paying+'<div class="actions77">'+actions+'</div>'+teaser81(i,prospect)+
  '<details class="fold77"><summary>'+(prospect?'Détail du salaire':'Carrière et salaire')+(scope()?' · Talents':'')+'</summary>'+traits40(i)+payslip(i)+extra+'</details>'+
  (list.length>1?'<div class="pager77">'+nav(-1,'Profil précédent')+'<small>'+(index+1)+' / '+list.length+'</small>'+nav(1,'Profil suivant')+'</div>':'')+'</div></section>')
  modal.className='fiche77'
@@ -14837,7 +14920,7 @@ function recap59(){
  return '<p class="note">'+d.name+' · '+(d.closed?'Exclusivité levée':d.paid==null?'Prime non versée':'Prime versée '+plus(d.paid))+(d.isolated.length?'<small>Reporting séparé · −'+euro(d.isolated.length*4*unit59())+'</small>':'')+'</p>'
 }
 
-function sign(id,choice=0){if(!canPitch(id)||own(id)||!s.offers.includes(id)||s.cash<cost(id)||!authorize59(id,cost(id),choice))return;s.cash-=cost(id);s.offers=s.offers.filter(x=>x!=id);s.accounts.push({id,slots:[-1,-1],live:true,sum:0,n:0,...attach94(id)});joinPress98(id);s.log=brands[id][0]+' signé ! Confie le compte à un responsable.';let from=rank();s.rep+=legacyMarket()?1:signGain(id);recordRank(from,'Signature · '+brands[id][0]);tab=0;closeM();tone(800);pyramid(true)}
+function sign(id,choice=0){if(!canPitch(id)||own(id)||!s.offers.includes(id)||s.cash<cost(id)||!authorize59(id,cost(id),choice))return;s.cash-=cost(id);s.offers=s.offers.filter(x=>x!=id);s.accounts.push({id,slots:[-1,-1],live:true,sum:0,n:0,...attach94(id)});joinPress98(id);sign99(id);s.log=brands[id][0]+' signé ! Confie le compte à un responsable.';let from=rank();s.rep+=legacyMarket()?1:signGain(id);recordRank(from,'Signature · '+brands[id][0]);tab=0;closeM();tone(800);pyramid(true)}
 const groups56=[{"name": "Maison Varenne", "sector": "Luxe et patrimoine", "person": "Victoire Aubry", "ink": "#ffd98d", "question": "Deux maisons veulent le même emplacement en une du même magazine. Le siège refuse de les voir enchérir l’une contre l’autre.", "options": ["Laisser chaque maison enchérir avec son plafond habituel.", "Négocier un calendrier commun avec une exclusivité par lancement.", "Réserver les deux créations dans la même rotation."], "good": 1, "line": "Les maisons ont validé le calendrier en cinq minutes. Un record.", "houses": [["Delorme", "Maroquinerie", "Clara", 1, 6, "0101", "La liste d’attente des sacs s’allonge."], ["Aubrac & Fils", "Bagagerie", "Louis", 0, 7, "1010", "Les voyageurs réservent leur malle en boutique."], ["Éléonore", "Couture", "Salomé", 1, 9, "0110", "Le défilé a rempli nos salons."], ["Maison Sève", "Parfums", "Anna", 2, 7, "1001", "Les essais en boutique se transforment en ventes."], ["Montfaucon", "Champagne", "Paul", 0, 8, "0011", "Les cavistes renouvellent leurs commandes."], ["Céleste", "Joaillerie", "Rita", 2, 9, "1100", "Les rendez-vous privés affichent complet."]]}, {"name": "Groupe Keravel", "sector": "Mode et création", "person": "Maël Le Guen", "ink": "#ff9b91", "question": "Nos deux défilés se suivent à Milan. Chaque direction veut sa propre identité. Où mutualiser les coûts ?", "options": ["Faire un film unique avec une signature de groupe.", "Appliquer la charte du premier défilé aux deux films.", "Partager la captation technique et confier les montages aux maisons."], "good": 2, "line": "Deux défilés, une seule régie. Même la direction financière applaudit.", "houses": [["Lisière", "Prêt-à-porter", "Adèle", 1, 8, "1010", "Les essayages ont doublé."], ["Ferrovia", "Souliers", "Luca", 0, 7, "0101", "Les tailles rares trouvent preneur."], ["Oriel", "Lunetterie", "Mona", 2, 6, "1001", "Les opticiens voient arriver nos clients."], ["Velluto", "Couture", "Alba", 1, 9, "0110", "Les invitations sont parties en trois heures."]]}, {"name": "Aveline International", "sector": "Nutrition et eaux", "person": "Sofia Valès", "ink": "#81e1c4", "question": "Nos trois marques se disputent le même rayon. Le distributeur veut savoir si le portefeuille progresse vraiment.", "options": ["Comparer les ventes totales du groupe à des magasins témoins.", "Additionner les ventes attribuées par chaque plateforme.", "Retenir la progression de notre meilleure référence."], "good": 0, "line": "Le distributeur vient de nous accorder un rayon supplémentaire.", "houses": [["Bellecombe", "Eaux minérales", "Jade", 0, 6, "1010", "Les commandes de packs décollent."], ["Ferme d’Avril", "Produits frais", "Hugo", 1, 7, "0101", "Les dégustations font revenir les familles."], ["Orée", "Nutrition sportive", "Léa", 2, 8, "1010", "Le réachat dépasse nos attentes."], ["Nivale", "Desserts", "Sana", 1, 6, "0011", "La nouvelle recette fait salle comble."]]}, {"name": "Orphéa", "sector": "Beauté et soin", "person": "Nina Delmas", "ink": "#f0b1df", "question": "Le siège veut doubler la portée de trois marques beauté. Les mêmes fans suivent nos trois comptes. Comment vérifier le gain ?", "options": ["Additionner les trois portées et diviser par la fréquence cible.", "Prendre le nombre total de vues des trois films.", "Mesurer la couverture dédupliquée et les nouveaux publics du groupe."], "good": 2, "line": "Nos marques rencontrent enfin de nouveaux publics.", "houses": [["Roseraie", "Parfums", "Mila", 1, 8, "0110", "Le coffret découverte est épuisé."], ["Studio 17", "Maquillage", "Éva", 0, 6, "1010", "Les tutoriels remplissent les ateliers."], ["Calme", "Soin", "Arthur", 2, 7, "0101", "Les diagnostics débouchent sur des achats."]]}, {"name": "Westbridge", "sector": "Grande consommation", "person": "James Hall", "ink": "#9bc7ff", "question": "Les prix et promotions varient selon les enseignes. Les campagnes envoient les clients vers des offres expirées.", "options": ["Faire tourner partout l’offre nationale la plus attractive.", "Relier les créations aux dates et stocks de chaque enseigne.", "Prolonger toutes les annonces pendant le week-end."], "good": 1, "line": "On a enfin les bons prix jusque dans les points de vente.", "houses": [["Sunday Field", "Petit déjeuner", "Noah", 0, 6, "1100", "Le format familial fait un carton."], ["Pollen", "Entretien", "Lily", 2, 7, "0011", "Les coupons reviennent en caisse."], ["Kindred", "Hygiène", "Alex", 1, 7, "1010", "Le nouveau format plaît en magasin."]]}, {"name": "Hartenwerke", "sector": "Mobilité", "person": "Greta Wolf", "ink": "#b3c8dc", "question": "Nos concessions remontent beaucoup de contacts en double entre marques. Quel résultat présenter au directoire ?", "options": ["Suivre les essais uniques par prospect avec une vue par marque.", "Additionner les demandes initiales de chaque concession.", "Présenter le volume brut de formulaires par modèle."], "good": 0, "line": "Les concessions ont sorti toutes leurs voitures de démonstration.", "houses": [["Kessel", "Berlines", "Jan", 0, 8, "1010", "Les essais du nouveau modèle sont complets."], ["Licht", "Électrique", "Anke", 2, 9, "0101", "Les essais se transforment en commandes."], ["Veloce Nord", "Sport", "Marc", 1, 8, "1001", "Les journées circuit affichent complet."]]}, {"name": "Meridian Holdings", "sector": "Haute horlogerie", "person": "Luc Morel", "ink": "#f6c889", "question": "Une vente privée peut se conclure six mois après la publicité. La direction veut un indicateur intermédiaire fiable.", "options": ["Comparer les achats en ligne de la semaine de lancement.", "Suivre les rendez-vous honorés puis les ventes des mêmes cohortes.", "Classer les maisons selon le coût du clic sur le catalogue."], "good": 1, "line": "Les collectionneurs ont réservé tous les créneaux privés.", "houses": [["Chauxmont", "Montres", "Iris", 1, 9, "0101", "La série numérotée est réservée."], ["Arcade", "Joaillerie", "Lucie", 2, 8, "0110", "Les commandes sur mesure progressent."], ["Port-Serein", "Accessoires", "Martin", 0, 7, "1010", "Nos vitrines attirent une nouvelle clientèle."]]}, {"name": "Asterion Industries", "sector": "Énergie et industrie", "person": "Mina Roy", "ink": "#90e5f1", "question": "Nos divisions ciblent les mêmes usines mais des métiers différents. Comment éviter trois sollicitations du même acheteur ?", "options": ["Laisser chaque division importer sa liste et son propre plafond.", "Réserver les trois campagnes à la direction générale.", "Partager la liste de comptes et coordonner les prises de parole par fonction."], "good": 2, "line": "La direction achats vient de demander une démonstration commune.", "houses": [["Trame", "Automatisation", "Yann", 2, 8, "1100", "Les démonstrations débouchent sur des devis."], ["Helion", "Énergie", "Ari", 0, 7, "0011", "Les installateurs réservent nos formations."], ["Rive Haute", "Infrastructures", "Zoe", 1, 8, "1010", "Notre film attire les bureaux d’études."]]}]
 const visible56=()=>active36()&&(scope()===2||s.week>=12)
 const open56=()=>scope()===2&&active36()&&localDeals()>=1&&s.phase==='desk'&&s.week<16
@@ -15162,7 +15245,7 @@ function total58(commit=false){
  if(commit&&!off){
   s.cash-=cost
   if(discount42('formation'))delete s.voucher42
-  for(const i of ids)s.level[i]++
+  for(const i of ids){s.level[i]++;gain99(i,'train')}
   s.log=ids.length+' formations · −'+euro(cost)+' · Salaires '+plus(payUp)+' / sem.'
   chord51('level');closeM();return
  }
@@ -15245,7 +15328,7 @@ if(!s.chapter&&s.season===1&&s.week<4&&!s.milestone69){
 week85(live81)
 week90(live81)
 const receipt86=week86(live81)
-let bonus=sum(m=>m.extra);s.cash+=profit;match81(live81);week92(live81);week94(live81);week95(live81);week96(live81);s.week++;if(!s.chapter&&s.week===16)s.staffed80=managed80();record74(profit);s.tried=[];s.log='Semaine terminée • '+plus(profit)+'. '+(s.team.some(i=>s.energy[i]<66)?'Fatigue en hausse. Prévois du repos dans Équipe.':'Un pitch à tenter ?');
+let bonus=sum(m=>m.extra);s.cash+=profit;match81(live81);week92(live81);week94(live81);week95(live81);week96(live81);week99(live81);s.week++;if(!s.chapter&&s.week===16)s.staffed80=managed80();record74(profit);s.tried=[];s.log='Semaine terminée • '+plus(profit)+'. '+(s.team.some(i=>s.energy[i]<66)?'Fatigue en hausse. Prévois du repos dans Équipe.':'Un pitch à tenter ?');
 s.phase=s.cash<0?'end':s.week%4==0?'brief':'desk';rivalApproach();triggerIncident();tab=0;receipt63=receipt86+receipt56;if(before63)digest63(before63);chooseNight79(fast58);draw();
 if(!fast58)collect(profit,report,ride,bonus,pauses,receipt86+receipt56)}
 function collect(profit,report,ride,bonus,pauses,receipt56=''){
@@ -17043,6 +17126,11 @@ entries39.push(['Le lendemain de Cannes','Au bilan de saison, inscris une campag
 groups39[1][1].push(sheet98)
 tipsCodex77.push('Retrouve les unes dans les carnets et dans Les coulisses, au palmarès de Cannes.')
 keysCodex77[sheet98]='la pige célébrité interview presse prix notoriété une bonus invitation client pigeon or cannes'
+const guide99=entries39.length
+entries39.push(['Les anciens','Une semaine après un départ, regarde dans Équipe. Tu peux croiser une ancienne recrue côté client ou à la tête d’une rivale.'])
+groups39[1][1].push(guide99)
+tipsCodex77.push('Tes réponses changent vos retrouvailles. Tu peux toujours réembaucher dans Recruter, aux conditions habituelles.')
+keysCodex77[guide99]='anciens retrouvailles départs licencier quitter réembaucher métro rival client'
 const chapterCodex77=i=>groups39.findIndex(([,ids])=>ids.includes(i))
 const lockCodex77=i=>!scope()&&[0,7,16,17,18,20,24,25,26,27,28].includes(i)
 const inkCodex77=['#ffbe94','#75ebd0','#d3acff']
@@ -19857,11 +19945,12 @@ function exchange94(id,step,plan,g,win,n,ok){
  const frames=[],visitor=100+rep34(id,cases[s.bid.q][0])
  const turn=(key,line)=>frames.push([key,line])
  if(step===1||step===2&&!g){
+  const hello=arrival99(id,plan,frames)
   const headline=recognition98(id,plan)
   if(headline)turn(visitor,headline)
   turn(a,z.hook)
   turn(b,z.reply)
-  if(headline)return frames
+  if(headline||hello)return frames
   if(plan.attempt>1)turn(a,plan.attempt%2?'Cette fois, je laisse la démo tourner.':'On a retravaillé le passage qui coinçait.')
   else if(soft)turn(a,['Je te passe le micro. Tu connais la suite.','Même regard que la dernière fois. On y va ?','Je vois que tu as déjà sorti la fiche.'][id%3])
  }else if(step===2){
@@ -19873,7 +19962,9 @@ function exchange94(id,step,plan,g,win,n,ok){
   if(e)turn(a,'On leur montre aussi « '+option92(e)[0]+' » ?')
   else turn(a,soft?'Je te fais signe au changement de plan.':'Garde l’affiche à l’écran. Je prends la question.')
  }else if(step===3){
-  turn(-1,briefs55[brands[id][0]][4])
+  const ex=current99(id,true)
+  if(ex)turn(ex.i,'Je connais ton regard quand tu fais tes comptes. On attend ton offre.')
+  else turn(-1,briefs55[brands[id][0]][4])
   const gap=need[id]-n
   turn(b,replies94[key38(id)][plan.side])
   turn(a,(gap>14?'Même en appelant le studio, on est trop loin.':gap>6?'On peut encore les coiffer au poteau.':gap>2?'Garde notre prix. On l’a bien mérité.':soft?'Regarde-moi. On peut demander un peu plus.':'On a de l’avance. Parlons argent.'))
@@ -19892,6 +19983,10 @@ function exchange94(id,step,plan,g,win,n,ok){
    ['Tu as noté la question ?','Et le nom de la personne qui l’a posée.']
   ][(id+plan.attempt)%4]
   turn(b,memo[0]);turn(a,memo[1])
+ }
+ if(step===4){
+  const final=faces99(id).filter(e=>e.update).map(e=>[e.i,e.update])
+  if(final.length)frames.splice(onAir98(id)&&win&&n-2<need[id]?1:0,0,...final)
  }
  return frames
 }
@@ -20093,7 +20188,7 @@ function run94(id,frames,mood,result){
  const {plan}=s.bid,duo=plan.duo
  const cv=$('scene94'),talk=$('talk94'),button=$('speak94')
  const z=mock94(id,plan.side),win=result&&mood>0,bg=room94(z,win),c=cv.getContext('2d')
- const jury=juryFor(id),{r,star,glow,oval}=kit93(c)
+ const jury=juryFor(id),{r,star,glow,oval}=kit93(c),guests=faces99(id)
  c.imageSmoothingEnabled=false;c.scale(2,2)
  cv.setAttribute('aria-label',duo.map(i=>names[i]).join(' et ')+' présentent « '+z.top+' '+z.bot+' » au jury de '+z.client+'.')
  let index=0,now=0,at=0,last=performance.now(),frame=0,who
@@ -20120,6 +20215,7 @@ function run94(id,frames,mood,result){
     for(let k=0;k<4;k++)r(x-3+k,high+k*1.25,7-2*k,2,'#e1ff80')
    }
   }
+  for(const guest of guests)welcomeSeat99(c,guest,time,guest.i===who)
   for(let i=0;i<3;i++)jury94(c,jury[i],i,time,mood,who===jury[i]+100,reduce?1:now,win&&time<1.78)
   if(win&&time<3.2)for(let i=0;i<42;i++){
    const y=(time*(35+i%8*3)+i*13%65)-60
@@ -20127,7 +20223,7 @@ function run94(id,frames,mood,result){
   }
   if(mood>0)for(let j=0;j<3;j++)star([67,122,205][j],[31,6,33][j],Math.round(1.8+Math.sin(time*6+j)),'#fff2a1')
  }
- const label=i=>i<0?boss36(id)[0]+' · '+rivals[id]:i>=100?profiles[i-100][0]+' · Jury':names[i]
+ const label=i=>i<0?boss36(id)[0]+' · '+rivals[id]:i>=100?profiles[i-100][0]+' · Jury':names[i]+(guests.some(e=>e.i===i)?' · '+site99(guests.find(e=>e.i===i)):'')
  // All lines occupy the same grid cell, so the answers never move under a pointer.
  for(const [i,line] of frames){
   const copy=document.createElement('span'),head=document.createElement('b'),body=document.createElement('span')
@@ -20142,7 +20238,7 @@ function run94(id,frames,mood,result){
   talk.firstChild.textContent=label(i)
   talk.lastChild.textContent=line
   $('seq94').textContent=(index+1)+'/'+frames.length+(index+1===frames.length?' ↺':' ›')
-  button.classList.toggle('foe94',rival)
+  button.classList.toggle('foe94',rival||guests.some(e=>e.rival&&e.i===i))
   button.setAttribute('aria-label',talk.firstChild.textContent+'. '+line+' '+(index+1===frames.length?'Rejouer les répliques':'Réplique suivante'))
   draw()
  }
@@ -23054,6 +23150,523 @@ function openPress98(season,from=0){
  fx98(v,'paper')
  ;(published?$('print98'):modal.querySelector('[aria-pressed=true]')).focus({preventScroll:true})
 }
+
+const lines99=[null, null, null, ["Ton frère a vu la pub ?", "Il l’a enregistrée. On doit regarder les pubs avant de passer au film.", "Mon frère est devant la télé. Aucune pression.", "J’ai dit à mon frère de remettre notre chaîne."], ["Et la confiture de ta mère ?", "Elle est en magasin. Maman a négocié une tête de gondole toute seule.", "Maman a donné son avis sur le brief. En rouge.", "J’ai ramené trois pots. Deux si Sami arrive avant toi."], ["Tu as gardé le carton ?", "Celui des idées refusées ? Ici, ça s’appelle le plan de l’année.", "Si je reconnais une idée du carton, je lève la main.", "J’ai récupéré le carton. Et une idée que tu vas adorer."], ["Une seule question, promis.", "Tu viens de dépenser ton crédit. D’accord, une autre.", "Une question. J’essaie de me tenir à ma parole.", "J’ai une question. Qui a pris ma tasse ?"], ["Toujours ton petit carnet ?", "Oui. À la page « écouter », j’ai dessiné ta tête.", "Vous pouvez parler. J’ai laissé une page blanche.", "J’ai un carnet neuf. La première page est pour toi."], ["On t’entend jusqu’ici.", "Attends. Là, j’avais coupé le micro.", "Je reconnais le grésillement de votre micro.", "Test, un, deux… Ça fait du bien de retrouver ce micro."], ["Ton père filme encore ?", "Il a un agent. C’est ma mère. Elle prend vingt pour cent.", "Papa dit qu’on peut tout faire en une prise.", "Papa veut filmer mon retour. Faites semblant de travailler."], ["Ça marche, ta boutique ?", "J’ai vendu le premier panier. Littéralement. Il était en osier.", "J’ai testé le panier. Cette fois, le paiement marche.", "J’ai ramené le panier. On y met les briefs urgents."], ["Tu m’invites à la prochaine ?", "Regarde ton agenda. Tu as déjà décliné deux fois.", "Tu as accepté l’invitation. J’ai fait une capture.", "J’ai retrouvé mon invitation au pot de départ. C’est vendredi."], ["Alors, la météo ?", "Éclaircies. Mon modèle prévoyait qu’on se croiserait demain.", "Petite averse de questions dans trois, deux…", "Mon modèle donnait 4 % de chances à mon retour. Il pleut, aussi."], ["Tu filmes déjà ?", "Le générique de fin. Ne regarde pas la caméra.", "Souriez. Ça finira dans le bêtisier.", "Coupez ! On la refait. Il manquait les applaudissements."], ["Tu regardes encore en l’air ?", "Toujours. On m’a proposé le plafond du quai d’en face.", "Vous avez pris le métro ? Levez les yeux au retour.", "J’ai laissé notre annonce au plafond du métro. On la garde ?"], ["La vitrine est à toi ?", "Toute la rue, même. Il me manque un escabeau.", "Je veux une idée qui fait rater son bus.", "On m’a laissé une place près de la fenêtre ?"], ["Ton grand-père va bien ?", "Très bien. Il vient de se désabonner de mes mails. Par courrier.", "Papi a reçu le brief. Il répond à tout le monde.", "Je vais prévenir Papi. Vous pouvez couper les notifications."], ["Il te reste des épingles ?", "J’en avais gardé une. Pour marquer l’endroit où on se reverrait.", "J’ai mis une épingle sur la salle. On s’y retrouve.", "Tu vois cette épingle ? Elle est enfin à sa place."], ["On filme en paysage ?", "On est dans le métro. Laisse-moi au moins tenter la verticale.", "J’ai tourné le téléphone. À vous de me surprendre.", "On a filmé mon retour à la verticale. Je recommence ?"], ["Tu tiens encore le score ?", "Deux à un. Je compte le jour où tu as eu le dernier croissant.", "J’ai remis le compteur à zéro. Pour cette fois.", "Égalité. La belle se joue à la machine à café."], ["Et le prix des écrans à Tokyo ?", "Je l’ai. J’attends une heure décente pour te l’envoyer.", "On a une réponse de Tokyo. On vous laisse commencer.", "Je garde le fuseau de Tokyo ou je reprends celui de la cuisine ?"], ["C’est le bon bleu, cette fois ?", "Regarde la ligne sur le plan. Un ton plus clair et j’y suis.", "Je reconnais votre bleu. Même sur ce projecteur.", "Vous avez repeint ? Je reconnaîtrais ce bleu entre mille."], ["Montre-moi ton dernier dessin.", "C’est un chat. Il ressemble à une courbe, mais il ronronne.", "J’ai laissé les graphiques au bureau. Enfin, presque.", "J’ai repris mon dessin. On dirait un chat content."], ["Tu as eu le dernier bus ?", "Oui. Le chauffeur m’a demandé si tu bossais encore aussi tard.", "Si on finit avant le dernier bus, je vous raccompagne.", "Le chauffeur a dit « à ce soir ». Il avait compris avant moi."], ["Le fameux ingrédient, alors ?", "Tata veut bien te le dire. Elle a préparé un contrat de douze pages.", "Tata veut voir la recette. Vous avez deux minutes.", "Tata a prévu le déjeuner. Ne posez pas de questions."], ["Table pour deux ce soir ?", "Trois. Mon ordi a déjà sa chaise au fond.", "J’ai fermé mon ordi. Vous avez toute mon attention.", "Vous avez une prise près de la cantine ? On est deux."], ["Ta sœur prend toujours les photos ?", "Oui. Elle a eu mon premier jour ici. Je cherchais la sortie.", "Ma sœur m’a dit de regarder vos images avant le logo.", "Ma sœur a imprimé la photo. Elle a coupé le panneau « Sortie »."], ["Tu as repris le foot ?", "Oui. Le maillot est à ma taille. Le terrain, beaucoup moins.", "C’est parti. Et cette fois on joue les prolongations.", "On m’a gardé le même numéro ?"], ["J’ai raté un épisode ?", "Deux. Dans le premier je rends mon badge. Dans l’autre, tu reviens.", "J’ai vu la bande-annonce. Je reste pour la fin.", "L’épisode du retour. Mon préféré."], ["Le bip des caisses te manque ?", "Je l’ai mis en sonnerie. La compta déteste.", "J’ai promis au magasin une idée qui passe en caisse.", "J’ai apporté une caisse de café. Le bip, c’est moi."], ["Cette veste, c’est toi ?", "Oui. J’ai ajouté une poche pour les idées qu’on n’ose pas dire.", "Si vous hésitez, sortez l’idée de la poche intérieure.", "J’ai toujours la veste. Et la clé dans la poche."], ["Tu as fini le morceau du frigo ?", "Oui. Le micro-ondes fait les chœurs. On tourne dans la cuisine.", "Le frigo est accordé. Il manque le refrain.", "Le frigo est toujours en fa dièse. Vous m’avez manqué."], ["Alors, ces abricots ?", "On m’a fait une carte de fidélité. Pour un seul fruit.", "J’ai fait le marché. Il me reste une place dans le panier.", "J’ai pris des abricots pour tout le monde."], ["Combien de temps avant ton vol ?", "Assez pour un détour. J’ai pris le billet d’après.", "J’ai décalé mon vol. Je veux voir la fin.", "Le retour était sur le billet depuis le début."], ["Ta grand-mère a validé le calcul ?", "Non. Mais elle m’a laissé les points pour la présentation.", "Mamie a sorti sa calculatrice. Vous êtes prévenus.", "Mamie m’avait dit de garder le badge."], ["Tu attends toujours le bon moment ?", "J’ai laissé passer deux rames. Ça a marché, tu es là.", "J’ai attendu votre passage. Faites que ça vaille le coup.", "Je savais que j’avais bien fait d’attendre."], ["Tu l’as, ton slogan en cinq mots ?", "« Tiens, ça me fait plaisir. » Compte si tu veux.", "Cinq mots. Bon, vous avez droit à une annexe.", "« On remet ça ensemble ? » Quatre. Parfait."], ["On passe par la rue d’à côté ?", "Justement, c’est là que je travaille. Tu fausses mon test.", "On vous a vus arriver dans la rue témoin. Très drôle.", "Je suis passée par l’autre rue. J’arrive au même endroit."]]
+
+// Les anciens. A single record per person. Only a completed week advances
+// the post-departure story, including when that week straddles two seasons.
+const all99=()=>s.alumni99||[]
+const old99=i=>all99().find(e=>e.i===i)
+const visible99=e=>!!e&&clock82()>e.left&&(e.back==null||e.back>e.left)
+const live99=e=>visible99(e)&&e.back==null&&e.end==null&&!s.team.includes(e.i)&&s.pool.includes(e.i)
+const news99=()=>all99().filter(e=>live99(e)&&(e.pick==null||!e.read)).sort((a,b)=>Number(!!a.read)-Number(!!b.read))
+const list99=()=>all99().filter(visible99)
+const site99=e=>e.rival?rivals[e.id]:brands[e.id][0]
+const rank99=e=>e.chief||e.promoted!=null?(e.rival?'Direction d’agence':'Direction marketing'):(e.rival?'Équipe pitch':'Équipe marketing')
+const post99=e=>rank99(e)+' · '+site99(e)
+const current99=(id,rival)=>all99().find(e=>e.id===id&&e.rival===rival&&live99(e))
+const badge99=e=>e.back!=null?'De retour dans l’équipe':e.end!=null?'Ancien poste · '+site99(e):post99(e)
+const when99=n=>'Saison '+(1+Math.floor(n/16))+' · Sem. '+(1+n%16)
+const trace99=i=>((s.traces99??={})[i]??={weeks:0,waves:0,lead:0})
+function gain99(i,k){
+ if(i<3||!s.team.includes(i))return
+ const t=trace99(i)
+ t[k]=(t[k]||0)+1
+}
+function week99(live){
+ for(const i of s.team)if(i>=3)trace99(i).weeks++
+ for(const {slots,id,q} of live){
+  for(const [k,i] of slots.entries()){
+   if(i<3)continue
+   const t=trace99(i)
+   t.waves++;t.lastWave=id
+   if(!k){t.lead++;t.idLast=id}
+   if(slots[1-k]>=0){t.peer=slots[1-k];t.duo=id}
+   if(q===100)t.clean=id
+  }
+  const e=current99(id,false)
+  if(e&&q>=90&&!e.chief&&e.promoted==null){
+   e.promoted=clock82();e.read=false
+   e.update='On m’a confié la direction marketing ce matin. Première décision, on garde votre équipe.'
+   e.wave={at:clock82(),q,lead:slots[0]}
+  }else if(e&&e.wave==null){
+   e.wave={at:clock82(),q,lead:slots[0]}
+   e.update=q===100?'Brief couvert à 100 %. J’ai souligné le chiffre deux fois.':
+    'Voir '+names[slots[0]]+' sur le compte, ça me fait tout drôle.'
+  }
+ }
+}
+// A poacher keeps the employee they actually approached, even when the
+// account is already signed. For other moves prefer a new, reachable brief.
+function company99(i,rid,seq){
+ if(rid>=0)return {id:rid,rival:true}
+ let best,weight=-Infinity
+ const open=all99().filter(e=>e.i!==i&&e.back==null&&e.end==null)
+ for(const id of pitchOrder())for(const rival of [false,true]){
+  const taken=open.some(e=>e.id===id&&e.rival===rival)
+  const ticket=own(id)?0:s.offers.includes(id)?1:conflict59(id)?2:3
+  const mark=(!taken?10000:0)+ticket*500+(!open.some(e=>e.id===id)?200:0)+
+   (rival===!!(seq%2)?120:0)+(brandMarket(id)===scope()?48:0)+
+   (accounts37[i]===id?24:0)+(id===job(i)?.id?15:0)+((i*3+seq*5+id*7)%11)
+  if(mark>weight){weight=mark;best={id,rival}}
+ }
+ return best
+}
+function exit99(i,rid=-1,at=clock82(),legacy=false){
+ if(i<3||!names[i]||legacy&&old99(i))return
+ const list=all99(),n=s.moves99||0,company=company99(i,rid,n)
+ const {id,rival}=company
+ const prior=old99(i),d=s.traces99?.[i]||{},a=job(i)
+ const trophy=awards98(i).find(x=>(x.season-1)*16<=at)
+ const e={i,id,rival,left:at,hunted:rid>=0,visit:(prior?.visit||0)+1,
+  mentor:role62(i),raise:s.raises?.[i]||0,low:!legacy&&s.energy[i]<31,
+  last:a?.id,...d}
+ if(trophy)e.prize={id:trophy.id,medal:trophy.medal,press:trophy.press98?.who===i}
+ e.chief=!!(e.prize||e.raise||e.mentor>=0||e.lead||e.waves>=3||!legacy&&s.level[i]>=2)
+ if(legacy)e.legacy=true
+ // A former director can keep a dated memory, never the same current post.
+ for(const x of list)if(x.id===id&&x.rival===rival&&x.back==null&&x.end==null)x.end=at
+ s.moves99=n+1;s.alumni99=[e,...list.filter(x=>x.i!==i)]
+ if(s.traces99)delete s.traces99[i]
+ return e
+}
+function import99(){
+ if(s.seen99||!s.returnsAt)return
+ // Older saves only prove a departure when the rival kept a signed move.
+ for(const [id,h] of Object.entries(s.duels36||{})){
+  const m=h.move47,i=m?.i,at=s.returnsAt[i]-2
+  if(!m||m.keep||!boss36(+id)||!s.pool.includes(i)||s.team.includes(i)||!Number.isInteger(at)||at<0||at>clock82())continue
+  exit99(i,+id,at,true)
+ }
+ s.seen99=true
+}
+function rejoin99(i){
+ const e=old99(i)
+ if(!e||e.back!=null)return
+ e.back=clock82()
+ delete e.update
+}
+function again99(i){
+ const e=old99(i)
+ if(!e||e.back==null)return ''
+ const text=e.back===e.left?'Je n’ai même pas eu le temps de rendre le badge.':
+  e.pick===0?lines99[i][3]:e.pick===1?link99(e)[3]:
+  e.rival?'J’ai rendu les clés de '+site99(e)+'. Mon ancienne chaise est libre ?':
+  'Ce coup-ci, je serai de votre côté de la table.'
+ return '<p class="home99">« '+text+' »</p>'
+}
+function recall99(e){
+ const b=id=>brands[id][0]
+ if(e.legacy)return 'Tu te rappelles leur offre ? J’ai dit oui. Ça faisait drôle de changer de camp.'
+ if(e.low)return 'Le jour de mon départ, j’étais à plat. Maintenant je ferme le portable dans le métro.'
+ if(e.mentor>=0)return ['Quand tu m’as confié les achats média, j’ai enfin osé négocier pour moi.','Tu m’as confié la créa. C’est ce qui m’a donné le cran de défendre mon projet ici.','Tu m’as confié la data. Cette fois, la première ligne du tableau, c’est mon nom.','Tu m’as appris à diriger une équipe. J’ai repris ton rituel du lundi.'][e.mentor]
+ if(e.raise)return 'Tu avais aligné mon salaire pour me garder. Ça avait compté pour moi.'
+ if(e.prize)return e.prize.press?'Ma une de La Pige est accrochée dans mon nouveau bureau.':
+  'J’ai gardé notre '+prize45(e.prize)+' pour '+b(e.prize.id)+'. En photo, sur mon frigo.'
+ if(e.train)return e.train>1?'Les '+e.train+' formations que tu as payées ? C’est moi qui les donne maintenant.':'Tu m’as payé une formation. On m’a demandé de la donner ici.'
+ if(e.rest)return 'Tu m’avais offert une pause en plein rush. Maintenant, c’est moi qui coupe les notifs à dix-huit heures.'
+ if(e.peer!=null)return 'Avec '+names[e.peer]+', sur '+b(e.duo)+', on finissait les phrases de l’autre. Ça me manque un peu.'
+ if(e.lead)return 'Quand tu m’as donné les clés du compte '+b(e.idLast??e.lastWave)+', j’ai fait trois fois le tour du quartier.'
+ if(e.clean!=null)return 'Notre 100 % sur '+b(e.clean)+' ? J’ai encore la capture.'
+ if(e.waves)return 'On a travaillé ensemble sur '+b(e.lastWave)+'. Maintenant je suis de l’autre côté.'
+ if(e.hunted)return 'Tu m’as laissé tenter ma chance chez '+site99(e)+'. Je ne l’ai pas oublié.'
+ if(e.weeks>=2&&e.last==null)return 'J’ai souvent attendu qu’on me confie un compte. Ici, on m’a donné les clés.'
+ if(e.last!=null)return 'Quand tu m’as annoncé mon départ, j’avais encore '+b(e.last)+' ouvert à l’écran.'
+ if(e.visit>1)return 'On se quitte, on se retrouve. À force, on pourrait prendre un abonnement à deux.'
+ return 'La dernière fois qu’on s’est parlé, je rendais mon badge. Je ne savais pas trop quoi te dire.'
+}
+
+// Fourth line of each exchange is for the welcome back, after signing.
+function link99(e){
+ if(e.low)return ['J’aurais dû te ménager.','Merci de le dire. Tiens, mon prochain métro est dans six minutes. On souffle ?','On prend une minute avant de démarrer ?','Je reprends mon badge. Et mes mercredis soir.']
+ if(e.mentor>=0||e.train)return ['C’est toi qui m’apprends des trucs, maintenant.','Leçon numéro un. Ne dis jamais oui à une réunion dans le métro.','Leçon numéro deux. Ne jamais sous-estimer une ancienne équipe.','J’ai préparé le cours. C’est toi au premier rang.']
+ if(e.peer!=null){
+  const n=names[e.peer]
+  return ['On propose un café à '+n+' ?','Avec plaisir. J’espère que '+n+' se souvient de ma commande.','J’ai commandé trois cafés. On en garde un pour '+n+'.','J’ai le café de '+n+'. Qui prend le dernier ?']
+ }
+ if(e.prize)return ['On monte les marches ensemble une autre fois ?','Oui. Et cette fois on vérifie que le micro est coupé avant de redescendre.','On se croirait à Cannes. Le trac en moins. Enfin…','J’ai ressorti ma tenue de Cannes. Un peu trop pour un lundi ?']
+ if(e.hunted||e.rival)return ['La prochaine fois, qui paie le café ?','L’agence qui perd. Et la mienne vient de s’offrir une machine neuve.','J’ai prévu de la monnaie. Par superstition.','On va pouvoir partager la machine à café.']
+ if(e.raise||e.lead||e.rest)return ['On se garde un déjeuner ?','Oui. Une heure entière. Et le premier qui ouvre ses mails paie le dessert.','J’ai bloqué midi. Laissez vos portables ici.','Je réserve notre table pour midi.']
+ return ['On aurait pu mieux se dire au revoir.','On peut déjà mieux se dire bonjour. On recommence ?','Bonjour. Tu vois ? Ça passe beaucoup mieux.','Bonjour. Ça me fait plaisir de le redire ici.']
+}
+const words99=(e,k=e.pick)=>k===0?lines99[e.i]:link99(e)
+const faces99=id=>[current99(id,false),current99(id,true)].filter(Boolean)
+function intro99(e,plan){
+ const c=e.played||0
+ if(e.pick!=null&&!e.said)return words99(e)[2]
+ if(e.peer!=null&&plan.duo.includes(e.peer)&&!e.peerSeen)return names[e.peer]+' ! J’ai failli venir m’asseoir de ton côté.'
+ if(!c)return e.rival?'On a encore le même réflexe. Arriver avant tout le monde.':'J’ai failli vous envoyer ma partie du deck. Vieille habitude.'
+ const line=e.won?['J’ai gardé votre dernière présentation. Il va falloir me surprendre.','Vous vous souvenez de la dernière fois ? Moi, oui.']:
+  ['On a changé de salle. On change la fin aussi ?','Ça me fait plaisir de vous revoir si vite.']
+ return line[(c+e.i)%2]
+}
+function arrival99(id,plan,frames){
+ const cast=faces99(id)
+ for(const e of cast){
+  frames.push([e.i,intro99(e,plan)])
+  if(e.pick!=null&&!e.said&&!e.peerSeen&&plan.duo.includes(e.peer))frames.push([e.peer,
+   e.pick===1&&words99(e)[0].includes('café à')?'Pour moi, c’est toujours deux sucres.':
+   names[e.i]+' ! J’ai failli te garder une place à côté de moi.'])
+ }
+ return cast.length
+}
+function response99(e,won,kind){
+ const count=(e.played||0)+(e.duels||0)
+ if(e.rival){
+  if(e.pick===1&&link99(e)[0].includes('paie le café')&&count===1)return won?'Un café, donc. Tu le prends toujours sans sucre ?':'J’ai gagné un café. Je viens le chercher demain.'
+  return (won?['Bien joué. Cette fois je rentre par l’autre quai.','J’ai failli applaudir. J’ai une réputation à tenir.','On a perdu. Tu me donnerais le numéro de ton équipe ? Ah, je l’ai.']:
+   ['Je garde le ticket de cette victoire.','J’ai gagné contre mon ancienne agence. Je peux appeler ma mère ?','Tu m’as appris à défendre une idée. Ça a marché.'])[count%3]
+ }
+ if(won)return ['C’est vous. Je vais enfin pouvoir dire « mon agence » à nouveau.','On signe avec vous. Promis, je relis les petites lignes.','On a choisi votre équipe. J’ai attendu le vote pour sourire.'][(count-1)%3]
+ return ['Ça n’a pas pris cette fois. J’espère que vous reviendrez.','Je sais ce que vous avez en réserve. On retente ?','La salle a hésité. La prochaine fois, attaquez par la fin.'][count%3]
+}
+function outcome99(id,won,duel=false){
+ for(const e of faces99(id)){
+  if(duel&&!e.rival)continue
+  if(duel)e.duels=(e.duels||0)+1
+  else{
+   e.played=(e.played||0)+1
+   if(s.bid?.plan?.side!=null){
+    if(e.peer!=null&&s.bid.plan.duo.includes(e.peer)&&!e.peerSeen)e.peerSeen=true
+    if(e.pick!=null)e.said=true
+   }
+  }
+  e.won=won;e.event=duel?'Défi':'Pitch'
+  e.update=response99(e,won)
+  if(e.rival&&!won&&!e.chief&&e.promoted==null){
+   e.promoted=clock82();e.read=false
+   e.update='Cette victoire m’a valu la direction de '+site99(e)+'. Je te laisse le premier mot pour la revanche.'
+  }
+ }
+}
+function sign99(id){
+ const e=current99(id,false)
+ if(!e)return
+ e.contract=clock82()
+ e.update='Je viens de recevoir le contrat. On se voit pour le premier brief ?'
+ line83(wire83(id,true),names[e.i]+' me charge de vous dire « '+e.update+' »',s.week+1)
+}
+function welcomeSeat99(c,e,t,moving){
+ const {r,oval,glow,star,line,block}=kit93(c)
+ const x=e.rival?88:132,y=e.rival?87:83
+ const f=reduce?7:Math.floor(t*8)%31
+ if(moving){glow(x,y-23,26,'#ffd68855');star(x+11,y-35,2,'#ffe7a4')}
+ if(e.rival){
+  oval(x,y+3,14,2,'#2b153997')
+  c.save();c.translate(x-14,y-39);c.scale(1.34,1.34)
+  motions91(c,person91(e.i),Math.floor(t*8),worn54(e.i),moving?f:-1,true,moving)
+  c.restore()
+  r(x-12,y+4,24,1,'#ff9877')
+ }else{
+  // The client is seated behind the table. Mask the original cup and papers
+  // with the place setting, leaving the campaign and the three judges visible.
+  block(x-13,67,27,24,ink91,4);block(x-12,69,25,22,'#774258',3)
+  c.save();c.translate(x-14,y-29);c.scale(1.4,1.4)
+  motions91(c,person91(e.i),Math.floor(t*8),worn54(e.i),moving?f:-1,false,moving)
+  c.restore()
+  r(x-21,83,42,10,'#9b4744');r(x-21,83,42,2,'#f1a768')
+  r(x-21,92,42,2,'#703456');r(x-21,91,42,1,'#ffc980')
+  block(x-12,83,24,8,ink91,1);r(x-11,84,22,6,'#267071')
+  r(x-9,86,17,1,'#abffe0');r(x-9,88,10,1,'#f9d59e')
+  line(x+13,88,x+16,77,ink91,2);r(x+12,88,7,2,ink91);block(x+13,75,5,4,ink91,1);r(x+13,76,2,2,moving?'#f68c74':'#6dc8c2')
+ }
+}
+
+
+// Small entry points live with the relevant people and accounts. No event
+// ever takes the player out of the weekly flow or pauses fast-forward.
+function friends99(){
+ const e=news99()[0]||list99()[0]
+ if(!e||!ready70())return ''
+ const unread=news99().length
+ return '<button class="pass99" onclick="platform99('+e.i+')" type="button" id="friends99">'+
+  '<span class="metro99" aria-hidden="true">M</span><span><small>Les anciens'+(unread?' · '+unread+' à retrouver':'')+'</small><b>'+
+  (unread?names[e.i]+' chez '+site99(e):'Revoir les échanges')+'</b></span><strong>›</strong></button>'
+}
+function tag99(e,from=0){
+ if(!visible99(e)||!ready70())return ''
+ return '<button class="tag99 '+(e.rival?'pink99':'')+'" type="button" onclick="platform99('+e.i+','+from+')">'+
+ face(e.i)+'<span><small>'+names[e.i]+' · Les anciens</small><b>'+badge99(e)+'</b></span><strong>›</strong></button>'
+}
+function hiring99(i){
+ const e=old99(i)
+ if(!e||e.back!=null)return ''
+ return '<small class="hiring99">'+(live99(e)?post99(e):e.end==null?'Ancienne équipe · Départ récent':'Ancienne équipe')+'</small>'
+}
+function choice99(e,from){
+ const id=e.id
+ if(!live99(e))return null
+ const j=s.accounts.findIndex(a=>a.id===id)
+ if(j<0&&canPitch(id)&&!s.tried.includes(id)&&!s.offers.includes(id))
+  return ['Préparer le pitch · '+brands[id][0],()=>{tab=2;draw();pitch(id)}]
+ if(!e.rival&&j>=0&&from!==2&&from!==3)return ['Voir le compte · '+site99(e),()=>detail(j)]
+ const m=brandMarket(id)
+ if(e.rival&&m&&open61()&&league61(m)&&!blocked58()&&from!==4)
+  return ['Voir '+site99(e),()=>league36(m,1,false,id)]
+ if(s.offers.includes(id))return ['Retrouver l’offre dans Pitchs',()=>{tab=2;closeM();document.querySelector('[data-client="'+id+'"]')?.scrollIntoView({block:'center'})}]
+ return null
+}
+let visit99=null
+function answer99(v,k){
+ const e=v.e
+ if(v!==visit99||!v.cv.isConnected||!modal.open||e.pick!=null||![0,1].includes(k)||!ready70()||!live99(e)||old99(e.i)!==e)return
+ e.pick=k;e.date=clock82()
+ if(!save()){
+  delete e.pick;delete e.date
+  $('err99').textContent=$('save').textContent
+  return
+ }
+ v.spoke=v.t;v.train=v.t
+ cue75('return99',k);rails99(v);fill99(v,true)
+}
+function fill99(v,spoke=false){
+ const e=v.e,i=e.i,t=$('foot99'),p=$('chat99'),home=e.back!=null
+ const past=e.pick!=null,fresh=live99(e)&&!past,skip=!!spoke
+ if(!v.from)$('leave99').textContent=fresh?'Plus tard':'Fermer'
+ const text=words99(e)
+ const opening=escaped82(recall99(e))
+ const line='<div class="role99"><b id="name99">'+names[i]+'</b><span>'+badge99(e)+'</span></div>'
+ const lead=past?'<div class="said99"><small>Toi</small>'+escaped82(text[0])+'</div>':''
+ const reply=past?text[1]:recall99(e)
+ p.innerHTML=line+lead+'<div class="reply99">'+escaped82(reply)+'</div>'
+ if(fresh){
+  t.innerHTML='<small class="ask99">Ta réponse</small>'+[0,1].map(k=>'<button type="button" class="answer99"><span>'+words99(e,k)[0]+'</span><b>›</b></button>').join('')+'<div id="err99" role="alert"></div>'
+  t.querySelectorAll('button').forEach((el,k)=>el.onclick=()=>answer99(v,k))
+ }else{
+  const c=choice99(e,v.from)
+  const memo=e.update&&live99(e)?'<div class="update99"><b>'+names[i]+' · '+site99(e)+'</b>'+escaped82(e.update)+'</div>':''
+  const promotion=e.promoted!=null?'<div>'+when99(e.promoted)+' · '+post99(e)+'</div>':''
+  const history='<details class="recap99"><summary>'+when99(e.left)+' · '+(e.hunted?'Départ chez '+site99(e):'Départ de l’agence')+'</summary>'+
+   (past?'<div>'+opening+'</div>':'')+(e.date!=null?'<div>'+when99(e.date)+' · Retrouvailles</div>':'')+
+   (e.contract!=null?'<div>'+when99(e.contract)+' · Contrat signé</div>':'')+
+   promotion+(home?'<div>'+when99(e.back)+' · Retour à l’agence</div>':'')+'</details>'
+  t.innerHTML=memo+history+'<button type="button" class="leave99" id="next99">'+(c?c[0]+'　›':v.from?'Retour':'À bientôt')+'</button>'
+  $('next99').onclick=c?c[1]:v.back
+  if(skip)$('next99').focus({preventScroll:true})
+ }
+ station99(v)
+}
+function platform99(i,from=0){
+ const e=old99(i),list=list99()
+ if(!visible99(e)||!ready70())return
+ const index=list.indexOf(e),n=list.length
+ const back=()=>{
+  const j=s.accounts.findIndex(a=>a.id===e.id)
+  if(from===1)return fiche77(i,s.pool.includes(i),true)
+  if((from===2||from===3)&&j>=0)return detail(j,from===3)
+  if(from===4&&open61()&&!blocked58()&&league61(brandMarket(e.id)))return league36(brandMarket(e.id),1,true,e.id)
+  closeM()
+ }
+ const channel=e.rival?'pink99':'mint99'
+ const many=n>1&&!from
+ show('<header class="head99"><div><i class="metro99">M</i><b>Les anciens</b></div><button id="leave99" type="button">'+(from?'Retour':e.pick==null?'Plus tard':'Fermer')+'</button></header>'+
+ '<div class="ticket99"><canvas id="quai99" width="320" height="128" role="img" aria-label="'+names[i]+' sur le quai du métro, à Paris"></canvas>'+
+ '<section id="chat99" aria-live="polite"></section></div><section id="foot99"></section>'+
+ (many?'<nav class="stops99" aria-label="Les anciens"><button type="button" aria-label="Personne précédente" id="prev99">‹</button><span>'+names[i]+'　'+(index+1)+' / '+n+'</span><button type="button" aria-label="Personne suivante" id="more99">›</button></nav>':''))
+ modal.className='station99 '+channel;modal.setAttribute('aria-labelledby','name99')
+ back77=$('leave99');back77.onclick=back
+ const cv=$('quai99'),v={e,cv,from,back,train:e.pick!=null?-1:null,spoke:0,t:0,backdrop:sky99(e)}
+ visit99=v
+ if(many){
+  const turn=k=>{if(visit99===v){platform99(list[(index+n+k)%n].i);document.getElementById(k<0?'prev99':'more99')?.focus({preventScroll:true})}}
+  $('prev99').onclick=()=>turn(-1);$('more99').onclick=()=>turn(1)
+  modal.querySelector('.stops99').onkeydown=ev=>{if(['ArrowLeft','ArrowRight'].includes(ev.key)){ev.preventDefault();turn(ev.key==='ArrowLeft'?-1:1)}}
+ }
+ if(live99(e)&&!e.read){
+  e.read=true
+  if(!save())delete e.read
+ }
+ fill99(v)
+ let frame,last=performance.now()
+ function loop(ts){
+  if(v!==visit99||!cv.isConnected||!modal.open)return
+  frame=requestAnimationFrame(loop)
+  if(document.hidden){last=ts;return}
+  if(ts-last<63)return
+  v.t+=Math.min(.15,(ts-last)/1000);last=ts
+  if(v.t-v.spoke<22)station99(v)
+ }
+ const halt=()=>{if(v.roll){try{v.roll.stop()}catch{} v.roll=null}}
+ document.addEventListener('visibilitychange',halt)
+ cleanup74=()=>{cancelAnimationFrame(frame);halt();document.removeEventListener('visibilitychange',halt);visit99=null}
+ if(!reduce)frame=requestAnimationFrame(loop)
+ cue75('quai99',Number(e.rival))
+ back77.focus({preventScroll:true})
+}
+
+
+// Passy / ligne 6. Paint the dusk once. The trains, passenger, signal
+// lamps and sparrows are the only moving layers.
+function sky99(e){
+ const bg=board93(320,128),c=bg.getContext('2d')
+ const {r,line,grad,block,oval,dot,glow,star}=kit93(c)
+ const night=e.rival,ink='#21193d',warm='#ffda89'
+ grad(0,0,320,94,...(night?['#292557','#564798','#aa669f','#ff8673','#ffbd73']:['#664ba2','#d9809f','#ff9973','#ffce7f','#ffeda3']))
+ const sun=night?195:183
+ glow(sun,48,54,night?'#ff8babbf':'#ffc564ff');dot(sun,48,14,'#fff2bb')
+ if(night)dot(sun-5,44,13,'#b26aa6')
+ for(let j=0;j<16;j++){
+  const x=j*59%340-20,y=j*29%50+15,col=(j%3===0?'#944f8e43':'#ffce914c')
+  r(x-17,y+2,49,1,col);r(x,y,23,2,col);r(x+6,y-2,11,2,col);r(x-9,y+3,28,1,'#ffecbf57')
+ }
+ for(let j=0;j<42;j++){
+  const x=(j*31+12)%318,y=(j*43+4)%63
+  r(x,y,1,1,'#fff2c58a')
+ }
+ for(let i=0;i<38;i++){
+  const x=i*9,y=56+(17*i)%10+(9*i)%7-(i*7%12),h=88-y
+  r(x,y,11,h,'#994d83aa');r(x+3,y-3,3,7,'#994d83aa')
+ }
+ // Ironwork of the tower, seen from across the Seine.
+ const X=222,col=night?'#5e3a79':'#9d4b69'
+ for(let i=0;i<=52;i++){
+  const n=Math.floor(1+(i/53)**2.4*16),y=18+i
+  for(const d of [-1,1]){
+   r(X+d*n-1,y,2+Math.floor(i/17),1,col)
+   if(i%4===0&&i<42)r(X-n,y,2*n,1,col)
+   if(i%6===1)r(X+d*n,y,1,1,'#ffca73')
+  }
+ }
+ r(X,11,1,10,col);r(X-2,17,5,4,col);r(X-8,43,18,3,col);r(X-13,56,28,3,col)
+ r(X-2,16,5,1,warm);r(X-7,44,15,1,warm)
+ for(let i=0;i<10;i++)r(X-i,59,2*i+1,Math.floor(1+i*i/22),col)
+ for(let j=0;j<13;j++){
+  const x=j*27-5,y=54+(13*j%17)+(j===7?8:0),b=j%2?'#502f62':'#67406b'
+  r(x,y,27,90-y,b);r(x+2,y-2,24,2,ink);r(x+4,y-8,20,6,'#47315c');r(x+6,y-9,15,1,'#d47284')
+  r(x+4,y-11,4,8,b);r(x+4,y-11,3,1,warm);r(x+18,y-12,2,7,b)
+  for(let n=0;n<3;n++)for(let row=0;row<3;row++){
+   const k=x+4+n*8,h=y+3+row*8
+   r(k,h,4,5,(n+row+4*j)%5<2?'#ffb778':'#3e2e5b')
+   r(k-1,h+5,6,1,ink);r(k+1,h,1,5,b)
+  }
+ }
+ r(0,80,320,11,'#231834');r(0,78,320,2,'#67406b')
+ for(let x=0;x<320;x+=12)r(x,74,2,9,ink)
+ r(0,74,320,1,ink)
+ // Platform edge. Bands and diagonal joints lead to the open doors.
+ grad(0,89,320,40,'#986087','#483457','#2f2348')
+ r(0,89,320,2,warm);r(0,92,320,1,ink);r(0,93,320,3,'#da8566')
+ for(let x=0;x<320;x+=4)r(x,94,2,1,'#ffda88')
+ for(let j=0;j<19;j++)line(20*j-26,96,(20*j-186)*1.6+160,128,'#2c2046')
+ for(let y of [100,109,123]){r(0,y,320,1,'#301e4a');r(0,y+1,320,1,'#a65b8259')}
+ for(let j=0;j<60;j++)r((j*71)%320,98+j*7%30,j%5+1,1,'#e8968955')
+ return bg
+}
+function train99(c,t){
+ const {r,dot,glow,block,line}=kit93(c),ink='#1c1738'
+ const x0=338-Math.round(Math.min(415,415*(1-(1-Math.min(1,t/3.3))**1.65)))-Math.round(63*Math.max(0,t-5.2)**2)
+ for(let k=0;k<4;k++){
+  const x=x0+k*141
+  if(x>320||x<-148)continue
+  block(x+11,34,118,53,ink,4)
+  block(x,37,138,46,ink,5);block(x+2,39,134,40,'#ffe5b9',4);r(x+3,60,132,11,'#22959f')
+  r(x+3,70,132,2,'#12506b');r(x+4,39,128,2,'#fefad7')
+  for(let i=0;i<5;i++){
+   const a=x+6+26*i,y=44,door=i%2
+   block(a,y,22,door?36:20,ink,2)
+   block(a+2,y+2,18,15,'#ffd886',2);r(a+2,y+2,18,2,'#fff8cb')
+   for(let j=0;j<2;j++){
+    const u=a+5+9*j,v=54+(i*3+j+k)%4
+    dot(u,v,3,'#754566');block(u-4,v+3,9,59-v+3,'#674269')
+   }
+   line(a+4,57,a+11,46,'#fff1c078',3)
+   if(door){
+    r(a+2,63,18,15,'#247e92');r(a+2,72,18,6,'#f7dab3');r(a+10,y,2,34,ink)
+    const gap=Math.min(9,Math.max(0,Math.round(Math.min(t-3.45,5-t)*17)))
+    if(gap){
+     r(a+11-gap,44,gap*2,36,ink);r(a+12-gap,45,2*gap-2,30,'#d88060')
+     r(a+12-gap,46,2*gap-2,14,'#fff1a4');r(a+10,45,2,30,'#684359')
+    }
+   }
+  }
+  if(k===0){glow(x+4,72,19,'#fff3af9c');r(x+3,68,4,7,'#fff6ab')}
+ }
+}
+function station99(v){
+ const {e,cv,t}=v,c=cv.getContext('2d')
+ const {r,block,grad,star,line,oval,dot,glow}=kit93(c)
+ const ink='#201939',cyan='#65e8d0',light='#ffe3ac',red='#ff886e'
+ c.imageSmoothingEnabled=false;c.drawImage(v.backdrop,0,0)
+ const beat=reduce?9:Math.floor(t*8)
+ star(222,12,beat%18<5?2:1,light)
+ if(e.rival)for(let i=0;i<7;i++)star(18+i*39,20+i*17%19,beat%19===i?2:1,light)
+ // Train rolls in after an answer, without covering the speaker.
+ if(!reduce&&v.train!=null&&v.train>=0&&t>=v.train&&t-v.train<8.5){
+  const u=t-v.train
+  train99(c,u)
+ }
+ // The station canopy, brackets and warm bulbs.
+ r(0,0,320,7,ink);r(0,5,320,1,'#925179')
+ for(const x of [19,295]){
+  block(x-6,99,19,15,ink);r(x-5,100,16,2,'#a25d75')
+  r(x-3,0,13,105,ink);r(x,0,2,99,'#624271');r(x+6,3,2,100,'#b56778')
+  for(let j=0;j<4;j++)r(x-5,j*29+10,16,3,ink)
+  for(const d of [1,-1]){
+   line(x+3,38,x+43*d,6,ink,4);line(x+4,25,x+43*d,6,ink,2)
+  }
+ }
+ for(const x of [71,245]){
+  r(x-29,3,58,8,ink);r(x-26,8,52,4,'#f4aa76');r(x-24,8,48,3,'#fff5b9');glow(x,7,34,'#ffcd774c')
+ }
+ r(33,22,2,15,ink);r(94,8,2,25,ink);block(19,31,86,24,ink)
+ block(21,33,82,20,'#fff3bd');r(23,34,78,17,'#243970')
+ dot(34,42,7,'#9bdfbe');print93(c,'6',34,39,9,1,ink);print93(c,'PASSY',70,36,51,2,'#fff4d8')
+ // Bench, worn paper and a pair of sparrows.
+ for(const x of [207,268]){r(x,98,6,15,ink);r(x-2,110,10,3,ink)}
+ for(const y of [82,88,96]){
+  block(199,y,83,7,ink,1);r(201,y+1,79,4,'#b95457');r(202,y+1,77,1,'#ffbb6c')
+ }
+ block(247,82,22,16,ink,2);r(250,79,15,4,ink);r(252,80,10,2,light)
+ r(248,84,20,11,'#ae4856');r(248,85,20,1,'#ef915e');r(256,89,4,3,light)
+ for(let j=0;j<2;j++){
+  const step=(beat+j*17)%36,x=50+j*22+(step<18?0:4),y=112-j*6-(step===18?3:0)
+  oval(x,y+3,8,2,'#1c17388a');oval(x,y,6,4,'#736899');dot(x+4,y-4,3,ink)
+  r(x+4,y-5,1,1,'#ffffce');r(x+7,y-4,3,1,'#ffbd67');r(x-7,y,7,2,'#42315d');r(x-5,y-2,5,1,light)
+  r(x+1,y+4,3,1,red)
+ }
+ oval(144,117,43,5,'#160d31ad');glow(143,66,50,'#ffd77b42')
+ const a=reduce?8:Math.floor((t-v.spoke)*8)%49
+ c.save();c.translate(114,29);c.scale(3,3)
+ motions91(c,person91(e.i),beat,worn54(e.i),a<=18?a:-1,true,true)
+ c.restore()
+ const x=184,y=29+Math.round(Math.sin(beat*.41))
+ block(x,y,21,15,ink);r(x+3,y+13,5,5,ink);block(x+2,y+2,17,11,'#fff6cf')
+ if(e.pick==null){for(let j=0;j<3;j++)r(x+5+j*5,y+7-(beat%10===j?2:0),2,2,ink)}
+ else {star(x+10,y+7,3,e.rival?'#e24559':'#148475')}
+}
+
+// A soft rolling bogie sound under the chime. Muting effects, hiding
+// the tab or leaving the platform stops the pass immediately.
+function rails99(v){
+ if(!effectScale75()||reduce)return
+ try{
+  const c=context(),start=c.currentTime,rate=c.sampleRate
+  const filter=c.createBiquadFilter(),out=c.createGain(),src=c.createBufferSource()
+  const b=c.createBuffer(1,Math.round(4.2*rate),rate)
+  const data=b.getChannelData(0)
+  let seed=217,low=0,phase=0
+  for(let n=0;n<data.length;n++){
+   const t=n/rate
+   seed=seed*16807%2147483647
+   low=.88*low+.12*(seed/1073741824-1)
+   phase+=Math.max(0,5.1-1.42*t)/rate
+   const wheel=phase%1
+   const click=wheel<.1?1-wheel*10:wheel>.25&&wheel<.35?(.35-wheel)*8:0
+   data[n]=low*(.7+click*.85)+Math.sin(phase*131)*.027
+  }
+  src.buffer=b
+  filter.type='lowpass';filter.Q.value=.55
+  filter.frequency.setValueAtTime(1150,start)
+  filter.frequency.exponentialRampToValueAtTime(330,start+3.3)
+  filter.frequency.linearRampToValueAtTime(1420,start+3.7)
+  const g=out.gain
+  g.setValueAtTime(0,start)
+  for(const [d,a] of [[.28,0],[.8,.07],[1.35,.105],[2.65,.084],[3.3,.018],[3.58,.075],[4.15,0]])g.linearRampToValueAtTime(a,start+d)
+  src.connect(filter);filter.connect(out);out.connect(effects75(c))
+  src.start();v.roll=src
+ }catch{}
+}
+
 
 function grade45(d){
  const [,silver,gold]=bars45[d.cat]
