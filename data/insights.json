@@ -1,5 +1,5 @@
 {
-  "edition": "2026-12-23",
+  "edition": "2026-12-25",
   "sources": [
     {
       "name": "Jon Loomer",
@@ -128,6 +128,48 @@
     }
   ],
   "entries": [
+    {
+      "id": "tiktok-consideration-gmv",
+      "date": "2026-12-23",
+      "category": "strategy",
+      "kind": "platform",
+      "platform": "TikTok",
+      "source": "TikTok for Business",
+      "url": "https://ads.tiktok.com/business/en/inspiration/Satinbed-Bake-Bread-Digital",
+      "fr": {
+        "title": "TikTok Shop : que mesure le « ×29 » de l’étude Satinbed ?",
+        "summary": "En Thaïlande, Satinbed a ajouté Brand Consideration à GMV Max. Le « ×29 » publié par TikTok porte sur le taux de croissance de la valeur brute des ventes (GMV). TikTok compare deux périodes successives, d’octobre 2025 à janvier 2026 puis de février à mai 2026, sans groupe témoin simultané.",
+        "takeaway": "En France, vérifier d’abord l’accès à Brand Consideration, réservé à certains annonceurs équipés de Market Scope. Pour tester l’apport de la considération, répartir l’audience au hasard en deux groupes. Maintenir GMV Max dans les deux et ajouter Brand Consideration dans un seul. Comparer les taux d’achat sur les mêmes dates."
+      },
+      "en": {
+        "title": "TikTok Shop – What grew 29-fold in the Satinbed case study?",
+        "summary": "In Thailand, Satinbed added Brand Consideration to GMV Max. TikTok’s 29× figure refers to the growth rate of gross merchandise value (GMV). The study compares October 2025 through January 2026 with February through May 2026, with no concurrent control group.",
+        "takeaway": "In France, first check access to Brand Consideration, which is limited to selected advertisers using Market Scope. To test the added value of consideration spend, randomly split the audience into two groups. Run GMV Max in both and add Brand Consideration in just one. Compare purchase rates over the same dates."
+      },
+      "tool": {
+        "fr": "media-lab.html#conversion-lift",
+        "en": "media-lab-en.html#conversion-lift"
+      }
+    },
+    {
+      "id": "meta-capi-cookie-cee",
+      "date": "2026-12-22",
+      "category": "measurement",
+      "kind": "expert",
+      "platform": "Meta",
+      "source": "Jon Loomer",
+      "url": "https://www.jonloomer.com/match-more-events-to-your-customers/",
+      "fr": {
+        "title": "Meta CAPI : les 90 jours du cookie cee changent-ils l’attribution ?",
+        "summary": "Jon Loomer détaille l’option « Match more events to your customers » de Conversions API with Meta. Le cookie cee permet de réutiliser des identifiants hachés lors de visites ultérieures dans le même navigateur. Il expire 90 jours après sa dernière mise à jour. La fenêtre d’attribution reste inchangée.",
+        "takeaway": "Meta exclut les entreprises de l’Union européenne de cette option. Pour un bilan international, noter la date d’activation sur les comptes éligibles et comparer les achats attribués aux commandes enregistrées sur le site. Un meilleur rapprochement peut augmenter les achats attribués à ventes constantes."
+      },
+      "en": {
+        "title": "Meta CAPI – Does the 90-day cee cookie change attribution?",
+        "summary": "Jon Loomer explains the “Match more events to your customers” setting in Conversions API with Meta. The cee cookie lets Meta reuse hashed identifiers on later visits in the same browser. It expires 90 days after its last update. The attribution window stays the same.",
+        "takeaway": "Meta excludes businesses in the European Union from this feature. For international reporting, record the activation date on eligible accounts and compare attributed purchases with orders recorded on the website. Better matching can raise attributed purchases even when sales stay flat."
+      }
+    },
     {
       "id": "snapchat-gaming-console",
       "date": "2026-12-22",
